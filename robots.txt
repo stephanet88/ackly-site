@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /s/
 Sitemap: https://ackly.app/sitemap.xml
