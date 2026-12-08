@@ -33,9 +33,11 @@
 <li><strong>Turn enforcement on</strong>, then watch for blocked requests over the next day. Zero blocked requests is the bar.</li>
 <li><strong>Check the listing.</strong> Relisting is automatic once the allowlist is in place.</li>
 </ol>
+<h2>Also due now: network access declarations</h2>
+<p>If your app runs code on the online store (a theme app extension block or app embed, script tags, an app proxy, the <code>write_themes</code> scope, or a web pixel with <code>write_open_pixels</code>), it must declare <code>allowed_sources</code> in the <code>[network_access]</code> section of <code>shopify.app.toml</code>. Since 8 December 2026 Shopify rejects deploys without it, and on 1 January 2027 it delists the app (<a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify changelog</a>). If your app calls no external server, <code>allowed_sources = []</code> counts. After a CLI deploy, the Dev Dashboard banner can take up to 24 hours to clear; a version released from the Dev Dashboard updates it at once.</p>
 <h2>The next deadline: expiring offline tokens</h2>
 <p>From 1 January 2027, public apps still using non-expiring offline access tokens are delisted too. Merchants see warnings in their admin from 15 January, and from 1 April 2027 those tokens get HTTP 403 (<a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a>). If you fix the allowlist now, fix the tokens in the same pass.</p>
-<div class="cta"><strong>Rather have it fixed?</strong> We set the allowlist and move your app to expiring tokens for $149 per app, within 48 hours, and you only pay once your app is back in the App Store. <a href="../compliance/">How it works</a>.</div>
+<div class="cta"><strong>Rather have it fixed?</strong> We set the allowlist, declare network access and move your app to expiring tokens for $149 per app, within 48 hours, and you only pay once your app is back in the App Store. <a href="../compliance/">How it works</a>.</div>
 <h2>Related</h2>
 <ul><li><a href="gadget-shutdown-shopify-app.html">Gadget.dev is shutting down: what to do with your Shopify app</a></li></ul>
 </section>
