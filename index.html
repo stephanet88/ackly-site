@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ackly: Shopify apps that show their work</title>
-<meta name="description" content="Ackly: Shopify app compliance fixes (IP allowlist, expiring tokens) for USD 149, Gadget.dev app migrations at public fixed prices, short TikTok and Reels videos for stores, and small Shopify apps that show their work: Watch, Backup, Send.">
+<title>Ackly: Shopify apps and fixes, and automated short videos</title>
+<meta name="description" content="Ackly: Shopify app compliance fixes and Gadget.dev migrations at public fixed prices, small Shopify apps that show their work, and automated short videos for TikTok, Instagram Reels and YouTube Shorts for any business.">
 <link rel="canonical" href="https://ackly.app/">
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/ackly.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ackly", "url": "https://ackly.app/", "email": "hello@ackly.app", "founder": {"@type": "Person", "name": "Stephane T.", "sameAs": "https://www.linkedin.com/in/tioye/"}}</script>
+<style>.group { font-size: 1.05rem; letter-spacing: .02em; color: var(--ink-2); margin: 2.5rem 0 .25rem; }</style>
 </head>
 <body class="watch home">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,11 +31,11 @@
       <ul>
         <li><a href="compliance/">App delisted?</a></li>
         <li><a href="gadget/">Gadget migration</a></li>
-        <li><a href="shorts/">Short videos</a></li>
         <li><a href="watch/">Watch</a></li>
         <li><a href="backup/">Backup</a></li>
         <li><a href="send/">Send</a></li>
         <li><a href="check/">Free checker</a></li>
+        <li><a href="shorts/">Short videos</a></li>
       </ul>
     </nav>
   </div>
@@ -49,15 +50,16 @@
     </dl>
 
     <div class="hero">
-      <h1 id="hero-title">Shopify apps that show their work.</h1>
-      <p class="lede">Small apps for problems Shopify merchants describe in their own reviews. Each one does one job, keeps a log of what it checked and what it did, and costs a flat, public price with nothing on top.</p>
+      <h1 id="hero-title">Small tools that show their work.</h1>
+      <p class="lede">Shopify apps and fixes for developers and store owners, and short videos for any business. Each one does one job, shows you what it did, and costs a flat, public price with nothing on top.</p>
       <p>Ackly is built by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer.</p>
     </div>
 
-    <ul class="manifest" aria-label="Ackly products">
+    <h2 class="group" id="shopify">For Shopify apps and stores</h2>
+    <ul class="manifest" aria-label="Shopify products">
       <li class="item" style="--stamp: oklch(0.50 0.17 28)">
         <a class="item__link" href="compliance/">
-          <h2 class="item__name">Shopify app compliance fix</h2>
+          <h3 class="item__name">Shopify app compliance fix</h3>
           <p class="item__job">Delisted for a missing IP allowlist, or facing the 1 January rules on tokens and network access? We fix all three in 48 hours. It happened to our own app first.</p>
           <span class="item__price">$149, pay after it works</span>
           <span class="stamp">Before 1 Jan 2027</span>
@@ -66,25 +68,16 @@
       </li>
       <li class="item" style="--stamp: oklch(0.50 0.17 28)">
         <a class="item__link" href="gadget/">
-          <h2 class="item__name">Gadget.dev app migration</h2>
+          <h3 class="item__name">Gadget.dev app migration</h3>
           <p class="item__job">Gadget shuts down on 31 March 2027. We move your Shopify app to code and hosting you own, at a fixed price, after a $49 readiness report that is credited to the job.</p>
           <span class="item__price">From $390</span>
           <span class="stamp">Before 31 Mar 2027</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
-      <li class="item" style="--stamp: oklch(0.50 0.17 28)">
-        <a class="item__link" href="shorts/">
-          <h2 class="item__name">Ackly Shorts: TikTok and Reels videos</h2>
-          <p class="item__job">5 ready-to-post short videos for your store or business: real footage, a natural voice, clean captions, a hook in the first second. No filming. Your first video is free.</p>
-          <span class="item__price">$49 for 5</span>
-          <span class="stamp">First one free</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
       <li class="item" style="--stamp: oklch(0.47 0.12 62)">
         <a class="item__link" href="watch/">
-          <h2 class="item__name">Ackly Watch</h2>
+          <h3 class="item__name">Ackly Watch</h3>
           <p class="item__job">Compares every eBay listing with your Shopify stock and price every 5 minutes, and emails you the moment they drift.</p>
           <span class="item__price">$15 / month</span>
           <span class="stamp">Early access</span>
@@ -93,7 +86,7 @@
       </li>
       <li class="item" style="--stamp: oklch(0.47 0.12 62)">
         <a class="item__link" href="backup/">
-          <h2 class="item__name">Ackly Backup</h2>
+          <h3 class="item__name">Ackly Backup</h3>
           <p class="item__job">A nightly copy of your products that you can read, download as a CSV and restore, with a check that it matches.</p>
           <span class="item__price">$7 / month</span>
           <span class="stamp">Early access</span>
@@ -102,7 +95,7 @@
       </li>
       <li class="item" style="--stamp: oklch(0.42 0.19 264)">
         <a class="item__link" href="send/">
-          <h2 class="item__name">Ackly Send</h2>
+          <h3 class="item__name">Ackly Send</h3>
           <p class="item__job">WhatsApp order messages, with proof that each one arrived.</p>
           <span class="item__price">$9 / month, locked</span>
           <span class="stamp">Founding list</span>
@@ -111,10 +104,23 @@
       </li>
       <li class="item" style="--stamp: oklch(0.43 0.02 262)">
         <a class="item__link" href="check/">
-          <h2 class="item__name">Free eBay sync checker</h2>
+          <h3 class="item__name">Free eBay sync checker</h3>
           <p class="item__job">Drop in your eBay and Shopify exports and see every mismatch. It runs in your browser, so the files never leave your computer.</p>
           <span class="item__price">Free</span>
           <span class="stamp stamp--quiet">No signup</span>
+          <span class="item__go" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 class="group" id="any-business">For any business</h2>
+    <ul class="manifest" aria-label="Short videos">
+      <li class="item" style="--stamp: oklch(0.50 0.17 28)">
+        <a class="item__link" href="shorts/">
+          <h3 class="item__name">Ackly Shorts: automated short videos</h3>
+          <p class="item__job">5 ready-to-post videos for TikTok, Instagram Reels and YouTube Shorts: real footage, a natural voice, clean captions, a hook in the first second. No filming. Your first video is free.</p>
+          <span class="item__price">$49 for 5</span>
+          <span class="stamp">First one free</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
