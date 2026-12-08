@@ -214,7 +214,7 @@ p { max-width: 65ch; text-wrap: pretty; }
 
 /* Phones: rows become time over event */
 @media (max-width: 47.99rem) {
-  .band nav ul { gap: 1rem; font-size: 0.9rem; }
+  .band nav ul { gap: 0.4rem 1rem; font-size: 0.9rem; flex-wrap: wrap; }
   .log__head { display: none; }
   .scan { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "time stamp" "event event" "detail detail"; row-gap: 0.2rem; }
   .scan time { grid-area: time; }
