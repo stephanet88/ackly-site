@@ -20,6 +20,7 @@
 <h1>Your Shopify app was delisted for a missing IP allowlist. Here is how to get it back.</h1>
 <p class="lede">Since 20 November 2026, Shopify delists public apps that call the Admin API without an IP allowlist and blocks them from new installs. The good news: once you add one, Shopify relists the app automatically.</p>
 <p>It happened to our own app, <a href="https://apps.shopify.com/ackly-backup">Ackly Backup</a>, on 7 December. The warning had gone to an inbox nobody watched. We added the allowlist that evening and the listing came back within the hour. These are the steps we took.</p>
+<p>Written by Stephane T., a senior DevOps engineer in Luxembourg who builds Shopify apps under Ackly (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>).</p>
 <h2>What Shopify requires</h2>
 <ul>
 <li>All public apps that call the Admin API need an IP allowlist (<a href="https://shopify.dev/changelog/blog/app-security-updates-thank-you-plus-what-s-required-next">Shopify changelog, 14 November 2026</a>). Without one: delisted and blocked from new installs. Bulk queries and mutations are blocked too.</li>
