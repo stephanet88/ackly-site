@@ -19,7 +19,7 @@
 <section>
 <h1>Shopify network access declaration: what to put in allowed_sources</h1>
 <p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions of public apps that run code on the online store without a network access declaration. On 1 January 2027 it delists them and blocks new installs. Existing installs keep working. Here is what it means and how to fix it in a few minutes.</p>
-<p>Written by Stephane T., a senior DevOps engineer in Luxembourg who builds Shopify apps under Ackly (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>). Every rule below is from <a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify's changelog</a>.</p>
+<p>Written by Stephane T., a senior DevOps engineer who builds Shopify apps under Ackly (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>). Every rule below is from <a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify's changelog</a>.</p>
 <h2>Is your app affected?</h2>
 <p>Yes, if it is a public app (or a custom app installed outside your organization) and uses any of these:</p>
 <ul><li>A theme app extension block or app embed.</li><li>Script tags on the online store.</li><li>An app proxy.</li><li>The <code>write_themes</code> access scope.</li><li>A web pixel with the <code>write_open_pixels</code> scope.</li></ul>
@@ -46,7 +46,7 @@ allowed_navigation_hosts = ["yourapp.com"]</code></pre>
 <ul><li><a href="shopify-app-delisted-ip-allowlist.html">Shopify app delisted for a missing IP allowlist</a></li><li><a href="gadget-shutdown-shopify-app.html">Gadget.dev is shutting down: what to do with your Shopify app</a></li></ul>
 </section>
 </main>
-<footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work. Made in Luxembourg.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Shopify.</p></div></footer>
+<footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Shopify.</p></div></footer>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
