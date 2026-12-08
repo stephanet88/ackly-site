@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gadget.dev is shutting down: what to do with your Shopify app before 31 March 2027</title>
+<meta name="description" content="Gadget.dev shuts down on 31 March 2027. A plain checklist for Shopify apps built on it: what to inventory, how to get your data out, where to move, and the Shopify token deadline that comes first.">
+<link rel="canonical" href="https://ackly.app/fix/gadget-shutdown-shopify-app.html">
+<link rel="stylesheet" href="../assets/ackly.css">
+<style>
+  .sheet section { max-width: 46rem; }
+  .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
+  ol.steps li { margin-bottom: .6rem; }
+</style>
+</head>
+<body class="watch">
+<header class="band"><div class="band__inner"><a class="mark" href="../"><span>Ackly <span class="mark__product">Gadget migration</span></span></a></div></header>
+<main id="main" class="sheet">
+<section>
+<h1>Gadget.dev is shutting down. What to do with your Shopify app.</h1>
+<p class="lede">Gadget announced on 9 November 2026 that it shuts down on 31 March 2027, with support ending with 2026. If your Shopify app runs on Gadget, your backend, database and hosting all go with it. Here is a plain checklist.</p>
+<h2>1. Inventory what Gadget does for you</h2>
+<ul>
+<li>Models and their records (your database).</li>
+<li>Actions and global actions (your business logic).</li>
+<li>HTTP routes, Shopify webhooks and the Shopify data sync.</li>
+<li>Background jobs and scheduled actions.</li>
+<li>The embedded admin UI, and the auth and session handling Gadget did for you.</li>
+</ul>
+<h2>2. Get your data out early</h2>
+<p>Gadget has no export button. The data comes out through your app's own Gadget API, page by page. Do it well before the shutdown, and test that the counts match.</p>
+<h2>3. Pick where the app moves</h2>
+<p>The safest target is Shopify's official app template (Remix or React Router) with a standard Postgres database, on hosting you own and with the code in your own GitHub. Nothing proprietary, so no second shutdown to fear.</p>
+<h2>4. Switch without breaking merchants</h2>
+<ol class="steps">
+<li>Run the new version against a development store first.</li>
+<li>Move the data, then point the app URL and webhooks to the new version.</li>
+<li>Keep the Gadget app running until the new one has handled real traffic.</li>
+</ol>
+<h2>The deadline that comes first</h2>
+<p>Before Gadget goes dark, Shopify delists public apps still on non-expiring offline tokens, on <a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">1 January 2027</a>. Public apps also need an <a href="shopify-app-delisted-ip-allowlist.html">IP allowlist</a> already. A migration is the right moment to fix both.</p>
+<div class="cta"><strong>Rather have it done?</strong> We move Shopify apps off Gadget at fixed public prices, starting with a $49 readiness report (refunded if it isn't useful). <a href="../gadget/">Prices and how it works</a>.</div>
+<h2>Related</h2>
+<ul><li><a href="shopify-app-delisted-ip-allowlist.html">Shopify app delisted for a missing IP allowlist</a></li></ul>
+</section>
+</main>
+<footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work. Made in Luxembourg.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Gadget or Shopify.</p></div></footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

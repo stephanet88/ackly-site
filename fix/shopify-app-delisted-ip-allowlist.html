@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify app delisted for a missing IP allowlist: how to get it relisted</title>
+<meta name="description" content="Shopify delists public apps that call the Admin API without an IP allowlist. What changed, how to set the allowlist without breaking your app, and the 1 January 2027 token deadline that comes next.">
+<link rel="canonical" href="https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html">
+<link rel="stylesheet" href="../assets/ackly.css">
+<style>
+  .sheet section { max-width: 46rem; }
+  .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
+  ol.steps li { margin-bottom: .6rem; }
+</style>
+</head>
+<body class="watch">
+<header class="band"><div class="band__inner"><a class="mark" href="../"><span>Ackly <span class="mark__product">App compliance fix</span></span></a></div></header>
+<main id="main" class="sheet">
+<section>
+<h1>Your Shopify app was delisted for a missing IP allowlist. Here is how to get it back.</h1>
+<p class="lede">Since 20 November 2026, Shopify delists public apps that call the Admin API without an IP allowlist and blocks them from new installs. The good news: once you add one, Shopify relists the app automatically.</p>
+<p>It happened to our own app, <a href="https://apps.shopify.com/ackly-backup">Ackly Backup</a>, on 7 December. The warning had gone to an inbox nobody watched. We added the allowlist that evening and the listing came back within the hour. These are the steps we took.</p>
+<h2>What Shopify requires</h2>
+<ul>
+<li>All public apps that call the Admin API need an IP allowlist (<a href="https://shopify.dev/changelog/blog/app-security-updates-thank-you-plus-what-s-required-next">Shopify changelog, 14 November 2026</a>). Without one: delisted and blocked from new installs. Bulk queries and mutations are blocked too.</li>
+<li>The list can mix IP addresses, CIDR ranges and your hosting provider's ASNs, up to 250 entries. Specific IPs are the strongest option.</li>
+<li>Custom apps installed outside your organization need one as well: for new installs now, for existing installs from 1 January 2027. From that date, one app without an allowlist blocks installs of all your apps outside your organization.</li>
+</ul>
+<h2>How to set it without breaking your app</h2>
+<ol class="steps">
+<li><strong>Find where your Admin API calls really come from.</strong> Not your domain: the outbound addresses of your servers, workers and cron jobs. On shared hosting these change, which is where an ASN or a published range helps.</li>
+<li><strong>Check them against real traffic</strong> in the Dev Dashboard before you enforce. Every source that calls the Admin API must be on the list, including background jobs that only run at night.</li>
+<li><strong>Turn enforcement on</strong>, then watch for blocked requests over the next day. Zero blocked requests is the bar.</li>
+<li><strong>Check the listing.</strong> Relisting is automatic once the allowlist is in place.</li>
+</ol>
+<h2>The next deadline: expiring offline tokens</h2>
+<p>From 1 January 2027, public apps still using non-expiring offline access tokens are delisted too. Merchants see warnings in their admin from 15 January, and from 1 April 2027 those tokens get HTTP 403 (<a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a>). If you fix the allowlist now, fix the tokens in the same pass.</p>
+<div class="cta"><strong>Rather have it fixed?</strong> We set the allowlist and move your app to expiring tokens for $149 per app, within 48 hours, and you only pay once your app is back in the App Store. <a href="../compliance/">How it works</a>.</div>
+<h2>Related</h2>
+<ul><li><a href="gadget-shutdown-shopify-app.html">Gadget.dev is shutting down: what to do with your Shopify app</a></li></ul>
+</section>
+</main>
+<footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work. Made in Luxembourg.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Shopify.</p></div></footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
