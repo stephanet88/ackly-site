@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will my Shopify app be delisted on 1 January 2027? A 30 second check</title>
+<meta name="description" content="Five yes or no questions tell you which Shopify deadlines hit your app: IP allowlist (since 20 November 2026), network access declaration and expiring offline tokens (1 January 2027), Gadget.dev shutdown (31 March 2027). Free, nothing leaves your browser.">
+<link rel="canonical" href="https://ackly.app/fix/will-my-shopify-app-be-delisted.html">
+<link rel="stylesheet" href="../assets/ackly.css">
+<style>
+  .sheet section { max-width: 46rem; }
+  fieldset { border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+  legend { font-weight: 600; padding: 0 .25rem; }
+  fieldset p { margin: .25rem 0 .75rem; font-size: .95em; }
+  .opts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .opts label { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; min-height: 2.75rem; }
+  #result { margin: 1.5rem 0; padding: 1.25rem; border: 1.5px solid var(--rule-strong); border-radius: 10px; }
+  #result:empty { display: none; }
+  #result li { margin-bottom: .6rem; }
+  .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
+</style>
+</head>
+<body class="watch">
+<header class="band"><div class="band__inner"><a class="mark" href="../"><span>Ackly <span class="mark__product">App compliance fix</span></span></a></div></header>
+<main id="main" class="sheet">
+<section>
+<h1>Will my Shopify app be delisted? A 30 second check</h1>
+<p class="lede">Shopify has three dated requirements for public apps this winter, and Gadget.dev shuts down in March. Answer five questions and see which ones hit your app, with the date and the fix. Nothing you click leaves your browser.</p>
+<p>Written by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), who builds Shopify apps under Ackly. Our own app was delisted on 7 December for a missing IP allowlist, which is why this page exists. Rules are from Shopify's changelog, linked in each guide.</p>
+
+<form id="q" onsubmit="return false">
+<fieldset><legend>1. Is your app public?</legend>
+<p>Listed on the Shopify App Store, or a custom app installed on stores outside your own organization.</p>
+<div class="opts"><label><input type="radio" name="pub" value="y"> Yes</label><label><input type="radio" name="pub" value="n"> No, only our own stores</label></div></fieldset>
+
+<fieldset><legend>2. Does it run code on the online store?</legend>
+<p>A theme app extension block or app embed, script tags, an app proxy, the <code>write_themes</code> scope, or a web pixel with <code>write_open_pixels</code>.</p>
+<div class="opts"><label><input type="radio" name="store" value="y"> Yes</label><label><input type="radio" name="store" value="n"> No</label><label><input type="radio" name="store" value="?"> Not sure</label></div></fieldset>
+
+<fieldset><legend>3. Is an IP allowlist enforced in the Dev Dashboard?</legend>
+<div class="opts"><label><input type="radio" name="ip" value="y"> Yes, enforced</label><label><input type="radio" name="ip" value="n"> No</label><label><input type="radio" name="ip" value="?"> Not sure</label></div></fieldset>
+
+<fieldset><legend>4. Does it already use expiring offline access tokens?</legend>
+<div class="opts"><label><input type="radio" name="tok" value="y"> Yes</label><label><input type="radio" name="tok" value="n"> No, non-expiring</label><label><input type="radio" name="tok" value="?"> Not sure</label></div></fieldset>
+
+<fieldset><legend>5. Is it hosted on Gadget.dev?</legend>
+<div class="opts"><label><input type="radio" name="gad" value="y"> Yes</label><label><input type="radio" name="gad" value="n"> No</label></div></fieldset>
+</form>
+
+<div id="result" aria-live="polite"></div>
+
+<div class="cta"><strong>Not sure about an answer?</strong> Email your app's link to <a href="mailto:hello@ackly.app?subject=Free%20check%20for%20my%20app">hello@ackly.app</a> and we tell you within 24 hours, free, which of the three rules apply and what to change. If you'd rather hand it off, we fix all three for $149 per app within 48 hours, paid only once it is verified working. <a href="../compliance/">How it works</a>.</div>
+
+<h2>Related</h2>
+<ul><li><a href="shopify-app-delisted-ip-allowlist.html">Shopify app delisted for a missing IP allowlist</a></li><li><a href="shopify-network-access-declaration.html">Shopify network access declaration: what to put in allowed_sources</a></li><li><a href="gadget-shutdown-shopify-app.html">Gadget.dev is shutting down: what to do with your Shopify app</a></li></ul>
+</section>
+</main>
+<footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Shopify.</p></div></footer>
+<script>
+// ponytail: plain rules table, no framework; facts mirror the three guides
+const R = {
+  ip: '<strong>IP allowlist: due now.</strong> Since 20 November 2026 Shopify delists public apps that call the Admin API without an enforced allowlist. Once you enforce one, the listing comes back on its own. <a href="shopify-app-delisted-ip-allowlist.html">Guide</a>',
+  store: '<strong>Network access declaration: 1 January 2027.</strong> Deploys without <code>[network_access] allowed_sources</code> are rejected since 8 December; on 1 January the app is delisted. An empty list counts if you call no external server. <a href="shopify-network-access-declaration.html">Guide</a>',
+  tok: '<strong>Expiring offline tokens: 1 January 2027.</strong> Public apps still on non-expiring offline tokens are delisted; merchants see warnings from 15 January and the old tokens get HTTP 403 from 1 April 2027. <a href="shopify-app-delisted-ip-allowlist.html">Guide</a>',
+  gad: '<strong>Gadget.dev shutdown: 31 March 2027.</strong> Your backend, data and background jobs have to move before then, and there is no export button. <a href="gadget-shutdown-shopify-app.html">Guide</a>',
+};
+const form = document.getElementById('q'), out = document.getElementById('result');
+form.addEventListener('change', () => {
+  const a = Object.fromEntries(new FormData(form));
+  const hit = [], maybe = [];
+  if (a.gad === 'y') hit.push(R.gad);
+  if (a.pub === 'n') { out.innerHTML = '<p>App Store delisting does not apply to apps used only inside your own organization.' + (hit.length ? '</p><ul><li>' + hit[0] + '</li></ul>' : ' You are clear on these deadlines.</p>'); return; }
+  for (const k of ['ip', 'store', 'tok']) {
+    const bad = k === 'store' ? 'y' : 'n';
+    if (a[k] === bad) hit.push(R[k]); else if (a[k] === '?') maybe.push(R[k]);
+  }
+  let h = '';
+  if (hit.length) h += '<p><strong>These apply to your app:</strong></p><ul><li>' + hit.join('</li><li>') + '</li></ul>';
+  if (maybe.length) h += '<p><strong>Check these, they may apply:</strong></p><ul><li>' + maybe.join('</li><li>') + '</li></ul>';
+  if (!h && a.pub && a.ip && a.store && a.tok) h = '<p>From your answers, none of these deadlines hits your app. Worth a second look before 1 January anyway.</p>';
+  out.innerHTML = h;
+});
+</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
