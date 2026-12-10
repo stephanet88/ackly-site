@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify app deadlines 2026 and 2027: every dated requirement, one page</title>
+<meta name="description" content="Every dated Shopify requirement for public apps: IP allowlist enforcement from 20 November 2026, network access declarations from 8 December, expiring offline tokens on 1 January 2027, merchant warnings on 15 January, HTTP 403 on 1 April, and the Gadget shutdown on 31 March 2027. Each date links to the primary source.">
+<link rel="canonical" href="https://ackly.app/deadlines/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify app deadlines 2026 and 2027, one page">
+<meta property="og:description" content="Every dated requirement for public Shopify apps, with the primary source next to each date.">
+<meta name="theme-color" content="#f5c242">
+<link rel="stylesheet" href="../assets/ackly.css">
+<style>
+  .sheet section { max-width: 46rem; }
+  .sheet section h2 { margin: 2.25rem 0 .75rem; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+  table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: .98rem; }
+  th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 700; }
+  .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Shopify app deadlines 2026 and 2027: every dated requirement, one page","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"mainEntityOfPage":"https://ackly.app/deadlines/"}</script>
+</head>
+<body class="watch">
+<a class="skip" href="#main">Skip to content</a>
+<header class="band"><div class="band__inner"><a class="mark" href="../"><span>Ackly</span></a></div></header>
+<main id="main" class="sheet">
+<section>
+<h1>Shopify app deadlines 2026 and 2027, one page</h1>
+<p class="lede">Shopify has announced several dated requirements for public apps in a short window. This page keeps them in one place, newest deadline last, each with the primary source. It covers public apps; custom and merchant-created apps are excluded from the token requirement.</p>
+
+<table>
+<thead><tr><th>Date</th><th>What changes</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><strong>20 Nov 2026</strong></td><td>IP allowlist enforcement starts for public apps. Apps without an enforced allowlist are delisted from the App Store.</td><td><a href="https://shopify.dev/changelog/blog/app-security-updates-thank-you-plus-what-s-required-next">Shopify changelog</a></td></tr>
+<tr><td><strong>8 Dec 2026</strong></td><td>Apps that run code on the online store (theme app extensions, app embeds, script tags, app proxies) need a network access declaration in <code>shopify.app.toml</code>. Deploys without it are rejected.</td><td><a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify changelog</a></td></tr>
+<tr><td><strong>1 Jan 2027</strong></td><td>Public apps still using non-expiring offline access tokens are delisted and blocked from new installs. Apps missing the network access declaration are delisted too.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
+<tr><td><strong>15 Jan 2027</strong></td><td>Merchants using non-compliant apps see warnings in Shopify admin about the risk of service interruption.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
+<tr><td><strong>31 Mar 2027</strong></td><td>Gadget.dev shuts down. Apps built on Gadget need a new home before this date.</td><td><a href="https://gadget.dev/blog/gadget-wind-down">Gadget blog</a></td></tr>
+<tr><td><strong>1 Apr 2027</strong></td><td>Admin API requests that still use non-expiring offline access tokens return HTTP 403.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
+</tbody>
+</table>
+
+<h2>What to check this week</h2>
+<ol class="steps">
+<li><strong>Is the IP allowlist enforced?</strong> Dev Dashboard, app, API access. If enforcement is off, the app is one review away from a delisting, and the fix is the same evening's work.</li>
+<li><strong>Do you use non-expiring offline tokens?</strong> If yes, move new installs first, then existing ones. The changelog covers the template flag and the token exchange for custom stacks.</li>
+<li><strong>Does the app run on the storefront?</strong> Theme extension, app embed, script tag or app proxy means a network access declaration, and deploys are rejected without it since 8 December.</li>
+<li><strong>Is any part of the app on Gadget?</strong> Plan the move now. A migration takes weeks, not days.</li>
+</ol>
+
+<div class="cta"><strong>Want a second pair of eyes?</strong> The free 30 second check tells you which of these rules hit your app: <a href="../fix/will-my-shopify-app-be-delisted.html">will my Shopify app be delisted?</a> If you would rather hand it off, we fix all three January requirements for $149 per app, paid only once the app is back in the App Store: <a href="../compliance/">how it works</a>. Gadget migration: <a href="../gadget/">fixed prices here</a>.</div>
+
+<h2>Sources and scope</h2>
+<p>Dates and consequences are taken from the linked Shopify changelog entries and the Gadget announcement, checked on 10 December 2026. The token requirement applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to apps that run code on the online store, public or not. If a Shopify page changes, this page follows the changelog, not the other way around.</p>
+</section>
+</main>
+<footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Shopify.</p></div></footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
