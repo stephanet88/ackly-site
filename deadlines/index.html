@@ -19,7 +19,8 @@
   th { font-weight: 700; }
   .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Shopify app deadlines 2026 and 2027: every dated requirement, one page","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"mainEntityOfPage":"https://ackly.app/deadlines/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Shopify app deadlines 2026 and 2027: every dated requirement, one page","datePublished":"2026-12-10","dateModified":"2026-12-11","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"mainEntityOfPage":"https://ackly.app/deadlines/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens if my Shopify app misses the 1 January 2027 requirements?","acceptedAnswer":{"@type":"Answer","text":"The app is delisted from the App Store and blocked from new installs. Merchants see a warning in Shopify admin from 15 January. For non-expiring offline tokens, Admin API requests return HTTP 403 from 1 April 2027."}},{"@type":"Question","name":"Does the expiring token requirement apply to custom apps?","acceptedAnswer":{"@type":"Answer","text":"No. It applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to any app that runs code on the online store."}},{"@type":"Question","name":"What is the network access declaration?","acceptedAnswer":{"@type":"Answer","text":"A list of allowed sources in shopify.app.toml required from apps running code on the online store. Deploys without it have been rejected since 8 December 2026."}},{"@type":"Question","name":"When does a Gadget-built app stop working?","acceptedAnswer":{"@type":"Answer","text":"Gadget.dev shuts down on 31 March 2027. A migration is weeks of work, not days."}}]}</script>
 </head>
 <body class="watch">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,6 +51,18 @@
 </ol>
 
 <div class="cta"><strong>Want a second pair of eyes?</strong> The free 30 second check tells you which of these rules hit your app: <a href="../fix/will-my-shopify-app-be-delisted.html">will my Shopify app be delisted?</a> If you would rather hand it off, we fix all three January requirements for $149 per app, paid only once the app is back in the App Store: <a href="../compliance/">how it works</a>. Gadget migration: <a href="../gadget/">fixed prices here</a>.</div>
+
+<h2>Questions people ask</h2>
+<dl>
+<dt><strong>What happens if my Shopify app misses the 1 January 2027 requirements?</strong></dt>
+<dd>The app is delisted from the App Store and blocked from new installs. Merchants using it see a warning in Shopify admin from 15 January. For non-expiring offline tokens, Admin API requests return HTTP 403 from 1 April 2027.</dd>
+<dt><strong>Does the expiring token requirement apply to custom apps?</strong></dt>
+<dd>No. It applies to public apps; custom and merchant-created apps are excluded, as the Shopify changelog says. The network access requirement is different: it applies to any app that runs code on the online store.</dd>
+<dt><strong>What is the network access declaration?</strong></dt>
+<dd>A list of allowed sources in <code>shopify.app.toml</code> that Shopify requires from apps running code on the online store: theme app extensions, app embeds, script tags, app proxies. Deploys without it have been rejected since 8 December 2026.</dd>
+<dt><strong>When does a Gadget-built app stop working?</strong></dt>
+<dd>Gadget.dev shuts down on 31 March 2027. The announcement says to start early: a migration is weeks of work, not days.</dd>
+</dl>
 
 <h2>Sources and scope</h2>
 <p>Dates and consequences are taken from the linked Shopify changelog entries and the Gadget announcement, checked on 10 December 2026. The token requirement applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to apps that run code on the online store, public or not. If a Shopify page changes, this page follows the changelog, not the other way around.</p>
