@@ -204,7 +204,7 @@
     <div class="hero__grid">
       <div>
         <h1 id="hero-title">Clear Shopify's Jan 1 security cliff in 48 hours without derailing your sprint.</h1>
-        <p class="lede">IP allowlist enforcement, <code>[network_access]</code> TOML plus Partner release, and expiring offline access tokens fixed end to end. Built for single app owners (pay only after compliance clears) and Shopify Partner agencies maintaining multiple client apps under one organisation.</p>
+        <p class="lede">IP allowlist enforcement, <code>[network_access]</code> TOML plus Partner release, and expiring offline access tokens fixed end to end. Exact scope respected: all three gates for public apps (ahead of Jan 1 delisting and Jan 15 merchant admin warnings), and org-wide <code>[network_access]</code> sweeps for Partner agencies whose custom apps are installed on client stores outside their org.</p>
         <div class="actions">
           <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Fix%20my%20Shopify%20app&amp;body=App%20name(s)%3A%0APartner%20org%20size%20(1%20app%20or%20multi-app%20agency)%3A%0AStack%20(Remix%2C%20Node%2C%20Gadget%2C%20other)%3A%0AHosting%3A%0AWhat%20Shopify%20flagged%3A">Start single app (pay after)</a>
           <a class="btn btn--ghost" href="https://buy.stripe.com/aFa7sL230cs05CC91QcfK0c">Book agency sweep, EUR 390</a>
@@ -233,27 +233,27 @@ allowed_sources = [
     <section class="sec" id="deadlines" aria-labelledby="deadlines-title">
       <p class="sec__num"><span>01</span>Deadlines</p>
       <div>
-        <h2 id="deadlines-title">Three active Shopify enforcement gates</h2>
-        <p class="sec__intro">Our own app, <a href="https://apps.shopify.com/ackly-backup">Ackly Backup</a>, hit the IP allowlist delisting on 7 December 2026 because the warning went to an unmonitored inbox. We verified egress, enabled enforcement that evening, and restored the listing within the hour.</p>
+        <h2 id="deadlines-title">Three active Shopify enforcement gates (exact scope)</h2>
+        <p class="sec__intro">When our own public app (<a href="https://apps.shopify.com/ackly-backup">Ackly Backup</a>) hit the IP allowlist enforcement gate on 7 December 2026, we verified 30 days of Admin API egress, turned enforcement on, and restored the App Store listing in under an hour. Here is what applies to each app type:</p>
         <table class="deadlines">
           <thead>
-            <tr><th scope="col">Date</th><th scope="col">Requirement</th><th scope="col">Impact if missed</th></tr>
+            <tr><th scope="col">Date</th><th scope="col">Requirement &amp; scope</th><th scope="col">Impact if missed</th></tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">20 Nov 2026 (live)</th>
-              <td><a href="https://shopify.dev/changelog/blog/app-security-updates-thank-you-plus-what-s-required-next">Enforced IP allowlist</a> for Admin API egress</td>
+              <td><a href="https://shopify.dev/changelog/blog/app-security-updates-thank-you-plus-what-s-required-next">Enforced IP allowlist</a> (public apps)</td>
               <td>Public apps delisted and blocked from new installs immediately.</td>
             </tr>
             <tr>
               <th scope="row">8 Dec 2026 / 1 Jan 2027</th>
-              <td><a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store"><code>[network_access]</code> declaration</a> deployed AND released</td>
-              <td>Deploys rejected since 8 Dec; installs outside your org blocked and public apps delisted on 1 Jan 2027.</td>
+              <td><a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store"><code>[network_access]</code> declaration</a> deployed AND released (public apps + custom apps installed on stores outside your org; org-internal &amp; checkout-only apps exempt)</td>
+              <td>Deploys rejected since 8 Dec; on 1 Jan 2027 public apps are delisted, and Partner orgs are blocked from installing apps outside their org until every in-scope app declares.</td>
             </tr>
             <tr>
-              <th scope="row">1 Jan / 1 Apr 2027</th>
-              <td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Expiring offline access tokens</a> + server-side refresh</td>
-              <td>Public apps delisted on 1 Jan 2027; remaining legacy non-expiring offline tokens return HTTP 403 on 1 Apr 2027.</td>
+              <th scope="row">1 Jan / 15 Jan / 1 Apr 2027</th>
+              <td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Expiring offline access tokens</a> + server-side refresh (public apps; custom apps excluded)</td>
+              <td>Delisted 1 Jan 2027; <strong>merchants see Shopify admin disruption warnings on 15 Jan 2027</strong>; legacy offline tokens return HTTP 403 on 1 Apr 2027.</td>
             </tr>
           </tbody>
         </table>
@@ -313,7 +313,7 @@ allowed_sources = [
             <span class="line__ref">C-02</span>
             <div class="line__body">
               <h3>Partner Agency Multi-App Sweep</h3>
-              <p>Built for Shopify Partner agencies maintaining multiple custom and public client apps under one organisation. Full audit and remediation of <code>[network_access]</code>, expiring offline tokens, and IP allowlists across up to 5 apps, plus a Partner-wide compliance ledger.</p>
+              <p>Built for Shopify Partner agencies maintaining multiple public and client-store custom apps under one organisation. Full audit and remediation of <code>[network_access]</code> (clearing the Jan 1 org-wide install block), plus expiring offline tokens and IP allowlists for every public app across up to 5 apps, with a written Partner compliance ledger.</p>
               <ul class="line__terms">
                 <li>Up to 5 apps</li>
                 <li>Partner org sweep</li>
