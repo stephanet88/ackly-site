@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopify app deadlines 2026 and 2027: every dated requirement, one page</title>
-<meta name="description" content="Every dated Shopify requirement for public apps: IP allowlist enforcement from 20 November 2026, network access declarations from 8 December, expiring offline tokens on 1 January 2027, merchant warnings on 15 January, HTTP 403 on 1 April, and the Gadget shutdown on 31 March 2027. Each date links to the primary source.">
+<title>Shopify app deadlines 2026 and 2027, one page</title>
+<meta name="description" content="Every dated Shopify requirement for public apps: IP allowlist, [network_access] declarations, expiring tokens 1 Jan 2027, merchant warnings 15 Jan, HTTP 403 1 Apr.">
 <link rel="canonical" href="https://ackly.app/deadlines/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Shopify app deadlines 2026 and 2027, one page">
@@ -19,23 +19,23 @@
   th { font-weight: 700; }
   .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Shopify app deadlines 2026 and 2027: every dated requirement, one page","datePublished":"2026-12-10","dateModified":"2026-12-11","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"mainEntityOfPage":"https://ackly.app/deadlines/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens if my Shopify app misses the 1 January 2027 requirements?","acceptedAnswer":{"@type":"Answer","text":"The app is delisted from the App Store and blocked from new installs. Merchants see a warning in Shopify admin from 15 January. For non-expiring offline tokens, Admin API requests return HTTP 403 from 1 April 2027."}},{"@type":"Question","name":"Does the expiring token requirement apply to custom apps?","acceptedAnswer":{"@type":"Answer","text":"No. It applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to any app that runs code on the online store."}},{"@type":"Question","name":"What is the network access declaration?","acceptedAnswer":{"@type":"Answer","text":"A list of allowed sources in shopify.app.toml required from apps running code on the online store. Deploys without it have been rejected since 8 December 2026."}},{"@type":"Question","name":"When does a Gadget-built app stop working?","acceptedAnswer":{"@type":"Answer","text":"Gadget.dev shuts down on 31 March 2027. A migration is weeks of work, not days."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Shopify app deadlines 2026 and 2027, one page","datePublished":"2026-12-10","dateModified":"2026-12-13","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"mainEntityOfPage":"https://ackly.app/deadlines/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens if my Shopify app misses the 1 January 2027 requirements?","acceptedAnswer":{"@type":"Answer","text":"Public apps are delisted from the App Store and blocked from new installs, and merchants see a warning in Shopify admin from 15 January. For custom apps installed on client stores outside your org, one undeclared storefront app blocks installs of all your apps outside the org. For non-expiring offline tokens, Admin API requests return HTTP 403 from 1 April 2027."}},{"@type":"Question","name":"Does the expiring token requirement apply to custom apps?","acceptedAnswer":{"@type":"Answer","text":"No. It applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to public apps and to custom apps installed on stores outside your organization when they use storefront features; org-internal custom apps, merchant-created apps, checkout-UI-only apps and strict-sandbox pixels are exempt."}},{"@type":"Question","name":"What is the network access declaration?","acceptedAnswer":{"@type":"Answer","text":"A list of allowed sources (up to 30) in shopify.app.toml required from in-scope apps running code on the online store. Deploys and App Store submissions without it have been rejected since 8 December 2026."}},{"@type":"Question","name":"When does a Gadget-built app stop working?","acceptedAnswer":{"@type":"Answer","text":"Gadget.dev shuts down on 31 March 2027. A migration is weeks of work, not days."}}]}</script>
 </head>
 <body class="watch">
 <a class="skip" href="#main">Skip to content</a>
-<header class="band"><div class="band__inner"><a class="mark" href="../"><span>Ackly</span></a></div></header>
+<header class="band"><div class="band__inner"><a class="mark" href="../" aria-label="Ackly, home"><span>Ackly</span></a><nav aria-label="Site"><ul><li><a href="../compliance/">Compliance fix</a></li><li><a href="../gadget/">Gadget exit</a></li><li><a href="../eu-ops/">EU ops</a></li><li><a href="../fix/will-my-shopify-app-be-delisted.html">30s quiz</a></li></ul></nav></div></header>
 <main id="main" class="sheet">
 <section>
 <h1>Shopify app deadlines 2026 and 2027, one page</h1>
 <p class="lede">Shopify has announced several dated requirements for public apps in a short window. This page keeps them in one place, newest deadline last, each with the primary source. It covers public apps; custom and merchant-created apps are excluded from the token requirement.</p>
 
 <table>
-<thead><tr><th>Date</th><th>What changes</th><th>Source</th></tr></thead>
+<thead><tr><th scope="col">Date</th><th scope="col">What changes</th><th scope="col">Source</th></tr></thead>
 <tbody>
 <tr><td><strong>20 Nov 2026</strong></td><td>IP allowlist enforcement starts for public apps. Apps without an enforced allowlist are delisted from the App Store.</td><td><a href="https://shopify.dev/changelog/blog/app-security-updates-thank-you-plus-what-s-required-next">Shopify changelog</a></td></tr>
-<tr><td><strong>8 Dec 2026</strong></td><td>Apps that run code on the online store (theme app extensions, app embeds, script tags, app proxies) need a network access declaration in <code>shopify.app.toml</code>. Deploys without it are rejected.</td><td><a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify changelog</a></td></tr>
-<tr><td><strong>1 Jan 2027</strong></td><td>Public apps still using non-expiring offline access tokens are delisted and blocked from new installs. Apps missing the network access declaration are delisted too.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
+<tr><td><strong>8 Dec 2026</strong></td><td>In-scope apps running code on the online store (theme app extensions, app embeds, script tags, app proxies) need a <code>[network_access]</code> declaration in <code>shopify.app.toml</code>. Deploys and App Store submissions without it are rejected.</td><td><a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify changelog</a></td></tr>
+<tr><td><strong>1 Jan 2027</strong></td><td>Public apps still using non-expiring offline access tokens are delisted and blocked from new installs. Public apps missing <code>[network_access]</code> are delisted too, and for custom apps installed on client stores outside your org, one undeclared app blocks installs of all your apps outside the org until every in-scope app declares.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
 <tr><td><strong>15 Jan 2027</strong></td><td>Merchants using non-compliant apps see warnings in Shopify admin about the risk of service interruption.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
 <tr><td><strong>31 Mar 2027</strong></td><td>Gadget.dev shuts down. Apps built on Gadget need a new home before this date.</td><td><a href="https://gadget.dev/blog/gadget-wind-down">Gadget blog</a></td></tr>
 <tr><td><strong>1 Apr 2027</strong></td><td>Admin API requests that still use non-expiring offline access tokens return HTTP 403.</td><td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a></td></tr>
@@ -50,22 +50,22 @@
 <li><strong>Is any part of the app on Gadget?</strong> Plan the move now. A migration takes weeks, not days.</li>
 </ol>
 
-<div class="cta"><strong>Want a second pair of eyes?</strong> The free 30 second check tells you which of these rules hit your app: <a href="../fix/will-my-shopify-app-be-delisted.html">will my Shopify app be delisted?</a> If you would rather hand it off, we fix all three January requirements for $149 per app, paid only once the app is back in the App Store: <a href="../compliance/">how it works</a>. Gadget migration: <a href="../gadget/">fixed prices here</a>.</div>
+<div class="cta"><strong>Want a second pair of eyes?</strong> The free 30 second check tells you which of these rules hit your app: <a href="../fix/will-my-shopify-app-be-delisted.html">will my Shopify app be delisted?</a> If you would rather hand it off, we fix all three January requirements for EUR 149 per app (paid only once verified), or run a Partner agency sweep covering up to 5 apps for EUR 390: <a href="../compliance/">how it works</a>. Gadget migration: <a href="../gadget/">fixed EUR prices here</a>.</div>
 
 <h2>Questions people ask</h2>
 <dl>
 <dt><strong>What happens if my Shopify app misses the 1 January 2027 requirements?</strong></dt>
-<dd>The app is delisted from the App Store and blocked from new installs. Merchants using it see a warning in Shopify admin from 15 January. For non-expiring offline tokens, Admin API requests return HTTP 403 from 1 April 2027.</dd>
+<dd>Public apps are delisted from the App Store and blocked from new installs, and merchants using them see a warning in Shopify admin from 15 January. For custom apps installed on client stores outside your org, one undeclared storefront app blocks installs of all your apps outside the org. For non-expiring offline tokens, Admin API requests return HTTP 403 from 1 April 2027.</dd>
 <dt><strong>Does the expiring token requirement apply to custom apps?</strong></dt>
-<dd>No. It applies to public apps; custom and merchant-created apps are excluded, as the Shopify changelog says. The network access requirement is different: it applies to any app that runs code on the online store.</dd>
+<dd>No. It applies to public apps; custom and merchant-created apps are excluded, as the Shopify changelog says. The network access requirement applies to public apps and to custom apps installed on stores outside your organization when they use a theme app extension, script tags, an app proxy, <code>write_themes</code> or a <code>write_open_pixels</code> web pixel. Org-internal custom apps, merchant-created apps, checkout-UI-only apps and strict-sandbox pixels are exempt.</dd>
 <dt><strong>What is the network access declaration?</strong></dt>
-<dd>A list of allowed sources in <code>shopify.app.toml</code> that Shopify requires from apps running code on the online store: theme app extensions, app embeds, script tags, app proxies. Deploys without it have been rejected since 8 December 2026.</dd>
+<dd>A list of allowed sources (up to 30) in <code>shopify.app.toml</code> that Shopify requires from in-scope apps running code on the online store: theme app extensions, app embeds, script tags, app proxies. Deploys and App Store submissions without it have been rejected since 8 December 2026.</dd>
 <dt><strong>When does a Gadget-built app stop working?</strong></dt>
 <dd>Gadget.dev shuts down on 31 March 2027. The announcement says to start early: a migration is weeks of work, not days.</dd>
 </dl>
 
 <h2>Sources and scope</h2>
-<p>Dates and consequences are taken from the linked Shopify changelog entries and the Gadget announcement, checked on 10 December 2026. The token requirement applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to apps that run code on the online store, public or not. If a Shopify page changes, this page follows the changelog, not the other way around.</p>
+<p>Dates and consequences are taken from the linked Shopify changelog entries and the Gadget announcement, re-verified on 13 December 2026. The token requirement applies to public apps; custom and merchant-created apps are excluded. The network access requirement applies to public apps and custom apps installed outside your org when they run storefront code (org-internal, merchant-created, checkout-UI-only and strict-sandbox pixels are exempt). If a Shopify page changes, this page follows the changelog, not the other way around.</p>
 </section>
 </main>
 <footer class="foot"><div class="foot__inner"><p>Ackly, Shopify apps that show their work.</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Not affiliated with Shopify.</p></div></footer>

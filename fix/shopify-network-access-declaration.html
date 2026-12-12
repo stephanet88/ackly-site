@@ -3,29 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopify network access declaration: what to put in allowed_sources (deadline 1 January 2027)</title>
-<meta name="description" content="Since 8 December 2026 Shopify rejects deploys of storefront apps without a [network_access] declaration, and delists them on 1 January 2027. Which apps are affected, what to put in allowed_sources, and how to check it worked.">
+<title>Shopify network access declaration: allowed_sources</title>
+<meta name="description" content="Since 8 December Shopify rejects deploys of storefront apps without a [network_access] declaration, and delists them on 1 January 2027. What goes in allowed_sources.">
 <link rel="canonical" href="https://ackly.app/fix/shopify-network-access-declaration.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ackly.app/fix/shopify-network-access-declaration.html">
+<meta property="og:title" content="Shopify network access declaration: allowed_sources">
+<meta property="og:description" content="Since 8 December Shopify rejects deploys of storefront apps without a [network_access] declaration. Exact rules, exemptions, and allowed_sources limits.">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/ackly.css">
 <style>
   .sheet section { max-width: 46rem; }
   .cta { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; }
   ol.steps li { margin-bottom: .6rem; }
+  pre { overflow-x: auto; max-width: 100%; }
 </style>
 </head>
 <body class="watch">
-<header class="band"><div class="band__inner"><a class="mark" href="../"><span>Ackly <span class="mark__product">App compliance fix</span></span></a></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band"><div class="band__inner"><a class="mark" href="../" aria-label="Ackly, home"><span>Ackly <span class="mark__product">App compliance fix</span></span></a><nav aria-label="Site"><ul><li><a href="../deadlines/">Deadlines</a></li><li><a href="../compliance/">Compliance fix</a></li><li><a href="../gadget/">Gadget exit</a></li><li><a href="../eu-ops/">EU ops</a></li></ul></nav></div></header>
 <main id="main" class="sheet">
 <section>
 <h1>Shopify network access declaration: what to put in allowed_sources</h1>
-<p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions of public apps that run code on the online store without a network access declaration. On 1 January 2027 it delists them and blocks new installs. Existing installs keep working. Here is what it means and how to fix it in a few minutes.</p>
-<p>Written by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer who builds Shopify apps under Ackly. Every rule below is from <a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify's changelog</a>.</p>
+<p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions of public apps that run code on the online store without a network access declaration. On 1 January 2027 it delists public apps and blocks new installs; for custom apps installed on client stores outside your org, one undeclared app blocks installs of all your apps outside the org until every in-scope app declares. Existing installs keep working.</p>
+<p>Written by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer who builds Shopify apps under Ackly. Every rule below is from <a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify's changelog</a>.</p>
 <h2>Is your app affected?</h2>
 <p>Yes, if it is a public app (or a custom app installed outside your organization) and uses any of these:</p>
 <ul><li>A theme app extension block or app embed.</li><li>Script tags on the online store.</li><li>An app proxy.</li><li>The <code>write_themes</code> access scope.</li><li>A web pixel with the <code>write_open_pixels</code> scope.</li></ul>
 <p>Not affected: apps that only write content (metafields, menus, products), apps whose only storefront piece is a checkout UI extension without the features above, custom apps used only inside your organization, apps merchants create themselves, and web pixels in the default strict sandbox.</p>
 <h2>What to put in shopify.app.toml</h2>
-<p>Add a <code>[network_access]</code> section. <code>allowed_sources</code> lists the HTTPS origins your app's code loads from or sends requests to (your API, your CDN), up to 20. <code>allowed_navigation_hosts</code> is optional: the external sites your app links customers to, up to 20, which skips Shopify's exit warning on those links.</p>
+<p>Add a <code>[network_access]</code> section. <code>allowed_sources</code> lists the HTTPS (or WSS) origins your app's code loads from or sends requests to (your API, your CDN), up to 30. <code>allowed_navigation_hosts</code> is optional: the external hosts your app links customers to, up to 30, which skips Shopify's exit warning on those links.</p>
 <pre><code>[network_access]
 allowed_sources = ["https://api.yourapp.com", "https://cdn.yourapp.com"]
 allowed_navigation_hosts = ["yourapp.com"]</code></pre>
@@ -41,7 +48,7 @@ allowed_navigation_hosts = ["yourapp.com"]</code></pre>
 <p>Developers report the "Allowed sources required" banner staying in the Dev Dashboard after a CLI deploy. A Shopify staff answer on the developer forum says compliance is based on the latest app version, that the banner can take up to 24 hours to update after a CLI deploy, and that versions released from the Dev Dashboard update it at once.</p>
 <h2>Two more requirements on the same date</h2>
 <p>1 January 2027 is also the deadline for expiring offline access tokens, and public apps already need an enforced IP allowlist: see <a href="shopify-app-delisted-ip-allowlist.html">getting a delisted app back</a>.</p>
-<div class="cta"><strong>Rather have it done?</strong> We handle all three for $149 per app, within 48 hours, and you only pay once it is verified working. <a href="../compliance/">How it works</a>.</div>
+<div class="cta"><strong>Rather have it done?</strong> We handle all three for EUR 149 per app (paid only once verified), or EUR 390 across up to 5 apps in one Partner org, within 48 hours. <a href="../compliance/">How it works</a>.</div>
 <h2>Related</h2>
 <ul><li><a href="will-my-shopify-app-be-delisted.html">Will my Shopify app be delisted? A 30 second check</a></li><li><a href="shopify-app-delisted-ip-allowlist.html">Shopify app delisted for a missing IP allowlist</a></li><li><a href="gadget-shutdown-shopify-app.html">Gadget.dev is shutting down: what to do with your Shopify app</a></li></ul>
 </section>
