@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ackly: Shopify app fixes, Gadget migrations and small apps</title>
-<meta name="description" content="Ackly: Shopify app compliance fixes, Gadget.dev migrations at public fixed prices, and small Shopify apps that show their work.">
+<title>Ackly: EU self-hosting, Shopify app fixes and Gadget migrations</title>
+<meta name="description" content="Ackly: fixed-price moves to Hetzner EU servers you own, Shopify app compliance fixes and Gadget.dev migrations at public prices, and small Shopify apps that show their work.">
 <link rel="canonical" href="https://ackly.app/">
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
@@ -43,13 +43,13 @@
   <section id="top" aria-labelledby="hero-title">
     <dl class="waybill">
       <div><dt>Based in</dt><dd>the EU</dd></div>
-      <div><dt>Contents</dt><dd>2 services, 3 apps, 1 free tool</dd></div>
+      <div><dt>Contents</dt><dd>3 services, 3 apps, 1 free tool</dd></div>
       <div><dt>Support</dt><dd>A person, at <a href="mailto:hello@ackly.app">hello@ackly.app</a></dd></div>
     </dl>
 
     <div class="hero">
-      <h1 id="hero-title">Shopify engineering and small apps that show their work.</h1>
-      <p class="lede">Fixed-price Gadget.dev migrations, Shopify app compliance fixes, and small Shopify apps. Each one does one job, shows you what it did, and carries a flat, public price with nothing on top.</p>
+      <h1 id="hero-title">EU self-hosting and Shopify engineering that shows its work.</h1>
+      <p class="lede">Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, Gadget.dev migrations, and Shopify app compliance fixes. Every job carries a flat, public price and leaves a log you can read.</p>
       <p>Ackly is built by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer.</p>
     </div>
 
@@ -126,18 +126,22 @@
   </section>
 
   <section aria-labelledby="proof-title">
-    <h2 id="proof-title">Every app writes a log you can read.</h2>
-    <p class="lede">So you never have to take our word for it. This is what Watch writes when a listing drifts.</p>
+    <h2 id="proof-title">Every job writes a log you can read.</h2>
+    <p class="lede">So you never have to take our word for it. This is one night on a stack we moved to Hetzner EU: the Postgres backup is taken, encrypted, copied off-site and proven to restore, then the Shopify app is checked against the 1 January rules.</p>
     <div class="log" data-log>
-      <div class="log__head" aria-hidden="true"><span>Time</span><span>Check</span><span>Detail</span><span>Status</span></div>
-      <ol class="scans" aria-label="Example check log">
-        <li class="scan__day">Oak &amp; Thread, 312 listings on Shopify and eBay. Thursday 3 September</li>
-        <li class="scan"><time datetime="10:00:04">10:00:04</time><span class="scan__event">Check #4182</span><span class="scan__detail">312 eBay listings, stock and price</span><span class="stamp">All match</span></li>
-        <li class="scan scan--exception"><time datetime="10:05:03">10:05:03</time><span class="scan__event">Stock drift: Oak mug, 12 oz</span><span class="scan__detail">Shopify 0 left, eBay still shows 4. Still buyable.</span><span class="stamp stamp--exception">Drift</span></li>
-        <li class="scan"><time datetime="10:05:05">10:05:05</time><span class="scan__event">Alert sent</span><span class="scan__detail">Email: which listing, what drifted, what Shopify says</span><span class="stamp stamp--quiet">Logged</span></li>
-        <li class="scan"><time datetime="10:20:02">10:20:02</time><span class="scan__event">Check #4185</span><span class="scan__detail">Fixed in your sync app. 312 of 312 match.</span><span class="stamp">All match</span></li>
+      <div class="log__head" aria-hidden="true"><span>Time (UTC)</span><span>Check</span><span>Detail</span><span>Status</span></div>
+      <ol class="scans" aria-label="Example ops and migration log">
+        <li class="scan__day">fsn1-app-01, Hetzner EU (Germany). Postgres 16 and one public Shopify app. Friday 11 December</li>
+        <li class="scan"><time datetime="2026-12-11T02:00:01Z">02:00:01</time><span class="scan__event">Backup: pg_dump app</span><span class="scan__detail">Postgres 16 in Docker, compressed with gzip -9</span><span class="stamp">Dumped</span></li>
+        <li class="scan"><time datetime="2026-12-11T02:00:38Z">02:00:38</time><span class="scan__event">Encrypted with age</span><span class="scan__detail">app-20261211T020001Z.sql.gz.age, 38 MB. The server holds only the public key.</span><span class="stamp">Encrypted</span></li>
+        <li class="scan"><time datetime="2026-12-11T02:00:44Z">02:00:44</time><span class="scan__event">Copied off-site</span><span class="scan__detail">rclone to a Hetzner Storage Box in Finland. 14 days kept.</span><span class="stamp">Copied</span></li>
+        <li class="scan"><time datetime="2026-12-11T02:15:07Z">02:15:07</time><span class="scan__event">Restore test</span><span class="scan__detail">Decrypted into a throwaway postgres:16 container. 41 tables, row counts match production.</span><span class="stamp">Restored</span></li>
+        <li class="scan"><time datetime="2026-12-11T02:20:02Z">02:20:02</time><span class="scan__event">Shopify: IP allowlist</span><span class="scan__detail">Enforced. Admin API calls only from the server's EU egress IP.</span><span class="stamp">Pass</span></li>
+        <li class="scan scan--exception"><time datetime="2026-12-11T02:20:03Z">02:20:03</time><span class="scan__event">Shopify: offline token</span><span class="scan__detail">1 store still on a non-expiring offline token. Rejected after 1 January 2027.</span><span class="stamp stamp--exception">Exception</span></li>
+        <li class="scan"><time datetime="2026-12-11T02:20:05Z">02:20:05</time><span class="scan__event">Ticket opened</span><span class="scan__detail">Store, token type, deadline and the fix, in the shared tracker</span><span class="stamp stamp--quiet">Logged</span></li>
+        <li class="scan"><time datetime="2026-12-11T19:42:10Z">19:42:10</time><span class="scan__event">Re-check after fix</span><span class="scan__detail">Expiring offline tokens with refresh, on all stores. allowed_sources declared.</span><span class="stamp">Pass</span></li>
       </ol>
-      <p class="log__caption">Example log with sample data. A real log keeps every check, so you can show exactly when a drift started and ended.</p>
+      <p class="log__caption">Example log with a sample host and figures, following the steps in our <a href="https://github.com/stephanet88/eu-ops-blueprint">open-source blueprint</a>. A real log keeps every run, so you can show a customer or an auditor when each backup was taken and when it last restored.</p>
     </div>
   </section>
   <section aria-labelledby="fixes-title">
