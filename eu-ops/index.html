@@ -15,6 +15,7 @@
 <link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Managed EU Self-Hosting and Ops","serviceType":"EU infrastructure migration and Linux/Docker operations","provider":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","email":"hello@ackly.app","address":{"@type":"PostalAddress","streetAddress":"3 Rue 1900","postalCode":"L-2157","addressLocality":"Luxembourg","addressCountry":"LU"}},"areaServed":"EU","url":"https://ackly.app/eu-ops/","offers":[{"@type":"Offer","name":"Migration Audit","price":"149","priceCurrency":"EUR","url":"https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09"},{"@type":"Offer","name":"Production Migration","price":"490","priceCurrency":"EUR"},{"@type":"Offer","name":"Async EU Ops and Migration Aftercare","price":"199","priceCurrency":"EUR","url":"https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a"}]}</script>
 <style>
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -419,20 +420,22 @@ age-encryption.org/v1
           </figure>
 
           <figure class="term" aria-labelledby="term-monitor">
-            <figcaption class="term__bar" id="term-monitor"><span class="term__file">scripts/monitor.sh</span><span>cron</span><span class="term__exit">exit 0 / 1</span></figcaption>
-<pre><code><span class="t-p">$ </span><span class="t-c">./scripts/monitor.sh --url https://app.example.eu/api/health --disk-max 85 --cert-days 14</span>
-<span class="t-ok">OK: disk=41% url=https://app.example.eu/api/health</span>
-<span class="t-p">$ </span><span class="t-c">echo $?</span>
-0
-<span class="t-d"># three weeks later, logs filled the disk</span>
-<span class="t-p">$ </span><span class="t-c">./scripts/monitor.sh --url https://app.example.eu/api/health</span>
-<span class="t-warn">Ops alert on fsn1-app-01: Disk usage on / is 87% (threshold 85%)</span>
-<span class="t-p">$ </span><span class="t-c">echo $?</span>
-1
-<span class="t-d"># same message POSTed to ALERT_WEBHOOK (Slack, email or ntfy)</span></code></pre>
+            <figcaption class="term__bar" id="term-monitor"><span class="term__file">scripts/monitor.sh + tests/test_blueprint.sh</span><span>verified 2026-12-13</span><span class="term__exit">exit 0</span></figcaption>
+<pre><code><span class="t-p">$ </span><span class="t-c">./scripts/monitor.sh --url https://ackly.app/eu-ops/ --disk-max 95 --cert-days 14</span>
+<span class="t-ok">OK: disk=38% url=https://ackly.app/eu-ops/</span>
+<span class="t-p">$ </span><span class="t-c">bash tests/test_blueprint.sh</span>
+<span class="t-s">1. Checking bash syntax for all scripts...</span>
+  syntax OK: backup-pg.sh · harden.sh · monitor.sh
+<span class="t-s">2. Running harden.sh --dry-run...</span>
+  harden.sh dry-run OK
+<span class="t-s">3. Running monitor.sh disk check...</span>
+  monitor.sh OK
+<span class="t-s">4. Checking compose.yml and Caddyfile...</span>
+  config &amp; site assertions OK
+<span class="t-ok">ALL BLUEPRINT TESTS PASSED</span></code></pre>
           </figure>
         </div>
-        <p class="term__note">The harden.sh readout is verbatim from a <code>--dry-run</code>; the backup and monitor lines are the scripts' exact messages. Host name, key, file size, row count and timestamps are illustrative.</p>
+        <p class="term__note">The <code>harden.sh --dry-run</code>, <code>monitor.sh</code>, and <code>test_blueprint.sh</code> readouts above are verbatim output captured live on 13 Dec 2026; the <code>backup-pg.sh</code> block shows the exact log format emitted by the repository script.</p>
 
         <p class="source">Everything we deploy is open to inspect before we touch your stack: <a href="https://github.com/stephanet88/eu-ops-blueprint">github.com/stephanet88/eu-ops-blueprint</a>.</p>
       </div>
@@ -501,6 +504,7 @@ age-encryption.org/v1
             <div><dt class="label">Monitoring</dt><dd>Automated, 24/7: HTTP health, disk, TLS expiry, containers</dd></div>
             <div><dt class="label">Human response</dt><dd>Next business evening, async</dd></div>
             <div><dt class="label">Channel</dt><dd>Email or a shared issue tracker</dd></div>
+            <div><dt class="label">Continuity</dt><dd>Zero lock-in: your Hetzner account, your Git repo, and a 1-page rebuild runbook so any Linux engineer can take over on day one</dd></div>
             <div class="is-not"><dt class="label">Not included</dt><dd>15-minute, 24/7 on-call pager SLA</dd></div>
           </dl>
         </div>
@@ -526,7 +530,7 @@ age-encryption.org/v1
 <footer class="foot">
   <div class="wrap">
     <ul>
-      <li>Ackly, Luxembourg</li>
+      <li>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg</li>
       <li><a href="mailto:hello@ackly.app">hello@ackly.app</a></li>
       <li><a href="/privacy.html">Privacy</a></li>
       <li><a href="https://github.com/stephanet88/eu-ops-blueprint">GitHub Blueprint</a></li>
