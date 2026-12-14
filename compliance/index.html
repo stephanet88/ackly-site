@@ -37,6 +37,7 @@
     --text-3: oklch(0.69 0.014 256);
     --ok: oklch(0.82 0.13 158);
     --warn: oklch(0.84 0.13 78);
+    --fail: oklch(0.75 0.15 25);
     --accent: oklch(0.80 0.09 245);
     --focus: oklch(0.80 0.14 245);
     --body: "Barlow", system-ui, sans-serif;
@@ -148,7 +149,33 @@
   .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
   .foot p { margin-top: 0.5rem; color: var(--text-3); font-size: 0.88rem; }
 
+  .pf-input { display: block; width: 100%; min-height: 17rem; margin-top: 0.5rem; padding: 0.9rem 1rem; resize: vertical; background: var(--term); color: var(--text-2); border: 1px solid var(--rule-strong); border-radius: 8px; font: 400 1rem/1.6 var(--mono); tab-size: 2; }
+  .pf-privacy { margin-top: 1.25rem; color: var(--ok); font-size: 0.96rem; }
+  .pf-label { display: block; margin-top: 1.25rem; }
+  .pf .actions { margin-top: 1rem; }
+  .pf button.btn--ghost { background: transparent; }
+  @media (hover: hover) { .pf button.btn--ghost:hover { background: var(--panel); } }
+  .pf-patch code { padding: 0; background: none; border: 0; font-size: inherit; line-height: inherit; }
+  .pf h2 code { font-size: 0.8em; }
+  .pf-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .pf-pill { font: 600 0.9rem/1 var(--data); letter-spacing: 0.05em; border: 1px solid currentColor; border-radius: 4px; padding: 0.5rem 0.65rem 0.48rem; font-variant-numeric: tabular-nums; }
+  .is-fail { color: var(--fail); } .is-warn { color: var(--warn); } .is-pass { color: var(--ok); } .is-check { color: var(--accent); }
+  .pf-table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; table-layout: fixed; overflow-wrap: anywhere; }
+  .pf-table th, .pf-table td { padding: 0.9rem 1rem 0.9rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .pf-table thead th { padding-block: 0 0.6rem; border-bottom-color: var(--rule-strong); font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .pf-table thead th:first-child { width: 6rem; }
+  .pf-table tbody th { font: 600 0.82rem/1.9 var(--mono); }
+  .pf-table strong { display: block; line-height: 1.4; }
+  .pf-table p { margin-top: 0.3rem; font-size: 0.96rem; }
+  .pf-patch { margin-top: 1.5rem; }
+  .pf-patch .btn { margin-left: auto; min-height: 44px; padding-block: 0.4rem; font-size: 0.9rem; }
+  .pf-cta { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule-strong); }
+
   @media (max-width: 39.99rem) {
+    .pf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .pf-table, .pf-table tbody, .pf-table tr, .pf-table th, .pf-table td { display: block; }
+    .pf-table tr { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+    .pf-table th, .pf-table td { padding: 0; border: 0; }
     .deadlines thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .deadlines tbody, .deadlines tr, .deadlines th, .deadlines td { display: block; }
     .deadlines tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
@@ -161,6 +188,7 @@
     .actions { display: flex; flex-wrap: wrap; }
   }
   @media (min-width: 60rem) {
+    .pf-input { font-size: 0.82rem; }
     .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 3.5rem; }
     .sec { grid-template-columns: 11rem minmax(0, 1fr); }
     .sec__num { position: sticky; top: 1.5rem; align-self: start; padding-top: 0.55rem; }
@@ -186,6 +214,7 @@
     <nav aria-label="Navigation">
       <ul>
         <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#preflight">Preflight</a></li>
         <li><a href="#scope">Scope</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="/gadget/">Gadget Exit</a></li>
@@ -263,8 +292,39 @@ allowed_sources = [
       </div>
     </section>
 
+    <section class="sec pf" id="preflight" aria-labelledby="preflight-title">
+      <p class="sec__num"><span>02</span>Preflight</p>
+      <div>
+        <h2 id="preflight-title">Check your <code>shopify.app.toml</code> before Jan 1</h2>
+        <p class="sec__intro">Paste your production config. You get each problem, the fix, and a starter patch. Free, no signup.</p>
+        <p class="pf-privacy" id="pf-privacy">Runs 100% in your browser. Your TOML never leaves your machine.</p>
+        <label class="label pf-label" for="pf-input">shopify.app.toml</label>
+        <textarea class="pf-input" id="pf-input" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="pf-privacy" placeholder="Paste shopify.app.toml here"></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn--primary" id="pf-run">Run preflight check</button>
+          <button type="button" class="btn btn--ghost" id="pf-sample">Load failing sample TOML</button>
+        </div>
+        <noscript><p class="note">The checker needs JavaScript.</p></noscript>
+        <div class="pf-pills" id="pf-pills" role="status"></div>
+        <div id="pf-results" hidden>
+          <table class="pf-table">
+            <thead><tr><th scope="col">Status</th><th scope="col">Finding and fix</th></tr></thead>
+            <tbody id="pf-rows"></tbody>
+          </table>
+          <figure class="term pf-patch" id="pf-patch-box">
+            <figcaption class="term__bar"><span class="term__file">starter patch</span><span>merge into your existing sections</span><button type="button" class="btn btn--ghost" id="pf-copy">Copy</button></figcaption>
+<pre><code id="pf-patch"></code></pre>
+          </figure>
+          <div class="pf-cta">
+            <p>Rather not do it yourself? We fix it and verify it in the Partner Dashboard: <a href="#pricing">single app, EUR 149, pay after it works</a>, or <a href="#pricing">agency sweep of up to 5 apps, EUR 390</a>.</p>
+          </div>
+        </div>
+        <p class="note">Rules checked against shopify.dev on 14 Dec 2026. A config file cannot show your IP allowlist, token handling, extension code, or whether this version is released, so a clean result is not proof of compliance.</p>
+      </div>
+    </section>
+
     <section class="sec" id="scope" aria-labelledby="scope-title">
-      <p class="sec__num"><span>02</span>Scope</p>
+      <p class="sec__num"><span>03</span>Scope</p>
       <div>
         <h2 id="scope-title">What gets audited and fixed</h2>
         <ol class="spec">
@@ -290,7 +350,7 @@ allowed_sources = [
     </section>
 
     <section class="sec" id="pricing" aria-labelledby="pricing-title">
-      <p class="sec__num"><span>03</span>Pricing</p>
+      <p class="sec__num"><span>04</span>Pricing</p>
       <div>
         <h2 id="pricing-title">Fixed, public EUR pricing</h2>
         <p class="sec__intro">Remix, React Router, and Node stacks covered directly. Other stacks (PHP, Ruby, Python, Gadget): email first and we confirm the same fixed rate before starting.</p>
@@ -332,7 +392,7 @@ allowed_sources = [
     </section>
 
     <section class="sec" id="who" aria-labelledby="who-title">
-      <p class="sec__num"><span>04</span>Operator</p>
+      <p class="sec__num"><span>05</span>Operator</p>
       <div class="close">
         <div>
           <h2 id="who-title">Who does the work</h2>
@@ -359,6 +419,421 @@ allowed_sources = [
     <p>Independent engineering practice, not affiliated with Shopify.</p>
   </div>
 </footer>
+<script id="preflight-js">
+(function () {
+  'use strict';
+  var CAP = 30, LATEST = '2026-10';
+  var GDPR = ['customers/data_request', 'customers/redact', 'shop/redact'];
+
+  // ponytail: TOML subset (no date types, inf/nan or hex); unknown syntax is reported as a parse error, never skipped.
+  function parseToml(src) {
+    var s = String(src).replace(/^﻿/, ''), i = 0;
+    var root = Object.create(null), cur = root, declared = new Set();
+    function fail(m) { throw new Error('Line ' + s.slice(0, i).split('\n').length + ': ' + m); }
+    function skip(newlines) {
+      for (;;) {
+        var c = s[i];
+        if (c === ' ' || c === '\t' || c === '\r' || (newlines && c === '\n')) i++;
+        else if (c === '#') while (i < s.length && s[i] !== '\n') i++;
+        else return;
+      }
+    }
+    function str() {
+      var q = s[i], triple = s.substr(i, 3) === q + q + q, end = triple ? q + q + q : q, out = '';
+      var esc = { b: '\b', t: '\t', n: '\n', f: '\f', r: '\r', '"': '"', '\\': '\\' };
+      i += end.length;
+      if (triple) { if (s[i] === '\r') i++; if (s[i] === '\n') i++; }
+      while (i < s.length) {
+        if (s.substr(i, end.length) === end) { i += end.length; return out; }
+        if (!triple && s[i] === '\n') break;
+        if (q === '"' && s[i] === '\\') {
+          var e = s[++i], hex = e === 'u' ? 4 : e === 'U' ? 8 : 0;
+          if (hex) { out += String.fromCodePoint(parseInt(s.substr(i + 1, hex), 16)); i += hex + 1; }
+          else if (Object.prototype.hasOwnProperty.call(esc, e)) { out += esc[e]; i++; }
+          else if (triple && /\s/.test(e)) { while (/\s/.test(s[i] || '')) i++; }
+          else fail('bad escape in string');
+        } else out += s[i++];
+      }
+      fail('unterminated string');
+    }
+    function key() {
+      var parts = [];
+      for (;;) {
+        skip();
+        if (s[i] === '"' || s[i] === "'") parts.push(str());
+        else {
+          var m = /^[A-Za-z0-9_-]+/.exec(s.slice(i));
+          if (!m) fail('expected a key');
+          parts.push(m[0]); i += m[0].length;
+        }
+        skip();
+        if (s[i] !== '.') return parts;
+        i++;
+      }
+    }
+    function into(table, parts) {
+      parts.forEach(function (k) {
+        if (table[k] === undefined) table[k] = Object.create(null);
+        table = Array.isArray(table[k]) ? table[k][table[k].length - 1] : table[k];
+        if (!table || typeof table !== 'object') fail('"' + k + '" is not a table');
+      });
+      return table;
+    }
+    function set(table, parts, v) {
+      var t = into(table, parts.slice(0, -1)), k = parts[parts.length - 1];
+      if (t[k] !== undefined) fail('duplicate key "' + k + '"');
+      t[k] = v;
+    }
+    function value() {
+      var c = s[i];
+      if (c === '"' || c === "'") return str();
+      if (c === '[') {
+        var arr = [];
+        i++;
+        for (;;) {
+          skip(true);
+          if (s[i] === ']') { i++; return arr; }
+          arr.push(value());
+          skip(true);
+          if (s[i] === ',') i++;
+          else if (s[i] !== ']') fail('expected "," or "]" in array');
+        }
+      }
+      if (c === '{') {
+        var obj = Object.create(null);
+        i++; skip();
+        if (s[i] === '}') { i++; return obj; }
+        for (;;) {
+          var k = key();
+          if (s[i] !== '=') fail('expected "="');
+          i++; skip();
+          set(obj, k, value());
+          skip();
+          if (s[i] === '}') { i++; return obj; }
+          if (s[i] !== ',') fail('expected "," or "}"');
+          i++;
+        }
+      }
+      var m = /^[^\s,\]}#]*/.exec(s.slice(i))[0];
+      if (m === 'true' || m === 'false') { i += m.length; return m === 'true'; }
+      if (/^[+-]?\d[\d_]*(\.\d+)?([eE][+-]?\d+)?$/.test(m)) { i += m.length; return Number(m.replace(/_/g, '')); }
+      fail(m ? 'unquoted value ' + m + ' (strings need quotes)' : 'missing value');
+    }
+    for (;;) {
+      skip(true);
+      if (i >= s.length) return root;
+      if (s[i] === '[') {
+        var many = s[i + 1] === '[', close = many ? ']]' : ']';
+        i += close.length;
+        var path = key(), name = path[path.length - 1], parent = into(root, path.slice(0, -1));
+        if (s.substr(i, close.length) !== close) fail('unclosed table header');
+        i += close.length;
+        if (many) {
+          if (parent[name] === undefined) parent[name] = [];
+          if (!Array.isArray(parent[name])) fail('"' + name + '" is not an array of tables');
+          cur = Object.create(null);
+          parent[name].push(cur);
+        } else {
+          cur = into(parent, [name]);
+          if (declared.has(cur)) fail('section [' + path.join('.') + '] is declared twice');
+          declared.add(cur);
+        }
+      } else {
+        var k = key();
+        if (s[i] !== '=') fail('expected "=" after ' + k.join('.'));
+        i++; skip();
+        set(cur, k, value());
+      }
+      skip();
+      if (i < s.length && s[i] !== '\n') fail('unexpected text after value');
+    }
+  }
+
+  var SHOPIFY_HOST = /(^|\.)(myshopify\.com|shopify\.com|shopifycdn\.com|shopifycdn\.net)$/;
+  var SHARED_HOST = /^(s3([.-][a-z0-9-]+)?\.amazonaws\.com|storage\.googleapis\.com|firebasestorage\.googleapis\.com)$/;
+  var IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
+  var HOSTNAME = /^[a-z0-9_-]+(\.[a-z0-9_-]+)+$/;
+
+  function originProblem(o) {
+    if (typeof o !== 'string') return 'not a string';
+    var m = /^([a-z][a-z0-9+.-]*):\/\/([^\/?#]*)(.*)$/i.exec(o);
+    if (o.indexOf('*') > -1 && !(m && /^\*\.[^*]+$/.test(m[2]) && m[3].indexOf('*') < 0)) return 'wildcard is only allowed as a leading *. subdomain';
+    if (!m) return 'needs an https:// or wss:// scheme';
+    if (/^(http|ws)$/i.test(m[1])) return 'insecure scheme, use https:// or wss://';
+    if (m[1] + m[2] !== (m[1] + m[2]).toLowerCase()) return 'must be lowercase';
+    if (m[1] !== 'https' && m[1] !== 'wss') return 'only https:// and wss:// are allowed';
+    var wild = m[2].indexOf('*.') === 0;
+    var host = m[2].replace(/^\*\./, '').replace(/:\d+$/, '');
+    var shared = SHARED_HOST.test(host);
+    var bucket = shared && m[1] === 'https' && (host.indexOf('firebase') === 0 ? /^\/v0\/b\/[^\/?#]+\/$/ : /^\/[^\/?#]+\/$/).test(m[3]);
+    if (m[3] && !bucket) return 'no path, query or trailing slash allowed';
+    if (/:443$/.test(m[2])) return 'drop the default port 443';
+    if (host.charAt(0) === '[' || IPV4.test(host)) return 'IP addresses are not allowed';
+    if (host === 'localhost') return 'localhost is not allowed';
+    if (SHOPIFY_HOST.test(host)) return 'Shopify domains must be left out';
+    if ((shared && !bucket) || (wild && host === 'amazonaws.com')) return 'shared storage host, list your own bucket host or bucket path';
+    if (!HOSTNAME.test(host)) return 'not a valid host name';
+    return null;
+  }
+
+  function navProblem(h) {
+    if (typeof h !== 'string' || !HOSTNAME.test(h)) return 'use a bare lowercase host (no scheme, port, path or wildcard)';
+    if (IPV4.test(h)) return 'IP addresses are not allowed';
+    if (SHOPIFY_HOST.test(h)) return 'Shopify domains must be left out';
+    return null;
+  }
+
+  function isTable(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function table(v) { return isTable(v) ? v : Object.create(null); }
+  function list(v) { return Array.isArray(v) ? v : []; }
+  function uniq(a) { return a.filter(function (x, n) { return a.indexOf(x) === n; }); }
+  function q(v) { return JSON.stringify(String(v)); }
+  function toml(a) { return a.length ? '[\n' + a.map(function (x) { return '  ' + q(x) + ',\n'; }).join('') + ']' : '[]'; }
+  function problems(items, check) {
+    var bad = items.map(function (x) { var why = check(x); return why && q(x) + ': ' + why; }).filter(Boolean);
+    return bad.slice(0, 8).join('; ') + (bad.length > 8 ? '; and ' + (bad.length - 8) + ' more' : '');
+  }
+  function https(u) { return String(u).replace(/^http:\/\//i, 'https://'); }
+  function cleanOrigin(o) {
+    var m = /^([a-z]+):\/\/([^\/?#]*)(.*)$/i.exec(String(o));
+    if (!m) return String(o);
+    var scheme = m[1].toLowerCase().replace(/^http$/, 'https').replace(/^ws$/, 'wss');
+    var host = m[2].toLowerCase().replace(/:443$/, '');
+    var full = scheme + '://' + host + m[3];
+    return originProblem(full) ? scheme + '://' + host : full;
+  }
+
+  function analyze(src) {
+    var findings = [];
+    function add(level, id, title, detail) { findings.push({ level: level, id: id, title: title, detail: detail }); }
+    function done(patch) {
+      var counts = { fail: 0, warn: 0, pass: 0, check: 0 };
+      findings.forEach(function (f) { counts[f.level]++; });
+      var order = { fail: 0, warn: 1, check: 2, pass: 3 };
+      findings.sort(function (a, b) { return order[a.level] - order[b.level]; });
+      return { findings: findings, counts: counts, patch: patch };
+    }
+    var d;
+    try { d = parseToml(src); }
+    catch (e) {
+      add('fail', 'parse', 'This is not valid TOML', e.message + '. Fix the syntax and run again. Nothing else was checked.');
+      return done('');
+    }
+    if (!['client_id', 'application_url', 'access_scopes', 'auth', 'webhooks', 'network_access'].some(function (k) { return d[k] !== undefined; })) {
+      add('fail', 'parse', 'This does not look like shopify.app.toml', 'None of client_id, application_url, [access_scopes], [auth], [webhooks] or [network_access] was found.');
+      return done('');
+    }
+
+    var top = [], blocks = [];
+    var access = table(d.access_scopes), auth = table(d.auth), net = table(d.network_access), hooks = table(d.webhooks);
+    var scopeText = typeof access.scopes === 'string' ? access.scopes : null;
+    var scopes = (scopeText || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    var optional = list(access.optional_scopes);
+
+    // Auth
+    var legacy = access.use_legacy_install_flow === true;
+    if (legacy) add('warn', 'legacy', 'Legacy install flow is on (use_legacy_install_flow = true)', 'Still supported, with no Jan 1 deadline of its own, but not recommended: Shopify ignores the scopes in this file while it is on. Move to Shopify managed installation with token exchange, then set it to false and test an install.');
+    else add('pass', 'legacy', 'Shopify managed installation', 'use_legacy_install_flow is off.');
+
+    if ([d, access, auth, table(d.access)].some(function (t) { return t.expiring_offline_access_tokens !== undefined; }))
+      add('warn', 'fakekey', 'expiring_offline_access_tokens is not a shopify.app.toml setting', 'It changes nothing here. Expiring tokens are turned on in your app code.');
+    add('check', 'tokens', 'Expiring offline tokens: check your code, not this file', 'Public apps: request tokens with expiring=1 (React Router and Remix templates: future.expiringOfflineAccessTokens), store and use the refresh token, and exchange the tokens of shops that already installed. Delisting 1 Jan 2027, merchant warnings 15 Jan, HTTP 403 from 1 Apr. The Dev Dashboard deprecated token alert only clears 14 days after your last request with an old token. Custom apps are not covered by the public app deadline.');
+
+    var redirects = list(auth.redirect_urls);
+    var urls = redirects.concat(d.application_url === undefined ? [] : [d.application_url]);
+    var local = /^http:\/\/(localhost|127\.0\.0\.1)([:\/]|$)/i;
+    var insecure = urls.filter(function (u) { return !/^https:\/\//i.test(String(u)) && !local.test(String(u)); });
+    if (insecure.length) add('fail', 'urls', 'App or callback URL is not HTTPS', insecure.map(q).join(', ') + '. Use https:// in application_url and [auth] redirect_urls, and confirm the host serves it.');
+    else if (urls.some(function (u) { return local.test(String(u)); })) add('warn', 'urls', 'localhost URL in this config', 'Fine for development. Your production config needs public https:// URLs.');
+    if (!redirects.length) add('warn', 'redirects', 'No [auth] redirect_urls', 'Shopify requires at least one before an app can be made public.');
+    else if (!insecure.length) add('pass', 'redirects', 'Redirect URLs declared', redirects.length + ' callback URL(s).');
+    if (insecure.length) {
+      if (d.application_url !== undefined && insecure.indexOf(d.application_url) > -1) top.push('application_url = ' + q(https(d.application_url)) + '  # confirm this host serves HTTPS');
+      if (redirects.length) blocks.push('[auth]\nredirect_urls = ' + toml(redirects.map(https)) + '  # confirm these serve HTTPS');
+    }
+
+    // Network access
+    var signals = ['write_themes', 'write_script_tags', 'write_open_pixels'].filter(function (x) { return scopes.concat(optional).indexOf(x) > -1; });
+    if (d.app_proxy !== undefined) signals.push('[app_proxy]');
+    var sources = net.allowed_sources, nav = net.allowed_navigation_hosts, netBad = false;
+    var who = 'Required for apps that use a theme app extension or app embed, script tags, an app proxy, write_themes, or a web pixel with write_open_pixels. Custom apps installed only inside your own organization are exempt.';
+    if (sources === undefined) {
+      netBad = true;
+      if (signals.length) add('fail', 'network', 'No [network_access] allowed_sources', 'This config shows ' + signals.join(', ') + '. ' + who + ' Deploys are rejected since 8 Dec 2026; public apps are delisted 1 Jan 2027. List every external origin your storefront code calls, or [] if none, then deploy and release.');
+      else add('warn', 'network', 'No [network_access] allowed_sources', who + ' Theme extensions live outside this file, so check yours.');
+    } else if (!Array.isArray(sources)) {
+      netBad = true;
+      add('fail', 'network', 'allowed_sources must be an array', 'Example: allowed_sources = ["https://api.example.com"]');
+    } else {
+      var badSources = problems(sources, originProblem);
+      if (sources.length > CAP) { netBad = true; add('fail', 'cap', sources.length + ' origins declared, the limit is ' + CAP, 'Remove ' + (sources.length - CAP) + '. Proxy third parties through one host you own, or cover your own subdomains with a leading *. wildcard.'); }
+      if (badSources) { netBad = true; add('fail', 'origins', 'Invalid origins in allowed_sources', badSources + '.'); }
+      if (uniq(sources).length < sources.length) { netBad = true; add('warn', 'dupes', 'Duplicate origins in allowed_sources', 'List each origin once.'); }
+      if (!netBad) add('pass', 'network', sources.length + ' of ' + CAP + ' origins declared', sources.length ? 'Format is valid. Confirm the list covers every storefront request, including indirect ones.' : 'An empty list is a valid declaration, but only if your storefront code calls no external server.');
+    }
+    if (nav !== undefined) {
+      var badNav = Array.isArray(nav) ? problems(nav, navProblem) : 'it must be an array';
+      if (badNav) { netBad = true; add('fail', 'nav', 'Invalid allowed_navigation_hosts', badNav + '.'); }
+      else if (nav.length > CAP) { netBad = true; add('fail', 'nav', nav.length + ' navigation hosts, the limit is ' + CAP, 'Remove ' + (nav.length - CAP) + '.'); }
+      else add('pass', 'nav', nav.length + ' of ' + CAP + ' navigation hosts declared', 'Format is valid.');
+    }
+    if (netBad) {
+      var cleaned = uniq(list(sources).map(cleanOrigin));
+      var good = cleaned.filter(function (o) { return !originProblem(o); });
+      var lines = ['[network_access]'];
+      if (good.length) lines.push('allowed_sources = ' + toml(good.slice(0, CAP)));
+      else lines.push('# List every external origin your storefront code calls, or [] if there is none:', '# allowed_sources = ["https://api.your-app.example"]');
+      cleaned.filter(originProblem).forEach(function (o) { lines.push('# removed ' + q(o) + ': ' + originProblem(o)); });
+      good.slice(CAP).forEach(function (o) { lines.push('# over the limit of ' + CAP + ': ' + q(o)); });
+      var hosts = uniq(list(nav).filter(function (h) { return !navProblem(h); })).slice(0, CAP);
+      if (hosts.length) lines.push('allowed_navigation_hosts = ' + toml(hosts));
+      blocks.push(lines.join('\n'));
+    }
+
+    // Webhooks
+    var v = hooks.api_version, vBad = true;
+    var isVersion = typeof v === 'string' && /^\d{4}-(01|04|07|10)$/.test(v);
+    if (v === undefined) add('fail', 'version', 'No [webhooks] api_version', 'Set api_version = "' + LATEST + '".');
+    else if (!isVersion) add(v === 'unstable' ? 'warn' : 'fail', 'version', 'api_version ' + q(v) + ' is not a stable version', 'Use a quarterly version such as "' + LATEST + '".');
+    else if (v < '2026-01') add('fail', 'version', 'api_version ' + v + ' is no longer supported', 'Shopify serves your webhooks with the oldest supported version instead. Move to "' + LATEST + '" and test your payload handlers.');
+    else if (v < '2026-04') add('warn', 'version', 'api_version ' + v + ' goes out of support on 16 Jan 2027', 'Move to "' + LATEST + '" and test your payload handlers.');
+    else if (v > LATEST) add('warn', 'version', 'api_version ' + v + ' is not a released stable version', 'The latest stable version was ' + LATEST + ' when these rules were written.');
+    else { vBad = false; add('pass', 'version', 'Webhook api_version ' + v, 'Supported on 1 Jan 2027.'); }
+
+    var subs = list(hooks.subscriptions).filter(isTable);
+    var have = [], compUri = null, badUri = [];
+    subs.forEach(function (sub) {
+      var topics = list(sub.compliance_topics);
+      var ok = typeof sub.uri === 'string' && sub.uri && !/^http:/i.test(sub.uri);
+      if (!ok) { if (topics.length || sub.uri !== undefined) badUri.push(sub.uri === undefined ? '(no uri)' : sub.uri); return; }
+      if (topics.length) compUri = sub.uri;
+      have = have.concat(topics);
+    });
+    var missing = GDPR.filter(function (t) { return have.indexOf(t) < 0; });
+    var old = table(hooks.privacy_compliance);
+    var oldFormat = ['customer_data_request_url', 'customer_deletion_url', 'shop_deletion_url'].every(function (k) { return typeof old[k] === 'string' && /^https:/i.test(old[k]); });
+    if (badUri.length) add('fail', 'uri', 'Webhook subscription without a secure uri', badUri.map(q).join(', ') + '. Use an https:// URL or a relative path such as "/webhooks".');
+    if (missing.length && oldFormat) add('warn', 'gdpr', 'Compliance webhooks use the old [webhooks.privacy_compliance] format', 'All 3 URLs are set. Current Shopify docs use compliance_topics under [[webhooks.subscriptions]]; move to that and confirm the topics in your released version.');
+    else if (missing.length) add('fail', 'gdpr', 'Missing mandatory compliance webhooks', 'Missing: ' + missing.join(', ') + '. Required for App Store apps (not a new Jan 1 rule). Subscribe with compliance_topics, verify the HMAC, answer 401 if it is invalid, and act on requests within 30 days.');
+    else add('pass', 'gdpr', 'All 3 compliance webhooks subscribed', GDPR.join(', ') + '.');
+    if (oldFormat) missing = [];
+    if (vBad || missing.length) {
+      var block = '[webhooks]\napi_version = ' + q(isVersion && v > LATEST ? v : LATEST);
+      if (missing.length) block += '\n\n[[webhooks.subscriptions]]\ncompliance_topics = ' + toml(missing) + '\nuri = ' + q(compUri || '/webhooks') + '  # this route must exist and verify the HMAC';
+      blocks.push(block);
+    }
+
+    // Embedded and scopes
+    if (typeof d.embedded !== 'boolean') {
+      add('warn', 'embedded', 'No top-level embedded = true or false', 'Shopify lists it as a required setting.');
+      top.push('# embedded = true  # set to match your app');
+    }
+    var fake = scopes.concat(optional).indexOf('write_all_orders') > -1;
+    if (scopeText === null) add('fail', 'scopes', 'No [access_scopes] scopes', 'Shopify lists scopes as required, as one comma-separated string. Declare the ones your app uses, or scopes = "" for none.');
+    else {
+      if (fake) add('warn', 'allorders', 'write_all_orders is not a Shopify scope', 'For orders older than 60 days, request read_all_orders (needs approval) next to read_orders or write_orders.');
+      if (scopes.indexOf('read_all_orders') > -1) add('warn', 'readall', 'read_all_orders needs Shopify approval', 'Keep it only if you need orders older than 60 days and have been approved.');
+      add('pass', 'scopes', scopes.length + ' access scope(s) declared', 'Request only what you use.');
+    }
+    if (legacy || fake || scopeText === null) {
+      var kept = scopes.filter(function (x) { return x !== 'write_all_orders'; });
+      blocks.push('[access_scopes]\n' + (scopeText === null ? '# scopes = "read_products"  # list what your app uses' : 'scopes = ' + q(kept.join(','))) + (legacy ? '\nuse_legacy_install_flow = false  # only after your code handles token exchange' : ''));
+    }
+
+    return done((top.length ? [top.join('\n')] : []).concat(blocks).join('\n\n'));
+  }
+
+  var SAMPLE = [
+    '# Sample with problems. Replace with your own file.',
+    'client_id = "00000000000000000000000000000000"',
+    'name = "Sample Reviews"',
+    'application_url = "https://reviews.example.com"',
+    'embedded = true',
+    '',
+    '[access_scopes]',
+    'scopes = "write_themes,write_products,write_all_orders"',
+    'use_legacy_install_flow = true',
+    '',
+    '[auth]',
+    'redirect_urls = [',
+    '  "http://reviews.example.com/auth/callback",',
+    ']',
+    '',
+    '[network_access]',
+    'allowed_sources = [',
+    '  "http://api.reviews.example.com",',
+    '  "https://cdn.reviews.example.com/widget.js",',
+    '  "*",',
+    ']',
+    '',
+    '[webhooks]',
+    'api_version = "2025-01"',
+    '',
+    '[[webhooks.subscriptions]]',
+    'topics = ["app/uninstalled"]',
+    'uri = "/webhooks"',
+    ''
+  ].join('\n');
+
+  if (typeof module !== 'undefined') module.exports = { parseToml: parseToml, originProblem: originProblem, analyze: analyze, SAMPLE: SAMPLE };
+  if (typeof document === 'undefined') return;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  var input = $('pf-input'), results = $('pf-results'), pills = $('pf-pills'), copy = $('pf-copy');
+  var LABEL = { fail: 'FAIL', warn: 'WARN', pass: 'PASS', check: 'CHECK' };
+
+  function reset() {
+    results.hidden = true;
+    pills.textContent = '';
+    copy.textContent = 'Copy';
+  }
+  function run() {
+    reset();
+    if (!input.value.trim()) {
+      pills.appendChild(el('span', 'Paste a shopify.app.toml first, or load the sample.', 'is-warn'));
+      input.focus();
+      return;
+    }
+    var r = analyze(input.value), rows = $('pf-rows');
+    ['fail', 'warn', 'pass', 'check'].forEach(function (k) {
+      pills.appendChild(el('span', r.counts[k] + ' ' + (k === 'check' ? 'CHECK IN CODE' : LABEL[k]), 'pf-pill is-' + k));
+      pills.appendChild(document.createTextNode(' '));
+    });
+    rows.textContent = '';
+    r.findings.forEach(function (f) {
+      var tr = el('tr'), th = el('th', LABEL[f.level], 'is-' + f.level), td = el('td');
+      th.scope = 'row';
+      td.appendChild(el('strong', f.title));
+      td.appendChild(el('p', f.detail));
+      tr.appendChild(th);
+      tr.appendChild(td);
+      rows.appendChild(tr);
+    });
+    $('pf-patch').textContent = r.patch;
+    $('pf-patch-box').hidden = !r.patch;
+    results.hidden = false;
+  }
+
+  $('pf-run').addEventListener('click', run);
+  $('pf-sample').addEventListener('click', function () { input.value = SAMPLE; run(); });
+  input.addEventListener('input', reset);
+  copy.addEventListener('click', function () {
+    var node = $('pf-patch');
+    function select() {
+      getSelection().selectAllChildren(node);
+      copy.textContent = 'Selected, press Ctrl+C';
+    }
+    if (!navigator.clipboard) return select();
+    navigator.clipboard.writeText(node.textContent).then(function () { copy.textContent = 'Copied'; }, select);
+  });
+})();
+</script>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
