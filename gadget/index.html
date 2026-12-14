@@ -136,6 +136,45 @@
   .close { display: grid; gap: 1.5rem; }
   .close .actions { margin-top: 0; }
 
+  .est { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; align-items: start; }
+  .est-panel, .est-out { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; padding: clamp(1rem, 3vw, 1.35rem); }
+  .est-panel { background: var(--panel); }
+  .est-out { background: var(--term); box-shadow: 0 24px 48px -28px oklch(0 0 0 / 0.7); }
+  .est-panel__title, .est-out__title { margin: 0 0 1rem; }
+  .est-field { display: grid; gap: 0.45rem; margin-top: 1rem; }
+  .est-field > label, .est-field__head label { font: 600 0.92rem/1.35 var(--body); color: var(--text); }
+  .est-field__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; }
+  .est-field select, .est-num {
+    min-width: 0; min-height: 44px; padding: 0.58rem 0.7rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+    background: var(--term); color: var(--text); font: 500 0.95rem/1.25 var(--body); color-scheme: dark;
+  }
+  .est-field select { width: 100%; max-width: 100%; }
+  .est-num { width: 4.75rem; text-align: right; font: 600 1rem/1.2 var(--data); font-variant-numeric: tabular-nums; }
+  .est-range { width: 100%; min-width: 0; height: 1.75rem; margin: 0; accent-color: var(--accent); }
+  .est-hint { margin: 0; font-size: 0.82rem; line-height: 1.4; color: var(--text-3); }
+  .est-alert { margin: 0 0 1rem; padding: 0.85rem 0.95rem; border: 1px solid var(--warn); border-left-width: 3px; border-radius: 6px; background: oklch(0.84 0.13 78 / 0.08); }
+  .est-alert strong { display: block; color: var(--warn); font: 600 0.82rem/1.3 var(--data); letter-spacing: 0.06em; text-transform: uppercase; }
+  .est-alert p { margin-top: 0.35rem; font-size: 0.94rem; color: var(--text-2); }
+  .est-ledger { margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .est-row { display: grid; gap: 0.25rem; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+  .est-row dt { display: flex; align-items: baseline; gap: 0.55rem; font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  .est-ref { font: 600 0.76rem/1.35 var(--mono); letter-spacing: 0; color: var(--text-3); }
+  .est-row dd { margin: 0; min-width: 0; color: var(--text); }
+  .est-row dd strong { font: 600 1.05rem/1.3 var(--body); }
+  .est-sub { display: block; margin-top: 0.2rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+  .est-steps { margin-top: 1.15rem; }
+  .est-checklist { counter-reset: eststep; margin: 0.6rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .est-checklist li { counter-increment: eststep; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.15rem 0.65rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .est-checklist li::before { content: counter(eststep, decimal-leading-zero); grid-row: span 2; font: 600 0.78rem/1.5 var(--mono); color: var(--text-3); }
+  .est-checklist strong { font-size: 0.96rem; line-height: 1.4; color: var(--text); }
+  .est-checklist p { grid-column: 2; margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+  .est-checklist li.is-token strong { color: var(--warn); }
+  .est-checklist li.is-token { border-left: 2px solid var(--warn); padding-left: 0.6rem; }
+  .est-ctas { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.1rem; }
+  .est-ctas .btn { flex: 1 1 12rem; min-width: 0; }
+  .est-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed var(--rule); font-size: 0.88rem; }
+  .est-jump a { display: inline-flex; align-items: center; min-height: 36px; color: var(--text-2); overflow-wrap: anywhere; }
+
   .foot { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; font-size: 0.92rem; color: var(--text-3); }
   .foot ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
   .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
@@ -149,6 +188,7 @@
   }
   @media (min-width: 60rem) {
     .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 3.5rem; }
+    .est { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 1.5rem; }
     .sec { grid-template-columns: 11rem minmax(0, 1fr); }
     .sec__num { position: sticky; top: 1.5rem; align-self: start; padding-top: 0.55rem; }
     .ledger__head { display: grid; padding: 0 0 0.7rem; border-bottom: 1px solid var(--rule-strong); margin-top: 2rem; }
@@ -173,6 +213,7 @@
     <nav aria-label="Navigation">
       <ul>
         <li><a href="#how">Process</a></li>
+        <li><a href="#estimator">Estimator</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="/compliance/">Jan 1 Compliance</a></li>
         <li><a href="/eu-ops/">EU Ops</a></li>
@@ -241,8 +282,116 @@
       </div>
     </section>
 
+    <section class="sec" id="estimator" aria-labelledby="estimator-title">
+      <p class="sec__num"><span>02</span>Estimator</p>
+      <div>
+        <h2 id="estimator-title">Gadget.dev 31 Mar 2027 shutdown migration tier and timeline estimator</h2>
+        <p class="sec__intro">Runs 100% in your browser with no external requests. Set your Gadget app footprint to see the exact days remaining until 31 March 2027, the recommended fixed-price Ackly tier, Shopify OAuth token deadline risk, and a sequenced 3-step cutover checklist.</p>
+
+        <div class="est">
+          <div class="est-panel" role="group" aria-labelledby="est-inputs-title">
+            <p class="label est-panel__title" id="est-inputs-title">Inputs</p>
+
+            <div class="est-field">
+              <label for="est-app-type">App type</label>
+              <select id="est-app-type">
+                <option value="custom">Private / custom merchant app</option>
+                <option value="public">Public Shopify App Store app</option>
+              </select>
+            </div>
+
+            <div class="est-field">
+              <div class="est-field__head">
+                <label for="est-models">Gadget data models</label>
+                <input class="est-num" id="est-models-num" type="number" min="1" max="40" step="1" value="5" inputmode="numeric" aria-label="Gadget data models count">
+              </div>
+              <input class="est-range" id="est-models" type="range" min="1" max="40" step="1" value="5" aria-label="Gadget data models slider">
+              <p class="est-hint">Default 5. Range 1 to 40 models.</p>
+            </div>
+
+            <div class="est-field">
+              <div class="est-field__head">
+                <label for="est-actions">Custom Actions, HTTP routes and Webhooks</label>
+                <input class="est-num" id="est-actions-num" type="number" min="1" max="60" step="1" value="8" inputmode="numeric" aria-label="Custom Actions, HTTP routes and Webhooks count">
+              </div>
+              <input class="est-range" id="est-actions" type="range" min="1" max="60" step="1" value="8" aria-label="Custom Actions, HTTP routes and Webhooks slider">
+              <p class="est-hint">Default 8. Range 1 to 60 actions, routes or webhooks.</p>
+            </div>
+
+            <div class="est-field">
+              <label for="est-oauth">Does Gadget currently manage your Shopify OAuth tokens?</label>
+              <select id="est-oauth">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="est-field">
+              <label for="est-stack">Target destination stack</label>
+              <select id="est-stack">
+                <option value="hetzner">Standalone Node/TypeScript + Postgres on Hetzner EU</option>
+                <option value="paas">AWS/Render/Fly managed Node/TypeScript + Postgres</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="est-out">
+            <p class="label est-out__title">Live output ledger</p>
+
+            <div class="est-alert" id="est-oauth-warning" hidden role="alert">
+              <strong>Dual-deadline token collision</strong>
+              <p id="est-oauth-warning-text"></p>
+            </div>
+
+            <dl class="est-ledger">
+              <div class="est-row">
+                <dt><span class="est-ref">E-01</span> Shutdown countdown</dt>
+                <dd><strong id="est-days">31 Mar 2027</strong><span class="est-sub" id="est-days-note">Exact days remaining until the Gadget.dev shutdown.</span></dd>
+              </div>
+              <div class="est-row">
+                <dt><span class="est-ref">E-02</span> Entry step: written audit</dt>
+                <dd><strong>EUR 49 Migration Readiness Report</strong><span class="est-sub" id="est-audit-note">48-hour written migration audit first, credited in full toward any fixed-price port.</span></dd>
+              </div>
+              <div class="est-row">
+                <dt><span class="est-ref">E-03</span> Recommended fixed-price tier</dt>
+                <dd aria-live="polite"><strong id="est-tier-name">EUR 390 Small App Migration</strong><span class="est-sub" id="est-tier-reason">Fits EUR 390 Small App Migration: 5 data models (max 5) and 8 actions, routes or webhooks (max 10).</span></dd>
+              </div>
+              <div class="est-row">
+                <dt><span class="est-ref">E-04</span> Indicative delivery timeline</dt>
+                <dd><strong id="est-timeline">~10 days</strong><span class="est-sub" id="est-timeline-note">Latest start date and shutdown buffer appear here.</span></dd>
+              </div>
+              <div class="est-row">
+                <dt><span class="est-ref">E-05</span> OAuth token status</dt>
+                <dd><strong id="est-oauth-status">Gadget-held OAuth tokens: No</strong><span class="est-sub" id="est-oauth-note">Confirm token ownership and Jan 1 compliance in the EUR 49 audit.</span></dd>
+              </div>
+            </dl>
+
+            <div class="est-steps">
+              <p class="label">3-step cutover checklist</p>
+              <ol class="est-checklist" id="est-steps">
+                <li id="est-step-1"><strong>Step 1: EUR 49 written migration audit (48h)</strong><p>We map models, actions, webhooks, data volume and token ownership, then deliver a fixed quote and ship date within 48 hours.</p></li>
+                <li id="est-step-2"><strong>Step 2: Rebuild on Shopify Remix + Postgres with Jan 1 compliance</strong><p>Port models, actions, routes and webhooks, confirm token ownership, and prepare your target stack deployment.</p></li>
+                <li id="est-step-3"><strong>Step 3: Verified data export and staged cutover</strong><p>Export with row-count and checksum checks, test on staging, flip production URLs and webhooks, then deploy before 31 Mar 2027.</p></li>
+              </ol>
+            </div>
+
+            <div class="est-ctas">
+              <a class="btn btn--primary" id="est-cta-primary" href="#pay-eur-49">Book EUR 49 audit (48h)</a>
+              <a class="btn btn--ghost" id="est-cta-tier" href="#pay-eur-390">Go to EUR 390 Small App Migration</a>
+            </div>
+            <nav class="est-jump" aria-label="Jump to the existing Stripe buttons">
+              <span class="label">Stripe buttons below</span>
+              <a href="#pay-eur-49">EUR 49 audit</a>
+              <a href="#pay-eur-390">EUR 390 Small App Migration</a>
+              <a href="#pay-eur-790">EUR 790 Larger App Migration</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="pricing" aria-labelledby="pricing-title">
-      <p class="sec__num"><span>02</span>Pricing</p>
+      <p class="sec__num"><span>03</span>Pricing</p>
       <div>
         <h2 id="pricing-title">Fixed, public EUR pricing</h2>
         <p class="sec__intro">Built for single-store custom apps and focused public apps that do not need a EUR 5,000+ agency rebuild or EUR 1,600/mo agency retainer. Start with the EUR 49 async readiness report (zero sales calls, delivered in 48 hours, yours to keep or hand to any developer, 100% credited or refunded if not useful) and every migration ships with a written row-count and checksum cutover ledger.</p>
@@ -261,7 +410,7 @@
               </ul>
             </div>
             <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">49</span></span><span class="line__per">one-time</span></p>
-            <a class="btn btn--primary" href="https://buy.stripe.com/aFa7sL230bnWaWW0vkcfK0d">Pay EUR 49 (Stripe)</a>
+            <a class="btn btn--primary" id="pay-eur-49" href="https://buy.stripe.com/aFa7sL230bnWaWW0vkcfK0d">Pay EUR 49 (Stripe)</a>
           </li>
 
           <li class="line">
@@ -276,7 +425,7 @@
               </ul>
             </div>
             <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">390</span></span><span class="line__per">fixed</span></p>
-            <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ8wPfTQ2Rq3uuemacfK0e">Pay EUR 390 (Stripe)</a>
+            <a class="btn btn--ghost" id="pay-eur-390" href="https://buy.stripe.com/5kQ8wPfTQ2Rq3uuemacfK0e">Pay EUR 390 (Stripe)</a>
           </li>
 
           <li class="line">
@@ -291,7 +440,7 @@
               </ul>
             </div>
             <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">790</span></span><span class="line__per">fixed</span></p>
-            <a class="btn btn--ghost" href="https://buy.stripe.com/5kQdR98rofEc9SS6TIcfK0f">Pay EUR 790 (Stripe)</a>
+            <a class="btn btn--ghost" id="pay-eur-790" href="https://buy.stripe.com/5kQdR98rofEc9SS6TIcfK0f">Pay EUR 790 (Stripe)</a>
           </li>
 
           <li class="line">
@@ -314,7 +463,7 @@
     </section>
 
     <section class="sec" id="who" aria-labelledby="who-title">
-      <p class="sec__num"><span>03</span>Operator</p>
+      <p class="sec__num"><span>04</span>Operator</p>
       <div class="close">
         <div>
           <h2 id="who-title">Who does the work</h2>
@@ -341,6 +490,312 @@
     <p>Independent engineering practice, not affiliated with Gadget or Shopify.</p>
   </div>
 </footer>
+<script id="gadget-estimator-js">
+(function () {
+  'use strict';
+
+  var SHUTDOWN_UTC = Date.UTC(2027, 2, 31, 0, 0, 0);
+  var FALLBACK_NOW_UTC = Date.UTC(2026, 11, 14, 0, 0, 0);
+  var DAY_MS = 86400000;
+  var AUDIT = { code: 'audit', name: 'EUR 49 Migration Readiness Report', price: 49, turnaroundHours: 48 };
+  var STACK_LABELS = {
+    hetzner: 'Standalone Node/TypeScript + Postgres on Hetzner EU',
+    paas: 'AWS/Render/Fly managed Node/TypeScript + Postgres'
+  };
+
+  function clampInt(value, min, max, fallback) {
+    var n;
+    if (typeof value === 'number') {
+      n = value;
+    } else {
+      n = parseInt(String(value == null ? '' : value).trim(), 10);
+    }
+    if (!isFinite(n)) n = fallback;
+    n = Math.floor(n);
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+
+  function pickNow(nowMs) {
+    if (typeof nowMs === 'number' && isFinite(nowMs)) return nowMs;
+    try {
+      var t = Date.now();
+      if (typeof t === 'number' && isFinite(t)) return t;
+    } catch (e) {}
+    return FALLBACK_NOW_UTC;
+  }
+
+  function daysUntilGadgetShutdown(nowMs) {
+    var now = pickNow(nowMs);
+    var diff = Math.ceil((SHUTDOWN_UTC - now) / DAY_MS);
+    return diff > 0 ? diff : 0;
+  }
+
+  function formatDateUTC(ms) {
+    var d = new Date(ms);
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  function countLabel(n, singular, plural) {
+    return n + ' ' + (n === 1 ? singular : plural);
+  }
+
+  function estimateGadgetMigration(raw, nowMs) {
+    raw = raw || {};
+    var appType = raw.appType === 'public' ? 'public' : 'custom';
+    var models = clampInt(raw.models, 1, 40, 5);
+    var actions = clampInt(raw.actions, 1, 60, 8);
+    var oauthManaged = raw.oauthManaged === true || raw.oauthManaged === 'yes' || raw.oauthManaged === 'true';
+    var stack = raw.stack === 'paas' ? 'paas' : 'hetzner';
+    var stackLabel = STACK_LABELS[stack];
+    var daysRemaining = daysUntilGadgetShutdown(nowMs);
+    var tier;
+
+    // Boundaries mirror the pricing ledger: G-02 up to 5 models / 10 actions, G-03 up to 12 models / 25 actions.
+    var footprint = countLabel(models, 'data model', 'data models') + ' and ' + countLabel(actions, 'action, route or webhook', 'actions, routes or webhooks');
+    if (models > 12 || actions > 25) {
+      tier = {
+        code: 'custom',
+        name: 'Custom Scope',
+        price: null,
+        reason: 'Custom Scope: ' + footprint + ' exceed the EUR 790 Larger App Migration limits (max 12 models / max 25 actions). The EUR 49 48-hour written audit scopes a fixed quote and ship date before any code starts.'
+      };
+    } else if (models <= 5 && actions <= 10) {
+      tier = {
+        code: 'starter',
+        name: 'EUR 390 Small App Migration',
+        price: 390,
+        reason: 'Fits EUR 390 Small App Migration: ' + countLabel(models, 'data model', 'data models') + ' (max 5) and ' + countLabel(actions, 'action, route or webhook', 'actions, routes or webhooks') + ' (max 10).'
+      };
+    } else {
+      tier = {
+        code: 'standard',
+        name: 'EUR 790 Larger App Migration',
+        price: 790,
+        reason: 'Fits EUR 790 Larger App Migration: ' + footprint + ' exceed Small App limits (max 5 models / max 10 actions) and stay within max 12 models / max 25 actions.'
+      };
+    }
+
+    var baseDays = tier.code === 'starter' ? 10 : (tier.code === 'standard' ? 14 : 21);
+    var reviewBuffer = appType === 'public' ? 5 : 0;
+    var estimatedDays = baseDays + reviewBuffer;
+    var latestStartMs = SHUTDOWN_UTC - estimatedDays * DAY_MS;
+    var latestStartLabel = formatDateUTC(latestStartMs);
+    var bufferBeforeShutdown = daysRemaining - estimatedDays;
+    var fits = bufferBeforeShutdown >= 0;
+    var timelineTitle = '~' + estimatedDays + ' days';
+    var timelineParts = [];
+
+    if (tier.code === 'custom') {
+      timelineParts.push('Indicative 21-day scoping baseline, fixed in your EUR 49 audit.');
+    } else {
+      timelineParts.push('Typical delivery ~' + baseDays + ' days.');
+    }
+    if (reviewBuffer) timelineParts.push('Includes a 5-day App Store review buffer.');
+    timelineParts.push('Latest start ' + latestStartLabel + '.');
+    if (fits) {
+      timelineParts.push(countLabel(bufferBeforeShutdown, 'day', 'days') + ' of buffer before 31 Mar 2027.');
+    } else {
+      timelineParts.push('Tight window: only ' + countLabel(daysRemaining, 'day remains', 'days remain') + ', so book the EUR 49 audit immediately and prioritize OAuth and Jan 1 cutover.');
+    }
+
+    // Expiring offline tokens are required for public apps only; custom apps are excluded (Shopify changelog).
+    var tokenCollision = oauthManaged && appType === 'public';
+    var warningText = 'Gadget currently manages your Shopify OAuth tokens. Public apps still on non-expiring offline tokens are delisted from 1 Jan 2027 and get HTTP 403 from 1 Apr 2027, and Gadget itself shuts down on 31 Mar 2027. Move token issuance, storage and refresh into your own app before 1 Jan 2027.';
+    var oauthStatus = 'Gadget-held OAuth tokens: ' + (oauthManaged ? 'Yes' : 'No');
+    var oauthNote;
+    if (tokenCollision) {
+      oauthNote = 'Dual-deadline collision: move offline token issuance and refresh before 1 Jan 2027, well ahead of the 31 Mar 2027 Gadget shutdown.';
+    } else if (oauthManaged) {
+      oauthNote = 'Custom apps are excluded from the expiring offline token requirement, but Gadget-held tokens still have to move into your own app before the 31 Mar 2027 shutdown.';
+    } else if (appType === 'public') {
+      oauthNote = 'Confirm token ownership and Jan 1 expiring offline token compliance in the EUR 49 audit.';
+    } else {
+      oauthNote = 'Confirm token ownership in the EUR 49 audit. Custom apps are excluded from the expiring offline token requirement.';
+    }
+    var stackDetail = stack === 'hetzner'
+      ? 'your own Hetzner EU server with Docker, Caddy and encrypted off-site Postgres backups'
+      : 'AWS/Render/Fly with managed Postgres, pinned region and environment secrets';
+
+    var steps = [
+      {
+        title: 'Step 1: EUR 49 written migration audit (48h)',
+        text: 'Book the EUR 49 readiness report. We map your ' + countLabel(models, 'data model', 'data models') + ', ' + countLabel(actions, 'custom action, route or webhook', 'custom actions, routes or webhooks') + ', data volume and ' + (oauthManaged ? 'current Gadget-managed OAuth token flow' : 'token ownership') + ', then deliver a written migration plan, fixed quote and ship date within 48 hours. Credited in full toward the port.',
+        token: false
+      },
+      {
+        title: tokenCollision
+          ? 'Step 2: Move OAuth token issuance before 1 Jan 2027'
+          : 'Step 2: Rebuild on Shopify Remix + Postgres with Jan 1 compliance',
+        text: tokenCollision
+          ? 'Dual-deadline priority: move expiring offline token issuance, encrypted storage and refresh into your own Remix app before Shopify\'s 1 Jan 2027 delisting (HTTP 403 from 1 Apr 2027), then port models, actions, routes and webhooks. Deploy target: ' + stackLabel + '.'
+          : 'Port models, actions, routes and webhooks to Shopify\'s official Remix template with Prisma/Postgres. ' + (oauthManaged ? 'Move offline token issuance and storage out of Gadget' : 'Confirm no Gadget-held offline tokens') + (appType === 'public' ? ', wire expiring offline tokens and [network_access] for Jan 1 compliance' : ', declare [network_access] if the app runs storefront code on client stores') + ', then prepare ' + stackLabel + '.',
+        token: tokenCollision
+      },
+      {
+        title: 'Step 3: Verified data export and staged cutover',
+        text: 'Export records from Gadget into Postgres with row-count and checksum verification. Test on a staging store, flip production URLs and webhooks while Gadget stays read-only, and deploy to ' + stackDetail + ' before 31 Mar 2027.',
+        token: false
+      }
+    ];
+
+    var ctas;
+    if (tier.code === 'custom') {
+      ctas = {
+        primary: { href: '#pay-eur-49', label: 'Book EUR 49 audit for custom scope' },
+        tier: { href: 'mailto:hello@ackly.app?subject=Gadget%20custom%20scope%20migration', label: 'Email custom scope request' }
+      };
+    } else if (tier.code === 'standard') {
+      ctas = {
+        primary: { href: '#pay-eur-49', label: 'Book EUR 49 audit (48h)' },
+        tier: { href: '#pay-eur-790', label: 'Go to EUR 790 Larger App Migration' }
+      };
+    } else {
+      ctas = {
+        primary: { href: '#pay-eur-49', label: 'Book EUR 49 audit (48h)' },
+        tier: { href: '#pay-eur-390', label: 'Go to EUR 390 Small App Migration' }
+      };
+    }
+
+    return {
+      daysRemaining: daysRemaining,
+      shutdownDate: '31 Mar 2027',
+      appType: appType,
+      models: models,
+      actions: actions,
+      oauthManaged: oauthManaged,
+      stack: stack,
+      stackLabel: stackLabel,
+      audit: { code: AUDIT.code, name: AUDIT.name, price: AUDIT.price, turnaroundHours: AUDIT.turnaroundHours },
+      tier: tier,
+      timeline: {
+        baseDays: baseDays,
+        reviewBufferDays: reviewBuffer,
+        estimatedDays: estimatedDays,
+        latestStartLabel: latestStartLabel,
+        bufferBeforeShutdownDays: bufferBeforeShutdown,
+        fitsBeforeShutdown: fits,
+        title: timelineTitle,
+        note: timelineParts.join(' ')
+      },
+      oauthWarning: tokenCollision,
+      oauthWarningText: warningText,
+      oauthStatus: oauthStatus,
+      oauthNote: oauthNote,
+      steps: steps,
+      ctas: ctas
+    };
+  }
+
+  var api = {
+    SHUTDOWN_UTC: SHUTDOWN_UTC,
+    FALLBACK_NOW_UTC: FALLBACK_NOW_UTC,
+    daysUntilGadgetShutdown: daysUntilGadgetShutdown,
+    formatDateUTC: formatDateUTC,
+    clampInt: clampInt,
+    estimateGadgetMigration: estimateGadgetMigration
+  };
+  if (typeof window !== 'undefined') window.AcklyGadgetEstimator = api;
+  if (typeof document === 'undefined') return;
+
+  function $(id) { return document.getElementById(id); }
+  var els = {
+    appType: $('est-app-type'),
+    modelsRange: $('est-models'),
+    modelsNum: $('est-models-num'),
+    actionsRange: $('est-actions'),
+    actionsNum: $('est-actions-num'),
+    oauth: $('est-oauth'),
+    stack: $('est-stack'),
+    days: $('est-days'),
+    daysNote: $('est-days-note'),
+    auditNote: $('est-audit-note'),
+    tierName: $('est-tier-name'),
+    tierReason: $('est-tier-reason'),
+    timeline: $('est-timeline'),
+    timelineNote: $('est-timeline-note'),
+    oauthStatus: $('est-oauth-status'),
+    oauthNote: $('est-oauth-note'),
+    oauthWarning: $('est-oauth-warning'),
+    oauthWarningText: $('est-oauth-warning-text'),
+    steps: [$('est-step-1'), $('est-step-2'), $('est-step-3')],
+    ctaPrimary: $('est-cta-primary'),
+    ctaTier: $('est-cta-tier')
+  };
+  if (!els.appType || !els.modelsRange) return;
+
+  function setStep(li, step) {
+    if (!li || !step) return;
+    li.classList.toggle('is-token', !!step.token);
+    var titleEl = li.querySelector('strong');
+    var textEl = li.querySelector('p');
+    if (titleEl) titleEl.textContent = step.title;
+    if (textEl) textEl.textContent = step.text;
+  }
+
+  function render() {
+    var r = estimateGadgetMigration({
+      appType: els.appType.value,
+      models: els.modelsNum.value,
+      actions: els.actionsNum.value,
+      oauthManaged: els.oauth.value === 'yes',
+      stack: els.stack.value
+    });
+    els.days.textContent = countLabel(r.daysRemaining, 'day', 'days');
+    els.daysNote.textContent = r.daysRemaining === 0
+      ? 'The 31 Mar 2027 Gadget.dev shutdown date has been reached.'
+      : 'remaining until the 31 Mar 2027 Gadget.dev shutdown.';
+    els.auditNote.textContent = '48-hour written migration audit first, credited in full toward any fixed-price port.';
+    els.tierName.textContent = r.tier.name;
+    els.tierReason.textContent = r.tier.reason;
+    els.timeline.textContent = r.timeline.title;
+    els.timelineNote.textContent = r.timeline.note;
+    els.oauthStatus.textContent = r.oauthStatus;
+    els.oauthNote.textContent = r.oauthNote;
+    els.oauthWarning.hidden = !r.oauthWarning;
+    els.oauthWarningText.textContent = r.oauthWarningText;
+    for (var i = 0; i < els.steps.length; i++) setStep(els.steps[i], r.steps[i]);
+    els.ctaPrimary.setAttribute('href', r.ctas.primary.href);
+    els.ctaPrimary.textContent = r.ctas.primary.label;
+    els.ctaTier.setAttribute('href', r.ctas.tier.href);
+    els.ctaTier.textContent = r.ctas.tier.label;
+  }
+
+  function syncFromRange(rangeEl, numEl, fallback) {
+    var v = clampInt(rangeEl.value, parseInt(rangeEl.min, 10), parseInt(rangeEl.max, 10), fallback);
+    rangeEl.value = String(v);
+    numEl.value = String(v);
+    render();
+  }
+
+  function syncFromNumber(rangeEl, numEl, fallback) {
+    var v = clampInt(numEl.value, parseInt(rangeEl.min, 10), parseInt(rangeEl.max, 10), fallback);
+    numEl.value = String(v);
+    rangeEl.value = String(v);
+    render();
+  }
+
+  els.modelsRange.addEventListener('input', function () { syncFromRange(els.modelsRange, els.modelsNum, 5); });
+  els.modelsNum.addEventListener('input', function () {
+    if (els.modelsNum.value === '') return;
+    syncFromNumber(els.modelsRange, els.modelsNum, 5);
+  });
+  els.modelsNum.addEventListener('change', function () { syncFromNumber(els.modelsRange, els.modelsNum, 5); });
+  els.actionsRange.addEventListener('input', function () { syncFromRange(els.actionsRange, els.actionsNum, 8); });
+  els.actionsNum.addEventListener('input', function () {
+    if (els.actionsNum.value === '') return;
+    syncFromNumber(els.actionsRange, els.actionsNum, 8);
+  });
+  els.actionsNum.addEventListener('change', function () { syncFromNumber(els.actionsRange, els.actionsNum, 8); });
+  els.appType.addEventListener('change', render);
+  els.oauth.addEventListener('change', render);
+  els.stack.addEventListener('change', render);
+
+  render();
+})();
+</script>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
