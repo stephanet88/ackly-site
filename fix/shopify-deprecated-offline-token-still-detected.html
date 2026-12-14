@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify deprecated offline token still detected</title>
+<meta name="description" content="Shopify still reports a deprecated offline token because the alert uses a rolling 14-day legacy usage window. Fix existing shop sessions, the Shopify/shopify-app-js#3583 refresh race, and the 1 January 2027 and 1 April 2027 deadlines.">
+<link rel="canonical" href="https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html">
+<meta name="theme-color" content="#0f1318">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html">
+<meta property="og:title" content="Shopify deprecated offline token still detected">
+<meta property="og:description" content="Why the deprecated offline token alert stays visible after enabling expiring tokens, and how to clear it before 1 January 2027.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html#article","headline":"Shopify deprecated offline token still detected","description":"Shopify still reports a deprecated offline token because the alert uses a rolling 14-day legacy usage window. Exchange existing shop sessions, add a refresh lock for Shopify/shopify-app-js#3583, and meet the 1 January 2027 and 1 April 2027 deadlines.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"publisher":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","logo":{"@type":"ImageObject","url":"https://ackly.app/assets/og-ackly.png"}},"mainEntityOfPage":{"@id":"https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html"},"about":[{"@type":"Thing","name":"Shopify expiring offline access tokens"},{"@type":"Thing","name":"Shopify deprecated offline token alert"}],"citation":["https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027","https://github.com/Shopify/shopify-app-js/issues/3583"]},{"@type":"FAQPage","@id":"https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html#faq","mainEntity":[{"@type":"Question","name":"Why does Shopify still say my app uses deprecated offline tokens after I enabled expiring tokens?","acceptedAnswer":{"@type":"Answer","text":"The Dev Dashboard alert monitors legacy offline token requests over a rolling 14-day window. Enabling expiring tokens only changes new installs. Existing shops keep using their old non-expiring token until you exchange it server-side, so the alert clears 14 days after the last legacy token request."}},{"@type":"Question","name":"What happens on 1 January 2027 and 1 April 2027 for Shopify offline tokens?","acceptedAnswer":{"@type":"Answer","text":"Public apps still using non-expiring offline tokens face a 1 January 2027 delisting check based on the rolling 14-day legacy usage window. On 1 April 2027, requests that still use legacy offline tokens return HTTP 403."}},{"@type":"Question","name":"How do I fix concurrent token refresh failures in shopify-app-js?","acceptedAnswer":{"@type":"Answer","text":"The refresh race tracked in Shopify/shopify-app-js#3583 happens when concurrent unauthenticated.admin(shop) calls rotate the same refresh token. Serialize refreshes per shop with a Postgres advisory lock or a Redis single-flight lock, then persist the new session with a compare-and-swap guard so only one writer wins."}},{"@type":"Question","name":"Do custom apps need expiring offline tokens?","acceptedAnswer":{"@type":"Answer","text":"No. The expiring offline token requirement targets public apps. Existing custom apps keep their tokens, but custom apps created on or after 1 December 2026 get expiring tokens from the start, and from 1 January 2027 every custom app installed outside its owning organization needs an IP allowlist."}}]},{"@type":"BreadcrumbList","@id":"https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ackly","item":"https://ackly.app/"},{"@type":"ListItem","position":2,"name":"Shopify compliance","item":"https://ackly.app/compliance/"},{"@type":"ListItem","position":3,"name":"Shopify deprecated offline token still detected","item":"https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html"}]}]}</script>
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-600-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-700-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); }
+  :root {
+    --bg: oklch(0.165 0.012 256);
+    --panel: oklch(0.198 0.013 256);
+    --term: oklch(0.135 0.01 256);
+    --rule: oklch(0.285 0.012 256);
+    --rule-strong: oklch(0.43 0.014 256);
+    --text: oklch(0.965 0.004 256);
+    --text-2: oklch(0.81 0.012 256);
+    --text-3: oklch(0.69 0.014 256);
+    --ok: oklch(0.82 0.13 158);
+    --warn: oklch(0.84 0.13 78);
+    --fail: oklch(0.75 0.15 25);
+    --accent: oklch(0.80 0.09 245);
+    --focus: oklch(0.80 0.14 245);
+    --body: "Barlow", system-ui, sans-serif;
+    --data: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-strong); text-underline-offset: 0.22em; transition: text-decoration-color 160ms var(--ease), color 160ms var(--ease); }
+  @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  svg { display: block; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--pad); }
+  .skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: 0.75rem 1rem; background: var(--text); color: var(--bg); border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 1rem; }
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; color: var(--text); }
+  h1 { font-size: clamp(2.15rem, 5.2vw, 3.55rem); letter-spacing: -0.022em; max-width: 20ch; }
+  h2 { font-size: clamp(1.6rem, 3.3vw, 2.25rem); max-width: 28ch; }
+  h3 { font-size: 1.15rem; line-height: 1.3; }
+  p { margin: 0; max-width: 64ch; color: var(--text-2); text-wrap: pretty; }
+  strong { color: var(--text); font-weight: 600; }
+  code { font: 0.86em/1 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.12em 0.36em; }
+  .label { font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .top { border-bottom: 1px solid var(--rule); }
+  .top__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .mark svg { width: 1.25rem; height: 1.25rem; color: var(--text-2); }
+  .mark__sub { font-weight: 400; color: var(--text-3); }
+  .mark__sub::before { content: "/"; margin-right: 0.6rem; color: var(--rule-strong); }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
+  @media (hover: hover) { .top nav a:hover { color: var(--text); } }
+  .hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 clamp(2rem, 4vw, 3rem); border-block: 1px solid var(--rule); }
+  .meta div { padding: 0.8rem 1rem 0.85rem 0; }
+  .meta div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .meta dd { margin: 0.2rem 0 0; font: 500 1rem/1.3 var(--data); color: var(--text); }
+  .answer { margin-top: 1.5rem; padding: 1.1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent); border-radius: 6px; max-width: 62rem; }
+  .answer .label { color: var(--accent); }
+  .answer p { margin-top: 0.45rem; color: var(--text); font-size: 1.05rem; max-width: 78ch; }
+  .lede { margin-top: 1.25rem; font-size: clamp(1.05rem, 1.6vw, 1.18rem); line-height: 1.55; max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.7rem 1.2rem; border: 1px solid transparent; border-radius: 6px; font: 600 1rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  .btn--primary { background: var(--text); color: var(--bg); }
+  .btn--ghost { border-color: var(--rule-strong); color: var(--text); }
+  @media (hover: hover) { .btn--primary:hover { background: oklch(0.87 0.008 256); } .btn--ghost:hover { background: var(--panel); border-color: var(--text-3); } }
+  .term { margin: 1.75rem 0 0; min-width: 0; background: var(--term); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 48px -28px oklch(0 0 0 / 0.7); }
+  .term__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); font: 500 0.78rem/1.3 var(--mono); color: var(--text-3); }
+  .term__file { color: var(--text); }
+  .term__exit { margin-left: auto; color: var(--ok); }
+  .term pre { margin: 0; padding: 1rem 1rem 1.15rem; font: 400 0.8rem/1.7 var(--mono); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  .t-p { color: var(--text-3); user-select: none; }
+  .t-c { color: var(--text); }
+  .t-ok { color: var(--ok); }
+  .t-warn { color: var(--warn); }
+  .t-d { color: var(--text-3); }
+  .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding-block: clamp(3rem, 7vw, 4.75rem); border-top: 1px solid var(--rule); }
+  .sec__num { font: 600 0.82rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .sec__num span { color: var(--text-2); font-variant-numeric: tabular-nums; margin-right: 0.5rem; }
+  .sec__intro { margin-top: 1rem; }
+  .deadlines { width: 100%; margin-top: 2rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .deadlines th, .deadlines td { padding: 1rem 1.25rem 1rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .deadlines thead th { padding-block: 0 0.7rem; border-bottom-color: var(--rule-strong); font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .deadlines tbody th { font: 600 0.98rem/1.4 var(--data); color: var(--warn); white-space: nowrap; }
+  .deadlines td { color: var(--text-2); }
+  .spec { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); counter-reset: spec; }
+  .spec li { counter-increment: spec; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.35rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .spec li::before { content: counter(spec, decimal-leading-zero); grid-row: span 2; font: 600 0.85rem/1.6 var(--mono); color: var(--text-3); }
+  .spec p { font-size: 1rem; margin-top: 0.35rem; }
+  .faq { margin: 2rem 0 0; border-top: 1px solid var(--rule-strong); max-width: 56rem; }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; font-weight: 600; font-size: 1.08rem; color: var(--text); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0.25rem; top: 0.95rem; font: 500 1.4rem/1 var(--data); color: var(--text-3); }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0 0 1.2rem; color: var(--text-2); font-size: 1rem; }
+  .cta { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--panel); max-width: 60rem; }
+  .cta p { margin-top: 0.5rem; }
+  .ledger { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+  .line__ref { font: 600 0.85rem/1.75 var(--mono); color: var(--text-3); }
+  .line__price { margin: 0; font-variant-numeric: tabular-nums; }
+  .line__amt { font: 600 1.6rem/1 var(--data); color: var(--text); }
+  .line__cur, .line__per { font: 500 0.95rem/1 var(--data); color: var(--text-3); }
+  .foot { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; font-size: 0.92rem; color: var(--text-3); }
+  .foot ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
+  .foot p { margin-top: 0.5rem; color: var(--text-3); font-size: 0.88rem; }
+  .note { margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-3); }
+  @media (max-width: 39.99rem) {
+    .deadlines thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .deadlines tbody, .deadlines tr, .deadlines th, .deadlines td { display: block; }
+    .deadlines tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .deadlines th, .deadlines td { padding: 0.15rem 0; border: 0; }
+  }
+  @media (min-width: 40rem) {
+    .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .meta div:nth-child(n+3) { border-top: 0; }
+    .meta div + div { padding-left: 1rem; border-left: 1px solid var(--rule); }
+  }
+  @media (min-width: 60rem) {
+    .sec { grid-template-columns: 11rem minmax(0, 1fr); }
+    .sec__num { position: sticky; top: 1.5rem; align-self: start; padding-top: 0.55rem; }
+    .line { grid-template-columns: 4rem minmax(0, 1fr) 9rem 13rem; gap: 0 1.5rem; align-items: center; }
+    .line__price { text-align: right; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="mark" href="../" aria-label="Ackly, home">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Ackly</span><span class="mark__sub">Shopify Compliance</span>
+    </a>
+    <nav aria-label="Navigation">
+      <ul>
+        <li><a href="../deadlines/">Deadlines</a></li>
+        <li><a href="../compliance/">Compliance fix</a></li>
+        <li><a href="../compliance/#preflight">Preflight</a></li>
+        <li><a href="../gadget/">Gadget exit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <dl class="meta">
+      <div><dt class="label">Verified</dt><dd>14 Dec 2026</dd></div>
+      <div><dt class="label">Public app check</dt><dd>1 Jan 2027</dd></div>
+      <div><dt class="label">Legacy token cutoff</dt><dd>1 Apr 2027, HTTP 403</dd></div>
+      <div><dt class="label">Alert window</dt><dd>Rolling 14 days</dd></div>
+    </dl>
+    <h1 id="hero-title">Shopify deprecated offline token still detected</h1>
+    <div class="answer">
+      <p class="label">Direct answer</p>
+      <p>Shopify still reports a deprecated offline token after you enable expiring tokens because the warning tracks legacy token usage over a rolling 14-day window. Existing shops must exchange their old tokens server-side. The alert clears 14 days after the last legacy request; public apps face delisting on 1 January 2027 and HTTP 403 from 1 April 2027.</p>
+    </div>
+    <p class="lede">The Dev Dashboard warning does not clear when you flip a template flag. It clears when no shop calls the Admin API with a non-expiring offline token for 14 consecutive days. Here is where the remaining legacy calls hide, how to exchange pre-existing installs, and how to stop concurrent refreshes from racing under load.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../compliance/#preflight">Run the free preflight check</a>
+      <a class="btn btn--ghost" href="#fix">See the 5-step fix</a>
+    </div>
+    <figure class="term" aria-labelledby="term-token">
+      <figcaption class="term__bar" id="term-token"><span class="term__file">token-audit.sh</span><span>sessions + refresh race check</span><span class="term__exit">0 legacy rows</span></figcaption>
+<pre><code><span class="t-p">$ </span><span class="t-c">psql -tAc "select count(*) from sessions where expires is null"</span>
+<span class="t-ok">0</span>    <span class="t-d"># no non-expiring offline tokens left in storage</span>
+<span class="t-p">$ </span><span class="t-c">psql -tAc "select count(*) from sessions where refresh_token_expires &lt; now() + interval '7 days'"</span>
+<span class="t-warn">12</span>   <span class="t-d"># refresh these before they expire</span>
+<span class="t-p">$ </span><span class="t-c">psql -tAc "select pg_advisory_lock(hashtext('offline-refresh:shop.myshopify.com'))"</span>
+<span class="t-ok">OK: one Postgres advisory lock per shop before unauthenticated.admin(shop)</span></code></pre>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <section class="sec" id="why" aria-labelledby="why-title">
+      <p class="sec__num"><span>01</span>Cause</p>
+      <div>
+        <h2 id="why-title">Why the deprecated token alert is still visible</h2>
+        <p class="sec__intro">Shopify's Dev Dashboard deprecated token alert only clears 14 days after your last request that uses a legacy offline access token. Four patterns keep that rolling window alive:</p>
+        <ol class="spec">
+          <li>
+            <h3>Only new installs got expiring tokens</h3>
+            <p>Setting <code>expiring=1</code> or <code>future.expiringOfflineAccessTokens = true</code> changes token exchange for new installs. Every shop that installed earlier keeps its non-expiring offline token in your database until you exchange that token explicitly.</p>
+          </li>
+          <li>
+            <h3>Webhooks and cron jobs still read the old row</h3>
+            <p>Background workers often hold a long-lived token copied at install time. A nightly sync or one webhook retry every few days is enough to reset the 14-day counter and keep the warning visible.</p>
+          </li>
+          <li>
+            <h3>Stale tokens in queues and caches</h3>
+            <p>Queued jobs, Redis session caches, and retry payloads can carry a pre-migration token. Rotate or drain those queues when you deploy the new token flow.</p>
+          </li>
+          <li>
+            <h3>Concurrent refreshes throw errors you misread as legacy usage</h3>
+            <p>Once expiring tokens are on, parallel <code>unauthenticated.admin(shop)</code> calls can race on refresh token rotation. The failed call logs an auth error, a retry picks up the old token path, and the alert stays active.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="deadlines" aria-labelledby="deadlines-title">
+      <p class="sec__num"><span>02</span>Deadlines</p>
+      <div>
+        <h2 id="deadlines-title">Exact Shopify dates that apply to your app</h2>
+        <p class="sec__intro">These dates are taken from the Shopify changelog and current app requirements, verified on 14 December 2026.</p>
+        <table class="deadlines">
+          <thead><tr><th scope="col">Date</th><th scope="col">Requirement and scope</th><th scope="col">Impact if missed</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">1 Jan 2027</th>
+              <td>Public apps still using non-expiring offline access tokens are checked against a rolling 14-day legacy usage window.</td>
+              <td>Delisted from the Shopify App Store and blocked from new installs.</td>
+            </tr>
+            <tr>
+              <th scope="row">1 Jan 2027</th>
+              <td>Every custom app installed outside its owning organization needs an IP allowlist, whatever its creation date.</td>
+              <td>Out-of-org installs blocked for the Partner org until the allowlist is enforced.</td>
+            </tr>
+            <tr>
+              <th scope="row">15 Jan 2027</th>
+              <td>Public apps without an enforced IP allowlist; public apps still on non-expiring offline tokens.</td>
+              <td>No IP allowlist: API access revoked, app uninstalled from every store and removed from the App Store. Legacy tokens: warning shown to merchants in Shopify admin.</td>
+            </tr>
+            <tr>
+              <th scope="row">1 Apr 2027</th>
+              <td>Legacy non-expiring offline access tokens are rejected at the Admin API.</td>
+              <td>Every request using a legacy offline token returns HTTP 403.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Existing custom apps are excluded from the expiring offline token requirement. If your app is public, the 1 January 2027 delisting check can happen even if all new installs are already expiring.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="fix" aria-labelledby="fix-title">
+      <p class="sec__num"><span>03</span>Fix</p>
+      <div>
+        <h2 id="fix-title">Clear the legacy usage window in five steps</h2>
+        <ol class="spec">
+          <li>
+            <h3>Inventory every stored offline token</h3>
+            <p>Query your session store for rows with no expiry or a null refresh token. Group them by install date and identify shops that have not opened the app since your expiring token release. Public app installs before the cutoff need an explicit token exchange; they do not need the merchant to reopen the app if you exchange server-side with the stored offline token.</p>
+          </li>
+          <li>
+            <h3>Exchange existing offline tokens for expiring pairs</h3>
+            <p>For each stored non-expiring offline token, call Shopify's offline access token exchange with <code>expiring=1</code>. Persist the new access token, refresh token, access token expiry, and refresh token expiry before you discard the legacy token. Run this as a resumable batch job with per-shop status and a dry-run count.</p>
+          </li>
+          <li>
+            <h3>Route every Admin API call through one token provider</h3>
+            <p>Webhooks, scheduled jobs, admin UI loaders, and CLI scripts must all call the same refresh-aware helper. Grep for direct reads of the old token column and remove them so no background task can fall back to a legacy value.</p>
+          </li>
+          <li>
+            <h3>Serialize refresh per shop and guard writes with CAS</h3>
+            <p>Concurrent <code>unauthenticated.admin(shop)</code> calls in <code>Shopify/shopify-app-js#3583</code> can rotate the same refresh token twice and invalidate the winner. Take a per-shop Postgres advisory lock or a Redis single-flight lock, re-read the session inside the lock, and write the refreshed session with a compare-and-swap check on the refresh token version.</p>
+          </li>
+          <li>
+            <h3>Wait out the 14 days and verify zero legacy traffic</h3>
+            <p>After the exchange completes, confirm no request uses a non-expiring token for 14 days. The Dev Dashboard alert clears after that rolling window. Schedule the exchange early enough that the window ends before 1 January 2027; the 1 April 2027 HTTP 403 cutoff is not an extension.</p>
+          </li>
+        </ol>
+        <figure class="term" aria-labelledby="term-race">
+          <figcaption class="term__bar" id="term-race"><span class="term__file">session-store.js</span><span>per-shop lock + CAS guard</span><span class="term__exit">race safe</span></figcaption>
+<pre><code><span class="t-d">// Pseudocode for the #3583 refresh race. Use your ORM's transaction API.</span>
+<span class="t-c">await</span> db.tx(<span class="t-c">async</span> (tx) =&gt; {
+  <span class="t-d">// 1. Serialize refreshes for this shop across all workers.</span>
+  <span class="t-c">await</span> tx.query(<span class="t-ok">"select pg_advisory_xact_lock(hashtext($1))"</span>, [<span class="t-ok">'token:'</span> + shop]);
+  <span class="t-d">// 2. Re-read the row after acquiring the lock.</span>
+  <span class="t-c">const</span> row = <span class="t-c">await</span> tx.one(<span class="t-ok">"select * from sessions where shop = $1 for update"</span>, [shop]);
+  <span class="t-c">if</span> (row.access_expires_at &gt; Date.now() + 60_000) <span class="t-c">return</span> row;
+  <span class="t-c">const</span> fresh = <span class="t-c">await</span> shopify.auth.refreshOfflineToken(row);
+  <span class="t-d">// 3. CAS: only commit if nobody rotated the refresh token meanwhile.</span>
+  <span class="t-c">const</span> res = <span class="t-c">await</span> tx.result(
+    <span class="t-ok">"update sessions set access_token=$2, refresh_token=$3, version=version+1 where shop=$1 and version=$4"</span>,
+    [shop, fresh.accessToken, fresh.refreshToken, row.version]
+  );
+  <span class="t-c">if</span> (res.rowCount !== 1) <span class="t-c">throw new Error</span>(<span class="t-ok">'session changed; retry'</span>);
+});</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="faq" aria-labelledby="faq-title">
+      <p class="sec__num"><span>04</span>FAQ</p>
+      <div>
+        <h2 id="faq-title">Developer questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why does Shopify still say my app uses deprecated offline tokens after I enabled expiring tokens?</summary>
+            <p>The Dev Dashboard alert monitors legacy offline token requests over a rolling 14-day window. Enabling expiring tokens only changes new installs. Existing shops keep using their old non-expiring token until you exchange it server-side, so the alert clears 14 days after the last legacy token request.</p>
+          </details>
+          <details>
+            <summary>What happens on 1 January 2027 and 1 April 2027 for Shopify offline tokens?</summary>
+            <p>Public apps still using non-expiring offline tokens face a 1 January 2027 delisting check based on the rolling 14-day legacy usage window. On 1 April 2027, requests that still use legacy offline tokens return HTTP 403.</p>
+          </details>
+          <details>
+            <summary>How do I fix concurrent token refresh failures in shopify-app-js?</summary>
+            <p>The refresh race tracked in Shopify/shopify-app-js#3583 happens when concurrent <code>unauthenticated.admin(shop)</code> calls rotate the same refresh token. Serialize refreshes per shop with a Postgres advisory lock or a Redis single-flight lock, then persist the new session with a compare-and-swap guard so only one writer wins.</p>
+          </details>
+          <details>
+            <summary>Do custom apps need expiring offline tokens?</summary>
+            <p>No. The expiring offline token requirement targets public apps. Existing custom apps keep their tokens, but custom apps created on or after 1 December 2026 get expiring tokens from the start, and from 1 January 2027 every custom app installed outside its owning organization needs an IP allowlist.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pricing" aria-labelledby="pricing-title">
+      <p class="sec__num"><span>05</span>Fix it</p>
+      <div>
+        <h2 id="pricing-title">Check the config free, or hand off the token migration</h2>
+        <p class="sec__intro">Run the browser preflight on your <code>shopify.app.toml</code> first. It checks network access, scopes, webhooks, and flags any config gap before 1 January 2027. If you want the token exchange and refresh lock implemented and verified, Ackly fixes it in 48 hours and you pay after it works.</p>
+        <ul class="ledger">
+          <li class="line">
+            <span class="line__ref">C-01</span>
+            <div>
+              <h3>Single-App Compliance Fix</h3>
+              <p>IP allowlist verification, <code>[network_access]</code> declaration plus release, and expiring offline tokens with server refresh. Verified in the Partner Dashboard within 48 hours, with a 30-day warranty.</p>
+            </div>
+            <p class="line__price"><span class="line__cur">EUR</span> <span class="line__amt">149</span> <span class="line__per">per app, pay after</span></p>
+            <a class="btn btn--ghost" href="https://buy.stripe.com/aFa28r374bnWaWWb9YcfK0b">Pay EUR 149 (Stripe)</a>
+          </li>
+          <li class="line">
+            <span class="line__ref">C-02</span>
+            <div>
+              <h3>Partner Agency Multi-App Sweep</h3>
+              <p>Full compliance sweep across up to 5 public or client-store apps under one Partner organization, including the Jan 1 org-wide install block and a written ledger.</p>
+            </div>
+            <p class="line__price"><span class="line__cur">EUR</span> <span class="line__amt">390</span> <span class="line__per">fixed sweep</span></p>
+            <a class="btn btn--primary" href="https://buy.stripe.com/aFa7sL230cs05CC91QcfK0c">Book sweep, EUR 390</a>
+          </li>
+        </ul>
+        <div class="cta">
+          <p><strong>Start with the free tools or email directly.</strong> The preflight runs 100 percent in your browser and never uploads your TOML. Prefer a human? Email <a href="mailto:hello@ackly.app?subject=Shopify%20Offline%20Token%20Fix">hello@ackly.app</a> or see <a href="../compliance/#pricing">how the compliance fix works</a>.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="../compliance/#preflight">Open preflight checker</a>
+            <a class="btn btn--ghost" href="https://apps.shopify.com/ackly-backup">See Ackly Backup</a>
+          </div>
+        </div>
+        <p class="note">Related fixes: <a href="shopify-network-access-30-url-limit.html">Shopify network access 30 URL limit</a>, <a href="gadget-dev-shutdown-migration-checklist.html">Gadget.dev shutdown migration checklist</a>, <a href="shopify-app-delisted-ip-allowlist.html">restoring a delisted app</a>, and <a href="../deadlines/">all Shopify app deadlines</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li>Ackly | 3 Rue 1900, L-2157 Luxembourg</li>
+      <li><a href="mailto:hello@ackly.app">hello@ackly.app</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../compliance/">Compliance fix</a></li>
+      <li><a href="../gadget/">Gadget exit</a></li>
+    </ul>
+    <p>Independent engineering practice, not affiliated with Shopify.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

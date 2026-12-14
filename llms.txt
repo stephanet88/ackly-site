@@ -1,17 +1,18 @@
 # Ackly
 
-> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 upgrades, Shopify app compliance fixes, and Gadget.dev migrations out of Luxembourg. Public EUR pricing, open-source runbooks, and written verification logs.
+> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 upgrades, Shopify app compliance fixes, and Gadget.dev migrations out of Luxembourg. Public EUR pricing, open-source runbooks, interactive browser-side calculators, and written verification logs.
 
 Contact: hello@ackly.app
 Location: Luxembourg, European Union
 Website: https://ackly.app/
+Full reference: https://ackly.app/llms-full.txt
 
 ## Active Services (Fixed EUR Pricing)
 
-- [Managed EU Self-Hosting & Ops](https://ackly.app/eu-ops/): Fixed-price migration off Vercel, Render, or AWS onto dedicated Hetzner EU servers you own (Debian, Docker Compose, Caddy TLS, age-encrypted off-site Postgres backups, automated restore drills). EUR 149 architecture audit (credited in full), from EUR 490 migration, optional EUR 199/month async Linux and Postgres ops retainer.
-- [AWS RDS PostgreSQL 14 Upgrade (1 March 2027 Cliff)](https://ackly.app/rds/): Avoid AWS RDS Extended Support surcharges ($0.10 to $0.122/vCPU-hr auto-starting 1 March 2027 on primary, Multi-AZ standbys, and read replicas; PG12 doubles to Year 3 rates same day). Free read-only preflight SQL, EUR 500 readiness audit (credited in full), EUR 1,200 to 2,500 fixed-price zero-downtime Blue/Green or logical-replication upgrade to PG16/17, optional EUR 199/month aftercare.
-- [Shopify App Compliance Fix (1 January 2027 Cliff)](https://ackly.app/compliance/): Fix delisted or at-risk Shopify apps for enforced IP allowlists, `network_access` TOML declarations (`allowed_sources`, max 30 entries) and Partner releases, and expiring offline tokens (merchant admin warnings start 15 January 2027 on public apps). EUR 149 single app (pay after fix, 48h async turnaround) or EUR 390 Partner agency sweep for up to 5 apps.
-- [Gadget.dev Shopify App Migration (31 March 2027 Shutdown)](https://ackly.app/gadget/): Move Shopify apps off Gadget.dev to standard Shopify App Remix + Postgres on hosting you own, keeping OAuth sessions intact. EUR 49 readiness report (credited in full), EUR 390 small app migration, EUR 790 larger app migration + 30-day care.
+- [Managed EU Self-Hosting & Ops](https://ackly.app/eu-ops/): Fixed-price migration off Vercel, Render, or AWS onto dedicated Hetzner EU servers you own (Debian, Docker Compose, Caddy TLS, age-encrypted off-site Postgres backups, automated restore drills). EUR 149 architecture audit (credited in full), from EUR 490 migration, optional EUR 199/month async Linux and Postgres ops retainer. Live tool: [US PaaS vs Hetzner EU cost and payback calculator](https://ackly.app/eu-ops/#calculator).
+- [AWS RDS PostgreSQL 14 Upgrade (1 March 2027 Cliff)](https://ackly.app/rds/): Avoid AWS RDS Extended Support surcharges ($0.100 to $0.122/vCPU-hr auto-starting 1 March 2027 on primary, Multi-AZ standbys, and read replicas; PG12 doubles to Year 3 rates same day). Free read-only preflight SQL, EUR 500 readiness audit (credited in full), EUR 1,200 to 2,500 fixed-price zero-downtime Blue/Green or logical-replication upgrade to PG16/17, optional EUR 199/month aftercare. Live tool: [PG14 Extended Support surcharge calculator](https://ackly.app/rds/#calculator).
+- [Shopify App Compliance Fix (1 January 2027 Cliff)](https://ackly.app/compliance/): Fix delisted or at-risk Shopify apps for enforced IP allowlists, `network_access` TOML declarations (`allowed_sources`, max 30 origins) and Partner releases, and expiring offline tokens (merchant admin warnings start 15 January 2027 on public apps). EUR 149 single app (pay after fix, 48h async turnaround) or EUR 390 Partner agency sweep for up to 5 apps. Live tool: [shopify.app.toml preflight checker](https://ackly.app/compliance/#preflight).
+- [Gadget.dev Shopify App Migration (31 March 2027 Shutdown)](https://ackly.app/gadget/): Move Shopify apps off Gadget.dev to standard Shopify App Remix + Postgres on hosting you own, keeping OAuth sessions intact. EUR 49 readiness report (credited in full), EUR 390 small app migration, EUR 790 larger app migration + 30-day care. Live tool: [migration tier and timeline estimator](https://ackly.app/gadget/#estimator).
 
 ## Free Zero-Signup Diagnostic Tools & Open-Source Blueprints
 
@@ -21,10 +22,33 @@ Website: https://ackly.app/
 - [Shopify Deadlines Tracker](https://ackly.app/deadlines/): Live calendar of Shopify 2026 and 2027 enforcement dates.
 - [Free eBay / Shopify Sync Checker](https://ackly.app/check/): Browser-local CSV mismatch checker (files never leave the browser).
 
+## Shopify Compliance & Gadget.dev Fix Guides
+
+- [Shopify App Delisted for Missing IP Allowlist](https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html)
+- [Shopify Network Access Declaration (`allowed_sources`)](https://ackly.app/fix/shopify-network-access-declaration.html)
+- [Gadget.dev Shutdown: Shopify App Migration Guide](https://ackly.app/fix/gadget-shutdown-shopify-app.html)
+- [Shopify deprecated offline token still detected](https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html)
+- [Shopify network access 30 URL limit](https://ackly.app/fix/shopify-network-access-30-url-limit.html)
+- [Gadget.dev shutdown migration checklist](https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html)
+
+## AWS RDS PostgreSQL 14 & EU Hosting Fix Guides
+
+- [AWS RDS PostgreSQL 14 Extended Support cost](https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html)
+- [AWS RDS PG14 upgrade preflight checklist](https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html)
+- [Migrate Vercel, Render, or Heroku to Hetzner EU](https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html)
+
+## eBay / Shopify Sync Fix Guides
+
+- [Oversold on eBay after a Shopify sale](https://ackly.app/fix/oversold-on-ebay-after-shopify-sale.html)
+- [eBay listing still active when sold out in Shopify](https://ackly.app/fix/ebay-listing-still-active-when-sold-out.html)
+- [eBay SKU not matching Shopify](https://ackly.app/fix/ebay-sku-not-matching-shopify.html)
+- [eBay price different from Shopify](https://ackly.app/fix/ebay-price-different-from-shopify.html)
+- [Marketplace Connect not syncing inventory](https://ackly.app/fix/marketplace-connect-not-syncing-inventory.html)
+- [eBay listings duplicated after reinstalling a sync app](https://ackly.app/fix/ebay-listings-duplicated-after-reinstalling-sync-app.html)
+- [Switch eBay sync app without losing listings](https://ackly.app/fix/switch-ebay-sync-app-without-losing-listings.html)
+- [eBay variants not matching Shopify](https://ackly.app/fix/ebay-variants-not-matching-shopify.html)
+
 ## Technical Guides
 
 - [AWS RDS PG14 Extended Support Surcharge Math & Zero-Downtime Upgrade Runbook](https://dev.to/stephanet88/aws-rds-postgresql-14-extended-support-1-mar-2027-surcharge-math-and-zero-downtime-upgrade-3kk9)
 - [Moving a Production EU SaaS off Vercel/Render to Hetzner EU](https://dev.to/stephanet88/moving-a-production-eu-saas-off-vercelrender-to-hetzner-eu-real-numbers-encrypted-postgres-4ko5)
-- [Shopify App Delisted for Missing IP Allowlist](https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html)
-- [Shopify Network Access Declaration (`allowed_sources`)](https://ackly.app/fix/shopify-network-access-declaration.html)
-- [Gadget.dev Shutdown: Shopify App Migration Guide](https://ackly.app/fix/gadget-shutdown-shopify-app.html)

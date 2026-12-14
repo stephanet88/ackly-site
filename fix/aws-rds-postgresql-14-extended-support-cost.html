@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS RDS PostgreSQL 14 Extended Support Cost (2027 Rates) | Ackly</title>
+<meta name="description" content="AWS RDS PostgreSQL 14 Extended Support cost from 1 March 2027: $0.100/vCPU-hr US East/West, $0.112 EU Ireland, $0.122 EU Frankfurt, 2x from 1 March 2029. Worked billing table for Multi-AZ and read replicas.">
+<link rel="canonical" href="https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html">
+<meta name="theme-color" content="#0f1318">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html">
+<meta property="og:title" content="AWS RDS PostgreSQL 14 Extended Support Cost (2027 Rates)">
+<meta property="og:description" content="Exact RDS PostgreSQL 14 Extended Support rates by region, worked Multi-AZ and read replica examples, and the 2x jump on 1 March 2029.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "AWS RDS PostgreSQL 14 Extended Support Cost",
+      "description": "Exact AWS RDS PostgreSQL 14 Extended Support rates from 1 March 2027 for US East/West, EU Ireland, and EU Frankfurt, including Multi-AZ standby and read replica billing.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html",
+      "author": { "@type": "Person", "name": "Stephane Toue", "url": "https://www.linkedin.com/in/tioye/" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ackly",
+        "url": "https://ackly.app/",
+        "email": "hello@ackly.app",
+        "address": { "@type": "PostalAddress", "streetAddress": "3 Rue 1900", "postalCode": "L-2157", "addressLocality": "Luxembourg", "addressCountry": "LU" }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does AWS RDS PostgreSQL 14 Extended Support cost per month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Years 1 and 2 run from 1 March 2027 to 28 February 2029 at $0.100/vCPU-hr in US East and US West, $0.112/vCPU-hr in EU Ireland (eu-west-1), and $0.122/vCPU-hr in EU Frankfurt (eu-central-1), billed at 730 hours per month. A db.m6g.xlarge (4 vCPU) Multi-AZ with one read replica equals 12 billable vCPUs: $876.00/mo in US East/West, $981.12/mo in Ireland, and $1,068.72/mo in Frankfurt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Multi-AZ standbys and read replicas pay RDS Extended Support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AWS bills Extended Support per vCPU-hour on the primary, the Multi-AZ standby, and every read replica. A db.m6g.xlarge Multi-AZ primary with one read replica bills 12 vCPUs (4 primary + 4 standby + 4 replica). Reserved Instances and Savings Plans give zero discount on Extended Support charges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does the RDS PostgreSQL 14 Extended Support rate double?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard Support for RDS PostgreSQL 14 ends on 28 February 2027 and Extended Support auto-enrolls on 1 March 2027. Years 1 and 2 run to 28 February 2029. From 1 March 2029 the rate doubles to $0.200/vCPU-hr in US East/West, $0.224/vCPU-hr in EU Ireland, and $0.244/vCPU-hr in EU Frankfurt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it cheaper to upgrade RDS PostgreSQL 14 or pay Extended Support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a db.m6g.xlarge Multi-AZ with one read replica (12 vCPUs), Year 1 Extended Support costs $10,512 in US East/West, $11,773.44 in EU Ireland, or $12,824.64 in EU Frankfurt. A fixed-price upgrade to PostgreSQL 16 or 17 starts at EUR 1,200 to 2,500 with a EUR 500 readiness audit credited toward the upgrade, so most production fleets pay back the upgrade within the first months."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Ackly", "item": "https://ackly.app/" },
+        { "@type": "ListItem", "position": 2, "name": "RDS PostgreSQL 14 Upgrade", "item": "https://ackly.app/rds/" },
+        { "@type": "ListItem", "position": 3, "name": "AWS RDS PostgreSQL 14 Extended Support Cost", "item": "https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-600-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-700-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); }
+
+  :root {
+    --bg: oklch(0.165 0.012 256);
+    --panel: oklch(0.198 0.013 256);
+    --term: oklch(0.135 0.01 256);
+    --rule: oklch(0.285 0.012 256);
+    --rule-strong: oklch(0.43 0.014 256);
+    --text: oklch(0.965 0.004 256);
+    --text-2: oklch(0.81 0.012 256);
+    --text-3: oklch(0.69 0.014 256);
+    --ok: oklch(0.82 0.13 158);
+    --warn: oklch(0.84 0.13 78);
+    --accent: oklch(0.80 0.09 245);
+    --focus: oklch(0.80 0.14 245);
+    --body: "Barlow", system-ui, sans-serif;
+    --data: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-strong); text-underline-offset: 0.22em; }
+  @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--pad); }
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; color: var(--text); }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -0.022em; max-width: 20ch; }
+  h2 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); max-width: 28ch; }
+  h3 { font-size: 1.15rem; line-height: 1.3; }
+  p { margin: 0; max-width: 64ch; color: var(--text-2); text-wrap: pretty; }
+  strong { color: var(--text); font-weight: 600; }
+  code { font: 0.86em/1 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.12em 0.36em; }
+  .label { font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+
+  .top { border-bottom: 1px solid var(--rule); }
+  .top__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; }
+  .mark svg { width: 1.25rem; height: 1.25rem; color: var(--text-2); }
+  .mark__sub { font-weight: 400; color: var(--text-3); }
+  .mark__sub::before { content: "/"; margin-right: 0.6rem; color: var(--rule-strong); }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
+  @media (hover: hover) { .top nav a:hover { color: var(--text); } }
+
+  .hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 2.5rem; border-block: 1px solid var(--rule); }
+  .meta div { padding: 0.8rem 1rem 0.85rem 0; }
+  .meta div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .meta dd { margin: 0.2rem 0 0; font: 500 1rem/1.3 var(--data); color: var(--text); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; align-items: start; }
+  .lede { margin-top: 1.25rem; font-size: clamp(1.08rem, 1.6vw, 1.22rem); line-height: 1.55; max-width: 58ch; }
+  .actions { display: grid; gap: 0.75rem; margin-top: 1.85rem; }
+
+  .answer { margin-top: 1.4rem; padding: 1.1rem 1.25rem 1.2rem; background: var(--panel); border: 1px solid var(--rule-strong); border-left: 3px solid var(--ok); border-radius: 8px; }
+  .answer p { margin-top: 0.45rem; max-width: 68ch; color: var(--text); font-size: 1.04rem; line-height: 1.55; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.2rem; border: 1px solid transparent; border-radius: 6px; font: 600 1rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer; }
+  .btn--primary { background: var(--text); color: var(--bg); }
+  .btn--ghost { border-color: var(--rule-strong); color: var(--text); }
+  @media (hover: hover) { .btn--primary:hover { background: oklch(0.87 0.008 256); } .btn--ghost:hover { background: var(--panel); border-color: var(--text-3); } }
+
+  .term { margin: 0; min-width: 0; background: var(--term); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .term__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); font: 500 0.78rem/1.3 var(--mono); color: var(--text-3); }
+  .term__file { color: var(--text); }
+  .term__exit { margin-left: auto; color: var(--ok); }
+  .term pre { margin: 0; padding: 1rem; font: 400 0.8rem/1.65 var(--mono); color: var(--text-2); overflow-x: auto; max-width: 100%; }
+  .t-d { color: var(--text-3); } .t-ok { color: var(--ok); } .t-warn { color: var(--warn); } .t-c { color: var(--text); }
+
+  .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
+  .sec__num { font: 600 0.82rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .sec__num span { color: var(--text-2); margin-right: 0.5rem; }
+  .sec__intro { margin-top: 0.9rem; }
+  .sec p + p { margin-top: 0.85rem; }
+
+  .scroll-table { overflow-x: auto; max-width: 100%; margin-top: 1.75rem; }
+  .cost { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cost caption { caption-side: bottom; text-align: left; padding-top: 0.9rem; font: 500 0.85rem/1.45 var(--data); color: var(--text-3); }
+  .cost th, .cost td { padding: 0.85rem 1rem 0.85rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .cost thead th { padding-block: 0 0.65rem; border-bottom-color: var(--rule-strong); font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .cost tbody th { font-weight: 500; color: var(--text); }
+  .cost td { font: 600 1rem/1.35 var(--data); color: var(--text); white-space: nowrap; }
+  .cost td.warn { color: var(--warn); }
+  .cost td.ok { color: var(--ok); }
+  .cost td small { display: block; margin-top: 0.15rem; font: 500 0.85rem/1.35 var(--data); color: var(--text-3); white-space: normal; }
+
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.75rem; }
+  .card { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.4rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+  .card--hl { border-color: var(--rule-strong); }
+  .price { font: 600 2rem/1 var(--data); color: var(--text); }
+  .price small { font: 500 0.95rem/1 var(--body); color: var(--text-3); margin-left: 0.25rem; }
+  .card ul { margin: 0; padding-left: 1.1rem; color: var(--text-2); display: grid; gap: 0.45rem; }
+  .card .btn { margin-top: auto; width: 100%; }
+
+  .note { margin-top: 1.25rem; padding: 0.9rem 1rem; border: 1px solid oklch(0.84 0.13 78 / 0.4); border-left: 3px solid var(--warn); border-radius: 6px; background: oklch(0.22 0.03 78 / 0.35); color: var(--text-2); font-size: 0.95rem; line-height: 1.55; }
+  .note strong { color: var(--warn); }
+  .source { margin-top: 1.25rem; font-size: 0.93rem; color: var(--text-3); }
+
+  .faq { margin-top: 1.75rem; border-top: 1px solid var(--rule-strong); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; padding: 1rem 0; font-weight: 600; color: var(--text); list-style: none; display: flex; gap: 0.75rem; align-items: baseline; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "+"; font: 600 1rem/1 var(--mono); color: var(--ok); }
+  .faq details[open] summary::before { content: "-"; color: var(--warn); }
+  .faq details p { padding: 0 0 1.1rem 1.5rem; max-width: 68ch; }
+
+  .foot { border-top: 1px solid var(--rule); padding-block: 2.25rem; margin-top: 2rem; font-size: 0.92rem; color: var(--text-3); }
+  .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; }
+
+  @media (min-width: 48rem) {
+    .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .meta div:nth-child(n+3) { border-top: 0; }
+    .meta div + div { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
+    .actions { grid-auto-flow: column; justify-content: start; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 60rem) {
+    .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; }
+    .sec { grid-template-columns: 12rem minmax(0, 1fr); }
+    .sec__num { position: sticky; top: 1.5rem; align-self: start; padding-top: 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="mark" href="../">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ackly <span class="mark__sub">rds-pg14-cost</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#example">Worked example</a></li>
+        <li><a href="#upgrade">Upgrade math</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="../rds/#calculator">Calculator</a></li>
+        <li><a href="../rds/">RDS PG14 Upgrade</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <dl class="meta">
+      <div><dt class="label">Standard Support ends</dt><dd>28 February 2027</dd></div>
+      <div><dt class="label">Extended Support starts</dt><dd>1 March 2027 (auto)</dd></div>
+      <div><dt class="label">Year 3 rate</dt><dd>2x from 1 March 2029</dd></div>
+      <div><dt class="label">Based in</dt><dd>Luxembourg, EU</dd></div>
+    </dl>
+
+    <div class="hero__grid">
+      <div>
+        <h1>AWS RDS PostgreSQL 14 Extended Support Cost</h1>
+        <div class="answer" id="answer">
+          <span class="label">Direct answer</span>
+          <p id="answer-text">AWS RDS PostgreSQL 14 Standard Support ends 28 February 2027. Extended Support auto-enrolls on 1 March 2027 at $0.100 per vCPU-hour in US East and West, $0.112 in EU Ireland, and $0.122 in EU Frankfurt. From 1 March 2029 the rate doubles. Multi-AZ standbys and read replicas bill separately with no Reserved Instance or Savings Plan discount.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" href="../rds/#calculator">Open Live Surcharge Calculator</a>
+          <a class="btn btn--ghost" href="../rds/pg14_preflight.sql" download>Download pg14_preflight.sql (Free)</a>
+        </div>
+      </div>
+
+      <figure class="term">
+        <figcaption class="term__bar"><span class="term__file">cost_readout.txt</span><span>db.m6g.xlarge · Multi-AZ + 1 replica</span><span class="term__exit">12 vCPU</span></figcaption>
+<pre><span class="t-d"># 4 vCPU x (2 Multi-AZ + 1 read replica) = 12 billable vCPUs</span>
+<span class="t-d"># Years 1-2: 1 Mar 2027 to 28 Feb 2029 (730 hrs/mo)</span>
+US East/West   $0.100 x 12 x 730 = <span class="t-c">$876.00/mo</span>
+EU Ireland     $0.112 x 12 x 730 = <span class="t-c">$981.12/mo</span>
+EU Frankfurt   $0.122 x 12 x 730 = <span class="t-c">$1,068.72/mo</span>
+
+<span class="t-warn"># Year 3: from 1 Mar 2029 rates double (2x)</span>
+US East/West   $0.200 x 12 x 730 = <span class="t-warn">$1,752.00/mo</span>
+EU Ireland     $0.224 x 12 x 730 = <span class="t-warn">$1,962.24/mo</span>
+EU Frankfurt   $0.244 x 12 x 730 = <span class="t-warn">$2,137.44/mo</span>
+
+<span class="t-ok">Reserved Instances and Savings Plans: 0% discount on Extended Support</span></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="rates">
+    <p class="sec__num"><span>01</span>Rates</p>
+    <div>
+      <h2>RDS PostgreSQL 14 Extended Support rates per vCPU-hour.</h2>
+      <p class="sec__intro">Standard Support for Amazon RDS for PostgreSQL 14 ends on <strong>28 February 2027</strong>. Any remaining instance is enrolled automatically in Extended Support on <strong>1 March 2027</strong>. Years 1 and 2 cover 1 March 2027 through 28 February 2029. Year 3 begins 1 March 2029 and doubles every rate.</p>
+      <div class="scroll-table">
+        <table class="cost">
+          <caption>List rates per vCPU-hour. Billing runs 730 hours per month (8,760 hours per year). US East and US West share the $0.100 rate; EU rates are the regional figures for eu-west-1 and eu-central-1.</caption>
+          <thead>
+            <tr><th>Region</th><th>Years 1-2 (1 Mar 2027 to 28 Feb 2029)</th><th>Year 3 (from 1 Mar 2029)</th><th>Cost per vCPU per month (Yr 1-2)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>US East / US West</th><td class="warn">$0.100/vCPU-hr</td><td class="warn">$0.200/vCPU-hr</td><td>$73.00/mo</td></tr>
+            <tr><th>EU Ireland (eu-west-1)</th><td class="warn">$0.112/vCPU-hr</td><td class="warn">$0.224/vCPU-hr</td><td>$81.76/mo</td></tr>
+            <tr><th>EU Frankfurt (eu-central-1)</th><td class="warn">$0.122/vCPU-hr</td><td class="warn">$0.244/vCPU-hr</td><td>$89.06/mo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Do not budget on a primary-only estimate.</strong> Extended Support is charged per vCPU-hour for every billed database compute unit: the primary instance, each Multi-AZ standby, and every read replica. Reserved Instances and Savings Plans do not reduce the Extended Support fee.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="mechanics">
+    <p class="sec__num"><span>02</span>Billing units</p>
+    <div>
+      <h2>What counts as a billable vCPU.</h2>
+      <p class="sec__intro">The surcharge multiplies the instance vCPU count by the number of billed copies. A Multi-AZ deployment doubles the primary's vCPU count because AWS bills the standby independently. Each read replica adds its own full vCPU count. The same rule applies in every region.</p>
+      <div class="scroll-table">
+        <table class="cost">
+          <thead>
+            <tr><th>Deployment shape</th><th>Instance</th><th>vCPU per node</th><th>Billable vCPUs</th><th>US East monthly (Yr 1-2)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Single-AZ primary</th><td>db.m6g.xlarge</td><td>4</td><td>4</td><td class="warn">$292.00/mo</td></tr>
+            <tr><th>Multi-AZ primary</th><td>db.m6g.xlarge</td><td>4</td><td>8</td><td class="warn">$584.00/mo</td></tr>
+            <tr><th>Single-AZ (2 replicas)</th><td>db.m6g.xlarge</td><td>4</td><td>12</td><td class="warn">$876.00/mo</td></tr>
+            <tr><th>Multi-AZ + 1 read replica</th><td>db.m6g.xlarge</td><td>4</td><td>12</td><td class="warn">$876.00/mo</td></tr>
+            <tr><th>Multi-AZ + 1 read replica</th><td>db.r6g.2xlarge</td><td>8</td><td>24</td><td class="warn">$1,752.00/mo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Formula: <code>billable vCPUs = vCPU per instance x (primaries x (Multi-AZ ? 2 : 1) + read replicas)</code>. Monthly surcharge is <code>billable vCPUs x regional rate x 730</code>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="example">
+    <p class="sec__num"><span>03</span>Worked example</p>
+    <div>
+      <h2>db.m6g.xlarge Multi-AZ plus one read replica: 12 billable vCPUs.</h2>
+      <p class="sec__intro">A db.m6g.xlarge has 4 vCPUs. The Multi-AZ standby adds 4 vCPUs and one read replica adds 4 vCPUs, for <strong>12 billable vCPUs</strong> total. This table shows exact monthly and annual Extended Support charges for Years 1-2 and Year 3 in all three rate groups.</p>
+      <div class="scroll-table">
+        <table class="cost">
+          <caption>Worked example: db.m6g.xlarge, Multi-AZ enabled, 1 read replica. 12 billable vCPUs x 730 hrs/mo. Year 3 rates apply from 1 March 2029.</caption>
+          <thead>
+            <tr><th>Region</th><th>Monthly Yr 1-2</th><th>Annual Yr 1-2</th><th>Monthly Yr 3 (2x)</th><th>Annual Yr 3 (2x)</th><th>3-year total</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>US East / US West</th><td class="warn">$876.00</td><td class="warn">$10,512.00</td><td class="warn">$1,752.00</td><td class="warn">$21,024.00</td><td>$42,048.00</td></tr>
+            <tr><th>EU Ireland (eu-west-1)</th><td class="warn">$981.12</td><td class="warn">$11,773.44</td><td class="warn">$1,962.24</td><td class="warn">$23,546.88</td><td>$47,093.76</td></tr>
+            <tr><th>EU Frankfurt (eu-central-1)</th><td class="warn">$1,068.72</td><td class="warn">$12,824.64</td><td class="warn">$2,137.44</td><td class="warn">$25,648.80</td><td>$51,298.08</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">3-year total = Year 1 + Year 2 + Year 3 (Year 2 repeats the Year 1 rate; Year 3 doubles). Check your own fleet counts against the live <a href="../rds/#calculator">RDS PG14 surcharge calculator</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="upgrade">
+    <p class="sec__num"><span>04</span>Upgrade math</p>
+    <div>
+      <h2>Paying the surcharge vs upgrading to PostgreSQL 16 or 17.</h2>
+      <p class="sec__intro">For the 12 vCPU example above, one year of Extended Support costs $10,512 to $12,824.64, and three years costs $42,048 to $51,298.08. An Ackly upgrade to PostgreSQL 16 or 17 is fixed at <strong>EUR 1,200 to 2,500</strong> after a <strong>EUR 500 readiness audit</strong> that is credited in full toward the upgrade when you proceed within 30 days. Standard Support for PostgreSQL 16 and 17 then runs for years without the surcharge.</p>
+      <div class="cards">
+        <article class="card card--hl">
+          <div class="label">Readiness first</div>
+          <h3>PG14 Readiness Audit</h3>
+          <div class="price">EUR 500 <small>credited in full</small></div>
+          <ul>
+            <li>Exact surcharge exposure across primaries, Multi-AZ standbys, and every read replica</li>
+            <li>Review of your <a href="../rds/pg14_preflight.sql">pg14_preflight.sql</a> output with zero production credentials</li>
+            <li>Written path choice: in-place upgrade, Blue/Green, or logical replication</li>
+            <li>Credited toward the fixed-price upgrade within 30 days</li>
+          </ul>
+          <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+        </article>
+        <article class="card">
+          <div class="label">Free tools</div>
+          <h3>Preflight SQL and calculator</h3>
+          <div class="price">EUR 0 <small>no signup</small></div>
+          <ul>
+            <li>Read-only <a href="../rds/pg14_preflight.sql" download>pg14_preflight.sql</a> checks extensions, primary keys, collation drift, and invalid indexes</li>
+            <li>Client-side <a href="../rds/#calculator">surcharge calculator</a> covers all three region rates</li>
+            <li>No data leaves your browser or your database session</li>
+          </ul>
+          <a class="btn btn--ghost" href="../rds/#calculator">Estimate your surcharge</a>
+        </article>
+        <article class="card">
+          <div class="label">Full migration details</div>
+          <h3>RDS PG14 upgrade service</h3>
+          <div class="price">EUR 1,200 to 2,500 <small>fixed</small></div>
+          <ul>
+            <li>Snapshot restore rehearsal and timing before production</li>
+            <li>Blue/Green switchover under one minute or logical replication cutover</li>
+            <li>Extension upgrades, ANALYZE, collation REINDEX, and rollback checklist</li>
+          </ul>
+          <a class="btn btn--ghost" href="../rds/#pricing">See upgrade scope and pricing</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <p class="sec__num"><span>05</span>FAQ</p>
+    <div>
+      <h2>RDS PostgreSQL 14 Extended Support cost questions.</h2>
+      <div class="faq">
+        <details open>
+          <summary>How much does AWS RDS PostgreSQL 14 Extended Support cost per month?</summary>
+          <p>Years 1 and 2 run from 1 March 2027 to 28 February 2029 at $0.100/vCPU-hr in US East and US West, $0.112/vCPU-hr in EU Ireland (eu-west-1), and $0.122/vCPU-hr in EU Frankfurt (eu-central-1), billed at 730 hours per month. A db.m6g.xlarge (4 vCPU) Multi-AZ with one read replica equals 12 billable vCPUs: $876.00/mo in US East/West, $981.12/mo in Ireland, and $1,068.72/mo in Frankfurt.</p>
+        </details>
+        <details>
+          <summary>Do Multi-AZ standbys and read replicas pay RDS Extended Support?</summary>
+          <p>Yes. AWS bills Extended Support per vCPU-hour on the primary, the Multi-AZ standby, and every read replica. A db.m6g.xlarge Multi-AZ primary with one read replica bills 12 vCPUs (4 primary + 4 standby + 4 replica). Reserved Instances and Savings Plans give zero discount on Extended Support charges.</p>
+        </details>
+        <details>
+          <summary>When does the RDS PostgreSQL 14 Extended Support rate double?</summary>
+          <p>Standard Support for RDS PostgreSQL 14 ends on 28 February 2027 and Extended Support auto-enrolls on 1 March 2027. Years 1 and 2 run to 28 February 2029. From 1 March 2029 the rate doubles to $0.200/vCPU-hr in US East/West, $0.224/vCPU-hr in EU Ireland, and $0.244/vCPU-hr in EU Frankfurt.</p>
+        </details>
+        <details>
+          <summary>Is it cheaper to upgrade RDS PostgreSQL 14 or pay Extended Support?</summary>
+          <p>For a db.m6g.xlarge Multi-AZ with one read replica (12 vCPUs), Year 1 Extended Support costs $10,512 in US East/West, $11,773.44 in EU Ireland, or $12,824.64 in EU Frankfurt. A fixed-price upgrade to PostgreSQL 16 or 17 starts at EUR 1,200 to 2,500 with a EUR 500 readiness audit credited toward the upgrade, so most production fleets pay back the upgrade within the first months.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>Ackly | 3 Rue 1900, L-2157 Luxembourg</p>
+    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> | <a href="../rds/">RDS PG14 Upgrade</a> | <a href="../rds/pg14_preflight.sql">Preflight SQL</a> | <a href="../eu-ops/">EU Self-Hosting</a> | <a href="../privacy.html">Privacy</a></p>
+  </div>
+</footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

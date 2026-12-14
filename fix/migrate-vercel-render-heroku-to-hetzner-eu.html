@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrate Vercel, Render or Heroku to Hetzner EU (Cost Math) | Ackly</title>
+<meta name="description" content="Honest cost math and migration checklist for moving Vercel, Render, or Heroku apps to Hetzner EU servers. EUR 149 credited audit, fixed migration from EUR 490, optional EU ops at EUR 199/mo. Stay on PaaS under EUR 250/mo.">
+<link rel="canonical" href="https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html">
+<meta name="theme-color" content="#0f1318">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html">
+<meta property="og:title" content="Migrate Vercel, Render or Heroku to Hetzner EU (Cost Math)">
+<meta property="og:description" content="Honest monthly cost comparison, GDPR and data residency triggers, and a fixed-price migration path from Vercel, Render, or Heroku to Hetzner EU.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Migrate Vercel, Render or Heroku to Hetzner EU",
+      "description": "Honest cost math, decision criteria, and migration checklist for moving Vercel, Render, or Heroku workloads to Hetzner EU servers with fixed-price audit and ops.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html",
+      "author": { "@type": "Person", "name": "Stephane Toue", "url": "https://www.linkedin.com/in/tioye/" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ackly",
+        "url": "https://ackly.app/",
+        "email": "hello@ackly.app",
+        "address": { "@type": "PostalAddress", "streetAddress": "3 Rue 1900", "postalCode": "L-2157", "addressLocality": "Luxembourg", "addressCountry": "LU" }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When does migrating from Vercel, Render, or Heroku to Hetzner EU make sense?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Migration pays off when a US PaaS bill exceeds about EUR 500 per month, or when GDPR, EU data residency, or US CLOUD Act procurement requires EU-hosted servers. Small apps under EUR 250 per month should stay on PaaS or self-manage a single VPS unless they specifically need EU data residency. Ackly audits start at EUR 149, credited toward migration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Hetzner EU infrastructure cost per month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typical list prices excluding VAT are about EUR 15 per month DIY for a 5-person stack: app compute around EUR 10.49, a 1 TB EU Storage Box around EUR 3.81, and Caddy 2 TLS and monitoring at EUR 0. Calculator presets show about EUR 18 per month for a small SaaS node, EUR 45 per month for production HA-ready with off-site backup, and EUR 80 per month for heavy app plus staging. Add EUR 199 per month if Ackly runs async ops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Ackly migration off Vercel, Render, or Heroku include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The EUR 149 migration audit delivers a written architecture plan, exact Hetzner sizing, monthly savings breakdown, and GDPR and CLOUD Act checklist within 48 hours, credited in full if you proceed. Production migration starts at EUR 490 fixed: hardened Debian node, Docker Compose with Caddy 2, GitHub Actions deploy pipeline, encrypted age Postgres backups with restore tests, monitoring, staging cutover, and handover docs in your own accounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a 24/7 on-call SLA with the EUR 199 per month EU ops retainer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Automated monitoring runs 24/7 for HTTP health, disk usage, TLS expiry, and containers, with alerts to Slack, email, or ntfy. Human intervention is async by email or shared issue tracker, next business evening, priced at EUR 199 per month. There is no 15-minute pager SLA, and you keep your Hetzner account, Git repository, and rebuild runbook with zero lock-in."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Ackly", "item": "https://ackly.app/" },
+        { "@type": "ListItem", "position": 2, "name": "EU Self-Hosting and Ops", "item": "https://ackly.app/eu-ops/" },
+        { "@type": "ListItem", "position": 3, "name": "Migrate Vercel, Render or Heroku to Hetzner EU", "item": "https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-600-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-700-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); }
+
+  :root {
+    --bg: oklch(0.165 0.012 256);
+    --panel: oklch(0.198 0.013 256);
+    --term: oklch(0.135 0.01 256);
+    --rule: oklch(0.285 0.012 256);
+    --rule-strong: oklch(0.43 0.014 256);
+    --text: oklch(0.965 0.004 256);
+    --text-2: oklch(0.81 0.012 256);
+    --text-3: oklch(0.69 0.014 256);
+    --ok: oklch(0.82 0.13 158);
+    --warn: oklch(0.84 0.13 78);
+    --accent: oklch(0.80 0.09 245);
+    --focus: oklch(0.80 0.14 245);
+    --body: "Barlow", system-ui, sans-serif;
+    --data: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-strong); text-underline-offset: 0.22em; }
+  @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--pad); }
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; color: var(--text); }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -0.022em; max-width: 20ch; }
+  h2 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); max-width: 28ch; }
+  h3 { font-size: 1.15rem; line-height: 1.3; }
+  p { margin: 0; max-width: 64ch; color: var(--text-2); text-wrap: pretty; }
+  strong { color: var(--text); font-weight: 600; }
+  code { font: 0.86em/1 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.12em 0.36em; }
+  .label { font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+
+  .top { border-bottom: 1px solid var(--rule); }
+  .top__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; }
+  .mark svg { width: 1.25rem; height: 1.25rem; color: var(--text-2); }
+  .mark__sub { font-weight: 400; color: var(--text-3); }
+  .mark__sub::before { content: "/"; margin-right: 0.6rem; color: var(--rule-strong); }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
+  @media (hover: hover) { .top nav a:hover { color: var(--text); } }
+
+  .hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 2.5rem; border-block: 1px solid var(--rule); }
+  .meta div { padding: 0.8rem 1rem 0.85rem 0; }
+  .meta div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .meta dd { margin: 0.2rem 0 0; font: 500 1rem/1.3 var(--data); color: var(--text); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; align-items: start; }
+  .lede { margin-top: 1.25rem; font-size: clamp(1.08rem, 1.6vw, 1.22rem); line-height: 1.55; max-width: 58ch; }
+  .actions { display: grid; gap: 0.75rem; margin-top: 1.85rem; }
+
+  .answer { margin-top: 1.4rem; padding: 1.1rem 1.25rem 1.2rem; background: var(--panel); border: 1px solid var(--rule-strong); border-left: 3px solid var(--ok); border-radius: 8px; }
+  .answer p { margin-top: 0.45rem; max-width: 68ch; color: var(--text); font-size: 1.04rem; line-height: 1.55; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.2rem; border: 1px solid transparent; border-radius: 6px; font: 600 1rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer; }
+  .btn--primary { background: var(--text); color: var(--bg); }
+  .btn--ghost { border-color: var(--rule-strong); color: var(--text); }
+  @media (hover: hover) { .btn--primary:hover { background: oklch(0.87 0.008 256); } .btn--ghost:hover { background: var(--panel); border-color: var(--text-3); } }
+
+  .term { margin: 0; min-width: 0; background: var(--term); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .term__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); font: 500 0.78rem/1.3 var(--mono); color: var(--text-3); }
+  .term__file { color: var(--text); }
+  .term__exit { margin-left: auto; color: var(--ok); }
+  .term pre { margin: 0; padding: 1rem; font: 400 0.8rem/1.65 var(--mono); color: var(--text-2); overflow-x: auto; max-width: 100%; }
+  .t-d { color: var(--text-3); } .t-ok { color: var(--ok); } .t-warn { color: var(--warn); } .t-c { color: var(--text); }
+
+  .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
+  .sec__num { font: 600 0.82rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .sec__num span { color: var(--text-2); margin-right: 0.5rem; }
+  .sec__intro { margin-top: 0.9rem; }
+  .sec p + p { margin-top: 0.85rem; }
+
+  .scroll-table { overflow-x: auto; max-width: 100%; margin-top: 1.75rem; }
+  .cost { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cost caption { caption-side: bottom; text-align: left; padding-top: 0.9rem; font: 500 0.85rem/1.45 var(--data); color: var(--text-3); }
+  .cost th, .cost td { padding: 0.85rem 1rem 0.85rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .cost thead th { padding-block: 0 0.65rem; border-bottom-color: var(--rule-strong); font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .cost tbody th { font-weight: 500; color: var(--text); }
+  .cost td { font: 600 1rem/1.35 var(--data); color: var(--text); white-space: nowrap; }
+  .cost td small { display: block; margin-top: 0.15rem; font: 500 0.85rem/1.35 var(--data); color: var(--text-3); white-space: normal; }
+  .cost td.warn { color: var(--warn); }
+  .cost td.ok { color: var(--ok); }
+  .cost .is-total th, .cost .is-total td { border-top: 1px solid var(--rule-strong); border-bottom: 0; padding-top: 1.1rem; }
+  .cost .is-total th { font-weight: 600; }
+  .cost .is-total td { font-size: 1.3rem; }
+
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.75rem; }
+  .card { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.4rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+  .card--hl { border-color: var(--rule-strong); }
+  .price { font: 600 2rem/1 var(--data); color: var(--text); }
+  .price small { font: 500 0.95rem/1 var(--body); color: var(--text-3); margin-left: 0.25rem; }
+  .card ul { margin: 0; padding-left: 1.1rem; color: var(--text-2); display: grid; gap: 0.45rem; }
+  .card .btn { margin-top: auto; width: 100%; }
+
+  .note { margin-top: 1.25rem; padding: 0.9rem 1rem; border: 1px solid oklch(0.84 0.13 78 / 0.4); border-left: 3px solid var(--warn); border-radius: 6px; background: oklch(0.22 0.03 78 / 0.35); color: var(--text-2); font-size: 0.95rem; line-height: 1.55; }
+  .note strong { color: var(--warn); }
+  .source { margin-top: 1.25rem; font-size: 0.93rem; color: var(--text-3); }
+
+  .checks { margin: 1.75rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); counter-reset: step; }
+  .checks li { counter-increment: step; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+  .checks li::before { content: counter(step, decimal-leading-zero); grid-row: span 3; font: 600 0.85rem/1.7 var(--mono); color: var(--ok); }
+  .checks h3 { font-size: 1.05rem; }
+  .checks p { font-size: 0.98rem; }
+
+  .faq { margin-top: 1.75rem; border-top: 1px solid var(--rule-strong); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; padding: 1rem 0; font-weight: 600; color: var(--text); list-style: none; display: flex; gap: 0.75rem; align-items: baseline; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "+"; font: 600 1rem/1 var(--mono); color: var(--ok); }
+  .faq details[open] summary::before { content: "-"; color: var(--warn); }
+  .faq details p { padding: 0 0 1.1rem 1.5rem; max-width: 68ch; }
+
+  .foot { border-top: 1px solid var(--rule); padding-block: 2.25rem; margin-top: 2rem; font-size: 0.92rem; color: var(--text-3); }
+  .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; }
+
+  @media (min-width: 48rem) {
+    .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .meta div:nth-child(n+3) { border-top: 0; }
+    .meta div + div { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
+    .actions { grid-auto-flow: column; justify-content: start; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 60rem) {
+    .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; }
+    .sec { grid-template-columns: 12rem minmax(0, 1fr); }
+    .sec__num { position: sticky; top: 1.5rem; align-self: start; padding-top: 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="mark" href="../">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ackly <span class="mark__sub">eu-ops-migration</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#cost">Cost math</a></li>
+        <li><a href="#fit">Stay or migrate</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="../eu-ops/#calculator">Calculator</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <dl class="meta">
+      <div><dt class="label">Migration audit</dt><dd>EUR 149, credited</dd></div>
+      <div><dt class="label">Production migration</dt><dd>From EUR 490 fixed</dd></div>
+      <div><dt class="label">Async EU ops</dt><dd>EUR 199/mo optional</dd></div>
+      <div><dt class="label">Servers</dt><dd>Hetzner, Germany or Finland</dd></div>
+    </dl>
+
+    <div class="hero__grid">
+      <div>
+        <h1>Migrate Vercel, Render or Heroku to Hetzner EU</h1>
+        <div class="answer" id="answer">
+          <span class="label">Direct answer</span>
+          <p id="answer-text">Small apps under EUR 250 per month should stay on Vercel, Render, or Heroku, or self-manage a VPS, unless EU data residency requires moving. Above EUR 500 per month, a Hetzner EU node with backups costs EUR 15 to 45 per month. Ackly audits start at EUR 149, credited to migration, with optional ops at EUR 199 per month.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
+          <a class="btn btn--ghost" href="../eu-ops/#calculator">Open EU vs PaaS Calculator</a>
+          <a class="btn btn--ghost" href="https://github.com/stephanet88/eu-ops-blueprint">Inspect GitHub Blueprint</a>
+        </div>
+      </div>
+
+      <figure class="term">
+        <figcaption class="term__bar"><span class="term__file">monthly_ledger.txt</span><span>5-person EU SaaS stack</span><span class="term__exit">12 months</span></figcaption>
+<pre><span class="t-d"># Example: EUR 650/mo PaaS vs Hetzner CCX23 + backup + ops</span>
+Current US PaaS    EUR 650/mo x 12 = <span class="t-warn">EUR 7,800/yr</span>
+Hetzner CCX23      EUR 45/mo infra
+Ackly async ops    EUR 199/mo (optional)
+Total managed EU   EUR 244/mo x 12 = <span class="t-ok">EUR 2,928/yr</span>
+
+<span class="t-ok">Net 12-month savings: +EUR 4,872</span>
+One-time audit + migration: EUR 149 + EUR 490 = EUR 639
+<span class="t-c">Year 1 after setup: +EUR 4,233</span>
+Payback: EUR 639 / EUR 406 saved per month = <span class="t-c">~48 days</span>
+
+<span class="t-d"># Honest boundary: under EUR 250/mo, stay on PaaS or self-manage.</span>
+<span class="t-d"># Hetzner list prices exclude VAT.</span></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="cost">
+    <p class="sec__num"><span>01</span>Cost math</p>
+    <div>
+      <h2>Honest monthly cost math: US PaaS vs Hetzner EU.</h2>
+      <p class="sec__intro">These are list prices excluding VAT for a typical 5-person EU SaaS stack. Hetzner infrastructure is cheap, but it does not manage itself. The table shows the real monthly range and separates DIY infrastructure from optional Ackly ops at EUR 199/mo.</p>
+      <div class="scroll-table">
+        <table class="cost">
+          <caption>Typical 5-person EU SaaS stack. US managed PaaS ranges reflect Vercel, Render, or Heroku usage overages, managed Postgres, and multi-seat plans. Hetzner figures are list prices excluding VAT.</caption>
+          <thead>
+            <tr><th>Layer</th><th>US managed PaaS</th><th>Your Hetzner EU node</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>App compute and 20 TB bandwidth</th><td>EUR 110 to 550/mo</td><td class="ok">EUR 10.49/mo<small>4 vCPU, 8 GB RAM</small></td></tr>
+            <tr><th>PostgreSQL and encrypted off-site backups</th><td>EUR 70 to 280/mo</td><td class="ok">EUR 3.81/mo<small>1 TB EU Storage Box</small></td></tr>
+            <tr><th>TLS, security headers, uptime and disk alerts</th><td>EUR 30 to 95/mo</td><td class="ok">EUR 0<small>Caddy 2 plus automated checks</small></td></tr>
+            <tr class="is-total"><th>Total monthly infrastructure</th><td class="warn">EUR 500 to 1,500+/mo</td><td class="ok">~EUR 15/mo DIY<small>or ~EUR 244/mo with HA preset (EUR 45) plus EUR 199/mo Ackly ops</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-table">
+        <table class="cost">
+          <caption>Workload presets used by the browser calculator. Infrastructure only; the EUR 199/mo retainer is optional and shown separately.</caption>
+          <thead>
+            <tr><th>Profile</th><th>Hetzner setup</th><th>Monthly infra (excl. VAT)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Small SaaS</th><td>Hetzner CX32 plus EU Storage Box</td><td>~EUR 18/mo</td></tr>
+            <tr><th>Production HA-Ready</th><td>Hetzner CCX23 plus off-site EU backup</td><td>~EUR 45/mo</td></tr>
+            <tr><th>Heavy App plus Staging</th><td>2x Hetzner CPX41 plus backups</td><td>~EUR 80/mo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Honest boundary: stay on PaaS below EUR 250 per month.</strong> If your Vercel, Render, or Heroku bill is under EUR 250/mo, a EUR 199/mo retainer plus your time will not save money. Stay on PaaS or self-manage a single VPS, unless you specifically need EU data residency, GDPR hosting evidence, or freedom from US CLOUD Act exposure.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="fit">
+    <p class="sec__num"><span>02</span>Stay or migrate</p>
+    <div>
+      <h2>When moving off US PaaS is rational, and when it is not.</h2>
+      <div class="scroll-table">
+        <table class="cost">
+          <thead>
+            <tr><th>Signal</th><th>Stay on PaaS or self-manage VPS</th><th>Migrate to Hetzner EU</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Monthly PaaS bill</th><td class="warn">Under EUR 250/mo</td><td class="ok">EUR 500 to 2,500+/mo</td></tr>
+            <tr><th>Compliance driver</th><td>No EU residency requirement</td><td class="ok">GDPR, EU data residency, or US CLOUD Act procurement questions</td></tr>
+            <tr><th>Team shape</th><td>Small app or marketing site, no Linux owner</td><td>EU SaaS team or agency with multiple client stacks</td></tr>
+            <tr><th>Operational model</th><td>Click-deploy simplicity is worth the premium</td><td class="ok">You own the Hetzner account, repo, and config; Ackly handles migration and optional async ops</td></tr>
+            <tr><th>Support expectation</th><td>Need a 15-minute 24/7 pager</td><td class="ok">24/7 automated monitoring fits; human response is next business evening async</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Payback example from the calculator: EUR 650/mo PaaS versus EUR 45/mo HA-ready infra plus EUR 199/mo ops equals EUR 406/mo saved. Upfront EUR 149 audit plus EUR 490 migration totals EUR 639, which pays back in about 48 days and leaves EUR 4,233 saved in Year 1 after setup. Without the retainer, infra-only savings are larger, but you own patching, backups, and upgrades.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <p class="sec__num"><span>03</span>Pricing</p>
+    <div>
+      <h2>Fixed EUR pricing and open-source blueprint.</h2>
+      <p class="sec__intro">Start with the audit; its fee is credited in full if you proceed with migration. All scripts are public in the <a href="https://github.com/stephanet88/eu-ops-blueprint">eu-ops-blueprint repository</a> before anyone touches your stack.</p>
+      <div class="cards">
+        <article class="card card--hl">
+          <div class="label">A-01, credited in full</div>
+          <h3>Migration Audit</h3>
+          <div class="price">EUR 149 <small>one-time</small></div>
+          <ul>
+            <li>Written architecture plan and exact Hetzner sizing within 48 hours</li>
+            <li>Monthly savings breakdown and GDPR / CLOUD Act checklist</li>
+            <li>Credited in full if you proceed with the migration</li>
+          </ul>
+          <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
+        </article>
+        <article class="card">
+          <div class="label">M-01, fixed quote after audit</div>
+          <h3>Production Migration</h3>
+          <div class="price">From EUR 490 <small>fixed per project</small></div>
+          <ul>
+            <li>Hardened Debian node, Docker Compose, Caddy 2, GitHub Actions pipeline</li>
+            <li>Postgres moved to your Hetzner account with encrypted age backups and restore tests</li>
+            <li>Monitoring, staging cutover, and full handover docs in your repo</li>
+          </ul>
+          <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=EU%20Production%20Migration">Scope migration</a>
+        </article>
+        <article class="card">
+          <div class="label">O-01, monthly per stack</div>
+          <h3>Async EU Ops and Aftercare</h3>
+          <div class="price">EUR 199 <small>/month</small></div>
+          <ul>
+            <li>OS and Docker security patching, weekly encrypted Postgres restore verification</li>
+            <li>Major version upgrade planning and 24/7 automated monitoring</li>
+            <li>Async fixes next business evening directly in your Git repo; cancel any month</li>
+          </ul>
+          <a class="btn btn--primary" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Subscribe EUR 199/mo</a>
+        </article>
+      </div>
+      <p class="source">Run your own numbers in the <a href="../eu-ops/#calculator">US PaaS vs Hetzner EU calculator</a> or read the full <a href="../eu-ops/">EU self-hosting service page</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="checklist">
+    <p class="sec__num"><span>04</span>Migration checklist</p>
+    <div>
+      <h2>What the migration actually involves.</h2>
+      <ol class="checks">
+        <li>
+          <div>
+            <h3>Confirm exit triggers and target sizing</h3>
+            <p>List every Vercel, Render, or Heroku project, database, cron job, environment variable, and custom domain. Confirm the monthly bill and whether EU data residency or a procurement requirement justifies leaving. Get the EUR 149 audit first; move only if the payback is real.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Provision your own Hetzner account</h3>
+            <p>Create the Hetzner Cloud project in Germany (Falkenstein or Nuremberg) or Finland (Helsinki) under your billing. Add an EU Storage Box for encrypted off-site backups. You own the account, servers, and domain; Ackly never holds the billing.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Harden the node with harden.sh</h3>
+            <p>SSH key-only access, UFW firewall allowing only 22, 80, and 443, Fail2ban, unattended security upgrades, and a non-root deploy user. The same <code>harden.sh --dry-run</code> output is reproducible from the public blueprint.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Deploy Docker Compose and Caddy 2</h3>
+            <p>Bring the app and Postgres containers across with your environment variables and secrets. Caddy 2 handles automatic Let's Encrypt TLS and security headers, and GitHub Actions deploys on push so your workflow stays close to what PaaS gave you.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Move the database and verify restores</h3>
+            <p>Take a consistent dump or use logical replication for large databases. Encrypt daily <code>pg_dump</code> backups with <code>age</code> via <code>backup-pg.sh</code>, sync them off-site to EU storage, and run an actual restore into a throwaway container before cutover. A backup that has never restored is not a backup.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Wire monitoring and alerts</h3>
+            <p><code>monitor.sh</code> checks HTTP health, disk usage, TLS certificate expiry, and containers, sending alerts to Slack, email, or ntfy. Set DNS TTL low before cutover, switch traffic, watch error rates and query latency, then raise TTL after the rollback window.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <p class="sec__num"><span>05</span>FAQ</p>
+    <div>
+      <h2>Vercel, Render, and Heroku to Hetzner EU questions.</h2>
+      <div class="faq">
+        <details open>
+          <summary>When does migrating from Vercel, Render, or Heroku to Hetzner EU make sense?</summary>
+          <p>Migration pays off when a US PaaS bill exceeds about EUR 500 per month, or when GDPR, EU data residency, or US CLOUD Act procurement requires EU-hosted servers. Small apps under EUR 250 per month should stay on PaaS or self-manage a single VPS unless they specifically need EU data residency. Ackly audits start at EUR 149, credited toward migration.</p>
+        </details>
+        <details>
+          <summary>What does Hetzner EU infrastructure cost per month?</summary>
+          <p>Typical list prices excluding VAT are about EUR 15 per month DIY for a 5-person stack: app compute around EUR 10.49, a 1 TB EU Storage Box around EUR 3.81, and Caddy 2 TLS and monitoring at EUR 0. Calculator presets show about EUR 18 per month for a small SaaS node, EUR 45 per month for production HA-ready with off-site backup, and EUR 80 per month for heavy app plus staging. Add EUR 199 per month if Ackly runs async ops.</p>
+        </details>
+        <details>
+          <summary>What does the Ackly migration off Vercel, Render, or Heroku include?</summary>
+          <p>The EUR 149 migration audit delivers a written architecture plan, exact Hetzner sizing, monthly savings breakdown, and GDPR and CLOUD Act checklist within 48 hours, credited in full if you proceed. Production migration starts at EUR 490 fixed: hardened Debian node, Docker Compose with Caddy 2, GitHub Actions deploy pipeline, encrypted age Postgres backups with restore tests, monitoring, staging cutover, and handover docs in your own accounts.</p>
+        </details>
+        <details>
+          <summary>Is there a 24/7 on-call SLA with the EUR 199 per month EU ops retainer?</summary>
+          <p>No. Automated monitoring runs 24/7 for HTTP health, disk usage, TLS expiry, and containers, with alerts to Slack, email, or ntfy. Human intervention is async by email or shared issue tracker, next business evening, priced at EUR 199 per month. There is no 15-minute pager SLA, and you keep your Hetzner account, Git repository, and rebuild runbook with zero lock-in.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>Ackly | 3 Rue 1900, L-2157 Luxembourg</p>
+    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> | <a href="../eu-ops/">EU Self-Hosting</a> | <a href="https://github.com/stephanet88/eu-ops-blueprint">GitHub Blueprint</a> | <a href="../rds/">RDS PG14 Upgrade</a> | <a href="../privacy.html">Privacy</a></p>
+  </div>
+</footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

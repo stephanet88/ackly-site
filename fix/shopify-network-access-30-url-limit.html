@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify network access 30 URL limit</title>
+<meta name="description" content="Shopify network_access allowed_sources is capped at 30 origins per app version. Valid wildcards, wss origins, shared storage bucket paths, invalid entries, and how to handle more than 30 hosts with Shopify App Proxy or one relay origin.">
+<link rel="canonical" href="https://ackly.app/fix/shopify-network-access-30-url-limit.html">
+<meta name="theme-color" content="#0f1318">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ackly.app/fix/shopify-network-access-30-url-limit.html">
+<meta property="og:title" content="Shopify network access 30 URL limit">
+<meta property="og:description" content="The allowed_sources 30-origin cap explained, with valid wildcard, wss, and bucket path examples plus the App Proxy fix for larger catalogues.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://ackly.app/fix/shopify-network-access-30-url-limit.html#article","headline":"Shopify network access 30 URL limit","description":"Shopify caps network_access.allowed_sources at 30 origins per app version. Valid leading wildcard subdomains, wss origins, and shared storage bucket paths, invalid bare wildcards and http URLs, and the App Proxy or single-origin relay pattern for catalogues above 30 hosts.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"publisher":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","logo":{"@type":"ImageObject","url":"https://ackly.app/assets/og-ackly.png"}},"mainEntityOfPage":{"@id":"https://ackly.app/fix/shopify-network-access-30-url-limit.html"},"about":[{"@type":"Thing","name":"Shopify network_access allowed_sources"},{"@type":"Thing","name":"Shopify 30 origin limit"}],"citation":["https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store","https://shopify.dev/docs/api/shopify-cli/app/app-configuration"]},{"@type":"FAQPage","@id":"https://ackly.app/fix/shopify-network-access-30-url-limit.html#faq","mainEntity":[{"@type":"Question","name":"What is the Shopify network access 30 URL limit?","acceptedAnswer":{"@type":"Answer","text":"Shopify caps network_access.allowed_sources at 30 origins per app version, and allowed_navigation_hosts has the same 30-host cap. An origin is a scheme plus host, or a shared storage bucket path. Deploys and App Store submissions for in-scope apps without a valid declaration are rejected."}},{"@type":"Question","name":"Are wildcards allowed in Shopify allowed_sources?","acceptedAnswer":{"@type":"Answer","text":"Only a leading wildcard subdomain such as https://*.example.com is valid. It covers subdomains of example.com but not example.com itself, so list the apex origin separately if you call it. A bare * wildcard, mid-host wildcards, and wildcard paths are invalid."}},{"@type":"Question","name":"Can allowed_sources include wss or a shared storage bucket path?","acceptedAnswer":{"@type":"Answer","text":"Yes. https origins, leading wildcard https subdomains, wss origins, and https shared storage bucket paths are valid. Bare http, ws, IP addresses, localhost, Shopify domains, normal origin paths, and port 443 are rejected. Each list accepts a maximum of 30 entries."}},{"@type":"Question","name":"How do I declare more than 30 external hosts in Shopify network_access?","acceptedAnswer":{"@type":"Answer","text":"Do not list more than 30 origins. Route storefront requests through a first-party Shopify App Proxy on the shop domain, or through one single-origin relay on a host you own that fronts the dynamic catalogue. Then allowed_sources only needs your own origin or leading wildcard, staying well under the 30-origin cap."}}]},{"@type":"BreadcrumbList","@id":"https://ackly.app/fix/shopify-network-access-30-url-limit.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ackly","item":"https://ackly.app/"},{"@type":"ListItem","position":2,"name":"Shopify compliance","item":"https://ackly.app/compliance/"},{"@type":"ListItem","position":3,"name":"Shopify network access 30 URL limit","item":"https://ackly.app/fix/shopify-network-access-30-url-limit.html"}]}]}</script>
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-600-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-700-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); }
+  :root {
+    --bg: oklch(0.165 0.012 256);
+    --panel: oklch(0.198 0.013 256);
+    --term: oklch(0.135 0.01 256);
+    --rule: oklch(0.285 0.012 256);
+    --rule-strong: oklch(0.43 0.014 256);
+    --text: oklch(0.965 0.004 256);
+    --text-2: oklch(0.81 0.012 256);
+    --text-3: oklch(0.69 0.014 256);
+    --ok: oklch(0.82 0.13 158);
+    --warn: oklch(0.84 0.13 78);
+    --fail: oklch(0.75 0.15 25);
+    --accent: oklch(0.80 0.09 245);
+    --focus: oklch(0.80 0.14 245);
+    --body: "Barlow", system-ui, sans-serif;
+    --data: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-strong); text-underline-offset: 0.22em; transition: text-decoration-color 160ms var(--ease), color 160ms var(--ease); }
+  @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  svg { display: block; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--pad); }
+  .skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: 0.75rem 1rem; background: var(--text); color: var(--bg); border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 1rem; }
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; color: var(--text); }
+  h1 { font-size: clamp(2.15rem, 5.2vw, 3.55rem); letter-spacing: -0.022em; max-width: 20ch; }
+  h2 { font-size: clamp(1.6rem, 3.3vw, 2.25rem); max-width: 28ch; }
+  h3 { font-size: 1.15rem; line-height: 1.3; }
+  p { margin: 0; max-width: 64ch; color: var(--text-2); text-wrap: pretty; }
+  strong { color: var(--text); font-weight: 600; }
+  code { font: 0.86em/1 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.12em 0.36em; }
+  .label { font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .top { border-bottom: 1px solid var(--rule); }
+  .top__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .mark svg { width: 1.25rem; height: 1.25rem; color: var(--text-2); }
+  .mark__sub { font-weight: 400; color: var(--text-3); }
+  .mark__sub::before { content: "/"; margin-right: 0.6rem; color: var(--rule-strong); }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
+  @media (hover: hover) { .top nav a:hover { color: var(--text); } }
+  .hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 clamp(2rem, 4vw, 3rem); border-block: 1px solid var(--rule); }
+  .meta div { padding: 0.8rem 1rem 0.85rem 0; }
+  .meta div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .meta dd { margin: 0.2rem 0 0; font: 500 1rem/1.3 var(--data); color: var(--text); }
+  .answer { margin-top: 1.5rem; padding: 1.1rem 1.25rem; background: var(--panel); border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent); border-radius: 6px; max-width: 62rem; }
+  .answer .label { color: var(--accent); }
+  .answer p { margin-top: 0.45rem; color: var(--text); font-size: 1.05rem; max-width: 78ch; }
+  .lede { margin-top: 1.25rem; font-size: clamp(1.05rem, 1.6vw, 1.18rem); line-height: 1.55; max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.7rem 1.2rem; border: 1px solid transparent; border-radius: 6px; font: 600 1rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  .btn--primary { background: var(--text); color: var(--bg); }
+  .btn--ghost { border-color: var(--rule-strong); color: var(--text); }
+  @media (hover: hover) { .btn--primary:hover { background: oklch(0.87 0.008 256); } .btn--ghost:hover { background: var(--panel); border-color: var(--text-3); } }
+  .term { margin: 1.75rem 0 0; min-width: 0; background: var(--term); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 48px -28px oklch(0 0 0 / 0.7); }
+  .term__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); font: 500 0.78rem/1.3 var(--mono); color: var(--text-3); }
+  .term__file { color: var(--text); }
+  .term__exit { margin-left: auto; color: var(--ok); }
+  .term pre { margin: 0; padding: 1rem 1rem 1.15rem; font: 400 0.8rem/1.7 var(--mono); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  .t-p { color: var(--text-3); user-select: none; }
+  .t-c { color: var(--text); }
+  .t-ok { color: var(--ok); }
+  .t-warn { color: var(--warn); }
+  .t-fail { color: var(--fail); }
+  .t-d { color: var(--text-3); }
+  .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding-block: clamp(3rem, 7vw, 4.75rem); border-top: 1px solid var(--rule); }
+  .sec__num { font: 600 0.82rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .sec__num span { color: var(--text-2); font-variant-numeric: tabular-nums; margin-right: 0.5rem; }
+  .sec__intro { margin-top: 1rem; }
+  .deadlines { width: 100%; margin-top: 2rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .deadlines th, .deadlines td { padding: 1rem 1.25rem 1rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .deadlines thead th { padding-block: 0 0.7rem; border-bottom-color: var(--rule-strong); font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .deadlines tbody th { font: 600 0.98rem/1.4 var(--data); color: var(--warn); white-space: nowrap; }
+  .deadlines td { color: var(--text-2); }
+  .deadlines code { overflow-wrap: anywhere; }
+  .spec { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); counter-reset: spec; }
+  .spec li { counter-increment: spec; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.35rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .spec li::before { content: counter(spec, decimal-leading-zero); grid-row: span 2; font: 600 0.85rem/1.6 var(--mono); color: var(--text-3); }
+  .spec p { font-size: 1rem; margin-top: 0.35rem; }
+  .faq { margin: 2rem 0 0; border-top: 1px solid var(--rule-strong); max-width: 56rem; }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; font-weight: 600; font-size: 1.08rem; color: var(--text); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0.25rem; top: 0.95rem; font: 500 1.4rem/1 var(--data); color: var(--text-3); }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0 0 1.2rem; color: var(--text-2); font-size: 1rem; }
+  .cta { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--panel); max-width: 60rem; }
+  .cta p { margin-top: 0.5rem; }
+  .ledger { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+  .line__ref { font: 600 0.85rem/1.75 var(--mono); color: var(--text-3); }
+  .line__price { margin: 0; font-variant-numeric: tabular-nums; }
+  .line__amt { font: 600 1.6rem/1 var(--data); color: var(--text); }
+  .line__cur, .line__per { font: 500 0.95rem/1 var(--data); color: var(--text-3); }
+  .foot { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; font-size: 0.92rem; color: var(--text-3); }
+  .foot ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
+  .foot p { margin-top: 0.5rem; color: var(--text-3); font-size: 0.88rem; }
+  .note { margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-3); }
+  @media (max-width: 39.99rem) {
+    .deadlines thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .deadlines tbody, .deadlines tr, .deadlines th, .deadlines td { display: block; }
+    .deadlines tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .deadlines th, .deadlines td { padding: 0.15rem 0; border: 0; }
+  }
+  @media (min-width: 40rem) {
+    .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .meta div:nth-child(n+3) { border-top: 0; }
+    .meta div + div { padding-left: 1rem; border-left: 1px solid var(--rule); }
+  }
+  @media (min-width: 60rem) {
+    .sec { grid-template-columns: 11rem minmax(0, 1fr); }
+    .sec__num { position: sticky; top: 1.5rem; align-self: start; padding-top: 0.55rem; }
+    .line { grid-template-columns: 4rem minmax(0, 1fr) 9rem 13rem; gap: 0 1.5rem; align-items: center; }
+    .line__price { text-align: right; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="mark" href="../" aria-label="Ackly, home">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Ackly</span><span class="mark__sub">Shopify Compliance</span>
+    </a>
+    <nav aria-label="Navigation">
+      <ul>
+        <li><a href="../deadlines/">Deadlines</a></li>
+        <li><a href="../compliance/">Compliance fix</a></li>
+        <li><a href="../compliance/#preflight">Preflight</a></li>
+        <li><a href="../gadget/">Gadget exit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <dl class="meta">
+      <div><dt class="label">Verified</dt><dd>14 Dec 2026</dd></div>
+      <div><dt class="label">allowed_sources cap</dt><dd>30 origins</dd></div>
+      <div><dt class="label">Deploys rejected since</dt><dd>8 Dec 2026</dd></div>
+      <div><dt class="label">Public app delisting</dt><dd>1 Jan 2027</dd></div>
+    </dl>
+    <h1 id="hero-title">Shopify network access 30 URL limit</h1>
+    <div class="answer">
+      <p class="label">Direct answer</p>
+      <p>Shopify caps <code>network_access.allowed_sources</code> at 30 origins per app version. Leading <code>*.</code> subdomain wildcards, <code>wss://</code> origins, and shared storage bucket paths are valid. Bare <code>*</code>, <code>http://</code> URLs, IP addresses, and Shopify domains are rejected. If your catalogue exceeds 30 hosts, serve traffic through a first-party Shopify App Proxy or one owned relay origin.</p>
+    </div>
+    <p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions from in-scope apps that lack a valid <code>[network_access]</code> declaration. On 1 January 2027, public apps without one are delisted and Partner orgs are blocked from installing custom apps outside their org. The cap applies to entries, not to requests, so design the list deliberately.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../compliance/#preflight">Check your TOML in the browser</a>
+      <a class="btn btn--ghost" href="#over-30">Fix catalogues over 30 hosts</a>
+    </div>
+    <figure class="term" aria-labelledby="term-net">
+      <figcaption class="term__bar" id="term-net"><span class="term__file">shopify.app.toml</span><span>[network_access]</span><span class="term__exit">4 of 30 origins</span></figcaption>
+<pre><code>[network_access]
+allowed_sources = [
+  <span class="t-ok">"https://api.yourapp.com"</span>,
+  <span class="t-ok">"https://*.yourapp.com"</span>,                 <span class="t-d"># leading wildcard only</span>
+  <span class="t-ok">"wss://realtime.yourapp.com"</span>,            <span class="t-d"># wss scheme allowed</span>
+  <span class="t-ok">"https://storage.googleapis.com/my-bucket/"</span> <span class="t-d"># shared bucket path</span>
+]
+<span class="t-fail"># rejected:</span> <span class="t-fail">"*"</span>, <span class="t-fail">"http://api.yourapp.com"</span>, <span class="t-fail">"https://api.yourapp.com/v1"</span>, <span class="t-fail">"https://1.2.3.4"</span>
+<span class="t-p">$ </span><span class="t-c">shopify app deploy &amp;&amp; shopify app release</span>
+<span class="t-ok">OK: 4 valid origins declared, 26 slots free</span></code></pre>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <section class="sec" id="rules" aria-labelledby="rules-title">
+      <p class="sec__num"><span>01</span>Rules</p>
+      <div>
+        <h2 id="rules-title">What counts as one origin under the 30-entry cap</h2>
+        <p class="sec__intro">Each string in <code>allowed_sources</code> is one entry. The cap is 30 entries per app version for <code>allowed_sources</code>, and <code>allowed_navigation_hosts</code> also accepts up to 30 bare hosts. The list below matches Shopify's current config reference and the Ackly preflight rule set, verified on 14 December 2026.</p>
+        <table class="deadlines">
+          <thead><tr><th scope="col">Pattern</th><th scope="col">Valid example</th><th scope="col">Rule</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">HTTPS origin</th>
+              <td><code>https://api.yourapp.com</code></td>
+              <td>Scheme plus host only. No path, query, or trailing slash, except shared storage buckets.</td>
+            </tr>
+            <tr>
+              <th scope="row">Leading wildcard</th>
+              <td><code>https://*.yourapp.com</code></td>
+              <td>Only a leading <code>*.</code> subdomain label. It covers subdomains, not the apex, so list <code>https://yourapp.com</code> separately if needed.</td>
+            </tr>
+            <tr>
+              <th scope="row">WebSocket</th>
+              <td><code>wss://realtime.yourapp.com</code></td>
+              <td><code>wss://</code> is valid. <code>ws://</code> is rejected as insecure.</td>
+            </tr>
+            <tr>
+              <th scope="row">Shared storage bucket</th>
+              <td><code>https://storage.googleapis.com/my-bucket/</code></td>
+              <td>Bucket path form is valid for shared hosts such as Google Cloud Storage, Firebase Storage, and S3. List your own bucket path, not the shared host root.</td>
+            </tr>
+            <tr>
+              <th scope="row">Rejected entries</th>
+              <td><code>*</code>, <code>http://</code>, IPs</td>
+              <td>Bare <code>*</code>, <code>http://</code>, <code>ws://</code>, IP addresses, <code>localhost</code>, Shopify domains, normal origin paths, and port 443 are invalid. Duplicates waste slots.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">An empty list is a valid declaration: <code>allowed_sources = []</code> is correct only when your storefront code makes no external requests at all. A clean preflight does not prove you listed every indirect call, such as a third-party script loaded by your embed.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="over-30" aria-labelledby="over-title">
+      <p class="sec__num"><span>02</span>Over 30</p>
+      <div>
+        <h2 id="over-title">What to do when your catalogue has more than 30 hosts</h2>
+        <p class="sec__intro">Marketplace feeds, merchant-specific image hosts, and white-label CDNs can easily produce 50 to 500 origins. You cannot raise the cap, so move the browser traffic behind one first-party surface.</p>
+        <ol class="spec">
+          <li>
+            <h3>Use a first-party Shopify App Proxy</h3>
+            <p>Route storefront requests through your app proxy at <code>https://shop.myshopify.com/apps/your-app/...</code>. The browser calls the shop's own domain, Shopify forwards the signed request to your backend, and your backend fans out to the dynamic third-party catalogue server-side. <code>allowed_sources</code> then only needs your own backend origin, not each upstream host. Keep HMAC verification on the proxy route.</p>
+          </li>
+          <li>
+            <h3>Or expose one single-origin relay you own</h3>
+            <p>Put a small edge worker or reverse proxy on <code>https://relay.yourapp.com</code>. Your storefront code calls only that origin, and the relay validates an allowlist of upstream paths before fetching. If you use several subdomains under your own domain, one <code>https://*.yourapp.com</code> entry covers them all.</p>
+          </li>
+          <li>
+            <h3>Do not chase the cap with rotating wildcards</h3>
+            <p>A wildcard applies to subdomains of one registrable host. You cannot use <code>https://*.com</code> or a mid-host wildcard to cover unrelated merchants. Attempting to encode many upstreams in one entry will fail validation or fail in the network access test preview.</p>
+          </li>
+          <li>
+            <h3>Re-test every indirect source before deploy</h3>
+            <p>Open a development store, use the network access testing preview, and exercise every block, embed, proxy page, and pixel. List only the origins the browser actually contacts after the proxy or relay change, then run <code>shopify app deploy</code> and release the version.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="deploy" aria-labelledby="deploy-title">
+      <p class="sec__num"><span>03</span>Deploy</p>
+      <div>
+        <h2 id="deploy-title">Release checklist and deadlines</h2>
+        <p class="sec__intro">Declaring the section in a local branch is not enough. The released app version must carry the valid declaration before the deadline gates close.</p>
+        <ol class="spec">
+          <li>
+            <h3>Keep the list at 30 entries or fewer</h3>
+            <p>Remove duplicates, collapse your own subdomains into a leading wildcard where it fits, and move long-tail third-party hosts behind a proxy or relay. Validate origins before you commit so a single <code>http://</code> typo does not reject the deploy.</p>
+          </li>
+          <li>
+            <h3>Deploy and release the active version</h3>
+            <p>Run <code>shopify app deploy</code>, then confirm the version is released. A CLI deploy can take up to 24 hours to clear the Dev Dashboard banner; releasing the version from the Dev Dashboard updates the status immediately.</p>
+          </li>
+          <li>
+            <h3>Check the other January requirements in the same pass</h3>
+            <p>The token migration and IP allowlist deadlines land in the same window. Fixing <code>[network_access]</code> alone still leaves a public app exposed on 1 January 2027 if offline tokens are non-expiring or the IP allowlist is not enforced.</p>
+          </li>
+        </ol>
+        <table class="deadlines">
+          <thead><tr><th scope="col">Date</th><th scope="col">Requirement and scope</th><th scope="col">Impact if missed</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">8 Dec 2026</th>
+              <td>In-scope apps running code on the online store need a valid <code>[network_access]</code> declaration in <code>shopify.app.toml</code>.</td>
+              <td>Deploys and App Store submissions rejected.</td>
+            </tr>
+            <tr>
+              <th scope="row">1 Jan 2027</th>
+              <td>Public apps must declare network access, move to expiring offline tokens, and hold an enforced IP allowlist. Every custom app installed outside its owning organization needs an IP allowlist, whatever its creation date.</td>
+              <td>Public apps delisted and blocked from new installs; out-of-org custom installs blocked org-wide.</td>
+            </tr>
+            <tr>
+              <th scope="row">15 Jan 2027</th>
+              <td>Public apps without an IP allowlist remain non-compliant.</td>
+              <td>No IP allowlist: API access revoked, app uninstalled from every store and removed from the App Store. Legacy tokens: warning shown to merchants in Shopify admin.</td>
+            </tr>
+            <tr>
+              <th scope="row">1 Apr 2027</th>
+              <td>Legacy non-expiring offline access tokens are rejected at the Admin API.</td>
+              <td>Requests with legacy tokens return HTTP 403.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Sources: Shopify changelog on network access declarations and app security updates, plus the current Shopify app configuration reference. For the token exchange and refresh race, read <a href="shopify-deprecated-offline-token-still-detected.html">Shopify deprecated offline token still detected</a>.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="faq" aria-labelledby="faq-title">
+      <p class="sec__num"><span>04</span>FAQ</p>
+      <div>
+        <h2 id="faq-title">Developer questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>What is the Shopify network access 30 URL limit?</summary>
+            <p>Shopify caps <code>network_access.allowed_sources</code> at 30 origins per app version, and <code>allowed_navigation_hosts</code> has the same 30-host cap. An origin is a scheme plus host, or a shared storage bucket path. Deploys and App Store submissions for in-scope apps without a valid declaration are rejected.</p>
+          </details>
+          <details>
+            <summary>Are wildcards allowed in Shopify allowed_sources?</summary>
+            <p>Only a leading wildcard subdomain such as <code>https://*.example.com</code> is valid. It covers subdomains of example.com but not example.com itself, so list the apex origin separately if you call it. A bare <code>*</code> wildcard, mid-host wildcards, and wildcard paths are invalid.</p>
+          </details>
+          <details>
+            <summary>Can allowed_sources include wss or a shared storage bucket path?</summary>
+            <p>Yes. <code>https://</code> origins, leading wildcard HTTPS subdomains, <code>wss://</code> origins, and HTTPS shared storage bucket paths are valid. Bare <code>http://</code>, <code>ws://</code>, IP addresses, <code>localhost</code>, Shopify domains, normal origin paths, and port 443 are rejected. The maximum is 30 entries per list.</p>
+          </details>
+          <details>
+            <summary>How do I declare more than 30 external hosts in Shopify network_access?</summary>
+            <p>Do not list more than 30 origins. Route storefront requests through a first-party Shopify App Proxy on the shop domain, or through one single-origin relay on a host you own that fronts the dynamic catalogue. Then <code>allowed_sources</code> only needs your own origin or leading wildcard, staying well under the 30-origin cap.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pricing" aria-labelledby="pricing-title">
+      <p class="sec__num"><span>05</span>Fix it</p>
+      <div>
+        <h2 id="pricing-title">Validate the declaration free, or hand off the fix</h2>
+        <p class="sec__intro">The free preflight checks your <code>shopify.app.toml</code> against the 30-origin cap, wildcard syntax, scheme rules, shared bucket paths, and webhook settings without uploading the file. For a full remediation and release across one app or a Partner org, Ackly delivers within 48 hours and you pay after it is verified.</p>
+        <ul class="ledger">
+          <li class="line">
+            <span class="line__ref">C-01</span>
+            <div>
+              <h3>Single-App Compliance Fix</h3>
+              <p>Network access declaration plus release, enforced IP allowlist, and expiring offline tokens with server refresh. Verified in the Partner Dashboard, with a 30-day warranty.</p>
+            </div>
+            <p class="line__price"><span class="line__cur">EUR</span> <span class="line__amt">149</span> <span class="line__per">per app, pay after</span></p>
+            <a class="btn btn--ghost" href="https://buy.stripe.com/aFa28r374bnWaWWb9YcfK0b">Pay EUR 149 (Stripe)</a>
+          </li>
+          <li class="line">
+            <span class="line__ref">C-02</span>
+            <div>
+              <h3>Partner Agency Multi-App Sweep</h3>
+              <p>Audit and remediation for up to 5 public and client-store custom apps under one Partner organization, including the Jan 1 org-wide install block and a written compliance ledger.</p>
+            </div>
+            <p class="line__price"><span class="line__cur">EUR</span> <span class="line__amt">390</span> <span class="line__per">fixed sweep</span></p>
+            <a class="btn btn--primary" href="https://buy.stripe.com/aFa7sL230cs05CC91QcfK0c">Book sweep, EUR 390</a>
+          </li>
+        </ul>
+        <div class="cta">
+          <p><strong>Check your config now.</strong> Paste <code>shopify.app.toml</code> into the interactive preflight and get every invalid origin, removed item, and starter patch in your browser. Need help with the App Proxy relay? Email <a href="mailto:hello@ackly.app?subject=Shopify%20Network%20Access%2030%20Limit">hello@ackly.app</a> or review <a href="../compliance/#pricing">pricing and scope</a>.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="../compliance/#preflight">Open preflight checker</a>
+            <a class="btn btn--ghost" href="shopify-network-access-declaration.html">Read the declaration guide</a>
+          </div>
+        </div>
+        <p class="note">Related fixes: <a href="shopify-deprecated-offline-token-still-detected.html">Shopify deprecated offline token still detected</a>, <a href="gadget-dev-shutdown-migration-checklist.html">Gadget.dev shutdown migration checklist</a>, <a href="shopify-app-delisted-ip-allowlist.html">restoring a delisted app</a>, and <a href="../deadlines/">all Shopify app deadlines</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li>Ackly | 3 Rue 1900, L-2157 Luxembourg</li>
+      <li><a href="mailto:hello@ackly.app">hello@ackly.app</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../compliance/">Compliance fix</a></li>
+      <li><a href="../gadget/">Gadget exit</a></li>
+    </ul>
+    <p>Independent engineering practice, not affiliated with Shopify.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
