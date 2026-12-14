@@ -141,6 +141,41 @@
   .card ul { margin: 0; padding-left: 1.1rem; color: var(--text-2); display: grid; gap: 0.45rem; }
   .card .btn { margin-top: auto; width: 100%; }
 
+  .calc { margin-top: 1.75rem; padding: clamp(1rem, 3vw, 1.5rem); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; display: grid; gap: 1.25rem; min-width: 0; }
+  .calc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem 1.5rem; min-width: 0; }
+  .calc__group { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+  .calc__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.85rem; min-width: 0; }
+  .field { display: grid; gap: 0.4rem; min-width: 0; }
+  .field label { color: var(--text-2); }
+  .field__control { width: 100%; min-width: 0; max-width: 100%; min-height: 46px; padding: 0.6rem 0.75rem; background: var(--term); color: var(--text); border: 1px solid var(--rule-strong); border-radius: 6px; font: 500 1rem/1.3 var(--body); font-variant-numeric: tabular-nums; }
+  .field__control::placeholder { color: var(--text-3); opacity: 1; }
+  .field__control:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
+  select.field__control { overflow: hidden; text-overflow: ellipsis; }
+  .field__hint { font-size: 0.82rem; line-height: 1.45; color: var(--text-3); max-width: none; overflow-wrap: anywhere; }
+  .check { display: flex; align-items: flex-start; gap: 0.7rem; min-height: 46px; padding: 0.7rem 0.8rem; background: var(--term); border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer; }
+  .check input { width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--ok); flex: none; }
+  .check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .check span { display: grid; gap: 0.15rem; min-width: 0; font-weight: 500; color: var(--text); }
+  .check small { font-weight: 400; font-size: 0.82rem; line-height: 1.4; color: var(--text-3); }
+
+  .ledger { display: grid; gap: 0.75rem; align-content: start; min-width: 0; padding: clamp(1rem, 2.5vw, 1.25rem); background: var(--term); border: 1px solid var(--rule-strong); border-radius: 8px; }
+  .ledger__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; }
+  .ledger__badge { font: 600 0.75rem/1.3 var(--data); letter-spacing: 0.05em; text-transform: uppercase; color: var(--warn); border: 1px solid oklch(0.84 0.13 78 / 0.45); border-radius: 999px; padding: 0.2rem 0.55rem; white-space: nowrap; }
+  .ledger__rows { margin: 0; display: grid; }
+  .ledger__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: baseline; gap: 0.2rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+  .ledger__row:last-child { border-bottom: 0; padding-bottom: 0.25rem; }
+  .ledger__row dt { min-width: 0; color: var(--text-2); font-size: 0.93rem; line-height: 1.4; }
+  .ledger__row dt small { display: block; font-size: 0.78rem; color: var(--text-3); }
+  .ledger__row dd { margin: 0; min-width: 0; text-align: right; font: 600 1.3rem/1.15 var(--data); color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ledger__row dd small { display: block; margin-top: 0.22rem; font: 400 0.78rem/1.4 var(--body); color: var(--text-3); }
+  .ledger__row--hl dt { color: var(--text); font-weight: 500; }
+  .ledger__row--hl dd { color: var(--warn); }
+  .roi { display: grid; gap: 0.8rem; padding-top: 0.9rem; border-top: 1px solid var(--rule-strong); min-width: 0; }
+  .roi__line { max-width: none; font-size: 0.93rem; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
+  .roi__line strong { color: var(--text); font-weight: 600; }
+  .roi .btn { width: 100%; }
+  .ledger__note { max-width: none; font-size: 0.78rem; line-height: 1.45; color: var(--text-3); overflow-wrap: anywhere; }
+
   .banner { margin-top: 1.25rem; padding: 0.9rem 1rem; border: 1px solid var(--ok); border-radius: 6px; background: oklch(0.22 0.04 158 / 0.35); color: var(--text); display: none; }
   .banner.is-on { display: block; }
 
@@ -158,6 +193,10 @@
     .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; }
     .sec { grid-template-columns: 12rem minmax(0, 1fr); }
   }
+  @media (max-width: 28rem) {
+    .ledger__row { grid-template-columns: minmax(0, 1fr); }
+    .ledger__row dd { text-align: left; }
+  }
 </style>
 </head>
 <body>
@@ -170,6 +209,7 @@
     <nav aria-label="Primary">
       <ul>
         <li><a href="#math">Surcharge math</a></li>
+        <li><a href="#calculator">Calculator</a></li>
         <li><a href="#preflight">Free preflight SQL</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="../eu-ops/">EU Self-Hosting</a></li>
@@ -240,8 +280,98 @@
     </div>
   </section>
 
+  <section class="sec" id="calculator">
+    <div class="sec__num"><span>02</span>Live calculator</div>
+    <div>
+      <h2>Estimate your PG14 Extended Support surcharge before 1 March 2027.</h2>
+      <p class="sec__intro">100% client-side. No data leaves your browser. Uses the same RDS PostgreSQL 14 Extended Support rates as the table above: <strong>$0.100/vCPU-hr in Years 1 and 2, $0.200 in Year 3</strong> for US East, <strong>$0.112 then $0.224</strong> for EU Ireland, <strong>$0.122 then $0.244</strong> for EU Frankfurt. Billed at 730 hours/month across primaries, Multi-AZ standbys, and every read replica.</p>
+
+      <div class="calc">
+        <div class="calc__grid">
+          <div class="calc__group">
+            <div class="field">
+              <label class="label" for="calc-region">AWS region group</label>
+              <select class="field__control" id="calc-region">
+                <option value="us-east" selected>US East: $0.100 Yr 1-2 · $0.200 Yr 3</option>
+                <option value="eu-ireland">EU Ireland: $0.112 Yr 1-2 · $0.224 Yr 3</option>
+                <option value="eu-frankfurt">EU Frankfurt: $0.122 Yr 1-2 · $0.244 Yr 3</option>
+              </select>
+              <p class="field__hint" id="calc-rate-note">PG14 Extended Support rate: $0.100/vCPU-hr Years 1-2, $0.200/vCPU-hr Year 3 (US East).</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="calc-instance">Instance size preset (vCPUs)</label>
+              <select class="field__control" id="calc-instance">
+                <option value="2" selected>db.t3.medium (2 vCPU)</option>
+                <option value="4">db.r6g.xlarge (4 vCPU)</option>
+                <option value="8">db.r6g.2xlarge (8 vCPU)</option>
+                <option value="16">db.r6g.4xlarge (16 vCPU)</option>
+                <option value="custom">Custom vCPU count (enter below)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label" for="calc-vcpu-custom">Custom vCPUs per instance</label>
+              <input class="field__control" id="calc-vcpu-custom" type="number" min="1" max="256" step="1" inputmode="numeric" placeholder="Optional, overrides preset">
+              <p class="field__hint">Type a value to override the preset (clamped to 1–256 vCPUs per instance).</p>
+            </div>
+
+            <div class="calc__pair">
+              <div class="field">
+                <label class="label" for="calc-primaries">Primary instances</label>
+                <input class="field__control" id="calc-primaries" type="number" min="0" max="1000" step="1" inputmode="numeric" value="1">
+              </div>
+              <div class="field">
+                <label class="label" for="calc-replicas">Read replicas</label>
+                <input class="field__control" id="calc-replicas" type="number" min="0" max="1000" step="1" inputmode="numeric" value="1">
+              </div>
+            </div>
+
+            <label class="check">
+              <input id="calc-multiaz" type="checkbox">
+              <span>Multi-AZ standby (2× vCPU bill)<small>AWS bills Extended Support on both primary and standby; read replicas are billed separately.</small></span>
+            </label>
+          </div>
+
+          <div class="calc__group">
+            <div class="ledger" aria-live="polite">
+              <div class="ledger__head">
+                <span class="label">Instant surcharge ledger</span>
+                <span class="ledger__badge">Starts 1 Mar 2027</span>
+              </div>
+              <dl class="ledger__rows">
+                <div class="ledger__row">
+                  <dt>Total billable vCPUs</dt>
+                  <dd><span id="out-vcpus">4</span><small id="out-vcpu-breakdown">2 vCPU × (1 primary × 1 + 1 replica)</small></dd>
+                </div>
+                <div class="ledger__row">
+                  <dt>Monthly surcharge <small>starting 1 Mar 2027</small></dt>
+                  <dd><span id="out-monthly">$292.00</span><small>Year 1 rate × 730 hrs/mo</small></dd>
+                </div>
+                <div class="ledger__row ledger__row--hl">
+                  <dt>Year 1 total <small>same again in Year 2</small></dt>
+                  <dd><span id="out-year1">$3,504.00</span><small id="out-year1-eur">≈ EUR 3,244</small></dd>
+                </div>
+                <div class="ledger__row ledger__row--hl">
+                  <dt>Year 3 total <small>2× jump from 1 Mar 2029</small></dt>
+                  <dd><span id="out-year2">$7,008.00</span><small id="out-year2-eur">≈ EUR 6,489 · $584.00/mo</small></dd>
+                </div>
+              </dl>
+              <div class="roi">
+                <p class="roi__line" id="out-roi-active">Year 1 surcharge <strong id="out-roi-year1">≈ EUR 3,244</strong> vs the fixed <strong>EUR 500 credited Readiness Audit</strong> (<strong id="out-roi-multiple">6.5×</strong>). Payback: <strong id="out-roi-payback">8 weeks (56 days)</strong> of Year 1 surcharge.</p>
+                <p class="roi__line" id="out-roi-empty" hidden>No billable vCPUs selected yet. Add a primary or replica to compare your Year 1 surcharge against the fixed <strong>EUR 500 credited Readiness Audit</strong>.</p>
+                <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+              </div>
+              <p class="ledger__note">EUR values are approximate at EUR 1 = USD 1.08. Excludes VAT and other AWS charges; the EUR 500 audit fee is 100% credited toward the fixed-price upgrade within 30 days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="preflight">
-    <div class="sec__num"><span>02</span>Why upgrades fail</div>
+    <div class="sec__num"><span>03</span>Why upgrades fail</div>
     <div>
       <h2>The four traps that turn a 20-minute click into a 4-hour outage.</h2>
       <p class="sec__intro">In-place <code>pg_upgrade</code> has no estimated completion time, upgrades both Multi-AZ nodes together, and cannot be downgraded. Our preflight script surfaces every blocker before you touch production:</p>
@@ -260,7 +390,7 @@
   </section>
 
   <section class="sec" id="pricing">
-    <div class="sec__num"><span>03</span>Fixed EUR pricing</div>
+    <div class="sec__num"><span>04</span>Fixed EUR pricing</div>
     <div>
       <h2>Start with a credited readiness audit, or run our preflight yourself.</h2>
       <p class="sec__intro">Every engagement is delivered async from Luxembourg by a senior software and DevOps engineer. No retainers required; you keep full AWS account ownership, Terraform/CLI runbook, and rollback plan.</p>
@@ -314,6 +444,240 @@
     <p><a href="../eu-ops/">EU Self-Hosting</a> · <a href="../compliance/">Shopify Compliance</a> · <a href="../gadget/">Gadget Migration</a> · <a href="../privacy.html">Privacy</a></p>
   </div>
 </footer>
+<script id="pg14-calc">
+(function () {
+  "use strict";
+
+  var HOURS_PER_MONTH = 730;
+  var MONTHS_PER_YEAR = 12;
+  var DAYS_PER_YEAR = 365;
+  var EUR_USD = 1.08;
+  var AUDIT_EUR = 500;
+  var RATES = {
+    "us-east": { y1: 0.1, y2: 0.2, label: "US East" },
+    "eu-ireland": { y1: 0.112, y2: 0.224, label: "EU Ireland" },
+    "eu-frankfurt": { y1: 0.122, y2: 0.244, label: "EU Frankfurt" }
+  };
+
+  function clampNumber(value, min, max) {
+    var n = typeof value === "number" ? value : parseFloat(value);
+    if (!isFinite(n)) n = min;
+    n = Math.floor(n);
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+
+  function roundMoney(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function computeQuote(input) {
+    input = input || {};
+    var rateKey = Object.prototype.hasOwnProperty.call(RATES, input.region) ? input.region : "us-east";
+    var rates = RATES[rateKey];
+    var vcpus = clampNumber(input.vcpus, 1, 256);
+    var primaries = clampNumber(input.primaries, 0, 1000);
+    var replicas = clampNumber(input.replicas, 0, 1000);
+    var multiAz = Boolean(input.multiAz);
+    var billableVcpus = vcpus * (primaries * (multiAz ? 2 : 1) + replicas);
+    var monthlyYear1 = roundMoney(billableVcpus * rates.y1 * HOURS_PER_MONTH);
+    var monthlyYear2 = roundMoney(billableVcpus * rates.y2 * HOURS_PER_MONTH);
+    var year1 = roundMoney(monthlyYear1 * MONTHS_PER_YEAR);
+    var year2 = roundMoney(monthlyYear2 * MONTHS_PER_YEAR);
+    var year1Eur = year1 / EUR_USD;
+    var year2Eur = year2 / EUR_USD;
+    var auditUsd = AUDIT_EUR * EUR_USD;
+    var paybackDays = billableVcpus > 0 ? auditUsd / (year1 / DAYS_PER_YEAR) : null;
+    return {
+      region: rateKey,
+      regionLabel: rates.label,
+      year1Rate: rates.y1,
+      year2Rate: rates.y2,
+      vcpus: vcpus,
+      primaries: primaries,
+      replicas: replicas,
+      multiAz: multiAz,
+      billableVcpus: billableVcpus,
+      monthlyYear1: monthlyYear1,
+      monthlyYear2: monthlyYear2,
+      year1: year1,
+      year2: year2,
+      year1Eur: year1Eur,
+      year2Eur: year2Eur,
+      auditUsd: auditUsd,
+      paybackDays: paybackDays,
+      year1MultipleOfAudit: year1Eur / AUDIT_EUR
+    };
+  }
+
+  function formatMoney(n) {
+    return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function formatInt(n) {
+    return Math.round(Number(n)).toLocaleString("en-US");
+  }
+
+  function formatPayback(days) {
+    if (days === null || !isFinite(days)) return null;
+    if (days < 1) {
+      var hours = Math.max(1, Math.round(days * 24));
+      return hours + (hours === 1 ? " hour" : " hours") + " (under 1 day)";
+    }
+    var totalDays = Math.round(days);
+    if (totalDays < 7) return totalDays + (totalDays === 1 ? " day" : " days");
+    var weeks = Math.floor(totalDays / 7);
+    var remDays = totalDays % 7;
+    var out = weeks + (weeks === 1 ? " week" : " weeks");
+    if (remDays) out += " " + remDays + (remDays === 1 ? " day" : " days");
+    return out + " (" + formatInt(totalDays) + " days)";
+  }
+
+  var PG14Calc = {
+    HOURS_PER_MONTH: HOURS_PER_MONTH,
+    MONTHS_PER_YEAR: MONTHS_PER_YEAR,
+    DAYS_PER_YEAR: DAYS_PER_YEAR,
+    EUR_USD: EUR_USD,
+    AUDIT_EUR: AUDIT_EUR,
+    RATES: RATES,
+    clampNumber: clampNumber,
+    computeQuote: computeQuote,
+    formatMoney: formatMoney,
+    formatInt: formatInt,
+    formatPayback: formatPayback
+  };
+  if (typeof window !== "undefined") window.PG14Calc = PG14Calc;
+  if (typeof module !== "undefined" && module.exports) module.exports = PG14Calc;
+
+  if (typeof document === "undefined") return;
+
+  function byId(id) { return document.getElementById(id); }
+  var els = {
+    region: byId("calc-region"),
+    rateNote: byId("calc-rate-note"),
+    instance: byId("calc-instance"),
+    custom: byId("calc-vcpu-custom"),
+    primaries: byId("calc-primaries"),
+    replicas: byId("calc-replicas"),
+    multiAz: byId("calc-multiaz"),
+    vcpus: byId("out-vcpus"),
+    breakdown: byId("out-vcpu-breakdown"),
+    monthly: byId("out-monthly"),
+    year1: byId("out-year1"),
+    year1Eur: byId("out-year1-eur"),
+    year2: byId("out-year2"),
+    year2Eur: byId("out-year2-eur"),
+    roiActive: byId("out-roi-active"),
+    roiEmpty: byId("out-roi-empty"),
+    roiYear1: byId("out-roi-year1"),
+    roiMultiple: byId("out-roi-multiple"),
+    roiPayback: byId("out-roi-payback")
+  };
+  var required = ["region", "instance", "custom", "primaries", "replicas", "multiAz", "vcpus", "monthly", "year1", "year2"];
+  for (var i = 0; i < required.length; i++) {
+    if (!els[required[i]]) return;
+  }
+  var lastVcpu = 2;
+
+  function render(q) {
+    els.vcpus.textContent = formatInt(q.billableVcpus);
+    var mult = q.multiAz ? 2 : 1;
+    var parts = q.vcpus + " vCPU × (" + q.primaries + (q.primaries === 1 ? " primary" : " primaries") + " × " + mult + (q.multiAz ? " Multi-AZ" : "");
+    if (q.replicas > 0) {
+      parts += " + " + q.replicas + (q.replicas === 1 ? " replica" : " replicas");
+    }
+    parts += ")";
+    els.breakdown.textContent = parts;
+    els.monthly.textContent = formatMoney(q.monthlyYear1);
+    els.year1.textContent = formatMoney(q.year1);
+    els.year1Eur.textContent = "≈ EUR " + formatInt(q.year1Eur);
+    els.year2.textContent = formatMoney(q.year2);
+    els.year2Eur.textContent = "≈ EUR " + formatInt(q.year2Eur) + " · " + formatMoney(q.monthlyYear2) + "/mo";
+    if (els.rateNote) {
+      els.rateNote.textContent = "PG14 Extended Support rate: $" + q.year1Rate.toFixed(3) + "/vCPU-hr Years 1-2, $" + q.year2Rate.toFixed(3) + "/vCPU-hr Year 3 (" + q.regionLabel + ").";
+    }
+    if (els.roiActive && els.roiEmpty) {
+      if (q.billableVcpus === 0) {
+        els.roiActive.hidden = true;
+        els.roiEmpty.hidden = false;
+      } else {
+        els.roiActive.hidden = false;
+        els.roiEmpty.hidden = true;
+        els.roiYear1.textContent = "≈ EUR " + formatInt(q.year1Eur);
+        els.roiMultiple.textContent = q.year1MultipleOfAudit.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "×";
+        els.roiPayback.textContent = formatPayback(q.paybackDays);
+      }
+    }
+  }
+
+  function currentQuote() {
+    var rawCustom = els.custom.value.trim();
+    var preset = els.instance.value;
+    var vcpus;
+    if (rawCustom !== "") {
+      vcpus = rawCustom;
+    } else if (preset !== "custom") {
+      vcpus = preset;
+      lastVcpu = clampNumber(preset, 1, 256);
+    } else {
+      vcpus = lastVcpu;
+    }
+    return computeQuote({
+      region: els.region.value,
+      vcpus: vcpus,
+      primaries: els.primaries.value,
+      replicas: els.replicas.value,
+      multiAz: els.multiAz.checked
+    });
+  }
+
+  function sync() {
+    render(currentQuote());
+  }
+
+  function sanitizeField(el, min, max) {
+    if (!el) return;
+    var raw = el.value.trim();
+    if (raw === "") return;
+    el.value = String(clampNumber(raw, min, max));
+  }
+
+  els.region.addEventListener("change", sync);
+  els.multiAz.addEventListener("change", sync);
+
+  els.instance.addEventListener("change", function () {
+    if (els.instance.value === "custom") {
+      if (els.custom.value.trim() === "") els.custom.value = String(lastVcpu);
+      els.custom.focus();
+      els.custom.select();
+    } else {
+      els.custom.value = "";
+    }
+    sync();
+  });
+
+  els.custom.addEventListener("input", function () {
+    if (els.custom.value.trim() !== "") els.instance.value = "custom";
+    sync();
+  });
+  els.custom.addEventListener("change", function () {
+    sanitizeField(els.custom, 1, 256);
+    if (els.custom.value.trim() !== "") els.instance.value = "custom";
+    sync();
+  });
+
+  [els.primaries, els.replicas].forEach(function (el) {
+    el.addEventListener("input", sync);
+    el.addEventListener("change", function () {
+      sanitizeField(el, 0, 1000);
+      sync();
+    });
+  });
+
+  sync();
+})();
+</script>
 <script>
   if (new URLSearchParams(location.search).get("paid")) {
     document.getElementById("paid-banner").classList.add("is-on");

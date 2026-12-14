@@ -156,6 +156,73 @@
   .cost .is-total td { font-size: 1.35rem; }
   .cost .is-total td.eu { color: var(--ok); }
 
+  /* US PaaS vs Hetzner EU calculator */
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; margin-top: 2rem; }
+  .calc__panel, .calc-out { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; }
+  .calc__panel { display: grid; gap: 1.15rem; padding: 1rem; background: var(--panel); }
+  .calc-out { padding: 1.1rem 1rem 1.2rem; background: var(--term); box-shadow: 0 24px 48px -28px oklch(0 0 0 / 0.7); }
+  .calc [hidden] { display: none !important; }
+  .calc-field { display: grid; gap: 0.6rem; }
+  .calc-field__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem 0.75rem; }
+  .calc-field__hint { font: 500 0.8rem/1.45 var(--data); color: var(--text-3); max-width: 46ch; }
+  .calc-num { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 42px; padding: 0 0.65rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); font: 600 0.9rem/1 var(--data); color: var(--text-3); transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+  .calc-num:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+  .calc-num input { width: 6.5rem; min-height: 40px; padding: 0; border: 0; background: transparent; color: var(--text); font: 600 1rem/1 var(--data); text-align: right; font-variant-numeric: tabular-nums lining-nums; -moz-appearance: textfield; appearance: textfield; }
+  .calc-num--sm input { width: 3.5rem; }
+  .calc-num input:focus { outline: 0; }
+  .calc-num input::-webkit-outer-spin-button, .calc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .calc-range { width: 100%; height: 1.5rem; margin: 0; accent-color: var(--ok); cursor: pointer; }
+  .calc-scale { display: flex; justify-content: space-between; font: 500 0.72rem/1 var(--mono); color: var(--text-3); }
+  .calc-divider { height: 1px; margin: 0; border: 0; background: var(--rule); }
+  .calc-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .calc-fieldset legend { padding: 0; margin-bottom: 0.65rem; }
+  .calc-profiles { display: grid; gap: 0.5rem; }
+  .calc-profile { position: relative; display: block; cursor: pointer; }
+  .calc-profile input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+  .calc-profile__body { display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; gap: 0.2rem 0.65rem; align-items: start; padding: 0.7rem 0.8rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+  .calc-profile__body::before { content: ""; width: 0.9rem; height: 0.9rem; margin-top: 0.2rem; border: 1px solid var(--rule-strong); border-radius: 50%; }
+  .calc-profile__txt { display: grid; gap: 0.12rem; min-width: 0; }
+  .calc-profile__name { font-weight: 600; line-height: 1.35; color: var(--text); }
+  .calc-profile__spec { font: 500 0.8rem/1.35 var(--data); color: var(--text-3); }
+  .calc-profile__price { font: 600 1rem/1.3 var(--data); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+  .calc-profile__price small { font: 500 0.76rem/1 var(--data); color: var(--text-3); }
+  .calc-profile input:checked + .calc-profile__body { border-color: var(--text-3); background: var(--panel); box-shadow: inset 3px 0 0 var(--ok); }
+  .calc-profile input:checked + .calc-profile__body::before { border-color: var(--ok); background: radial-gradient(circle, var(--ok) 0 43%, transparent 47%); }
+  .calc-profile input:focus-visible + .calc-profile__body { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (hover: hover) {
+    .calc-profile:hover .calc-profile__body { border-color: var(--rule-strong); }
+  }
+  .calc-toggle { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; align-items: start; padding: 0.8rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .calc-toggle input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+  .calc-toggle__track { position: relative; width: 2.4rem; height: 1.35rem; margin-top: 0.1rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--panel); transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
+  .calc-toggle__track::after { content: ""; position: absolute; top: 0.14rem; left: 0.14rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--text-3); transition: transform 160ms var(--ease), background-color 160ms var(--ease); }
+  .calc-toggle input:checked + .calc-toggle__track { border-color: var(--ok); background: oklch(0.34 0.07 158); }
+  .calc-toggle input:checked + .calc-toggle__track::after { transform: translateX(1.03rem); background: var(--ok); }
+  .calc-toggle input:focus-visible + .calc-toggle__track { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .calc-toggle__body { display: grid; gap: 0.18rem; min-width: 0; }
+  .calc-toggle__title { font-weight: 600; line-height: 1.35; color: var(--text); }
+  .calc-toggle__hint { font: 500 0.8rem/1.4 var(--data); color: var(--text-3); }
+  .calc-out__head { display: grid; gap: 0.45rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .calc-verdict { margin: 0; font: 600 1.15rem/1.3 var(--data); color: var(--ok); text-wrap: balance; }
+  .calc-out[data-tone="warn"] .calc-verdict { color: var(--warn); }
+  .calc-ledger { margin: 0; padding: 0; }
+  .calc-ledger > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.9rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+  .calc-ledger dt { color: var(--text-2); font-size: 0.96rem; line-height: 1.4; }
+  .calc-ledger dt small { display: block; margin-top: 0.18rem; font: 500 0.78rem/1.4 var(--data); color: var(--text-3); }
+  .calc-ledger dd { margin: 0; font: 600 1.15rem/1.2 var(--data); color: var(--text); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+  .calc-ledger .is-eu dd { color: var(--ok); }
+  .calc-savings { display: grid; gap: 0.22rem; padding: 0.95rem 0; border-bottom: 1px solid var(--rule-strong); }
+  .calc-savings strong { font: 600 clamp(1.65rem, 4vw, 2.1rem)/1.05 var(--data); letter-spacing: -0.01em; color: var(--ok); font-variant-numeric: tabular-nums lining-nums; }
+  .calc-savings strong[data-sign="negative"] { color: var(--warn); }
+  .calc-savings__meta { font: 500 0.82rem/1.45 var(--data); color: var(--text-3); }
+  .calc-honest { margin: 0.9rem 0 0; padding: 0.8rem 0.9rem; border: 1px solid oklch(0.84 0.13 78 / 0.4); border-left: 3px solid var(--warn); border-radius: 6px; background: oklch(0.22 0.03 78 / 0.35); color: var(--text-2); font-size: 0.93rem; line-height: 1.5; }
+  .calc-honest strong { color: var(--warn); }
+  .calc-honest span { display: block; }
+  .calc-honest span + span { margin-top: 0.35rem; color: var(--text-3); }
+  .calc-cta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; margin-top: 1rem; }
+  .calc-cta .btn { width: 100%; padding-inline: 0.85rem; font-size: 0.95rem; }
+  .calc-fine { margin-top: 0.9rem; font: 500 0.78rem/1.45 var(--data); color: var(--text-3); }
+
   /* Stack spec */
   .spec { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-strong); counter-reset: spec; }
   .spec li { counter-increment: spec; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.35rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
@@ -207,6 +274,8 @@
     .cost th, .cost td, .cost .is-total th, .cost .is-total td { padding: 0; border: 0; white-space: normal; }
     .cost .is-total { border-top: 1px solid var(--rule-strong); border-bottom: 0; }
     .cost td::before { content: attr(data-label); display: block; margin-bottom: 0.2rem; font: 600 0.72rem/1.3 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+    .calc__panel { padding: 0.85rem; }
+    .calc-out { padding: 0.95rem 0.85rem 1.05rem; }
   }
 
   @media (min-width: 40rem) {
@@ -218,6 +287,9 @@
     .fit > div + div { border-top: 0; border-left: 1px solid var(--rule); }
     .boundary dl div { grid-template-columns: 11rem minmax(0, 1fr); }
     .term pre { font-size: 0.82rem; padding: 1.1rem 1.25rem 1.25rem; }
+    .calc__panel { padding: 1.25rem; }
+    .calc-out { padding: 1.2rem 1.25rem 1.3rem; }
+    .calc-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (min-width: 60rem) {
@@ -233,6 +305,7 @@
     .line__price { grid-column: auto; justify-content: flex-end; flex-direction: column; align-items: flex-end; gap: 0.3rem; text-align: right; }
     .line .btn { grid-column: auto; }
     .close { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    .calc { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 1.5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -257,6 +330,7 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#cost">Cost</a></li>
+        <li><a href="#calculator">Calculator</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="https://github.com/stephanet88/eu-ops-blueprint">GitHub Blueprint</a></li>
@@ -372,8 +446,133 @@
       </div>
     </section>
 
+    <section class="sec" id="calculator" aria-labelledby="calc-title">
+      <p class="sec__num"><span>03</span>Calculator</p>
+      <div>
+        <h2 id="calc-title">US PaaS vs Hetzner EU: cost &amp; payback calculator</h2>
+        <p class="sec__intro">Runs 100% in your browser. No email, no telemetry, no inflated savings: the ledger shows the honest 12-month math, including when staying on Vercel, Render, or Heroku is the rational choice.</p>
+
+        <div class="calc" id="calc-app">
+          <div class="calc__panel">
+            <div class="calc-field">
+              <div class="calc-field__top">
+                <label class="label" for="calc-bill">Current monthly US PaaS bill (EUR)</label>
+                <div class="calc-num">
+                  <span aria-hidden="true">EUR</span>
+                  <input id="calc-bill" type="number" min="100" max="5000" step="10" value="650" inputmode="decimal" aria-describedby="calc-bill-hint">
+                </div>
+              </div>
+              <input class="calc-range" id="calc-bill-range" type="range" min="100" max="5000" step="50" value="650" aria-label="Current monthly US PaaS bill slider, EUR 100 to 5,000">
+              <div class="calc-scale" aria-hidden="true"><span>EUR 100</span><span>EUR 5,000</span></div>
+              <p class="calc-field__hint" id="calc-bill-hint">Vercel, Render, Heroku, or comparable US managed PaaS bill. Default EUR 650/mo.</p>
+            </div>
+
+            <hr class="calc-divider">
+
+            <div class="calc-field">
+              <div class="calc-field__top">
+                <label class="label" for="calc-seats">Team seats billed on PaaS</label>
+                <div class="calc-num calc-num--sm">
+                  <input id="calc-seats" type="number" min="1" max="500" step="1" value="4" inputmode="numeric" aria-describedby="calc-seats-hint">
+                </div>
+              </div>
+              <p class="calc-field__hint" id="calc-seats-hint">For example Vercel Pro seats or Render workspace members; shown as cost per seat.</p>
+            </div>
+
+            <hr class="calc-divider">
+
+            <fieldset class="calc-fieldset">
+              <legend class="label">Workload profile preset</legend>
+              <div class="calc-profiles">
+                <label class="calc-profile">
+                  <input type="radio" name="calc-profile" value="small">
+                  <span class="calc-profile__body">
+                    <span class="calc-profile__txt">
+                      <span class="calc-profile__name">Small SaaS</span>
+                      <span class="calc-profile__spec">Hetzner CX32 + EU Storage Box</span>
+                    </span>
+                    <span class="calc-profile__price">~EUR 18<small>/mo</small></span>
+                  </span>
+                </label>
+                <label class="calc-profile">
+                  <input type="radio" name="calc-profile" value="ha" checked>
+                  <span class="calc-profile__body">
+                    <span class="calc-profile__txt">
+                      <span class="calc-profile__name">Production HA-Ready</span>
+                      <span class="calc-profile__spec">Hetzner CCX23 + off-site EU backup</span>
+                    </span>
+                    <span class="calc-profile__price">~EUR 45<small>/mo</small></span>
+                  </span>
+                </label>
+                <label class="calc-profile">
+                  <input type="radio" name="calc-profile" value="heavy">
+                  <span class="calc-profile__body">
+                    <span class="calc-profile__txt">
+                      <span class="calc-profile__name">Heavy App + Staging</span>
+                      <span class="calc-profile__spec">2x Hetzner CPX41 + backups</span>
+                    </span>
+                    <span class="calc-profile__price">~EUR 80<small>/mo</small></span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <hr class="calc-divider">
+
+            <label class="calc-toggle" for="calc-retainer">
+              <input id="calc-retainer" type="checkbox" checked>
+              <span class="calc-toggle__track" aria-hidden="true"></span>
+              <span class="calc-toggle__body">
+                <span class="calc-toggle__title">Include Ackly EUR 199/mo Async Ops Retainer</span>
+                <span class="calc-toggle__hint">On = managed Hetzner EU ops. Off = self-managed after migration (infra only).</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="calc-out" id="calc-out" data-tone="ok">
+            <div class="calc-out__head" aria-live="polite">
+              <p class="label">Live ledger · 12 months</p>
+              <p class="calc-verdict" id="calc-verdict">Managed EU stack pays back in 1.6 months.</p>
+            </div>
+
+            <dl class="calc-ledger">
+              <div>
+                <dt>Current US PaaS spend<small id="calc-us12-meta">EUR 650/mo × 12 · 4 seats = EUR 162.50/seat/mo</small></dt>
+                <dd id="calc-us12">EUR 7,800</dd>
+              </div>
+              <div class="is-eu">
+                <dt>Hetzner EU infra + ops<small id="calc-eu12-meta">EUR 45 infra + EUR 199 ops = EUR 244/mo</small></dt>
+                <dd id="calc-eu12">EUR 2,928</dd>
+              </div>
+            </dl>
+
+            <div class="calc-savings">
+              <span class="label" id="calc-savings-label">Net 12-month savings</span>
+              <strong id="calc-savings" data-sign="positive">+EUR 4,872</strong>
+              <span class="calc-savings__meta" id="calc-savings-meta">Year 1 after EUR 639 setup: +EUR 4,233</span>
+            </div>
+
+            <dl class="calc-ledger">
+              <div>
+                <dt>Payback on EUR 149 audit + EUR 490 migration<small id="calc-payback-meta">EUR 639 upfront ÷ EUR 406/mo saved = ~48 days</small></dt>
+                <dd id="calc-payback">1.6 months</dd>
+              </div>
+            </dl>
+
+            <p class="calc-honest" id="calc-honest" hidden aria-live="polite"><strong>Honest take:</strong> <span id="calc-honest-text"></span><span id="calc-honest-detail"></span></p>
+
+            <div class="calc-cta">
+              <a class="btn btn--primary" id="calc-cta-audit" href="#pricing-audit">Book EUR 149 audit &darr;</a>
+              <a class="btn btn--ghost" id="calc-cta-ops" href="#pricing-ops">See EUR 199/mo ops &darr;</a>
+            </div>
+            <p class="calc-fine">Anchors jump to the existing Stripe buttons in Pricing below. Hetzner figures are list prices excluding VAT; payback uses the full EUR 639 one-time outlay before the audit-fee credit if you proceed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="stack" aria-labelledby="stack-title">
-      <p class="sec__num"><span>03</span>Stack</p>
+      <p class="sec__num"><span>04</span>Stack</p>
       <div>
         <h2 id="stack-title">What gets deployed in your account</h2>
         <ol class="spec">
@@ -444,7 +643,7 @@ age-encryption.org/v1
     </section>
 
     <section class="sec" id="pricing" aria-labelledby="pricing-title">
-      <p class="sec__num"><span>04</span>Pricing</p>
+      <p class="sec__num"><span>05</span>Pricing</p>
       <div>
         <h2 id="pricing-title">Fixed, public pricing</h2>
         <p class="sec__intro">Three line items. Start with the audit; its fee is credited in full if you go ahead with the migration.</p>
@@ -463,7 +662,7 @@ age-encryption.org/v1
               </ul>
             </div>
             <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">149</span></span><span class="line__per">one-time</span></p>
-            <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Pay EUR 149 (Stripe)</a>
+            <a class="btn btn--primary" id="pricing-audit" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Pay EUR 149 (Stripe)</a>
           </li>
 
           <li class="line">
@@ -493,7 +692,7 @@ age-encryption.org/v1
               </ul>
             </div>
             <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">199</span></span><span class="line__per">per month</span></p>
-            <a class="btn btn--primary" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Subscribe EUR 199/mo</a>
+            <a class="btn btn--primary" id="pricing-ops" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Subscribe EUR 199/mo</a>
           </li>
         </ol>
 
@@ -514,7 +713,7 @@ age-encryption.org/v1
     </section>
 
     <section class="sec" id="who" aria-labelledby="who-title">
-      <p class="sec__num"><span>05</span>Operator</p>
+      <p class="sec__num"><span>06</span>Operator</p>
       <div class="close">
         <div>
           <h2 id="who-title">Who does the work</h2>
@@ -540,6 +739,298 @@ age-encryption.org/v1
     <p>Independent service, not affiliated with Hetzner, Vercel, or Render.</p>
   </div>
 </footer>
+<script id="eu-ops-calculator-js">
+(function () {
+  'use strict';
+
+  var PROFILES = {
+    small: { label: 'Small SaaS', spec: 'Hetzner CX32 + EU Storage Box', infraMonthly: 18 },
+    ha: { label: 'Production HA-Ready', spec: 'Hetzner CCX23 + off-site EU backup', infraMonthly: 45 },
+    heavy: { label: 'Heavy App + Staging', spec: '2x Hetzner CPX41 + backups', infraMonthly: 80 }
+  };
+  var CONFIG = {
+    auditFee: 149,
+    migrationFee: 490,
+    setupTotal: 149 + 490,
+    retainerFee: 199,
+    billMin: 100,
+    billMax: 5000,
+    defaultBill: 650,
+    seatsMin: 1,
+    seatsMax: 500,
+    defaultSeats: 4,
+    lowBillThreshold: 250,
+    slowPaybackMonths: 24,
+    daysPerMonth: 30.44
+  };
+
+  var LOW_BILL_MESSAGE = 'Stay on PaaS or self-manage. A EUR 199/mo retainer does not save you money yet; take only the one-off EUR 149 audit if you need EU data residency.';
+
+  function clamp(value, min, max, fallback) {
+    var n = Number(value);
+    if (!isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function formatEur(value, decimals) {
+    var d = decimals || 0;
+    var rounded = Number(Number(value).toFixed(d));
+    var negative = rounded < 0;
+    var parts = Math.abs(rounded).toFixed(d).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (negative ? '-EUR ' : 'EUR ') + parts.join('.');
+  }
+
+  function formatSignedEur(value, decimals) {
+    var rounded = Number(Number(value).toFixed(decimals || 0));
+    if (rounded > 0) return '+EUR ' + formatEur(rounded, decimals).slice(4);
+    if (rounded < 0) return formatEur(rounded, decimals);
+    return 'EUR 0';
+  }
+
+  function formatMonths(months) {
+    if (months === null || !isFinite(months)) return 'No payback';
+    if (months < 1) return Math.max(1, Math.round(months * CONFIG.daysPerMonth)) + ' days';
+    return months.toFixed(1) + ' months';
+  }
+
+  function compute(raw) {
+    raw = raw || {};
+    var monthlyBill = Math.round(clamp(raw.monthlyBill === undefined ? CONFIG.defaultBill : raw.monthlyBill, CONFIG.billMin, CONFIG.billMax, CONFIG.defaultBill));
+    var seats = Math.round(clamp(raw.seats === undefined ? CONFIG.defaultSeats : raw.seats, CONFIG.seatsMin, CONFIG.seatsMax, CONFIG.defaultSeats));
+    var profileKey = Object.prototype.hasOwnProperty.call(PROFILES, raw.profile) ? raw.profile : 'ha';
+    var profile = PROFILES[profileKey];
+    var includeRetainer = raw.includeRetainer === undefined ? true : Boolean(raw.includeRetainer);
+
+    var opsMonthly = includeRetainer ? CONFIG.retainerFee : 0;
+    var infraMonthly = profile.infraMonthly;
+    var euMonthly = infraMonthly + opsMonthly;
+    var monthlySavings = monthlyBill - euMonthly;
+    var us12 = monthlyBill * 12;
+    var eu12 = euMonthly * 12;
+    var infra12 = infraMonthly * 12;
+    var ops12 = opsMonthly * 12;
+    var annualSavings = monthlySavings * 12;
+    var paybackMonths = monthlySavings > 0 ? CONFIG.setupTotal / monthlySavings : null;
+    var paybackDays = paybackMonths === null ? null : Math.max(1, Math.round(paybackMonths * CONFIG.daysPerMonth));
+    var year1NetAfterSetup = annualSavings - CONFIG.setupTotal;
+    var lowBill = monthlyBill < CONFIG.lowBillThreshold;
+    var negative = monthlySavings <= 0;
+    var slowPayback = paybackMonths !== null && paybackMonths > CONFIG.slowPaybackMonths;
+    var selfManagedPaybackMonths = monthlyBill > infraMonthly ? CONFIG.setupTotal / (monthlyBill - infraMonthly) : null;
+
+    var verdict = { key: 'migrate', title: '', tone: 'ok' };
+    var honestMessage = '';
+    var honestDetail = '';
+
+    if (lowBill) {
+      verdict.key = 'honest-low';
+      verdict.tone = 'warn';
+      verdict.title = 'Stay on PaaS or self-manage: not a cost play yet.';
+      honestMessage = LOW_BILL_MESSAGE;
+      if (negative) {
+        honestDetail = 'At ' + formatEur(monthlyBill) + '/mo, ' + profile.label + ' + EUR 199 retainer = ' + formatEur(euMonthly) + '/mo (' + formatEur(-monthlySavings) + '/mo more than today, ' + formatSignedEur(annualSavings) + ' over 12 months). Drop the retainer (self-managed: ' + formatEur(infraMonthly) + '/mo) or stay on PaaS.';
+      } else if (!includeRetainer) {
+        honestDetail = 'Self-managed Hetzner (' + formatEur(infraMonthly) + '/mo) would save ' + formatEur(annualSavings) + '/yr with payback in ' + formatMonths(paybackMonths) + ', but at ' + formatEur(monthlyBill) + '/mo stay on PaaS unless EU data residency or full control is worth the operational work.';
+      } else {
+        honestDetail = 'The retainer leaves only ' + formatEur(monthlySavings) + '/mo saved and payback in ' + formatMonths(paybackMonths) + '. Stay on PaaS unless EU data residency is mandatory.';
+      }
+    } else if (negative) {
+      verdict.key = 'negative';
+      verdict.tone = 'warn';
+      verdict.title = 'Not worth migrating on cost. Stay on PaaS or drop the retainer.';
+      honestMessage = 'At ' + formatEur(monthlyBill) + '/mo, ' + profile.label + ' + EUR 199 retainer = ' + formatEur(euMonthly) + '/mo, which costs ' + formatEur(-monthlySavings) + '/mo more than your current bill. Self-managed infra would be ' + formatEur(infraMonthly) + '/mo. Revisit only if EU data residency or operational control is required.';
+    } else if (slowPayback) {
+      verdict.key = 'thin';
+      verdict.tone = 'warn';
+      verdict.title = 'Thin cost case: payback takes ' + formatMonths(paybackMonths) + '.';
+      honestMessage = 'Annual recurring savings are ' + formatEur(annualSavings) + ' before EUR 639 setup, and payback is ' + formatMonths(paybackMonths) + '. Stay on PaaS unless EU data residency or control justifies it';
+      if (includeRetainer && selfManagedPaybackMonths !== null) {
+        honestMessage += '; dropping the retainer cuts payback to ' + formatMonths(selfManagedPaybackMonths);
+      }
+      honestMessage += '.';
+    } else {
+      verdict.title = (includeRetainer ? 'Managed EU stack' : 'Self-managed EU stack') + ' pays back in ' + formatMonths(paybackMonths) + '.';
+    }
+
+    return {
+      input: {
+        monthlyBill: monthlyBill,
+        seats: seats,
+        profile: profileKey,
+        includeRetainer: includeRetainer
+      },
+      profile: { key: profileKey, label: profile.label, spec: profile.spec, infraMonthly: infraMonthly },
+      monthly: {
+        us: monthlyBill,
+        infra: infraMonthly,
+        ops: opsMonthly,
+        eu: euMonthly,
+        savings: monthlySavings,
+        perSeat: monthlyBill / seats,
+        euPerSeat: euMonthly / seats
+      },
+      annual: {
+        us: us12,
+        eu: eu12,
+        infra: infra12,
+        ops: ops12,
+        savings: annualSavings,
+        year1NetAfterSetup: year1NetAfterSetup
+      },
+      setup: {
+        audit: CONFIG.auditFee,
+        migration: CONFIG.migrationFee,
+        total: CONFIG.setupTotal
+      },
+      paybackMonths: paybackMonths,
+      paybackDays: paybackDays,
+      selfManagedPaybackMonths: selfManagedPaybackMonths,
+      lowBill: lowBill,
+      negative: negative,
+      slowPayback: slowPayback,
+      honest: lowBill || negative || slowPayback,
+      verdict: verdict,
+      honestMessage: honestMessage,
+      honestDetail: honestDetail
+    };
+  }
+
+  var api = {
+    config: CONFIG,
+    profiles: PROFILES,
+    compute: compute,
+    formatEur: formatEur,
+    formatSignedEur: formatSignedEur,
+    formatMonths: formatMonths
+  };
+  if (typeof window !== 'undefined') window.AcklyEuOpsCalc = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof document === 'undefined') return;
+
+  var billInput = document.getElementById('calc-bill');
+  var billRange = document.getElementById('calc-bill-range');
+  var seatsInput = document.getElementById('calc-seats');
+  var retainerInput = document.getElementById('calc-retainer');
+  var profileInputs = document.querySelectorAll('input[name="calc-profile"]');
+  var out = document.getElementById('calc-out');
+  var verdictEl = document.getElementById('calc-verdict');
+  var us12El = document.getElementById('calc-us12');
+  var us12MetaEl = document.getElementById('calc-us12-meta');
+  var eu12El = document.getElementById('calc-eu12');
+  var eu12MetaEl = document.getElementById('calc-eu12-meta');
+  var savingsLabelEl = document.getElementById('calc-savings-label');
+  var savingsEl = document.getElementById('calc-savings');
+  var savingsMetaEl = document.getElementById('calc-savings-meta');
+  var paybackEl = document.getElementById('calc-payback');
+  var paybackMetaEl = document.getElementById('calc-payback-meta');
+  var honestEl = document.getElementById('calc-honest');
+  var honestTextEl = document.getElementById('calc-honest-text');
+  var honestDetailEl = document.getElementById('calc-honest-detail');
+
+  if (!billInput || !billRange || !seatsInput || !retainerInput || !profileInputs.length || !out) return;
+
+  function getProfile() {
+    for (var i = 0; i < profileInputs.length; i++) {
+      if (profileInputs[i].checked) return profileInputs[i].value;
+    }
+    return 'ha';
+  }
+
+  function readState() {
+    return {
+      monthlyBill: billInput.value,
+      seats: seatsInput.value,
+      profile: getProfile(),
+      includeRetainer: retainerInput.checked
+    };
+  }
+
+  function render() {
+    var result = compute(readState());
+    var annual = result.annual;
+    var monthly = result.monthly;
+
+    out.dataset.tone = result.verdict.tone;
+    verdictEl.textContent = result.verdict.title;
+
+    us12El.textContent = formatEur(annual.us);
+    us12MetaEl.textContent = formatEur(monthly.us) + '/mo \u00d7 12 \u00b7 ' + result.input.seats + ' seat' + (result.input.seats === 1 ? '' : 's') + ' = ' + formatEur(monthly.perSeat, 2) + '/seat/mo';
+
+    eu12El.textContent = formatEur(annual.eu);
+    eu12MetaEl.textContent = formatEur(monthly.infra) + ' infra' + (monthly.ops > 0 ? ' + ' + formatEur(monthly.ops) + ' ops' : ' \u00b7 self-managed') + ' = ' + formatEur(monthly.eu) + '/mo';
+
+    savingsEl.textContent = formatSignedEur(annual.savings);
+    savingsEl.dataset.sign = annual.savings < 0 ? 'negative' : 'positive';
+    savingsLabelEl.textContent = result.lowBill && annual.savings <= 0 ? 'Net 12-month impact (GDPR-only case)' : 'Net 12-month savings';
+    savingsMetaEl.textContent = 'Year 1 after EUR 639 setup: ' + formatSignedEur(annual.year1NetAfterSetup);
+
+    if (result.paybackMonths === null) {
+      paybackEl.textContent = 'No payback';
+      paybackMetaEl.textContent = 'EUR 639 upfront cannot be recovered: the EU stack costs ' + formatEur(monthly.eu - monthly.us) + '/mo more at this bill.';
+    } else {
+      paybackEl.textContent = formatMonths(result.paybackMonths);
+      paybackMetaEl.textContent = 'EUR 639 upfront \u00f7 ' + formatEur(monthly.savings) + '/mo saved = ~' + result.paybackDays + ' days';
+    }
+
+    if (result.honest && result.honestMessage) {
+      honestEl.hidden = false;
+      honestTextEl.textContent = result.honestMessage;
+      honestDetailEl.textContent = result.honestDetail || '';
+      honestDetailEl.hidden = !result.honestDetail;
+    } else {
+      honestEl.hidden = true;
+      honestTextEl.textContent = '';
+      honestDetailEl.textContent = '';
+      honestDetailEl.hidden = true;
+    }
+  }
+
+  function syncBill(value, writeInput) {
+    var clamped = Math.round(clamp(value, CONFIG.billMin, CONFIG.billMax, CONFIG.defaultBill));
+    billRange.value = String(clamped);
+    if (writeInput) billInput.value = String(clamped);
+    render();
+  }
+
+  billRange.addEventListener('input', function () {
+    billInput.value = billRange.value;
+    syncBill(billRange.value, false);
+  });
+
+  billInput.addEventListener('input', function () {
+    if (billInput.value === '') return;
+    var n = Number(billInput.value);
+    if (!isFinite(n)) return;
+    billRange.value = String(Math.round(clamp(n, CONFIG.billMin, CONFIG.billMax, CONFIG.defaultBill)));
+    render();
+  });
+
+  billInput.addEventListener('change', function () {
+    syncBill(billInput.value, true);
+  });
+
+  seatsInput.addEventListener('input', function () {
+    if (seatsInput.value === '') return;
+    var n = Number(seatsInput.value);
+    if (!isFinite(n)) return;
+    render();
+  });
+
+  seatsInput.addEventListener('change', function () {
+    var clamped = Math.round(clamp(seatsInput.value, CONFIG.seatsMin, CONFIG.seatsMax, CONFIG.defaultSeats));
+    seatsInput.value = String(clamped);
+    render();
+  });
+
+  for (var p = 0; p < profileInputs.length; p++) {
+    profileInputs[p].addEventListener('change', render);
+  }
+  retainerInput.addEventListener('change', render);
+
+  render();
+})();
+</script>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
