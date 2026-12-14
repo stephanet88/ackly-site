@@ -265,7 +265,7 @@ allowed_sources = [
     <section class="sec" id="deadlines" aria-labelledby="deadlines-title">
       <p class="sec__num"><span>01</span>Deadlines</p>
       <div>
-        <h2 id="deadlines-title">Three active Shopify enforcement gates (exact scope)</h2>
+        <h2 id="deadlines-title">Five active Shopify enforcement gates (exact scope)</h2>
         <p class="sec__intro">Live 1-hour recovery benchmark (7 Dec 2026): after verifying 30 days of Admin API egress and enabling IP enforcement on <a href="https://apps.shopify.com/ackly-backup">Ackly Backup</a>, we cleared the Partner Dashboard gate, restored the App Store listing in under 60 minutes, and wired automated Partner alert monitoring so deadlines never go unseen. Exact scope by app type:</p>
         <table class="deadlines">
           <thead>
@@ -281,6 +281,16 @@ allowed_sources = [
               <th scope="row">8 Dec 2026 / 1 Jan 2027</th>
               <td><a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store"><code>[network_access]</code> declaration</a> deployed AND released (public apps + custom apps installed on stores outside your org; org-internal &amp; checkout-only apps exempt)</td>
               <td>Deploys rejected since 8 Dec; on 1 Jan 2027 public apps are delisted, and Partner orgs are blocked from installing apps outside their org until every in-scope app declares.</td>
+            </tr>
+            <tr>
+              <th scope="row">1 Jan 2027</th>
+              <td>IP allowlist for every custom app installed outside its owning organization, whatever its creation date</td>
+              <td>Out-of-org installs blocked for the Partner org until the allowlist is enforced.</td>
+            </tr>
+            <tr>
+              <th scope="row">15 Jan 2027</th>
+              <td>Enforced IP allowlist (public apps still without one)</td>
+              <td>API access revoked, app uninstalled from every store and removed from the App Store.</td>
             </tr>
             <tr>
               <th scope="row">1 Jan / 15 Jan / 1 Apr 2027</th>
