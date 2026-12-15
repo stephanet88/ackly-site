@@ -509,7 +509,7 @@
           <span class="label">First move</span>
           <p id="res-fix">Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at $1,168.00/mo in March 2027 and doubles to $2,336.00/mo in March 2029 (16 billable vCPU, US East). Run the free CLI first.</p>
         </div>
-        <p class="result__note">Live estimate. Year 1 starts 1 March 2027. RDS rates are published AWS Extended Support list prices (730 hours/month, exact to the cent). Margin shares are our own planning assumptions, explained under <a href="#math">Check our math</a>. Whole-dollar amounts omit .00; the headline rounds to the nearest dollar.</p>
+        <p class="result__note">Live estimate. Year 1 starts 1 March 2027. RDS rates are the AWS Extended Support list prices for PostgreSQL 10 to 13, which we apply to 14 (730 hours/month). Margin shares are our own planning assumptions, explained under <a href="#math">Check our math</a>. Whole-dollar amounts omit .00; the headline rounds to the nearest dollar.</p>
       </article>
 
       <div class="share">
@@ -621,13 +621,13 @@
     <div class="method__block">
       <h3>How the cloud overpayment score is calculated</h3>
       <ol class="method__steps">
-        <li><strong>RDS PG14 surcharge.</strong> Exact, as shown in the tables above. It sits on top of your existing instance bill and is added in full.</li>
+        <li><strong>RDS PG14 surcharge.</strong> Calculated as shown in the tables above. It sits on top of your existing instance bill and is added in full.</li>
         <li><strong>PaaS / cloud margin tax vs Hetzner EU.</strong> The share of your monthly cloud spend that a lean Hetzner EU setup would not charge: <strong>78%</strong> for Vercel, Render, or Heroku; <strong>62%</strong> for a mix of PaaS and AWS; <strong>52%</strong> for AWS managed ECS and RDS; and <strong>5%</strong> residual for teams already self-hosting in the EU (idle nodes, egress, snapshots). Applied to 12 months of spend in each of the 3 years. This is our planning assumption, not a quote, and it leaves out migration cost and your own ops time.</li>
         <li><strong>Annual waste</strong> = margin tax + the average annual RDS surcharge over the 3 years. <strong>Waste per engineer</strong> = annual waste divided by team size. <strong>Waste ratio</strong> = annual waste divided by annual cloud spend.</li>
         <li><strong>Score</strong> = logistic curve of <code>0.5 x (waste per engineer / $1,000) + 1.2 x (waste ratio - 0.65) - 1.5</code>, clamped to 2 through 99. Higher spend, more PG14 vCPUs, a heavier PaaS stack, or a smaller team all push it up. Under $300/mo with zero PG14 vCPUs, the score is capped at 25 and the card prints the honest verdict.</li>
         <li><strong>Equivalents.</strong> Three-year waste divided by the three-year fully loaded cost of one senior engineer ($180,000/yr x 3 = $540,000), and by $3,999, our reference price for a 16-inch MacBook Pro M4 Max. EUR conversions use 1.08 USD per EUR.</li>
       </ol>
-      <p class="method__foot"><strong>Honesty note:</strong> the score does not rank you against other companies, because we have no survey data to do that. The margin shares are our own planning assumptions. The RDS figures use published AWS rates. Use the card to start a conversation and the free CLI to verify your own bill, not as a substitute for an audit. EUR 59 / EUR 99 / EUR 500 / EUR 149 offers are fulfilled by Ackly, 3 Rue 1900, L-2157 Luxembourg.</p>
+      <p class="method__foot"><strong>Honesty note:</strong> the score does not rank you against other companies, because we have no survey data to do that. The margin shares are our own planning assumptions. The RDS figures use published AWS rates for PostgreSQL 10 to 13: as of December 2026 the AWS price list has the same rate for each of those versions but no RDS instance row for 14 yet. Use the card to start a conversation and the free CLI to verify your own bill, not as a substitute for an audit. EUR 59 / EUR 99 / EUR 500 / EUR 149 offers are fulfilled by Ackly, 3 Rue 1900, L-2157 Luxembourg.</p>
     </div>
   </section>
 </main>
