@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Am I Overpaying AWS? 2027 Cloud &amp; RDS Tax Calculator | Ackly</title>
+<meta name="description" content="Four inputs, five seconds. Get a cloud overpayment score out of 100, your AWS RDS PostgreSQL 14 Extended Support surcharge from March 2027, and an estimated hosting markup versus Hetzner EU. Runs in your browser, no signup.">
+<link rel="canonical" href="https://ackly.app/aws-tax/">
+<meta name="theme-color" content="#0f1318">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ackly.app/aws-tax/">
+<meta property="og:site_name" content="Ackly">
+<meta property="og:title" content="Am I Overpaying AWS? 2027 Cloud &amp; RDS Tax Calculator">
+<meta property="og:description" content="Four inputs, five seconds. Get a cloud overpayment score out of 100, your AWS RDS PostgreSQL 14 Extended Support surcharge from March 2027, and an estimated hosting markup versus Hetzner EU. Runs in your browser, no signup.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Am I Overpaying AWS? 2027 Cloud &amp; RDS Tax Calculator">
+<meta name="twitter:description" content="Four inputs, five seconds. Get a cloud overpayment score out of 100, your AWS RDS PostgreSQL 14 Extended Support surcharge from March 2027, and an estimated hosting markup versus Hetzner EU. Runs in your browser, no signup.">
+<meta name="twitter:image" content="https://ackly.app/assets/og-ackly.png">
+<link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Am I Overpaying AWS? 2027 Cloud and RDS Tax Calculator","url":"https://ackly.app/aws-tax/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"}}</script>
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-600-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-700-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-500-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); }
+  :root {
+    --bg: oklch(0.165 0.012 256);
+    --panel: oklch(0.198 0.013 256);
+    --term: oklch(0.135 0.01 256);
+    --rule: oklch(0.285 0.012 256);
+    --rule-strong: oklch(0.43 0.014 256);
+    --text: oklch(0.965 0.004 256);
+    --text-2: oklch(0.81 0.012 256);
+    --text-3: oklch(0.69 0.014 256);
+    --ok: oklch(0.82 0.13 158);
+    --warn: oklch(0.84 0.13 78);
+    --bad: oklch(0.73 0.17 28);
+    --accent: oklch(0.80 0.09 245);
+    --focus: oklch(0.80 0.14 245);
+    --body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --data: "Barlow Semi Condensed", "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 460px at 78% -8%, oklch(0.26 0.035 248 / 0.38), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font: 400 1.0625rem/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-strong); text-underline-offset: 0.22em; }
+  a:hover { text-decoration-color: var(--text-2); }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--pad); }
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; color: var(--text); }
+  p { margin: 0; max-width: 64ch; color: var(--text-2); text-wrap: pretty; }
+  strong { color: var(--text); font-weight: 600; }
+  code { font: 0.86em/1 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.12em 0.36em; }
+  .label { font: 600 0.78rem/1.35 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Header */
+  .top { border-bottom: 1px solid var(--rule); }
+  .top__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .mark svg { width: 1.25rem; height: 1.25rem; color: var(--text-2); }
+  .mark__sub { font-weight: 400; color: var(--text-3); }
+  .mark__sub::before { content: "/"; margin-right: 0.6rem; color: var(--rule-strong); }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; }
+  .top nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding-block: clamp(2rem, 4.5vw, 3.1rem) clamp(1.5rem, 3.5vw, 2.5rem); }
+  .kicker { font: 600 0.8rem/1.4 var(--data); letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+  h1 { margin-top: 0.75rem; font-size: clamp(2.35rem, 6vw, 4.5rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; max-width: 16ch; }
+  .lede { margin-top: 1rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; max-width: 60ch; }
+  .meta { display: grid; grid-template-columns: minmax(0, 1fr); margin: 1.6rem 0 0; border-block: 1px solid var(--rule); }
+  .meta div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; padding: 0.65rem 0; }
+  .meta div + div { border-top: 1px solid var(--rule); }
+  .meta dd { margin: 0; font: 500 0.98rem/1.3 var(--data); color: var(--text); }
+
+  /* Tool layout */
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-bottom: clamp(2.75rem, 6vw, 4.25rem); align-items: start; }
+  .inputs { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: clamp(1rem, 2.6vw, 1.5rem); display: grid; gap: 1.2rem; min-width: 0; }
+  .inputs__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .reset { min-height: 36px; padding: 0.35rem 0.7rem; background: transparent; border: 1px solid var(--rule); border-radius: 6px; color: var(--text-2); font: 500 0.82rem/1.2 var(--body); white-space: nowrap; cursor: pointer; }
+  .reset:hover { border-color: var(--rule-strong); color: var(--text); }
+  .reset:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .q { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .q + .q { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .q__title { display: flex; align-items: baseline; gap: 0.55rem; padding: 0; margin: 0; font: 600 0.8rem/1.35 var(--data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+  .q__num { color: var(--text-3); opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .q__hint { margin-top: 0.3rem; font-size: 0.83rem; line-height: 1.45; color: var(--text-3); max-width: none; }
+  .q__readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.45rem; margin-top: 0.45rem; }
+  .q__readout output { font: 700 clamp(1.9rem, 4vw, 2.35rem)/1 var(--data); letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .q__readout .unit { font-size: 0.95rem; color: var(--text-3); }
+  .q__readout .aside { margin-left: auto; font: 500 0.8rem/1.3 var(--mono); color: var(--text-3); font-style: normal; text-align: right; }
+  .scale { display: flex; justify-content: space-between; margin-top: -0.05rem; font: 500 0.73rem/1 var(--mono); color: var(--text-3); }
+
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 0.3rem 0 0.1rem; background: transparent; cursor: pointer; --pct: 50%; display: block; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) 0 var(--pct), var(--rule) var(--pct) 100%); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--text); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--rule-strong), 0 3px 10px rgb(0 0 0 / 0.45); transition: transform 0.15s var(--ease); }
+  input[type="range"]:hover::-webkit-slider-thumb, input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
+  input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+  input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--text); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--rule-strong); }
+  input[type="range"]:focus-visible { outline: none; }
+  input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--focus); }
+  input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--focus); }
+
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.7rem; }
+  .chip { display: flex; flex-direction: column; gap: 0.12rem; min-height: 48px; padding: 0.5rem 0.65rem; text-align: left; background: var(--term); border: 1px solid var(--rule); border-radius: 6px; color: var(--text-2); font: 500 0.8rem/1.25 var(--body); cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+  .chip strong { font: 600 1rem/1.2 var(--data); color: var(--text); letter-spacing: 0.01em; }
+  .chip:hover { border-color: var(--rule-strong); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: oklch(0.235 0.04 245 / 0.55); color: var(--text); }
+  .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 0.75rem; margin-top: 0.85rem; align-items: end; }
+  .field { display: grid; gap: 0.35rem; min-width: 0; }
+  .field__control { width: 100%; min-width: 0; min-height: 46px; padding: 0.55rem 0.7rem; background: var(--term); color: var(--text); border: 1px solid var(--rule-strong); border-radius: 6px; font: 500 0.95rem/1.3 var(--body); font-variant-numeric: tabular-nums; }
+  .field__control option { background: var(--term); color: var(--text); }
+  .field__control:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
+  .field__hint { font-size: 0.8rem; line-height: 1.45; color: var(--text-3); max-width: none; }
+
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; background: var(--term); border: 1px solid var(--rule-strong); border-radius: 6px; min-height: 46px; }
+  .seg label { position: relative; display: block; height: 100%; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .seg span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 38px; padding: 0 0.3rem; border-radius: 4px; font: 600 0.84rem/1.15 var(--body); color: var(--text-3); text-align: center; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+  .seg input:checked + span { background: var(--text); color: var(--bg); }
+  .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .seg label:hover input:not(:checked) + span { color: var(--text-2); }
+
+  .stacks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.7rem; }
+  .stack { position: relative; display: block; cursor: pointer; }
+  .stack input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .stack span { display: flex; flex-direction: column; gap: 0.1rem; min-height: 54px; padding: 0.6rem 0.7rem; background: var(--term); border: 1px solid var(--rule); border-radius: 6px; transition: border-color 0.15s, background 0.15s; }
+  .stack strong { font: 500 0.88rem/1.25 var(--body); color: var(--text-2); }
+  .stack small { font: 400 0.75rem/1.3 var(--body); color: var(--text-3); }
+  .stack:hover span { border-color: var(--rule-strong); }
+  .stack input:checked + span { border-color: var(--accent); background: oklch(0.235 0.04 245 / 0.5); }
+  .stack input:checked + span strong { color: var(--text); }
+  .stack input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Result card */
+  .result-col { display: grid; gap: 0.85rem; min-width: 0; }
+  .result { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 10px; padding: clamp(1.15rem, 3vw, 1.65rem); display: grid; gap: 1.05rem; min-width: 0; --zone: var(--warn); box-shadow: 0 24px 60px -32px rgb(0 0 0 / 0.7); }
+  .result::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--zone); }
+  .result[data-zone="fine"], .result[data-zone="lean"] { --zone: var(--ok); }
+  .result[data-zone="trim"] { --zone: var(--accent); }
+  .result[data-zone="taxed"] { --zone: var(--warn); }
+  .result[data-zone="critical"] { --zone: var(--bad); }
+  .result__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; padding-top: 0.2rem; }
+  .pill { display: inline-flex; align-items: center; gap: 0.4rem; font: 600 0.72rem/1.2 var(--data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--zone); border: 1px solid currentColor; border-radius: 999px; padding: 0.28rem 0.6rem; white-space: nowrap; }
+  .pill::before { content: ""; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--zone); }
+  .result__hero { display: grid; gap: 0.55rem; }
+  .result__pct { display: flex; align-items: flex-start; font: 800 clamp(4.8rem, 11vw, 7.2rem)/0.8 var(--data); letter-spacing: -0.035em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .result__pct small { margin-left: 0.06em; margin-top: 0.06em; font: 800 0.3em/1 var(--data); letter-spacing: 0; color: var(--zone); }
+  .result__verdict { max-width: 34ch; font: 600 clamp(1.18rem, 2.4vw, 1.5rem)/1.28 var(--body); letter-spacing: -0.012em; color: var(--text); text-wrap: balance; }
+  .result__verdict strong { color: var(--zone); font-weight: 700; }
+  .result__add { max-width: 48ch; margin-top: -0.35rem; font-size: 0.93rem; line-height: 1.5; color: var(--text-3); }
+  .result__total { padding-top: 0.95rem; border-top: 1px solid var(--rule); display: grid; gap: 0.28rem; }
+  .result__big { font: 700 clamp(2.35rem, 5.2vw, 3.15rem)/1 var(--data); letter-spacing: -0.022em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .result__sub { font-size: 0.9rem; line-height: 1.45; color: var(--text-3); max-width: none; }
+  .result__config { font: 500 0.75rem/1.55 var(--mono); color: var(--text-3); max-width: none; overflow-wrap: anywhere; }
+
+  .scroll-table { overflow-x: auto; max-width: 100%; margin-inline: -0.15rem; padding-inline: 0.15rem; }
+  .cost { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cost th, .cost td { padding: 0.5rem 0.55rem 0.5rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); }
+  .cost th:last-child, .cost td:last-child { padding-right: 0; text-align: right; }
+  .cost thead th { padding-top: 0; padding-bottom: 0.48rem; border-bottom-color: var(--rule-strong); font: 600 0.68rem/1.25 var(--data); letter-spacing: 0.055em; text-transform: uppercase; color: var(--text-3); vertical-align: bottom; }
+  .cost thead th:not(:first-child), .cost tbody td, .cost tfoot td { text-align: right; white-space: nowrap; }
+  .cost tbody th { font: 500 0.86rem/1.4 var(--body); color: var(--text-2); white-space: nowrap; }
+  .cost tbody td { font: 600 0.86rem/1.35 var(--data); color: var(--text); }
+  .cost td.warn { color: var(--warn); }
+  .cost td.soft { color: var(--text-2); }
+  .cost td.mut { color: var(--text-3); }
+  .cost tfoot th, .cost tfoot td { border-bottom: 0; border-top: 1px solid var(--rule-strong); padding-top: 0.58rem; padding-bottom: 0.08rem; }
+  .cost tfoot th { font: 600 0.7rem/1.3 var(--data); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text); }
+  .cost tfoot td { font: 700 0.88rem/1.35 var(--data); color: var(--text); }
+  .cost tfoot td.grand { color: var(--zone); }
+
+  .result__eq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .result__eq > div { display: grid; gap: 0.2rem; align-content: start; padding: 0.75rem 0.8rem; background: var(--term); border: 1px solid var(--rule); border-radius: 8px; min-width: 0; }
+  .result__eq strong { font: 600 1.08rem/1.25 var(--data); letter-spacing: -0.005em; color: var(--text); }
+  .result__eq small { font-size: 0.76rem; line-height: 1.4; color: var(--text-3); }
+  .result__fix { display: grid; gap: 0.3rem; padding: 0.8rem 0.9rem; background: oklch(0.16 0.012 256 / 0.65); border: 1px solid var(--rule); border-left: 3px solid var(--zone); border-radius: 6px; }
+  .result__fix p { max-width: none; font-size: 0.9rem; line-height: 1.5; color: var(--text-2); }
+  .result__note { max-width: none; font-size: 0.76rem; line-height: 1.5; color: var(--text-3); }
+
+  /* Buttons + share */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 48px; padding: 0.68rem 1.1rem; border: 1px solid transparent; border-radius: 6px; font: 600 0.98rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer; transition: transform 0.15s var(--ease), background 0.15s, border-color 0.15s, color 0.15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn--primary { background: var(--text); color: var(--bg); }
+  .btn--primary:hover { background: #fff; }
+  .btn--ghost { background: transparent; border-color: var(--rule-strong); color: var(--text); }
+  .btn--ghost:hover { border-color: var(--text-2); background: oklch(0.24 0.012 256 / 0.5); }
+  .btn[disabled] { opacity: 0.55; cursor: progress; }
+  .share { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .share .btn--primary { grid-column: 1 / -1; }
+  .share__toast { grid-column: 1 / -1; min-height: 1.3rem; font: 500 0.8rem/1.4 var(--mono); color: var(--ok); text-align: center; overflow-wrap: anywhere; }
+  .share__toast.is-error { color: var(--bad); }
+  .privacy { font-size: 0.8rem; line-height: 1.5; color: var(--text-3); text-align: center; max-width: none; }
+
+  /* Funnel */
+  .funnel { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
+  .funnel__head { display: grid; gap: 0.75rem; }
+  .kicker--dim { color: var(--text-3); }
+  .funnel h2 { font-size: clamp(1.75rem, 3.6vw, 2.45rem); max-width: 24ch; }
+  .funnel__lead { font-size: 1.03rem; line-height: 1.55; }
+  .funnel__state { max-width: none; margin-top: 1.1rem; padding: 0.8rem 1rem; border-left: 3px solid var(--accent); background: oklch(0.19 0.014 256 / 0.75); border-radius: 0 6px 6px 0; font-size: 0.95rem; line-height: 1.5; color: var(--text); }
+  .exit-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; margin-top: 1.4rem; align-items: stretch; }
+  .exit { display: flex; flex-direction: column; gap: 0.65rem; padding: 1.2rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; min-width: 0; }
+  .exit--hl { border-color: var(--warn); background: linear-gradient(180deg, oklch(0.225 0.03 80 / 0.32), var(--panel) 42%); box-shadow: 0 18px 44px -30px oklch(0.84 0.13 78 / 0.55); }
+  .exit__tag { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 0.6rem; font: 600 0.7rem/1.35 var(--data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+  .exit__flag { display: none; color: var(--warn); font-weight: 600; }
+  .exit--hl .exit__flag { display: inline; }
+  .exit h3 { font-size: 1.12rem; line-height: 1.25; }
+  .exit p { font-size: 0.9rem; line-height: 1.5; max-width: none; }
+  .exit__actions { display: grid; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; }
+  .exit__actions .btn { width: 100%; min-height: 44px; padding: 0.58rem 0.85rem; font-size: 0.9rem; }
+  .exit__fine { font-size: 0.76rem !important; line-height: 1.45 !important; color: var(--text-3) !important; margin-top: -0.25rem; }
+  .cmd { display: grid; gap: 0.5rem; padding: 0.6rem 0.65rem; background: var(--term); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+  .cmd code { min-width: 0; padding: 0; border: 0; background: transparent; font: 400 0.72rem/1.55 var(--mono); color: var(--text-2); overflow-wrap: anywhere; word-break: break-word; }
+  .cmd button { width: 100%; min-height: 34px; padding: 0.35rem 0.55rem; background: transparent; border: 1px solid var(--rule-strong); border-radius: 4px; color: var(--text); font: 600 0.7rem/1 var(--data); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+  .cmd button:hover { border-color: var(--text-2); background: oklch(0.24 0.012 256 / 0.5); }
+  .cmd button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Method */
+  .method { padding-block: clamp(2.75rem, 5.5vw, 4.25rem); border-top: 1px solid var(--rule); display: grid; gap: 1.5rem; }
+  .method__head { display: grid; gap: 0.75rem; }
+  .method h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+  .method h3 { font-size: 1.05rem; line-height: 1.3; }
+  .method__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+  .method__block { display: grid; gap: 0.7rem; min-width: 0; }
+  .method__block p { font-size: 0.93rem; line-height: 1.55; max-width: none; }
+  .tablewrap { overflow-x: auto; max-width: 100%; }
+  .data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .data th, .data td { padding: 0.58rem 0.75rem 0.58rem 0; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .data thead th { border-bottom-color: var(--rule-strong); font: 600 0.72rem/1.3 var(--data); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+  .data tbody th { font: 500 0.9rem/1.4 var(--body); color: var(--text); white-space: normal; }
+  .data td { font: 600 0.94rem/1.35 var(--data); color: var(--text-2); white-space: nowrap; }
+  .data td.warn { color: var(--warn); }
+  .data td:last-child, .data th:last-child { padding-right: 0; }
+  .method__steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; color: var(--text-2); font-size: 0.93rem; line-height: 1.55; }
+  .method__steps strong { color: var(--text); }
+  .method__foot { padding: 0.85rem 1rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; font-size: 0.9rem; line-height: 1.55; color: var(--text-2); max-width: none; }
+
+  /* Footer */
+  .foot { border-top: 1px solid var(--rule); padding-block: 2rem 2.25rem; font-size: 0.9rem; color: var(--text-3); }
+  .foot__grid { display: grid; gap: 0.8rem 2rem; }
+  .foot strong { color: var(--text); }
+  .foot p { font-size: 0.82rem; line-height: 1.55; color: var(--text-3); max-width: 72ch; }
+  .foot__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+  .foot__links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--text-2); }
+
+  /* Mobile live bar */
+  .minibar { display: none; }
+  .minibar.is-hidden { display: none !important; }
+
+  @media (max-width: 61.99rem) {
+    body { padding-bottom: 4.1rem; }
+    .minibar {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: 0.55rem var(--pad) calc(0.55rem + env(safe-area-inset-bottom));
+      background: oklch(0.15 0.012 256 / 0.96);
+      border-top: 1px solid var(--rule-strong);
+      backdrop-filter: blur(10px);
+    }
+    .minibar__inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; max-width: 72rem; margin: 0 auto; font: 500 0.82rem/1.3 var(--body); color: var(--text-2); }
+    .minibar strong { font: 700 1.05rem/1 var(--data); color: var(--text); }
+    .minibar__btn { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0.35rem 0.75rem; border-radius: 6px; background: var(--text); color: var(--bg); font: 600 0.82rem/1 var(--body); text-decoration: none; }
+  }
+
+  @media (max-width: 30rem) {
+    .result__eq { grid-template-columns: minmax(0, 1fr); }
+    .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .result { padding: 1rem; gap: 0.9rem; }
+    .cost th, .cost td { padding-right: 0.36rem; }
+    .cost thead th { font-size: 0.6rem; letter-spacing: 0.02em; }
+    .cost tbody th { font-size: 0.78rem; }
+    .cost tbody td { font-size: 0.78rem; }
+    .cost tfoot th { font-size: 0.64rem; letter-spacing: 0.02em; }
+    .cost tfoot td { font-size: 0.8rem; }
+  }
+  @media (max-width: 25rem) {
+    .result { padding: 0.9rem; }
+    .cost th, .cost td { padding-right: 0.28rem; }
+    .cost thead th { font-size: 0.55rem; letter-spacing: 0.01em; }
+    .cost tbody th, .cost tbody td { font-size: 0.72rem; }
+    .cost tfoot th { font-size: 0.58rem; letter-spacing: 0.01em; }
+    .cost tfoot td { font-size: 0.74rem; }
+  }
+  @media (max-width: 22rem) {
+    .stacks { grid-template-columns: minmax(0, 1fr); }
+    .share { grid-template-columns: minmax(0, 1fr); }
+    .result { padding: 0.8rem; }
+    .cost th, .cost td { padding-right: 0.2rem; }
+    .cost thead th { font-size: 0.52rem; letter-spacing: 0; }
+    .cost tbody th, .cost tbody td { font-size: 0.64rem; }
+    .cost tfoot th { font-size: 0.54rem; letter-spacing: 0; }
+    .cost tfoot td { font-size: 0.66rem; }
+  }
+
+  @media (max-width: 43.99rem) {
+    .top__inner { padding-block: 0.35rem; }
+    .top nav { width: 100%; }
+    .top nav ul { gap: 0 1.05rem; font-size: 0.9rem; margin-top: -0.35rem; }
+    .hero { padding-block: 1.4rem 1.5rem; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.07em; }
+    h1 { font-size: clamp(2.05rem, 9.6vw, 2.8rem); max-width: none; margin-top: 0.55rem; }
+    .lede { font-size: 1rem; line-height: 1.5; margin-top: 0.75rem; }
+    .meta { display: none; }
+    .col-opt { display: none; }
+    .data th, .data td { padding-right: 0.5rem; }
+    .data thead th { font-size: 0.6rem; letter-spacing: 0.025em; }
+    .data tbody th { font-size: 0.8rem; }
+    .data td { font-size: 0.82rem; }
+  }
+  @media (max-width: 25rem) {
+    .data th, .data td { padding-right: 0.32rem; }
+    .data thead th { font-size: 0.54rem; letter-spacing: 0.01em; }
+    .data tbody th { font-size: 0.74rem; }
+    .data td { font-size: 0.74rem; }
+  }
+  @media (min-width: 44rem) {
+    .meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .meta div { display: block; padding: 0.7rem 1.1rem 0.75rem 0; }
+    .meta div + div { border-top: 0; border-left: 1px solid var(--rule); padding-left: 1.1rem; }
+    .meta dd { margin-top: 0.22rem; }
+    .exit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 62rem) {
+    .tool { grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 1.5rem; }
+    .foot__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  }
+  @media (min-width: 66rem) {
+    .exit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+    .exit { padding: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, input[type="range"]::-webkit-slider-thumb { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="mark" href="https://ackly.app/">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ackly <span class="mark__sub">cloud-tax-check</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#funnel">Exit the tax</a></li>
+        <li><a href="#math">Check our math</a></li>
+        <li><a href="https://ackly.app/eu-ops/">EU self-hosting</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker">The 2027 Cloud &amp; RDS Tax Calculator</p>
+    <h1>Am I overpaying AWS?</h1>
+    <p class="lede">Four inputs. Five seconds. Get your cloud overpayment score out of 100, and what the RDS PostgreSQL 14 surcharge adds to your bill from March 2027. No signup, no email gate, and your inputs never leave your browser.</p>
+    <dl class="meta">
+      <div><dt class="label">PG14 billing cliff</dt><dd>1 March 2027</dd></div>
+      <div><dt class="label">Surcharge per vCPU-hr</dt><dd>$0.100 to $0.122, doubled in Year 3</dd></div>
+      <div><dt class="label">Your inputs</dt><dd>Stay on this device, always</dd></div>
+    </dl>
+  </section>
+
+  <section class="tool wrap" id="calculator" aria-label="Cloud overpayment calculator">
+    <form class="inputs" id="inputs" autocomplete="off" novalidate>
+      <div class="inputs__top">
+        <span class="label">Set four inputs</span>
+        <button type="button" class="reset" id="reset-btn" aria-label="Reset to the Series A AWS preset">Reset to Series A</button>
+      </div>
+
+      <fieldset class="q">
+        <legend class="q__title"><span class="q__num">01</span> Monthly cloud / PaaS spend</legend>
+        <div class="q__readout">
+          <output id="spend-out" for="spend">$14,000</output><span class="unit">/mo</span>
+        </div>
+        <input type="range" id="spend" min="200" max="50000" step="50" value="14000" aria-label="Monthly cloud or PaaS spend in US dollars">
+        <div class="scale" aria-hidden="true"><span>$200</span><span>$50,000</span></div>
+        <div class="chips" role="group" aria-label="Stack presets">
+          <button type="button" class="chip" data-preset="indie" aria-pressed="false">Vercel/Render Indie <strong>$800</strong></button>
+          <button type="button" class="chip" data-preset="seed" aria-pressed="false">Seed SaaS <strong>$3,500</strong></button>
+          <button type="button" class="chip" data-preset="seriesa" aria-pressed="true">Series A AWS <strong>$14,000</strong></button>
+          <button type="button" class="chip" data-preset="enterprise" aria-pressed="false">Enterprise <strong>$35,000</strong></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q__title"><span class="q__num">02</span> AWS RDS PostgreSQL 14 vCPUs</legend>
+        <p class="q__hint">vCPUs on one primary instance. Use 0 if you have no PG14 on RDS. Running several instances or replicas? Add their vCPUs together.</p>
+        <div class="q__readout">
+          <output id="vcpu-out" for="vcpus">8</output><span class="unit">vCPU</span>
+          <em class="aside" id="vcpu-billable">16 billable vCPU with Multi-AZ</em>
+        </div>
+        <input type="range" id="vcpus" min="0" max="128" step="1" value="8" aria-label="AWS RDS PostgreSQL 14 vCPUs per primary instance">
+        <div class="scale" aria-hidden="true"><span>0</span><span>128</span></div>
+        <div class="pair">
+          <label class="field" for="region">
+            <span class="label">AWS region</span>
+            <select class="field__control" id="region">
+              <option value="us-east" selected>US East · $0.100</option>
+              <option value="eu-ireland">EU Ireland · $0.112</option>
+              <option value="eu-frankfurt">EU Frankfurt · $0.122</option>
+            </select>
+          </label>
+          <div class="field">
+            <span class="label" id="az-label">Deployment</span>
+            <div class="seg" role="radiogroup" aria-labelledby="az-label">
+              <label><input type="radio" name="az" value="single"><span>Single-AZ</span></label>
+              <label><input type="radio" name="az" value="multi" checked><span>Multi-AZ 2x</span></label>
+            </div>
+          </div>
+        </div>
+        <p class="field__hint" id="region-note">PG14 Extended Support: $0.100/vCPU-hr in Years 1 and 2, $0.200/vCPU-hr in Year 3 (US East).</p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q__title"><span class="q__num">03</span> Hosting stack</legend>
+        <div class="stacks">
+          <label class="stack"><input type="radio" name="stack" value="paas"><span><strong>Vercel / Render / Heroku</strong><small>Pure PaaS</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="aws" checked><span><strong>AWS Managed ECS / RDS</strong><small>Mostly AWS</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="mix"><span><strong>Mix of PaaS + AWS</strong><small>Split footprint</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="self"><span><strong>Already Self-Hosted EU</strong><small>Hetzner or bare metal</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q__title"><span class="q__num">04</span> Engineering team size</legend>
+        <div class="q__readout">
+          <output id="team-out" for="team">14</output><span class="unit">engineers</span>
+        </div>
+        <input type="range" id="team" min="1" max="50" step="1" value="14" aria-label="Engineering team size">
+        <div class="scale" aria-hidden="true"><span>1</span><span>50</span></div>
+      </fieldset>
+    </form>
+
+    <div class="result-col">
+      <article class="result" id="result-card" data-zone="critical" aria-label="Your cloud overpayment result">
+        <div class="result__top">
+          <span class="label">Your cloud overpayment score</span>
+          <span class="pill" id="res-pill">BRUTAL TAX</span>
+        </div>
+        <div class="result__hero">
+          <div class="result__pct" id="res-pct" aria-hidden="true">91<small>/100</small></div>
+          <p class="result__verdict" id="res-verdict">Your cloud bill scores <strong>91/100</strong> for overpayment.</p>
+          <p class="result__add" id="res-add">Brutal. The 2027 cliff makes it worse.</p>
+        </div>
+        <div class="result__total">
+          <span class="label" id="res-total-label">Estimated 3-year waste, from March 2027</span>
+          <div class="result__big" id="res-total">$318,144</div>
+          <p class="result__sub" id="res-total-sub">$106,048 a year, about EUR 98,193 a year at 1.08 USD/EUR.</p>
+          <p class="result__config" id="res-config">16 billable vCPU (8 x 2 Multi-AZ) · US East · AWS Managed ECS / RDS · team of 14</p>
+        </div>
+        <div class="scroll-table" tabindex="0" role="region" aria-label="3-year waste breakdown">
+          <table class="cost">
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col">RDS PG14</th><th scope="col">Margin tax</th><th scope="col">Year total</th></tr>
+            </thead>
+            <tbody id="res-rows">
+              <tr><th scope="row">Year 1</th><td class="warn">$14,016</td><td class="soft">$87,360</td><td>$101,376</td></tr>
+              <tr><th scope="row">Year 2</th><td class="warn">$14,016</td><td class="soft">$87,360</td><td>$101,376</td></tr>
+              <tr><th scope="row">Year 3</th><td class="warn">$28,032</td><td class="soft">$87,360</td><td>$115,392</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">3-year total</th><td id="res-rds-3yr">$56,064</td><td id="res-margin-3yr">$262,080</td><td class="grand" id="res-grand">$318,144</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="result__eq">
+          <div>
+            <span class="label">Same money buys</span>
+            <strong id="res-eq-eng">= 0.6 senior engineers</strong>
+            <small>Fully loaded at $180k/yr for 3 years ($540k each)</small>
+          </div>
+          <div>
+            <span class="label">Or</span>
+            <strong id="res-eq-mac">= 79 MacBook Pro M4 Max laptops</strong>
+            <small>16-inch, $3,999 each</small>
+          </div>
+        </div>
+        <div class="result__fix">
+          <span class="label">First move</span>
+          <p id="res-fix">Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at $1,168.00/mo in March 2027 and doubles to $2,336.00/mo in March 2029 (16 billable vCPU, US East). Run the free CLI first.</p>
+        </div>
+        <p class="result__note">Live estimate. Year 1 starts 1 March 2027. RDS rates are published AWS Extended Support list prices (730 hours/month, exact to the cent). Margin shares are our own planning assumptions, explained under <a href="#math">Check our math</a>. Whole-dollar amounts omit .00; the headline rounds to the nearest dollar.</p>
+      </article>
+
+      <div class="share">
+        <button type="button" class="btn btn--primary" id="download-png">Download Shareable PNG Card</button>
+        <button type="button" class="btn btn--ghost" id="copy-roast">Copy X / Slack Roast</button>
+        <a class="btn btn--ghost" id="post-x" href="https://x.com/intent/post" target="_blank" rel="noopener">Post on X</a>
+        <span class="share__toast" id="toast" role="status" aria-live="polite"></span>
+      </div>
+      <p class="privacy">No signup, no email gate. Anonymous page count only, same as ackly.app.</p>
+    </div>
+  </section>
+
+  <section class="funnel wrap" id="funnel">
+    <div class="funnel__head">
+      <p class="kicker kicker--dim">Exit the tax</p>
+      <h2>Done staring at the number? Start free, pay only if it beats the math.</h2>
+      <p class="funnel__lead">The CLI is free and MIT licensed. The paid options exist for teams that would rather buy back a week than read another AWS pricing page.</p>
+    </div>
+    <p class="funnel__state" id="funnel-state">Your PG14 surcharge starts at $1,168.00/mo on 1 March 2027 and doubles to $2,336.00/mo in March 2029. Start free with the CLI, then pick the exit that fits.</p>
+
+    <div class="exit-grid">
+      <article class="exit">
+        <div class="exit__tag"><span>Free · MIT</span></div>
+        <h3>Run the PG14 audit CLI first</h3>
+        <p>Zero-dependency, read-only preflight for your Postgres fleet. It prices the 2027 surcharge from AWS CLI JSON, Terraform, CDK, or CloudFormation before you touch production.</p>
+        <div class="cmd">
+          <code id="cli-cmd">npx --allow-git=root github:stephanet88/rds-pg14-audit</code>
+          <button type="button" id="copy-cli" aria-label="Copy the free audit CLI command">Copy</button>
+        </div>
+        <div class="exit__actions">
+          <a class="btn btn--ghost" href="https://github.com/stephanet88/rds-pg14-audit" target="_blank" rel="noopener">Open the GitHub repo</a>
+        </div>
+      </article>
+
+      <article class="exit" id="exit-kit">
+        <div class="exit__tag"><span>Self-serve · Emailed in minutes</span><b class="exit__flag">Best next step</b></div>
+        <h3>Self-Serve PG14 Exit Kit</h3>
+        <p>Hand <code>SKILL.md</code> to Claude Code, Cursor, Codex, or Antigravity. Your agent prices the surcharge, reviews your preflight output, and writes the upgrade and rollback plan, asking you before any AWS change.</p>
+        <div class="exit__actions">
+          <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" target="_blank" rel="noopener">Solo kit, EUR 59</a>
+          <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k" target="_blank" rel="noopener">Team kit, EUR 99</a>
+        </div>
+        <p class="exit__fine">Solo covers 1 team or AWS account. Team covers up to 5 repos, AWS accounts, or client accounts. ZIP emailed within minutes of checkout.</p>
+      </article>
+
+      <article class="exit">
+        <div class="exit__tag"><span>Done-for-you · Credited audit</span></div>
+        <h3>PG14 Readiness Audit</h3>
+        <p>We review your cluster, write the upgrade plan, and credit the full EUR 500 toward a fixed-price zero-downtime upgrade using Blue/Green or logical replication. Based in Luxembourg, EU.</p>
+        <div class="exit__actions">
+          <a class="btn btn--ghost" href="https://ackly.app/rds/" target="_blank" rel="noopener">See the audit at ackly.app/rds</a>
+        </div>
+      </article>
+
+      <article class="exit" id="exit-euops">
+        <div class="exit__tag"><span>Hetzner EU · 48h audit</span><b class="exit__flag">Best next step</b></div>
+        <h3>Cut the PaaS margin tax</h3>
+        <p>No PG14 RDS on your bill? The leak is the PaaS markup. The EUR 149 EU self-hosting audit maps your stack onto Hetzner EU servers with sizing, migration steps, and monthly savings math.</p>
+        <div class="exit__actions">
+          <a class="btn btn--ghost" href="https://ackly.app/eu-ops/" target="_blank" rel="noopener">See the Hetzner audit at ackly.app/eu-ops</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="method wrap" id="math">
+    <div class="method__head">
+      <p class="kicker kicker--dim">Check our math</p>
+      <h2>Every rate on this page, and every assumption behind the score.</h2>
+      <p class="lede">No black box. The RDS surcharge uses published AWS Extended Support list rates with the same rounding as the ackly.app/rds calculator. The score is our own formula, printed in full below.</p>
+    </div>
+
+    <div class="method__grid">
+      <div class="method__block">
+        <h3>RDS PostgreSQL 14 Extended Support rates, per vCPU-hr</h3>
+        <div class="tablewrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Region</th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">US East</th><td class="warn">$0.100</td><td class="warn">$0.100</td><td class="warn">$0.200</td></tr>
+              <tr><th scope="row">EU Ireland</th><td class="warn">$0.112</td><td class="warn">$0.112</td><td class="warn">$0.224</td></tr>
+              <tr><th scope="row">EU Frankfurt</th><td class="warn">$0.122</td><td class="warn">$0.122</td><td class="warn">$0.244</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Standard support for RDS PostgreSQL 14 ends on <strong>28 February 2027</strong>. Extended Support billing auto-starts on <strong>1 March 2027</strong> for every remaining instance. AWS bills each vCPU-hour at 730 hours per month on the primary, on the Multi-AZ standby (we multiply billable vCPU by 2), and separately on every read replica (add replica vCPUs in the slider). Reserved Instances do not discount Extended Support. Monthly surcharge = billable vCPU x rate x 730, rounded to cents, then multiplied by 12 for the annual figure.</p>
+      </div>
+
+      <div class="method__block">
+        <h3>Worked examples, US East, Multi-AZ</h3>
+        <div class="tablewrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Deployment</th><th scope="col">Billable vCPU</th><th scope="col">Year 1 /mo</th><th scope="col" class="col-opt">Year 1 /yr</th><th scope="col" class="col-opt">Year 3 /yr</th><th scope="col">3-yr total</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">db.m5.large Multi-AZ</th><td>4</td><td class="warn">$292.00</td><td class="col-opt">$3,504.00</td><td class="col-opt">$7,008.00</td><td>$14,016.00</td></tr>
+              <tr><th scope="row">db.r5.xlarge Multi-AZ</th><td>8</td><td class="warn">$584.00</td><td class="col-opt">$7,008.00</td><td class="col-opt">$14,016.00</td><td>$28,032.00</td></tr>
+              <tr><th scope="row">5x db.r5.xlarge Multi-AZ</th><td>40</td><td class="warn">$2,920.00</td><td class="col-opt">$35,040.00</td><td class="col-opt">$70,080.00</td><td>$140,160.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Year 1 starts 1 March 2027 and Year 2 starts 1 March 2028, both at the standard Extended Support rate. Year 3 starts 1 March 2029 and bills at double that rate for PostgreSQL 14. The 3-year total is therefore four times the Year 1 surcharge. These rows match the surcharge table on ackly.app/rds.</p>
+      </div>
+    </div>
+
+    <div class="method__block">
+      <h3>How the cloud overpayment score is calculated</h3>
+      <ol class="method__steps">
+        <li><strong>RDS PG14 surcharge.</strong> Exact, as shown in the tables above. It sits on top of your existing instance bill and is added in full.</li>
+        <li><strong>PaaS / cloud margin tax vs Hetzner EU.</strong> The share of your monthly cloud spend that a lean Hetzner EU setup would not charge: <strong>78%</strong> for Vercel, Render, or Heroku; <strong>62%</strong> for a mix of PaaS and AWS; <strong>52%</strong> for AWS managed ECS and RDS; and <strong>5%</strong> residual for teams already self-hosting in the EU (idle nodes, egress, snapshots). Applied to 12 months of spend in each of the 3 years. This is our planning assumption, not a quote, and it leaves out migration cost and your own ops time.</li>
+        <li><strong>Annual waste</strong> = margin tax + the average annual RDS surcharge over the 3 years. <strong>Waste per engineer</strong> = annual waste divided by team size. <strong>Waste ratio</strong> = annual waste divided by annual cloud spend.</li>
+        <li><strong>Score</strong> = logistic curve of <code>0.5 x (waste per engineer / $1,000) + 1.2 x (waste ratio - 0.65) - 1.5</code>, clamped to 2 through 99. Higher spend, more PG14 vCPUs, a heavier PaaS stack, or a smaller team all push it up. Under $300/mo with zero PG14 vCPUs, the score is capped at 25 and the card prints the honest verdict.</li>
+        <li><strong>Equivalents.</strong> Three-year waste divided by the three-year fully loaded cost of one senior engineer ($180,000/yr x 3 = $540,000), and by $3,999, our reference price for a 16-inch MacBook Pro M4 Max. EUR conversions use 1.08 USD per EUR.</li>
+      </ol>
+      <p class="method__foot"><strong>Honesty note:</strong> the score does not rank you against other companies, because we have no survey data to do that. The margin shares are our own planning assumptions. The RDS figures use published AWS rates. Use the card to start a conversation and the free CLI to verify your own bill, not as a substitute for an audit. EUR 59 / EUR 99 / EUR 500 / EUR 149 offers are fulfilled by Ackly, 3 Rue 1900, L-2157 Luxembourg.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <strong>Ackly</strong> · Stephane Toue<br>
+      3 Rue 1900, L-2157 Luxembourg<br>
+      <a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a>
+    </div>
+    <div class="foot__links">
+      <a href="https://ackly.app/rds/">ackly.app/rds</a>
+      <a href="https://ackly.app/eu-ops/">ackly.app/eu-ops</a>
+      <a href="https://github.com/stephanet88/rds-pg14-audit" target="_blank" rel="noopener">github.com/stephanet88/rds-pg14-audit</a>
+    </div>
+    <p>Tool output is an estimate based on your inputs, published AWS list rates and our own margin assumptions. It is not a quote or an audit. AWS and PostgreSQL are trademarks of their respective owners. Ackly is not affiliated with AWS. Payments are handled by Stripe. Your inputs are never sent to us.</p>
+  </div>
+</footer>
+
+<div class="minibar" id="minibar" hidden>
+  <div class="minibar__inner">
+    <span><strong id="minibar-pct">91/100</strong> overpayment · <span id="minibar-total">$318,144</span></span>
+    <a class="minibar__btn" href="#result-card">See result</a>
+  </div>
+</div>
+
+<script id="aws-tax-lib">
+(function (root) {
+  "use strict";
+
+  var HOURS_PER_MONTH = 730;
+  var MONTHS_PER_YEAR = 12;
+  var EUR_USD = 1.08;
+  var ENGINEER_COST_YEAR = 180000;
+  var ENGINEER_COST_3YR = ENGINEER_COST_YEAR * 3;
+  var MACBOOK_PRICE = 3999;
+
+  var RATES = {
+    "us-east": { y1: 0.1, y3: 0.2, label: "US East" },
+    "eu-ireland": { y1: 0.112, y3: 0.224, label: "EU Ireland" },
+    "eu-frankfurt": { y1: 0.122, y3: 0.244, label: "EU Frankfurt" }
+  };
+
+  var MARGIN_RATES = {
+    paas: { rate: 0.78, label: "Vercel / Render / Heroku", short: "PaaS" },
+    mix: { rate: 0.62, label: "Mix of PaaS + AWS", short: "Mixed" },
+    aws: { rate: 0.52, label: "AWS Managed ECS / RDS", short: "AWS" },
+    self: { rate: 0.05, label: "Already Self-Hosted EU", short: "Self-hosted" }
+  };
+
+  var PRESETS = {
+    indie: { key: "indie", name: "Vercel/Render Indie", spend: 800, vcpus: 0, multiAz: false, region: "us-east", stack: "paas", team: 2 },
+    seed: { key: "seed", name: "Seed SaaS", spend: 3500, vcpus: 2, multiAz: false, region: "eu-ireland", stack: "mix", team: 5 },
+    seriesa: { key: "seriesa", name: "Series A AWS", spend: 14000, vcpus: 8, multiAz: true, region: "us-east", stack: "aws", team: 14 },
+    enterprise: { key: "enterprise", name: "Enterprise", spend: 35000, vcpus: 32, multiAz: true, region: "eu-frankfurt", stack: "aws", team: 35 }
+  };
+
+  var ZONES = {
+    fine: { label: "LOW STAKES", hex: "#5fd38d", addendum: "" },
+    lean: { label: "LEAN STACK", hex: "#5fd38d", addendum: "Already lean. Keep it that way." },
+    trim: { label: "ROOM TO TRIM", hex: "#7cb9f5", addendum: "Room to trim, not on fire." },
+    taxed: { label: "HEAVY TAX", hex: "#f2bb4f", addendum: "The tax is compounding. Worth fixing this year." },
+    critical: { label: "BRUTAL TAX", hex: "#ff7468", addendum: "Brutal. The 2027 cliff makes it worse." }
+  };
+
+  var LOW_SPEND_VERDICT = "You are doing fine. Stay put and ship features.";
+
+  var PALETTE = {
+    bg: "#10151a",
+    panel: "#161c24",
+    term: "#0c1016",
+    rule: "#2b3440",
+    ruleStrong: "#4a5768",
+    text: "#f5f7fa",
+    text2: "#c2c9d4",
+    text3: "#98a2b3",
+    ok: "#5fd38d",
+    accent: "#7cb9f5",
+    warn: "#f2bb4f",
+    bad: "#ff7468"
+  };
+
+  var FONT_DISPLAY = '"Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+  var FONT_BODY = '"Barlow", "Helvetica Neue", Arial, sans-serif';
+  var FONT_MONO = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
+
+  function has(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function clampNumber(value, min, max) {
+    var n = typeof value === "number" ? value : parseFloat(value);
+    if (!isFinite(n)) n = min;
+    n = Math.round(n);
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+
+  function roundMoney(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function formatMoney(n) {
+    return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function formatMoney0(n) {
+    return "$" + Math.round(Number(n)).toLocaleString("en-US");
+  }
+
+  function formatMoneySmart(n) {
+    var v = Number(n);
+    if (Math.abs(v - Math.round(v)) < 0.005) return formatMoney0(v);
+    return formatMoney(v);
+  }
+
+  function formatInt(n) {
+    return Math.round(Number(n)).toLocaleString("en-US");
+  }
+
+  function formatEngineers(n) {
+    if (!isFinite(n) || n < 0.1) return "under 0.1";
+    if (n < 10) return (Math.round(n * 10) / 10).toFixed(1);
+    return formatInt(n);
+  }
+
+  function computeResult(input) {
+    input = input || {};
+
+    var regionKey = has(RATES, input.region) ? input.region : "us-east";
+    var rates = RATES[regionKey];
+    var stackKey = has(MARGIN_RATES, input.stack) ? input.stack : "aws";
+    var margin = MARGIN_RATES[stackKey];
+
+    var spend = clampNumber(input.spend, 200, 50000);
+    var vcpus = clampNumber(input.vcpus, 0, 128);
+    var team = clampNumber(input.team, 1, 50);
+    var multiAz = Boolean(input.multiAz);
+    var billableVcpus = vcpus * (multiAz ? 2 : 1);
+
+    // Verified RDS PG14 Extended Support math, identical to ackly.app/rds:
+    // monthly = billable vCPU x rate x 730, rounded to cents, then x 12.
+    var monthlyY1 = roundMoney(billableVcpus * rates.y1 * HOURS_PER_MONTH);
+    var monthlyY2 = monthlyY1;
+    var monthlyY3 = roundMoney(billableVcpus * rates.y3 * HOURS_PER_MONTH);
+    var rdsY1 = roundMoney(monthlyY1 * MONTHS_PER_YEAR);
+    var rdsY2 = roundMoney(monthlyY2 * MONTHS_PER_YEAR);
+    var rdsY3 = roundMoney(monthlyY3 * MONTHS_PER_YEAR);
+    var rds3yr = roundMoney(rdsY1 + rdsY2 + rdsY3);
+    var rdsAvgAnnual = roundMoney(rds3yr / 3);
+
+    // PaaS / cloud margin tax vs a lean Hetzner EU setup.
+    var annualSpend = roundMoney(spend * MONTHS_PER_YEAR);
+    var marginRate = margin.rate;
+    var marginAnnual = roundMoney(annualSpend * marginRate);
+    var margin3yr = roundMoney(marginAnnual * 3);
+    var marginMonthly = roundMoney(spend * marginRate);
+
+    var years = [
+      { year: "Year 1", rds: rdsY1, margin: marginAnnual, total: roundMoney(rdsY1 + marginAnnual) },
+      { year: "Year 2", rds: rdsY2, margin: marginAnnual, total: roundMoney(rdsY2 + marginAnnual) },
+      { year: "Year 3", rds: rdsY3, margin: marginAnnual, total: roundMoney(rdsY3 + marginAnnual) }
+    ];
+
+    var total3yr = roundMoney(rds3yr + margin3yr);
+    var annualWaste = roundMoney(total3yr / 3);
+    var wastePerEngineer = annualWaste / team;
+    var wasteRatio = annualSpend > 0 ? annualWaste / annualSpend : 0;
+
+    // Overpayment score: waste per engineer + waste ratio.
+    var logit = 0.5 * (wastePerEngineer / 1000) + 1.2 * (wasteRatio - 0.65) - 1.5;
+    var rawScore = 100 / (1 + Math.exp(-logit));
+    var honestLow = spend < 300 && vcpus === 0;
+    var score = Math.round(rawScore);
+    if (honestLow) score = Math.min(score, 25);
+    score = Math.max(2, Math.min(99, score));
+
+    var zone;
+    if (honestLow) zone = "fine";
+    else if (score >= 85) zone = "critical";
+    else if (score >= 60) zone = "taxed";
+    else if (score >= 35) zone = "trim";
+    else zone = "lean";
+
+    var zoneInfo = ZONES[zone];
+    var equivalentEngineers = total3yr / ENGINEER_COST_3YR;
+    var equivalentMacbooks = Math.floor(total3yr / MACBOOK_PRICE + 1e-9);
+    var engineersText = formatEngineers(equivalentEngineers) + " senior engineers";
+    var macbooksText = equivalentMacbooks > 0
+      ? formatInt(equivalentMacbooks) + " MacBook Pro M4 Max " + (equivalentMacbooks === 1 ? "laptop" : "laptops")
+      : "less than 1 MacBook Pro M4 Max";
+    var macbooksShortText = equivalentMacbooks > 0
+      ? formatInt(equivalentMacbooks) + " MacBook Pro M4 Max"
+      : "under 1 MacBook Pro M4 Max";
+
+    return {
+      spend: spend,
+      vcpus: vcpus,
+      multiAz: multiAz,
+      region: regionKey,
+      regionLabel: rates.label,
+      stack: stackKey,
+      stackLabel: margin.label,
+      stackShort: margin.short,
+      team: team,
+      rateY1: rates.y1,
+      rateY3: rates.y3,
+      billableVcpus: billableVcpus,
+      monthlyY1: monthlyY1,
+      monthlyY2: monthlyY2,
+      monthlyY3: monthlyY3,
+      rdsY1: rdsY1,
+      rdsY2: rdsY2,
+      rdsY3: rdsY3,
+      rds3yr: rds3yr,
+      rdsAvgAnnual: rdsAvgAnnual,
+      annualSpend: annualSpend,
+      marginRate: marginRate,
+      marginMonthly: marginMonthly,
+      marginAnnual: marginAnnual,
+      margin3yr: margin3yr,
+      years: years,
+      total3yr: total3yr,
+      annualWaste: annualWaste,
+      wastePerEngineer: wastePerEngineer,
+      wasteRatio: wasteRatio,
+      logit: logit,
+      rawScore: rawScore,
+      score: score,
+      honestLow: honestLow,
+      zone: zone,
+      zoneLabel: zoneInfo.label,
+      zoneColor: zoneInfo.hex,
+      verdictAddendum: zone === "critical" && vcpus === 0 ? "Brutal. All of it is hosting markup." : zoneInfo.addendum,
+      equivalentEngineers: equivalentEngineers,
+      equivalentMacbooks: equivalentMacbooks,
+      equivalentEngineersText: engineersText,
+      equivalentMacbooksText: macbooksText,
+      equivalentMacbooksShortText: macbooksShortText
+    };
+  }
+
+  function verdictHtml(r) {
+    if (r.honestLow) {
+      return 'You are <strong>doing fine.</strong> Stay put and ship features.';
+    }
+    return "Your cloud bill scores <strong>" + r.score + "/100</strong> for overpayment.";
+  }
+
+  function verdictPlain(r) {
+    if (r.honestLow) return LOW_SPEND_VERDICT;
+    return "Your cloud bill scores " + r.score + "/100 for overpayment.";
+  }
+
+  function buildFixText(r) {
+    if (r.honestLow) {
+      return "No PG14 on the bill and under $300/mo: nothing worth fixing today. Bookmark this page for the day you inherit an RDS instance.";
+    }
+    if (r.vcpus > 0) {
+      return "Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at " + formatMoney(r.monthlyY1) + "/mo in March 2027 and doubles to " + formatMoney(r.monthlyY3) + "/mo in March 2029 (" + formatInt(r.billableVcpus) + " billable vCPU, " + r.regionLabel + "). Run the free CLI first.";
+    }
+    if (r.stack === "self") {
+      return "You already self-host in the EU. The remaining gap is small: idle nodes, egress, and snapshots. Re-run this if you inherit an AWS RDS instance.";
+    }
+    return "No PG14 RDS on the bill. Your biggest leak is the " + r.stackLabel + " margin tax: about " + formatMoney0(r.marginAnnual) + " a year versus a lean Hetzner EU setup. Start with the EUR 149 Hetzner audit below.";
+  }
+
+  function buildFunnelNote(r) {
+    if (r.honestLow) {
+      return "Your bill is small enough that tools beat audits. If you ever inherit a PG14 instance, run the free CLI. Otherwise, keep shipping.";
+    }
+    if (r.vcpus > 0) {
+      return "Your PG14 surcharge starts at " + formatMoney(r.monthlyY1) + "/mo on 1 March 2027 and doubles to " + formatMoney(r.monthlyY3) + "/mo in March 2029. Start free with the CLI, then pick the exit that fits.";
+    }
+    if (r.stack === "self") {
+      return "No PG14 RDS on the bill and you already self-host in the EU. Nothing urgent here. The free CLI is still worth a run before your next Postgres major upgrade.";
+    }
+    return "No PG14 RDS on the bill. The leak is the margin tax: about " + formatMoney0(r.marginAnnual) + " a year. The free CLI is for any Postgres fleet. The EUR 149 Hetzner audit is the direct fix for the markup.";
+  }
+
+  function configLineShort(r) {
+    var az = r.billableVcpus === 0 ? "no PG14 RDS" : (r.multiAz ? "Multi-AZ" : "Single-AZ");
+    return formatInt(r.billableVcpus) + " billable vCPU · " + r.regionLabel + " · " + az + " · team of " + r.team;
+  }
+
+  function configLineLong(r) {
+    var az = r.vcpus === 0 ? "no PG14 RDS" : (r.multiAz ? r.vcpus + " x 2 Multi-AZ" : r.vcpus + " Single-AZ");
+    return formatInt(r.billableVcpus) + " billable vCPU (" + az + ") · " + r.regionLabel + " · " + r.stackLabel + " · team of " + r.team;
+  }
+
+  function buildRoastText(r, url) {
+    var lines = [];
+    if (r.honestLow) {
+      lines.push("Apparently I am doing fine on cloud.");
+      lines.push("");
+      lines.push("\"" + LOW_SPEND_VERDICT + "\"");
+      lines.push("Cloud overpayment score: " + r.score + "/100 (low stakes)");
+      lines.push("3-year theoretical gap: " + formatMoney0(r.total3yr) + " (RDS PG14: " + formatMoney0(r.rds3yr) + ", margin tax: " + formatMoney0(r.margin3yr) + ")");
+    } else {
+      lines.push("My cloud bill scores " + r.score + "/100 for overpayment.");
+      lines.push("");
+      lines.push("3-year waste: " + formatMoney0(r.total3yr));
+      if (r.rds3yr > 0) lines.push("RDS PG14 surcharge: " + formatMoney0(r.rds3yr));
+      lines.push(r.stackShort + " margin tax vs Hetzner EU: " + formatMoney0(r.margin3yr));
+      lines.push("= " + r.equivalentEngineersText + " = " + r.equivalentMacbooksShortText);
+    }
+    if (url) {
+      lines.push("");
+      lines.push("Check yours: " + url);
+    }
+    return lines.join("\n");
+  }
+
+  /* ---------- Canvas share card (1200 x 675) ---------- */
+
+  function hexToRgba(hex, alpha) {
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+  }
+
+  function setLetterSpacing(ctx, value) {
+    try { ctx.letterSpacing = value; } catch (err) { /* older engines ignore it */ }
+  }
+
+  function drawRule(ctx, x1, y, x2, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x1, y + 0.5);
+    ctx.lineTo(x2, y + 0.5);
+    ctx.stroke();
+  }
+
+  function verdictTokens(r) {
+    if (r.honestLow) {
+      return [
+        { t: "You" }, { t: "are" }, { t: "doing", c: true }, { t: "fine.", c: true },
+        { t: "Stay" }, { t: "put" }, { t: "and" }, { t: "ship" }, { t: "features." }
+      ];
+    }
+    return [
+      { t: "Your" }, { t: "cloud" }, { t: "bill" }, { t: "scores" },
+      { t: r.score + "/100", c: true },
+      { t: "for" }, { t: "overpayment." }
+    ];
+  }
+
+  function wrapTokens(ctx, tokens, maxWidth) {
+    var lines = [];
+    var line = [];
+    var lineWidth = 0;
+    var spaceWidth = ctx.measureText(" ").width;
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i];
+      var w = ctx.measureText(tok.t).width;
+      var add = line.length ? spaceWidth + w : w;
+      if (line.length && lineWidth + add > maxWidth) {
+        lines.push(line);
+        line = [tok];
+        lineWidth = w;
+      } else {
+        line.push(tok);
+        lineWidth += add;
+      }
+    }
+    if (line.length) lines.push(line);
+    return lines;
+  }
+
+  function drawTokenLines(ctx, lines, x, firstBaseline, lineHeight, accent) {
+    var spaceWidth = ctx.measureText(" ").width;
+    for (var i = 0; i < lines.length; i++) {
+      var cx = x;
+      var baseline = firstBaseline + i * lineHeight;
+      for (var j = 0; j < lines[i].length; j++) {
+        var tok = lines[i][j];
+        ctx.fillStyle = tok.c ? accent : PALETTE.text;
+        ctx.fillText(tok.t, cx, baseline);
+        cx += ctx.measureText(tok.t).width;
+        if (j < lines[i].length - 1) cx += spaceWidth;
+      }
+    }
+  }
+
+  function dollars(n) {
+    return formatMoney0(n);
+  }
+
+  function buildShareCanvas(r) {
+    if (typeof document === "undefined") throw new Error("buildShareCanvas requires a browser document");
+    var W = 1200, H = 675;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas 2D context is not available");
+    var accent = r.zoneColor || PALETTE.warn;
+    var M = 56;
+    var R = W - M;
+
+    // Background and accent glow
+    ctx.fillStyle = PALETTE.bg;
+    ctx.fillRect(0, 0, W, H);
+    var glow = ctx.createRadialGradient(W - 180, 80, 20, W - 180, 80, 580);
+    glow.addColorStop(0, hexToRgba(accent, 0.14));
+    glow.addColorStop(1, hexToRgba(accent, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top accent bar
+    var bar = ctx.createLinearGradient(0, 0, W, 0);
+    bar.addColorStop(0, accent);
+    bar.addColorStop(1, hexToRgba(accent, 0.12));
+    ctx.fillStyle = bar;
+    ctx.fillRect(0, 0, W, 7);
+
+    // Header
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    setLetterSpacing(ctx, "1.6px");
+    ctx.font = "600 16px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.fillText("ACKLY / CLOUD TAX CHECK", M, 62);
+    ctx.textAlign = "right";
+    ctx.fillText("2027 CLOUD AND RDS TAX", R, 62);
+    setLetterSpacing(ctx, "0px");
+    drawRule(ctx, M, 82, R, PALETTE.rule);
+
+    // Eyebrow
+    ctx.textAlign = "left";
+    setLetterSpacing(ctx, "2px");
+    ctx.font = "700 15px " + FONT_BODY;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.fillText("CLOUD OVERPAYMENT SCORE", M, 122);
+    setLetterSpacing(ctx, "0px");
+
+    // Hero score
+    var pctText = String(r.score);
+    ctx.font = "800 150px " + FONT_DISPLAY;
+    ctx.fillStyle = PALETTE.text;
+    ctx.fillText(pctText, M - 4, 282);
+    var pctWidth = ctx.measureText(pctText).width;
+    ctx.font = "700 48px " + FONT_DISPLAY;
+    ctx.fillStyle = accent;
+    ctx.fillText("/100", M - 4 + pctWidth + 8, 282);
+
+    // Verdict, wrapped to the right of the big number
+    var vx = 356;
+    ctx.font = "600 35px " + FONT_BODY;
+    var lines = wrapTokens(ctx, verdictTokens(r), R - vx);
+    var lineHeight = 45;
+    var firstBaseline = 240 - ((lines.length - 1) * lineHeight) / 2 + 8;
+    drawTokenLines(ctx, lines, vx, firstBaseline, lineHeight, accent);
+
+    drawRule(ctx, M, 314, R, PALETTE.rule);
+
+    // Left block: 3-year total
+    ctx.textAlign = "left";
+    setLetterSpacing(ctx, "1.4px");
+    ctx.font = "600 13.5px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.fillText(r.honestLow ? "3-YEAR GAP (TOO SMALL TO OPTIMIZE)" : "EST. 3-YEAR WASTE, FROM MARCH 2027", M, 350);
+    setLetterSpacing(ctx, "0px");
+
+    var totalStr = dollars(r.total3yr);
+    var totalSize = 86;
+    ctx.font = "800 " + totalSize + "px " + FONT_DISPLAY;
+    while (ctx.measureText(totalStr).width > 500 && totalSize > 46) {
+      totalSize -= 2;
+      ctx.font = "800 " + totalSize + "px " + FONT_DISPLAY;
+    }
+    ctx.fillStyle = PALETTE.text;
+    ctx.fillText(totalStr, M - 2, 440);
+
+    ctx.font = "500 19px " + FONT_BODY;
+    ctx.fillStyle = PALETTE.text2;
+    ctx.fillText(dollars(r.annualWaste) + " a year, about EUR " + formatInt(r.annualWaste / EUR_USD) + " a year", M, 472);
+
+    ctx.font = "500 13px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.fillText(configLineShort(r), M, 500);
+
+    // Right block: yearly breakdown
+    var TX = 590, C2 = 868, C3 = 1016, C4 = R;
+    setLetterSpacing(ctx, "0.6px");
+    ctx.font = "600 12.5px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.textAlign = "left";
+    ctx.fillText("YEAR", TX, 350);
+    ctx.textAlign = "right";
+    ctx.fillText("RDS PG14", C2, 350);
+    ctx.fillText("CLOUD TAX", C3, 350);
+    ctx.fillText("YEAR TOTAL", C4, 350);
+    setLetterSpacing(ctx, "0px");
+
+    var rowYs = [386, 418, 450];
+    for (var i = 0; i < r.years.length; i++) {
+      var yr = r.years[i];
+      var y = rowYs[i];
+      ctx.textAlign = "left";
+      ctx.font = "500 20px " + FONT_BODY;
+      ctx.fillStyle = PALETTE.text2;
+      ctx.fillText(String(yr.year), TX, y);
+      ctx.textAlign = "right";
+      ctx.font = "600 22px " + FONT_DISPLAY;
+      ctx.fillStyle = yr.rds > 0 ? PALETTE.warn : PALETTE.text3;
+      ctx.fillText(dollars(yr.rds), C2, y);
+      ctx.fillStyle = PALETTE.text2;
+      ctx.fillText(dollars(yr.margin), C3, y);
+      ctx.fillStyle = PALETTE.text;
+      ctx.fillText(dollars(yr.total), C4, y);
+    }
+    drawRule(ctx, TX, 466, C4, PALETTE.rule);
+
+    ctx.textAlign = "left";
+    setLetterSpacing(ctx, "0.8px");
+    ctx.font = "700 14px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text;
+    ctx.fillText("3-YEAR TOTAL", TX, 497);
+    setLetterSpacing(ctx, "0px");
+    ctx.textAlign = "right";
+    ctx.font = "700 23px " + FONT_DISPLAY;
+    ctx.fillStyle = r.rds3yr > 0 ? PALETTE.warn : PALETTE.text3;
+    ctx.fillText(dollars(r.rds3yr), C2, 498);
+    ctx.fillStyle = PALETTE.text2;
+    ctx.fillText(dollars(r.margin3yr), C3, 498);
+    ctx.fillStyle = accent;
+    ctx.fillText(dollars(r.total3yr), C4, 498);
+
+    drawRule(ctx, M, 524, R, PALETTE.rule);
+
+    // Bottom: equivalents
+    var BX = 620;
+    ctx.textAlign = "left";
+    setLetterSpacing(ctx, "1.4px");
+    ctx.font = "600 13px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.fillText("SAME MONEY BUYS", M, 554);
+    ctx.fillText("OR", BX, 554);
+    setLetterSpacing(ctx, "0px");
+
+    ctx.font = "700 31px " + FONT_BODY;
+    ctx.fillStyle = PALETTE.text;
+    ctx.fillText("= " + r.equivalentEngineersText, M, 592);
+    ctx.fillText("= " + r.equivalentMacbooksShortText, BX, 592);
+
+    ctx.font = "400 16px " + FONT_BODY;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.fillText("fully loaded at $180k/yr for 3 years ($540k each)", M, 617);
+    ctx.fillText("16-inch laptops at $3,999 each", BX, 617);
+
+    // Footer
+    drawRule(ctx, M, 636, R, PALETTE.rule);
+    setLetterSpacing(ctx, "0.5px");
+    ctx.font = "500 12.5px " + FONT_MONO;
+    ctx.fillStyle = PALETTE.text3;
+    ctx.textAlign = "left";
+    ctx.fillText("ackly.app/aws-tax  ·  free MIT CLI: github.com/stephanet88/rds-pg14-audit", M, 658);
+    ctx.textAlign = "right";
+    ctx.fillText("Estimate, see ackly.app/aws-tax/#math", R, 658);
+    setLetterSpacing(ctx, "0px");
+
+    return canvas;
+  }
+
+  var AwsTaxCalc = {
+    HOURS_PER_MONTH: HOURS_PER_MONTH,
+    MONTHS_PER_YEAR: MONTHS_PER_YEAR,
+    EUR_USD: EUR_USD,
+    ENGINEER_COST_YEAR: ENGINEER_COST_YEAR,
+    ENGINEER_COST_3YR: ENGINEER_COST_3YR,
+    MACBOOK_PRICE: MACBOOK_PRICE,
+    RATES: RATES,
+    MARGIN_RATES: MARGIN_RATES,
+    PRESETS: PRESETS,
+    ZONES: ZONES,
+    PALETTE: PALETTE,
+    LOW_SPEND_VERDICT: LOW_SPEND_VERDICT,
+    clampNumber: clampNumber,
+    roundMoney: roundMoney,
+    formatMoney: formatMoney,
+    formatMoney0: formatMoney0,
+    formatMoneySmart: formatMoneySmart,
+    formatInt: formatInt,
+    formatEngineers: formatEngineers,
+    computeResult: computeResult,
+    verdictHtml: verdictHtml,
+    verdictPlain: verdictPlain,
+    buildFixText: buildFixText,
+    buildFunnelNote: buildFunnelNote,
+    configLineShort: configLineShort,
+    configLineLong: configLineLong,
+    buildRoastText: buildRoastText,
+    buildShareCanvas: buildShareCanvas
+  };
+
+  if (root) root.AwsTaxCalc = AwsTaxCalc;
+  if (typeof module !== "undefined" && module.exports) module.exports = AwsTaxCalc;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+</script>
+
+<script id="aws-tax-ui">
+(function () {
+  "use strict";
+
+  var Lib = window.AwsTaxCalc;
+  if (!Lib || typeof document === "undefined") return;
+
+  function byId(id) { return document.getElementById(id); }
+  function all(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
+
+  var els = {
+    form: byId("inputs"),
+    spend: byId("spend"),
+    spendOut: byId("spend-out"),
+    vcpus: byId("vcpus"),
+    vcpuOut: byId("vcpu-out"),
+    vcpuBillable: byId("vcpu-billable"),
+    region: byId("region"),
+    regionNote: byId("region-note"),
+    team: byId("team"),
+    teamOut: byId("team-out"),
+    reset: byId("reset-btn"),
+    chips: all(".chip[data-preset]"),
+    card: byId("result-card"),
+    pill: byId("res-pill"),
+    pct: byId("res-pct"),
+    verdict: byId("res-verdict"),
+    add: byId("res-add"),
+    totalLabel: byId("res-total-label"),
+    total: byId("res-total"),
+    totalSub: byId("res-total-sub"),
+    config: byId("res-config"),
+    rows: byId("res-rows"),
+    rds3: byId("res-rds-3yr"),
+    margin3: byId("res-margin-3yr"),
+    grand: byId("res-grand"),
+    eqEng: byId("res-eq-eng"),
+    eqMac: byId("res-eq-mac"),
+    fix: byId("res-fix"),
+    downloadPng: byId("download-png"),
+    copyRoast: byId("copy-roast"),
+    postX: byId("post-x"),
+    toast: byId("toast"),
+    funnelState: byId("funnel-state"),
+    exitKit: byId("exit-kit"),
+    exitEuops: byId("exit-euops"),
+    copyCli: byId("copy-cli"),
+    cliCmd: byId("cli-cmd"),
+    minibar: byId("minibar"),
+    minibarPct: byId("minibar-pct"),
+    minibarTotal: byId("minibar-total"),
+    funnel: byId("funnel")
+  };
+
+  var REQUIRED = ["form", "spend", "vcpus", "team", "region", "card", "pct", "verdict", "total", "rows", "grand", "downloadPng", "copyRoast", "postX", "toast"];
+  for (var r = 0; r < REQUIRED.length; r++) {
+    if (!els[REQUIRED[r]]) return;
+  }
+
+  var lastResult = null;
+  var currentRoast = "";
+  var activePreset = null;
+  var toastTimer = null;
+  var cliTimer = null;
+
+  function getRadio(name) {
+    var checked = document.querySelector('input[name="' + name + '"]:checked');
+    return checked ? checked.value : null;
+  }
+
+  function setRadio(name, value) {
+    var radios = all('input[name="' + name + '"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].checked = radios[i].value === value;
+    }
+  }
+
+  function paintRange(el) {
+    if (!el) return;
+    var min = Number(el.min);
+    var max = Number(el.max);
+    var v = Number(el.value);
+    var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    el.style.setProperty("--pct", pct.toFixed(2) + "%");
+  }
+
+  function paintChips() {
+    for (var i = 0; i < els.chips.length; i++) {
+      var chip = els.chips[i];
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-preset") === activePreset ? "true" : "false");
+    }
+  }
+
+  function readInputs() {
+    return {
+      spend: Number(els.spend.value),
+      vcpus: Number(els.vcpus.value),
+      multiAz: getRadio("az") === "multi",
+      region: els.region.value,
+      stack: getRadio("stack") || "aws",
+      team: Number(els.team.value)
+    };
+  }
+
+  function applyPreset(key) {
+    var preset = Lib.PRESETS[key];
+    if (!preset) return;
+    els.spend.value = String(preset.spend);
+    els.vcpus.value = String(preset.vcpus);
+    els.team.value = String(preset.team);
+    els.region.value = preset.region;
+    setRadio("az", preset.multiAz ? "multi" : "single");
+    setRadio("stack", preset.stack);
+    activePreset = key;
+    sync();
+  }
+
+  function shareUrl() { return "https://ackly.app/aws-tax/"; }
+
+  function moneySmart(n) { return Lib.formatMoneySmart(n); }
+
+  function rowHtml(yr) {
+    return '<tr><th scope="row">' + yr.year + '</th>' +
+      '<td class="' + (yr.rds > 0 ? "warn" : "mut") + '">' + moneySmart(yr.rds) + '</td>' +
+      '<td class="soft">' + moneySmart(yr.margin) + '</td>' +
+      '<td>' + moneySmart(yr.total) + '</td></tr>';
+  }
+
+  function render(r) {
+    // Input readouts
+    if (els.spendOut) els.spendOut.textContent = Lib.formatMoney0(r.spend);
+    if (els.vcpuOut) els.vcpuOut.textContent = String(r.vcpus);
+    if (els.vcpuBillable) {
+      els.vcpuBillable.textContent = r.vcpus === 0
+        ? "no PG14 on RDS"
+        : (r.multiAz
+          ? Lib.formatInt(r.billableVcpus) + " billable vCPU with Multi-AZ"
+          : "Single-AZ, " + Lib.formatInt(r.billableVcpus) + " billable vCPU");
+    }
+    if (els.teamOut) els.teamOut.textContent = String(r.team);
+    if (els.regionNote) {
+      els.regionNote.textContent = "PG14 Extended Support: $" + r.rateY1.toFixed(3) + "/vCPU-hr in Years 1 and 2, $" + r.rateY3.toFixed(3) + "/vCPU-hr in Year 3 (" + r.regionLabel + ").";
+    }
+
+    // Result card
+    els.card.setAttribute("data-zone", r.zone);
+    if (els.pill) els.pill.textContent = r.zoneLabel;
+    els.pct.innerHTML = String(r.score) + "<small>/100</small>";
+    els.verdict.innerHTML = Lib.verdictHtml(r);
+    if (els.add) {
+      els.add.textContent = r.verdictAddendum || "";
+      els.add.hidden = !r.verdictAddendum;
+    }
+    if (els.totalLabel) {
+      els.totalLabel.textContent = r.honestLow
+        ? "Theoretical 3-year gap (too small to optimize)"
+        : "Estimated 3-year waste, from March 2027";
+    }
+    els.total.textContent = Lib.formatMoney0(r.total3yr);
+    if (els.totalSub) {
+      els.totalSub.textContent = Lib.formatMoney0(r.annualWaste) + " a year, about EUR " + Lib.formatInt(r.annualWaste / Lib.EUR_USD) + " a year at 1.08 USD/EUR." + (r.honestLow ? " Not worth optimizing at this spend." : "");
+    }
+    if (els.config) els.config.textContent = Lib.configLineLong(r);
+    els.rows.innerHTML = r.years.map(rowHtml).join("");
+    if (els.rds3) els.rds3.textContent = moneySmart(r.rds3yr);
+    if (els.margin3) els.margin3.textContent = moneySmart(r.margin3yr);
+    els.grand.textContent = moneySmart(r.total3yr);
+    if (els.eqEng) els.eqEng.textContent = "= " + r.equivalentEngineersText;
+    if (els.eqMac) els.eqMac.textContent = "= " + r.equivalentMacbooksText;
+    if (els.fix) els.fix.textContent = Lib.buildFixText(r);
+
+    // Funnel personalization
+    if (els.funnelState) els.funnelState.textContent = Lib.buildFunnelNote(r);
+    if (els.exitKit) els.exitKit.classList.toggle("exit--hl", r.vcpus > 0);
+    if (els.exitEuops) els.exitEuops.classList.toggle("exit--hl", r.vcpus === 0 && !r.honestLow && r.stack !== "self");
+
+    // Share text
+    currentRoast = Lib.buildRoastText(r, shareUrl());
+    if (els.postX) {
+      els.postX.href = "https://x.com/intent/post?text=" + encodeURIComponent(currentRoast);
+    }
+
+    // Mobile live bar
+    if (els.minibarPct) els.minibarPct.textContent = r.score + "/100";
+    if (els.minibarTotal) els.minibarTotal.textContent = Lib.formatMoney0(r.total3yr);
+
+    paintChips();
+  }
+
+  function sync() {
+    paintRange(els.spend);
+    paintRange(els.vcpus);
+    paintRange(els.team);
+    var r = Lib.computeResult(readInputs());
+    lastResult = r;
+    render(r);
+    return r;
+  }
+
+  function onManualChange() {
+    activePreset = null;
+    sync();
+  }
+
+  function setToast(message, isError) {
+    if (!els.toast) return;
+    els.toast.textContent = message;
+    els.toast.classList.toggle("is-error", Boolean(isError));
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.textContent = "";
+      els.toast.classList.remove("is-error");
+    }, 3200);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function copyText(text, okMessage, onDone) {
+    function finish(ok) {
+      if (onDone) onDone(ok);
+      else setToast(ok ? okMessage : "Copy failed. Select the text and copy manually.", !ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true); },
+        function () { finish(legacyCopy(text)); }
+      );
+    } else {
+      finish(legacyCopy(text));
+    }
+  }
+
+  els.form.addEventListener("submit", function (event) { event.preventDefault(); });
+  els.form.addEventListener("input", function (event) {
+    var t = event.target;
+    if (t && t.id === "spend") activePreset = null;
+    if (t && t.id === "vcpus") activePreset = null;
+    if (t && t.id === "team") activePreset = null;
+    if (t && t.id === "region") activePreset = null;
+    if (t && t.name === "az") activePreset = null;
+    if (t && t.name === "stack") activePreset = null;
+    sync();
+  });
+  els.form.addEventListener("change", function (event) {
+    var t = event.target;
+    if (t && (t.id === "region" || t.name === "az" || t.name === "stack")) activePreset = null;
+    sync();
+  });
+
+  for (var c = 0; c < els.chips.length; c++) {
+    (function (chip) {
+      chip.addEventListener("click", function () {
+        applyPreset(chip.getAttribute("data-preset"));
+      });
+    })(els.chips[c]);
+  }
+
+  if (els.reset) {
+    els.reset.addEventListener("click", function () { applyPreset("seriesa"); });
+  }
+
+  function loadCardFonts() {
+    if (!document.fonts) return Promise.resolve();
+    return Promise.all(['400 16px "Barlow"', '500 16px "Barlow"', '600 16px "Barlow"', '700 16px "Barlow"', '600 16px "Barlow Semi Condensed"'].map(function (f) {
+      return document.fonts.load(f);
+    })).catch(function () { /* fall back to system fonts */ });
+  }
+
+  els.downloadPng.addEventListener("click", function () {
+    loadCardFonts().then(function () {
+    try {
+      var r = lastResult || sync();
+      var canvas = Lib.buildShareCanvas(r);
+      var dataUrl = canvas.toDataURL("image/png");
+      var a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "am-i-overpaying-aws-" + r.score + "-of-100.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setToast("PNG card downloaded (" + canvas.width + " x " + canvas.height + ").");
+    } catch (err) {
+      setToast("PNG export failed: " + (err && err.message ? err.message : "unknown error"), true);
+    }
+    });
+  });
+
+  els.copyRoast.addEventListener("click", function () {
+    var text = currentRoast || Lib.buildRoastText(lastResult || sync(), shareUrl());
+    copyText(text, "Roast copied. Paste it on X or in Slack.");
+  });
+
+  if (els.copyCli) {
+    els.copyCli.addEventListener("click", function () {
+      var cmd = els.cliCmd ? els.cliCmd.textContent.trim() : "npx --allow-git=root github:stephanet88/rds-pg14-audit";
+      copyText(cmd, "", function (ok) {
+        els.copyCli.textContent = ok ? "Copied" : "Failed";
+        if (cliTimer) clearTimeout(cliTimer);
+        cliTimer = setTimeout(function () { els.copyCli.textContent = "Copy"; }, 1800);
+      });
+    });
+  }
+
+  // Mobile live result bar: hide while the result card or funnel is on screen.
+  if (els.minibar) {
+    els.minibar.hidden = false;
+    if ("IntersectionObserver" in window) {
+      var visibility = { card: false, funnel: false };
+      var observer = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].target === els.card) visibility.card = entries[i].isIntersecting;
+          if (entries[i].target === els.funnel) visibility.funnel = entries[i].isIntersecting;
+        }
+        els.minibar.classList.toggle("is-hidden", visibility.card || visibility.funnel);
+      }, { threshold: 0.12 });
+      observer.observe(els.card);
+      if (els.funnel) observer.observe(els.funnel);
+    }
+  }
+
+  window.AwsTaxApp = {
+    getResult: function () { return lastResult; },
+    getRoast: function () { return currentRoast; },
+    applyPreset: applyPreset,
+    exportPngDataUrl: function () {
+      var r = lastResult || sync();
+      return Lib.buildShareCanvas(r).toDataURL("image/png");
+    }
+  };
+
+  applyPreset("seriesa");
+})();
+</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

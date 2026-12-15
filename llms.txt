@@ -16,6 +16,7 @@ Full reference: https://ackly.app/llms-full.txt
 
 ## Free Zero-Signup Diagnostic Tools & Open-Source Blueprints
 
+- [Am I Overpaying AWS? Cloud and RDS Tax Calculator](https://ackly.app/aws-tax/): Browser-only tool. Monthly spend, RDS PG14 vCPUs, hosting stack and team size give a cloud overpayment score out of 100, the 3-year PG14 Extended Support surcharge from 1 March 2027, and a downloadable PNG card. Surcharge uses AWS rates; hosting margin shares are planning assumptions.
 - [pg14_preflight.sql](https://ackly.app/rds/pg14_preflight.sql): Read-only (`SELECT`-only) PostgreSQL 14 upgrade readiness script checking extensions, PostGIS dependents, `wal_level`, logical replication slots, tables without primary keys, glibc collation drift, invalid indexes, prepared transactions, and storage headroom.
 - [eu-ops-blueprint](https://github.com/stephanet88/eu-ops-blueprint): Open-source hardened Hetzner EU deployment scripts (Debian, UFW, Docker Compose, Caddy, `age`-encrypted off-site Postgres backups, restore verification).
 - [Will My Shopify App Be Delisted? Quiz](https://ackly.app/fix/will-my-shopify-app-be-delisted.html): Interactive 30-second check covering public apps, client-store custom apps, and org-internal exemptions.

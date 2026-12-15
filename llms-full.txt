@@ -22,6 +22,7 @@ Ackly is an independent engineering practice run by Stephane Toue (Stephane T.),
 
 Source page: https://ackly.app/rds/
 Live calculator: https://ackly.app/rds/#calculator
+Shareable cloud overpayment score (RDS surcharge plus estimated hosting margin, 3 years): https://ackly.app/aws-tax/
 Free diagnostic SQL: https://ackly.app/rds/pg14_preflight.sql
 
 Key facts:
