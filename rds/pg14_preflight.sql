@@ -1,5 +1,5 @@
 -- ============================================================================
--- pg14_preflight.sql — read-only RDS PostgreSQL upgrade-readiness diagnostic
+-- pg14_preflight.sql: read-only RDS PostgreSQL upgrade-readiness diagnostic
 -- Source: https://ackly.app/rds/
 -- Target: Amazon RDS for PostgreSQL 14 (also runs on 13-17)
 -- Run:    psql "host=<endpoint> port=5432 dbname=<db> user=<master>" -f pg14_preflight.sql
@@ -140,7 +140,7 @@ WHERE c.collprovider = 'l'
   AND c.collversion IS DISTINCT FROM pg_collation_actual_version(c.oid);
 
 -- 7. STORAGE HEADROOM SNAPSHOT ------------------------------------------------
--- AWS recommends 15-20% free storage (CloudWatch FreeStorageVolume) for major upgrades.
+-- AWS recommends 15-20% free storage (CloudWatch FreeStorageSpace) for major upgrades.
 SELECT pg_size_pretty(sum(pg_total_relation_size(c.oid))) AS user_data_size
 FROM pg_class c
 JOIN pg_namespace n ON n.oid = c.relnamespace

@@ -198,7 +198,7 @@ allowed_sources = [
   <span class="t-ok">"https://storage.googleapis.com/my-bucket/"</span> <span class="t-d"># shared bucket path</span>
 ]
 <span class="t-fail"># rejected:</span> <span class="t-fail">"*"</span>, <span class="t-fail">"http://api.yourapp.com"</span>, <span class="t-fail">"https://api.yourapp.com/v1"</span>, <span class="t-fail">"https://1.2.3.4"</span>
-<span class="t-p">$ </span><span class="t-c">shopify app deploy &amp;&amp; shopify app release</span>
+<span class="t-p">$ </span><span class="t-c">shopify app deploy</span>  <span class="t-d"># also releases, unless --no-release</span>
 <span class="t-ok">OK: 4 valid origins declared, 26 slots free</span></code></pre>
     </figure>
   </section>
