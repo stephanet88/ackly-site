@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AWS RDS PostgreSQL 14 Extended Support Upgrade | Fixed-Price Zero-Downtime Migration | Ackly</title>
-<meta name="description" content="Avoid the 1 March 2027 AWS RDS PostgreSQL 14 Extended Support surcharge. Free read-only pg14_preflight.sql, EUR 500 readiness audit, and fixed-price Blue/Green upgrades.">
+<title>RDS PostgreSQL 14 Extended Support: Free CLI + EUR 59 Agent Exit Kit | Ackly</title>
+<meta name="description" content="Free MIT CLI and read-only preflight SQL, EUR 59/99 self-serve Agent Exit Kit emailed in 2 minutes, and EUR 500 credited readiness audit for the 1 March 2027 RDS PostgreSQL 14 surcharge.">
 <link rel="canonical" href="https://ackly.app/rds/">
 <meta name="theme-color" content="#0f1318">
 <meta name="color-scheme" content="dark">
@@ -29,8 +29,8 @@
       "offers": [
         { "@type": "Offer", "name": "PG14 Upgrade Readiness Audit (credited toward upgrade)", "price": "500", "priceCurrency": "EUR", "url": "https://buy.stripe.com/4gM14n2308bK9SSguicfK0g" },
         { "@type": "Offer", "name": "Async Postgres & EU Ops Aftercare", "price": "199", "priceCurrency": "EUR", "url": "https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a" },
-        { "@type": "Offer", "name": "Self-Serve PG14 Exit Kit (Solo)", "price": "59", "priceCurrency": "EUR", "url": "https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" },
-        { "@type": "Offer", "name": "Self-Serve PG14 Exit Kit (Team)", "price": "99", "priceCurrency": "EUR", "url": "https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k" }
+        { "@type": "Offer", "name": "RDS PG14 Exit Kit, Solo", "price": "59", "priceCurrency": "EUR", "url": "https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" },
+        { "@type": "Offer", "name": "RDS PG14 Exit Kit, Team", "price": "99", "priceCurrency": "EUR", "url": "https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k" }
       ]
     },
     {
@@ -183,6 +183,18 @@
   .banner { margin-top: 1.25rem; padding: 0.9rem 1rem; border: 1px solid var(--ok); border-radius: 6px; background: oklch(0.22 0.04 158 / 0.35); color: var(--text); display: none; }
   .banner.is-on { display: block; }
 
+  .kit-rail { margin: 0 0 2.5rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--warn); border-radius: 8px; background: oklch(0.22 0.04 80 / 0.35); }
+  .kit-rail p { max-width: none; color: var(--text); }
+  .kit-rail .actions { margin-top: 0.85rem; }
+  .kit-trust { max-width: none; font-size: 0.92rem; line-height: 1.55; }
+  .kit-proof { min-width: 0; border: 1px solid var(--rule); border-radius: 6px; padding: 0 0.9rem; }
+  .kit-proof[open] { padding-bottom: 0.9rem; }
+  .kit-proof summary { min-height: 44px; padding-block: 0.6rem; font-weight: 600; color: var(--text); cursor: pointer; }
+  .kit-proof pre { margin: 0 0 0.75rem; padding: 0.8rem; background: var(--term); border: 1px solid var(--rule); border-radius: 6px; font: 400 0.78rem/1.6 var(--mono); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .kit-proof pre:last-child { margin-bottom: 0; }
+  .kit-proof pre code { padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+  .kit-proof p { margin: 0 0 0.5rem; }
+
   .foot { border-top: 1px solid var(--rule); padding-block: 2.25rem; margin-top: 2rem; font-size: 0.92rem; color: var(--text-3); }
   .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; }
 
@@ -230,6 +242,14 @@
       <div><dt class="label">PG11 forced upgrade</dt><dd>31 March 2027</dd></div>
       <div><dt class="label">Based in</dt><dd>Luxembourg, EU</dd></div>
     </dl>
+
+    <div class="kit-rail">
+      <p><strong>Here from the free CLI?</strong> Get the paid planning <code>SKILL.md</code> and upgrade runbook for Claude Code, Cursor, Codex or Antigravity. <strong>EUR 59 Solo</strong> or <strong>EUR 99 Team</strong>. ZIP emailed in under 2 minutes. <a href="#kit">See what is inside</a>.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j">Get the RDS PG14 Exit Kit: Solo EUR&nbsp;59</a>
+        <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k">Team kit EUR 99</a>
+      </div>
+    </div>
 
     <div id="paid-banner" class="banner" role="status">
       <strong>Audit payment received.</strong> Email your instance engine version, region, and <code>pg14_preflight.sql</code> output to <a href="mailto:hello@ackly.app">hello@ackly.app</a> (zero production credentials required for the audit) and I will reply within one business day.
@@ -364,9 +384,13 @@
               <div class="roi">
                 <p class="roi__line" id="out-roi-active">Year 1 surcharge <strong id="out-roi-year1">≈ EUR 3,244</strong> vs the fixed <strong>EUR 500 credited Readiness Audit</strong> (<strong id="out-roi-multiple">6.5×</strong>). Payback: <strong id="out-roi-payback">8 weeks (56 days)</strong> of Year 1 surcharge.</p>
                 <p class="roi__line" id="out-roi-empty" hidden>No billable vCPUs selected yet. Add a primary or replica to compare your Year 1 surcharge against the fixed <strong>EUR 500 credited Readiness Audit</strong>.</p>
-                <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+                <div class="card__buy">
+                  <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j">Get Solo kit (EUR 59)</a>
+                  <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k">Team kit (EUR 99)</a>
+                  <a class="btn btn--ghost" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+                </div>
               </div>
-              <p class="ledger__note">EUR values are approximate at EUR 1 = USD 1.08. Excludes VAT and other AWS charges; the EUR 500 audit fee is 100% credited toward the fixed-price upgrade within 30 days.</p>
+              <p class="ledger__note">With the EUR 59/99 kit, emailed in under 2 minutes, your own agent writes the upgrade plan. EUR values are approximate at EUR 1 = USD 1.08. Excludes VAT and other AWS charges; the EUR 500 audit fee is 100% credited toward the fixed-price upgrade within 30 days.</p>
             </div>
           </div>
         </div>
@@ -438,22 +462,46 @@
           <a class="btn btn--ghost" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Start Monthly Ops (EUR 199/mo)</a>
         </article>
 
-        <article class="card card--kit">
-          <div class="label">Self-serve · Emailed within minutes, zero calls</div>
-          <h3>Self-Serve Agent Fix Kit: PG14 Exit Kit</h3>
+        <article class="card card--kit" id="kit">
+          <div class="label">Self-serve for Claude Code, Cursor, Codex and Antigravity · ZIP emailed in under 2 minutes</div>
+          <h3>RDS PG14 Exit Kit</h3>
           <div class="price">EUR 59 <small>Solo, 1 team or AWS account</small></div>
-          <p>Give <code>SKILL.md</code> to Claude Code, Cursor, Codex or Antigravity. Your agent prices the surcharge, reviews your preflight output, and writes the upgrade and rollback plan. It is instructed to ask you before any AWS change.</p>
+          <p><strong>Free on GitHub:</strong> the MIT <a href="https://github.com/stephanet88/rds-pg14-audit">rds-pg14-audit</a> CLI and its read-only audit <code>SKILL.md</code>. <a href="./pg14_preflight.sql" download>pg14_preflight.sql</a> is free on this page. Copies of the CLI and the SQL are in the ZIP for convenience.</p>
+          <p><strong>Added in the paid ZIP:</strong></p>
           <ul>
-            <li>Zero-dependency audit CLI for AWS CLI JSON, Terraform, CDK and CloudFormation</li>
-            <li>Upgrade runbook: Blue/Green, logical replication, parameter groups, extensions, cutover and rollback</li>
-            <li>Read-only <code>pg14_preflight.sql</code>. Requires Node.js 20+</li>
+            <li>Planning <code>SKILL.md</code>: your agent prices the exposure, reviews your preflight output, and writes the upgrade and rollback plan. It is instructed to ask you before any AWS change</li>
+            <li><code>UPGRADE_RUNBOOK.md</code>: Blue/Green, logical replication, parameter groups, extensions, cutover and rollback</li>
+            <li>README with setup steps and a one-line prompt for your agent. Requires Node.js 20+</li>
             <li>Team licence, EUR 99: up to 5 repos, AWS accounts or client accounts, client work allowed</li>
           </ul>
+          <details class="kit-proof">
+            <summary>See the exact files in the ZIP and a real excerpt</summary>
+<pre tabindex="0" aria-label="ZIP file listing"><code>rds-pg14-exit-kit.zip
+ Length  Name
+  11466  SKILL.md
+   5628  README.md
+  32771  UPGRADE_RUNBOOK.md
+   1078  LICENSE
+  72427  cli.cjs
+   6926  pg14_preflight.sql
+ 130296  6 files</code></pre>
+            <p>Unedited excerpt from the paid <code>SKILL.md</code>:</p>
+<pre tabindex="0" aria-label="Excerpt from the paid SKILL.md"><code>### Step 4: Generate the plan and rollback runbook
+
+Use `UPGRADE_RUNBOOK.md` in this kit folder as the template. Fill in real values and output a plan containing:
+
+1. Exposure table from CLI JSON: instance ID, version, class, role, region, billable vCPUs, monthly and annual Year 1-2, annual Year 3, 3-year total.
+2. Preflight blocker table from `pg14_preflight.sql`: item, value, status (pass, blocker, warning), required fix and owner.
+3. Path decision: Blue/Green vs logical replication vs snapshot/in-place, with the exact reason and rejected alternatives.
+4. Target parameter group settings to copy (including `shared_preload_libraries`, `rds.logical_replication`, replication slots and workers, custom memory and logging settings).
+5. Extension plan for `pg_stat_statements`, `postgis`, `uuid-ossp`, `pgvector`, and any other installed extension.
+6. Cutover steps with commands, maintenance window, freeze rules (no DDL, no large objects), validation queries, and post-cutover actions (`ANALYZE`, collation REINDEX, CloudWatch billing alarm).</code></pre>
+          </details>
           <div class="card__buy">
             <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j">Get the Solo kit (EUR 59)</a>
             <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k">Get the Team kit (EUR 99)</a>
           </div>
-          <p>The ZIP is emailed to your checkout address right after payment, usually within 2 minutes. Not there? Email <a href="mailto:hello@ackly.app?subject=Exit%20Kit%20not%20received">hello@ackly.app</a>.</p>
+          <p class="kit-trust"><strong>Stripe checkout.</strong> One-time payment. VAT, if applicable, is shown before you pay. ZIP emailed automatically from <code>hello@ackly.app</code> to your checkout address in under 2 minutes. Missing after 10 minutes? Email <a href="mailto:hello@ackly.app?subject=Exit%20Kit%20not%20received">hello@ackly.app</a> and I resend manually.</p>
         </article>
       </div>
     </div>

@@ -32,5 +32,5 @@ for (const p of Object.values(PRESETS)) {
   assert.doesNotMatch(buildRoastText(r, "https://ackly.app/aws-tax/"), /undefined|NaN/);
 }
 assert.doesNotMatch(html, /[–—]|percentile|instant download/i);
-for (const u of ["https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j", "https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k", "npx --allow-git=root github:stephanet88/rds-pg14-audit", "3 Rue 1900, L-2157 Luxembourg", "ackly.goatcounter.com/count"]) assert.ok(html.includes(u), u);
+for (const u of ["https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j", "https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k", "npx --yes --allow-git=root github:stephanet88/rds-pg14-audit --repo . --region us-east-1", "3 Rue 1900, L-2157 Luxembourg", "ackly.goatcounter.com/count"]) assert.ok(html.includes(u), u);
 console.log("aws-tax ok");

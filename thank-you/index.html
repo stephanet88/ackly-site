@@ -10,6 +10,10 @@
 <link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ackly.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  .steps { margin: 1.25rem 0 1.5rem; padding-left: 1.4rem; display: grid; gap: 0.7rem; max-width: 62ch; }
+  .steps ~ p { margin: 0 0 0.9rem; max-width: 62ch; }
+</style>
 </head>
 <body class="watch home">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,9 +41,20 @@
   <section aria-labelledby="thanks-title">
     <div class="hero">
       <h1 id="thanks-title">Payment confirmed. Your Fix Kit is on its way.</h1>
-      <p class="lede">Your Fix Kit ZIP is being emailed automatically from <strong>hello@ackly.app</strong> to the email address you used at checkout, usually within 2 minutes. You can close this page.</p>
-      <p>Not there after 10 minutes? Check your spam folder, then email <a href="mailto:hello@ackly.app?subject=Fix%20Kit%20not%20received">hello@ackly.app</a> with the address you paid with.</p>
+      <div>
+        <p class="lede">Your ZIP is being emailed from <strong>hello@ackly.app</strong> to the email address you used at checkout, usually within 2 minutes. You can close this page.</p>
+      </div>
     </div>
+  </section>
+  <section aria-labelledby="steps-title">
+    <h2 id="steps-title">Set it up in 3 steps</h2>
+    <ol class="steps">
+      <li>Open the email and unzip the kit.</li>
+      <li>Open <code>README.md</code> and paste its one-line prompt into Claude Code, Cursor, Codex or Antigravity. It loads <code>SKILL.md</code> for you.</li>
+      <li>Review the plan or patches your agent writes, then run the audit again after the fixes.</li>
+    </ol>
+    <p><strong>Missing after 10 minutes?</strong> Check spam and promotions, then <a href="mailto:hello@ackly.app?subject=Fix%20Kit%20not%20received&amp;body=Checkout%20email%3A%20%0AKit%20(RDS%20PG14%20or%20Shopify%20Jan%201)%3A%20">send this prefilled email</a> with the address you paid with. I resend manually.</p>
+    <p>Kit pages: <a href="/rds/#kit">RDS PG14 Exit Kit</a> · <a href="/compliance/#kit">Shopify Jan 1 Fix Kit</a></p>
   </section>
 </main>
 

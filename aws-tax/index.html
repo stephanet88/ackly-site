@@ -199,6 +199,10 @@
   .result__eq small { font-size: 0.76rem; line-height: 1.4; color: var(--text-3); }
   .result__fix { display: grid; gap: 0.3rem; padding: 0.8rem 0.9rem; background: oklch(0.16 0.012 256 / 0.65); border: 1px solid var(--rule); border-left: 3px solid var(--zone); border-radius: 6px; }
   .result__fix p { max-width: none; font-size: 0.9rem; line-height: 1.5; color: var(--text-2); }
+  .result__kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+  .result__kit[hidden] { display: none; }
+  .cli-hint { margin-top: 0 !important; }
+  .cli-hint code { padding: 0; border: 0; background: none; color: var(--text-2); font-size: 0.72rem; line-height: 1.55; overflow-wrap: anywhere; }
   .result__note { max-width: none; font-size: 0.76rem; line-height: 1.5; color: var(--text-3); }
 
   /* Buttons + share */
@@ -508,6 +512,10 @@
         <div class="result__fix">
           <span class="label">First move</span>
           <p id="res-fix">Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at $1,168.00/mo in March 2027 and doubles to $2,336.00/mo in March 2029 (16 billable vCPU, US East). Run the free CLI first.</p>
+          <div class="result__kit" id="res-kit">
+            <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" target="_blank" rel="noopener">Get Solo kit, EUR 59</a>
+            <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k" target="_blank" rel="noopener">Get Team kit, EUR 99</a>
+          </div>
         </div>
         <p class="result__note">Live estimate. Year 1 starts 1 March 2027. RDS rates are the AWS Extended Support list prices for PostgreSQL 10 to 13, which we apply to 14 (730 hours/month). Margin shares are our own planning assumptions, explained under <a href="#math">Check our math</a>. Whole-dollar amounts omit .00; the headline rounds to the nearest dollar.</p>
       </article>
@@ -536,9 +544,10 @@
         <h3>Run the PG14 audit CLI first</h3>
         <p>Zero-dependency, read-only preflight for your Postgres fleet. It prices the 2027 surcharge from AWS CLI JSON, Terraform, CDK, or CloudFormation before you touch production.</p>
         <div class="cmd">
-          <code id="cli-cmd">npx --allow-git=root github:stephanet88/rds-pg14-audit</code>
+          <code id="cli-cmd">npx --yes --allow-git=root github:stephanet88/rds-pg14-audit --repo . --region us-east-1</code>
           <button type="button" id="copy-cli" aria-label="Copy the free audit CLI command">Copy</button>
         </div>
+        <p class="exit__fine cli-hint">Run that inside your Terraform, CDK or CloudFormation repo. For live instances: <code>aws rds describe-db-instances --region us-east-1 --output json | npx --yes --allow-git=root github:stephanet88/rds-pg14-audit --rds-json - --region us-east-1</code></p>
         <div class="exit__actions">
           <a class="btn btn--ghost" href="https://github.com/stephanet88/rds-pg14-audit" target="_blank" rel="noopener">Open the GitHub repo</a>
         </div>
@@ -546,7 +555,7 @@
 
       <article class="exit" id="exit-kit">
         <div class="exit__tag"><span>Self-serve · Emailed in minutes</span><b class="exit__flag">Best next step</b></div>
-        <h3>Self-Serve PG14 Exit Kit</h3>
+        <h3>RDS PG14 Exit Kit</h3>
         <p>Hand <code>SKILL.md</code> to Claude Code, Cursor, Codex, or Antigravity. Your agent prices the surcharge, reviews your preflight output, and writes the upgrade and rollback plan, asking you before any AWS change.</p>
         <div class="exit__actions">
           <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" target="_blank" rel="noopener">Solo kit, EUR 59</a>
@@ -627,7 +636,7 @@
         <li><strong>Score</strong> = logistic curve of <code>0.5 x (waste per engineer / $1,000) + 1.2 x (waste ratio - 0.65) - 1.5</code>, clamped to 2 through 99. Higher spend, more PG14 vCPUs, a heavier PaaS stack, or a smaller team all push it up. Under $300/mo with zero PG14 vCPUs, the score is capped at 25 and the card prints the honest verdict.</li>
         <li><strong>Equivalents.</strong> Three-year waste divided by the three-year fully loaded cost of one senior engineer ($180,000/yr x 3 = $540,000), and by $3,999, our reference price for a 16-inch MacBook Pro M4 Max. EUR conversions use 1.08 USD per EUR.</li>
       </ol>
-      <p class="method__foot"><strong>Honesty note:</strong> the score does not rank you against other companies, because we have no survey data to do that. The margin shares are our own planning assumptions. The RDS figures use published AWS rates for PostgreSQL 10 to 13: as of December 2026 the AWS price list has the same rate for each of those versions but no RDS instance row for 14 yet. Use the card to start a conversation and the free CLI to verify your own bill, not as a substitute for an audit. EUR 59 / EUR 99 / EUR 500 / EUR 149 offers are fulfilled by Ackly, 3 Rue 1900, L-2157 Luxembourg.</p>
+      <p class="method__foot"><strong>Honesty note:</strong> the score does not rank you against other companies, because we have no survey data to do that. The margin shares are our own planning assumptions. The RDS figures use published AWS rates for PostgreSQL 10 to 13: as of December 2026 the AWS price list has the same rate for each of those versions but no RDS instance row for 14 yet. Use the card to start a conversation and the free CLI to verify your own bill, not as a substitute for an audit. Offers on ackly.app are fulfilled by Ackly, 3 Rue 1900, L-2157 Luxembourg.</p>
     </div>
   </section>
 </main>
@@ -1270,6 +1279,7 @@
     eqEng: byId("res-eq-eng"),
     eqMac: byId("res-eq-mac"),
     fix: byId("res-fix"),
+    kit: byId("res-kit"),
     downloadPng: byId("download-png"),
     copyRoast: byId("copy-roast"),
     postX: byId("post-x"),
@@ -1401,6 +1411,7 @@
     if (els.eqEng) els.eqEng.textContent = "= " + r.equivalentEngineersText;
     if (els.eqMac) els.eqMac.textContent = "= " + r.equivalentMacbooksText;
     if (els.fix) els.fix.textContent = Lib.buildFixText(r);
+    if (els.kit) els.kit.hidden = r.billableVcpus === 0;
 
     // Funnel personalization
     if (els.funnelState) els.funnelState.textContent = Lib.buildFunnelNote(r);
@@ -1539,7 +1550,7 @@
 
   if (els.copyCli) {
     els.copyCli.addEventListener("click", function () {
-      var cmd = els.cliCmd ? els.cliCmd.textContent.trim() : "npx --allow-git=root github:stephanet88/rds-pg14-audit";
+      var cmd = els.cliCmd ? els.cliCmd.textContent.trim() : "npx --yes --allow-git=root github:stephanet88/rds-pg14-audit --repo . --region us-east-1";
       copyText(cmd, "", function (ok) {
         els.copyCli.textContent = ok ? "Copied" : "Failed";
         if (cliTimer) clearTimeout(cliTimer);
