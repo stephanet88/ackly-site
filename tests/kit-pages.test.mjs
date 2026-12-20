@@ -4,18 +4,18 @@ import { readFileSync, readdirSync } from "node:fs";
 const read = (p) => readFileSync(new URL(`../${p}/index.html`, import.meta.url), "utf8");
 const S = "https://buy.stripe.com/";
 const pages = {
-  rds: { solo: "9B69AT4b89fO0ii1zocfK0j", team: "5kQ7sL23077G1mm1zocfK0k", other: ["4gM14n2308bK9SSguicfK0g"], repo: "rds-pg14-audit" },
-  compliance: { solo: "3cIeVddLIgIg8OOa5UcfK0h", team: "14A4gzgXUeA85CC2DscfK0i", other: ["aFa7sL230cs05CC91QcfK0c", "aFa28r374bnWaWWb9YcfK0b"], repo: "shopify-jan1-audit" },
+  rds: { retired: ["9B69AT4b89fO0ii1zocfK0j", "5kQ7sL23077G1mm1zocfK0k"], active: ["4gM14n2308bK9SSguicfK0g"], repo: "rds-pg14-audit" },
+  compliance: { retired: ["3cIeVddLIgIg8OOa5UcfK0h", "14A4gzgXUeA85CC2DscfK0i"], active: ["aFa7sL230cs05CC91QcfK0c", "aFa28r374bnWaWWb9YcfK0b"], repo: "shopify-jan1-audit" },
 };
 for (const [name, p] of Object.entries(pages)) {
   const html = read(name);
-  const part = (from, to) => { const i = html.indexOf(from); assert.ok(i > 0, `${name}: ${from}`); return html.slice(i, html.indexOf(to, i)); };
-  // kit checkout reachable above the fold, at the result, and in the kit section
-  for (const block of [part('<div class="kit-rail">', "<h1"), part(name === "rds" ? '<div class="roi">' : '<div class="pf-cta">', 'class="note"'), part('id="kit"', "</section>")])
-    for (const id of [p.solo, p.team]) assert.ok(block.includes(S + id), `${name}: ${id}`);
-  for (const id of p.other) assert.ok(html.includes(S + id), `${name}: ${id}`);
+  // Fix Kits retired 20 Dec 2026 (0 paid sales at hard kill gate): retired kit links must stay absent
+  for (const id of p.retired) assert.ok(!html.includes(S + id), `${name}: retired kit ${id}`);
+  assert.ok(!html.includes('class="kit-rail"'), `${name}: retired kit-rail`);
+  assert.ok(!html.includes('id="kit"'), `${name}: retired #kit`);
+  // Active service checkouts & MIT audit CLIs stay intact
+  for (const id of p.active) assert.ok(html.includes(S + id), `${name}: active ${id}`);
   assert.ok(html.includes(`https://github.com/stephanet88/${p.repo}"`));
-  assert.equal(html.split('id="kit"').length, 2);
   // no refund promise (not approved), no public ZIP link
   assert.doesNotMatch(html, /refund|href="[^"]*\.zip/i);
 }
@@ -43,8 +43,8 @@ function load(pathname, { webdriver = false, ready = true } = {}) {
   return { sent, window, gc, fire, link: (href, extra) => fire("click", { "a[href]": { href } }, extra) };
 }
 const stripe = {
-  "9B69AT4b89fO0ii1zocfK0j": "rds-solo", "5kQ7sL23077G1mm1zocfK0k": "rds-team", "4gM14n2308bK9SSguicfK0g": "rds-audit",
-  "3cIeVddLIgIg8OOa5UcfK0h": "shopify-solo", "14A4gzgXUeA85CC2DscfK0i": "shopify-agency", "aFa7sL230cs05CC91QcfK0c": "shopify-sweep", "aFa28r374bnWaWWb9YcfK0b": "shopify-settle",
+  "4gM14n2308bK9SSguicfK0g": "rds-audit",
+  "aFa7sL230cs05CC91QcfK0c": "shopify-sweep", "aFa28r374bnWaWWb9YcfK0b": "shopify-settle",
 };
 for (const [id, name] of Object.entries(stripe)) {
   const t = load("/rds/"); t.link(S + id); assert.deepEqual(t.sent, [`ev/stripe-${name}`]);

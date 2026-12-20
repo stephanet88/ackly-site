@@ -15,8 +15,8 @@ Ackly is an independent engineering practice run by Stephane Toue (Stephane T.),
 | --- | --- | --- | --- |
 | CompanyGraph EU (EU Registry, VAT, BODACC & LEI API + MCP) | https://ackly.app/companygraph/ | Ongoing | EUR 0 MIT local CLI & MCP (`github.com/stephanet88/companygraph-eu`), Founding Hosted API EUR 49/mo Starter (10k credits), EUR 149/mo Growth (50k), EUR 399/mo Scale (250k) |
 | Managed EU Self-Hosting & Ops | https://ackly.app/eu-ops/ | Ongoing | EUR 149 audit (credited), from EUR 490 migration, EUR 199/month ops |
-| AWS RDS PostgreSQL 14 Upgrade | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight, EUR 500 audit (credited), EUR 1,200 to 2,500 upgrade, EUR 199/month aftercare, self-serve agent exit kit EUR 59 Solo or EUR 99 Team |
-| Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps, self-serve agent fix kit EUR 49 Solo or EUR 99 Agency |
+| AWS RDS PostgreSQL 14 Upgrade | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight & MIT CLI, EUR 500 audit (credited), EUR 1,200 to 2,500 upgrade, EUR 199/month aftercare |
+| Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | Free MIT CLI, EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps |
 
 ## AWS RDS PostgreSQL 14 Extended Support
 
@@ -64,8 +64,6 @@ Calculator example: 4 billable vCPUs (2 vCPU primary plus 1 replica) costs $292.
 | PG14 Readiness Audit | EUR 500 one-time | Credited 100% toward the fixed-price upgrade if booked within 30 days. No production credentials required. |
 | Zero-Downtime Upgrade | EUR 1,200 to 2,500 fixed | RDS Blue/Green (under 1 minute switchover) or logical replication cutover to PG16 or PG17. |
 | Async Postgres & EU Ops | EUR 199/month | Optional. Quarterly minor upgrades, restore drills, ExtendedSupport and cost-spike monitoring. Cancel any month. |
-| Self-Serve Agent Exit Kit (Solo) | EUR 59 one-time | 1 team or AWS account. ZIP emailed to the checkout address within minutes, no call: `SKILL.md` for Claude Code, Cursor, Codex and Antigravity, zero-dependency audit CLI, read-only preflight SQL, upgrade and rollback runbook. Checkout: https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j |
-| Self-Serve Agent Exit Kit (Team) | EUR 99 one-time | Same kit for up to 5 repos, AWS accounts or client accounts. Checkout: https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k |
 
 Upgrade targets: PostgreSQL 16 and 17 have standard support through 2029 and 2030 respectively, with $0 Extended Support surcharge. Free preflight SQL is read-only (SELECT-only) and checks PostgreSQL minor version (Blue/Green requires 14.9+), extensions and PostGIS dependents, logical replication slots, tables without primary keys, glibc collation version drift, invalid indexes, prepared transactions, pg_ roles, unknown columns, and storage headroom.
 
@@ -106,8 +104,6 @@ Deadlines tracker: https://ackly.app/deadlines/
 | --- | --- | --- |
 | Single-App Compliance Fix (C-01) | EUR 149 per app | Pay after the app is compliant or back in the App Store. 48-hour async turnaround. 30-day warranty. Not fixed, nothing to pay. |
 | Partner Agency Multi-App Sweep (C-02) | EUR 390 fixed sweep | Up to 5 apps under one Partner organisation, including client-store custom apps. Written Partner compliance ledger. More than 5 apps quoted flat by email. |
-| Self-Serve Agent Fix Kit, Solo (K-01) | EUR 49 one-time | 1 app. ZIP emailed to the checkout address within minutes, no call: `SKILL.md` for Claude Code, Cursor, Codex and Antigravity, zero-dependency audit CLI, patch templates for shopify.app.toml, Remix/React Router, Express and Ruby. Checkout: https://buy.stripe.com/3cIeVddLIgIg8OOa5UcfK0h |
-| Self-Serve Agent Fix Kit, Agency (K-02) | EUR 99 one-time | Same kit for one agency, up to 5 client apps. Checkout: https://buy.stripe.com/14A4gzgXUeA85CC2DscfK0i |
 
 Other stacks (PHP, Ruby, Python, Gadget) are confirmed at the same fixed rate before starting. Remix, React Router, and Node stacks are covered directly.
 
