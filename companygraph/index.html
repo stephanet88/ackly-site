@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompanyGraph EU: Open-Source EU Company Registry, VAT, BODACC Insolvency &amp; LEI API + MCP</title>
+<meta name="description" content="Zero-dependency EU Company Registry, BODACC insolvency, EU VIES VAT (27 states) and GLEIF LEI CLI and MCP server over official open registries. Open-source local MIT tool plus hosted 24/7 watch webhooks from EUR 49/month.">
+<link rel="canonical" href="https://ackly.app/companygraph/">
+<meta name="theme-color" content="#f5c242">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ackly.app/companygraph/">
+<meta property="og:title" content="CompanyGraph EU: EU Company Registry, VAT, BODACC &amp; LEI API + MCP">
+<meta property="og:description" content="Official EU open-registry data (SIRENE, BODACC, EU VIES VAT, GLEIF LEI) as one normalized JSON schema and MCP server. Free local MIT CLI/MCP, or hosted 24/7 webhooks from EUR 49/month vs OpenCorporates GBP 225/month for 500 calls.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/ackly.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "CompanyGraph EU",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Cross-platform (Node.js >= 20)",
+      "url": "https://ackly.app/companygraph/",
+      "codeRepository": "https://github.com/stephanet88/companygraph-eu",
+      "license": "https://opensource.org/licenses/MIT",
+      "description": "Zero-dependency EU Company Registry, BODACC insolvency, EU VIES VAT and GLEIF LEI CLI and MCP server built strictly over official open European registries.",
+      "offers": [
+        { "@type": "Offer", "name": "Open-Source Local CLI & MCP", "price": "0", "priceCurrency": "EUR" },
+        { "@type": "Offer", "name": "Founding Hosted Starter API (10,000 credits/mo)", "price": "49", "priceCurrency": "EUR" },
+        { "@type": "Offer", "name": "Founding Hosted Growth API (50,000 credits/mo)", "price": "149", "priceCurrency": "EUR" },
+        { "@type": "Offer", "name": "Founding Hosted Scale API (250,000 credits/mo)", "price": "399", "priceCurrency": "EUR" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does CompanyGraph EU compare to OpenCorporates API pricing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenCorporates entry API is GBP 2,250/year (about GBP 225/month) for 500 calls/month. CompanyGraph EU offers a free zero-dependency MIT local CLI and MCP server today, plus Founding Hosted API access starting at EUR 49/month for 10,000 credits with 24/7 watch webhooks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CompanyGraph EU scrape LinkedIn or login-gated portals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CompanyGraph EU queries only official open European government and public registries: INSEE SIRENE/RNE (Licence Ouverte Etalab 2.0), BODACC commercial and insolvency notices (Etalab 2.0), European Commission VIES VAT REST service (all 27 EU member states), and GLEIF LEI (CC0 1.0). Every response carries a SHA-256 provenance block."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I connect CompanyGraph EU to Claude Desktop or Cursor via MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx -y github:stephanet88/companygraph-eu mcp in your MCP server configuration. It requires Node.js 20+, zero npm dependencies, and zero API keys for local open-registry queries."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  pre.code { background: #16181d; color: #f1f3f7; padding: 1rem 1.1rem; border-radius: 8px; overflow-x: auto; font-size: .88rem; line-height: 1.5; }
+  table.cmp { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .95rem; }
+  table.cmp th, table.cmp td { text-align: left; padding: .65rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.cmp th { color: var(--ink-2); font-weight: 600; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+  .btn { display: inline-block; padding: .7rem 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); }
+  .btn--primary { background: var(--ink); color: #fff; }
+  .btn--ghost { background: transparent; color: var(--ink); }
+</style>
+</head>
+<body class="watch">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="../" aria-label="Ackly, home">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Ackly</span>
+    </a>
+    <nav aria-label="Products">
+      <ul>
+        <li><a href="../companygraph/" aria-current="page">CompanyGraph EU</a></li>
+        <li><a href="../eu-ops/">EU self-hosting</a></li>
+        <li><a href="../rds/">RDS PG14</a></li>
+        <li><a href="../compliance/">Compliance fix</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section id="top" aria-labelledby="hero-title">
+    <dl class="waybill">
+      <div><dt>Sources</dt><dd>SIRENE, BODACC, EU VIES, GLEIF LEI</dd></div>
+      <div><dt>Local CLI &amp; MCP</dt><dd>MIT Open Source (EUR 0)</dd></div>
+      <div><dt>Hosted 24/7 API</dt><dd>Founding access from EUR 49/mo</dd></div>
+    </dl>
+
+    <div class="hero">
+      <h1 id="hero-title">CompanyGraph EU: official European company registry, VAT, insolvency and LEI data in one schema and MCP server.</h1>
+      <p class="lede">Stop paying GBP 225/month for 500 OpenCorporates API calls or maintaining brittle registry scrapers. Query official open European registries with deterministic SHA-256 provenance hashes, local change-watch diffs, and 7 ready-to-use MCP tools for Claude, Cursor, and KYB pipelines.</p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://github.com/stephanet88/companygraph-eu">Run Free Open-Source MCP on GitHub</a>
+        <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=CompanyGraph%20EU%20Founding%20API%20Access">Reserve Founding Hosted API (EUR 49/mo)</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quickstart-title">
+    <h2 id="quickstart-title">Run it in 10 seconds (zero dependencies, zero API keys)</h2>
+    <p>Works on Node.js 20+ straight from GitHub without creating an account:</p>
+    <pre class="code"><code># Search French SIRENE/RNE companies + officers
+npx -y github:stephanet88/companygraph-eu search "Airbus" --limit 3
+
+# Resolve unified dossier (SIRENE + BODACC + EU VIES VAT + GLEIF LEI)
+npx -y github:stephanet88/companygraph-eu company 383474814
+
+# Live EU VIES VAT validation across all 27 member states
+npx -y github:stephanet88/companygraph-eu vat FR89383474814
+
+# Track officer, address, VAT, and BODACC insolvency changes locally
+npx -y github:stephanet88/companygraph-eu watch 383474814
+npx -y github:stephanet88/companygraph-eu changes</code></pre>
+
+    <h3>Connect to Claude Desktop or Cursor (MCP)</h3>
+    <pre class="code"><code>{
+  "mcpServers": {
+    "companygraph-eu": {
+      "command": "npx",
+      "args": ["-y", "github:stephanet88/companygraph-eu", "mcp"]
+    }
+  }
+}</code></pre>
+  </section>
+
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">Why teams switch from OpenCorporates and scrapers</h2>
+    <table class="cmp">
+      <thead>
+        <tr><th>Option</th><th>Entry Price</th><th>Monthly Volume</th><th>MCP + Diff Events</th><th>Legal Provenance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CompanyGraph EU (Local MIT)</strong></td>
+          <td>EUR 0</td>
+          <td>Direct upstream limits</td>
+          <td>7 MCP tools + local watch diff</td>
+          <td>Etalab 2.0, EU VIES, GLEIF CC0 + SHA-256 hash</td>
+        </tr>
+        <tr>
+          <td><strong>CompanyGraph EU (Founding Hosted)</strong></td>
+          <td>EUR 49/mo Starter · EUR 149/mo Growth · EUR 399/mo Scale</td>
+          <td>10,000 to 250,000 credits/mo</td>
+          <td>24/7 Postgres SCD-2 history + signed HMAC webhooks + UK/DE adapters</td>
+          <td>Official open registries only, zero login scraping</td>
+        </tr>
+        <tr>
+          <td>OpenCorporates API</td>
+          <td>GBP 2,250/yr (~GBP 225/mo)</td>
+          <td>500 calls/mo</td>
+          <td>REST only</td>
+          <td>Proprietary license</td>
+        </tr>
+        <tr>
+          <td>Ad-hoc Apify / registry scrapers</td>
+          <td>Per-result + actor breakage</td>
+          <td>Varies, schema breaks on portal edits</td>
+          <td>Manual wiring</td>
+          <td>Fragile HTML scraping</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="sources-title">
+    <h2 id="sources-title">Verified official open registries (zero gray-area scraping)</h2>
+    <ul class="fixes">
+      <li><strong>INSEE SIRENE &amp; RNE (France):</strong> legal identity, status, NAF activity, headquarters coordinates, officers (dirigeants), deterministic EU VAT derivation (Licence Ouverte / Etalab 2.0).</li>
+      <li><strong>BODACC (France):</strong> 51.8M+ commercial announcements, liquidations, redressements judiciaires, sauvegardes, modifications, and radiations (Licence Ouverte / Etalab 2.0).</li>
+      <li><strong>European Commission VIES REST:</strong> live EU VAT verification across all 27 member states plus Northern Ireland (XI).</li>
+      <li><strong>GLEIF LEI API:</strong> ISO 17442 global legal entity identifiers, registration authorities, and entity status (CC0 1.0).</li>
+      <li><strong>Hosted Founding Roadmap (demand-driven):</strong> UK Companies House (OGL v3) and German Handelsregister / OffeneRegister bulk snapshots added for Founding API teams.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Founding Hosted API Access (24/7 Webhooks &amp; Multi-Registry Cache)</h2>
+    <p>Need always-on caching, 24/7 nightly diffing, HMAC-signed insolvency and officer-change webhooks, or UK/DE registry adapters without running your own Postgres worker? Founding teams lock in transparent monthly tiers:</p>
+    <ul class="fixes">
+      <li><strong>Starter (EUR 49/mo):</strong> 10,000 credits/mo, 25 watched companies, HMAC webhooks, 30-day change history, MCP included.</li>
+      <li><strong>Growth (EUR 149/mo):</strong> 50,000 credits/mo, 200 watched companies, 90-day change history, UK Companies House + DE bulk adapters.</li>
+      <li><strong>Scale (EUR 399/mo):</strong> 250,000 credits/mo, 1,000 watched companies, 1-year change history, invoice billing.</li>
+    </ul>
+    <p>Write to <a href="mailto:hello@ackly.app?subject=CompanyGraph%20EU%20Founding%20API%20Access">hello@ackly.app</a> with your target countries and monthly lookup or watch volume. Replies within one business day from Luxembourg.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <p>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg</p>
+    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a> · Official upstream data retains Etalab 2.0, EU VIES, and GLEIF CC0 attribution.</p>
+  </div>
+</footer>
+<script src="../assets/ackly.js" defer></script>
+<script>window.goatcounter={no_onload:navigator.webdriver===true}</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ Ackly is an independent engineering practice run by Stephane Toue (Stephane T.),
 
 | Offer | Page | Key deadline | Pricing |
 | --- | --- | --- | --- |
+| CompanyGraph EU (EU Registry, VAT, BODACC & LEI API + MCP) | https://ackly.app/companygraph/ | Ongoing | EUR 0 MIT local CLI & MCP (`github.com/stephanet88/companygraph-eu`), Founding Hosted API EUR 49/mo Starter (10k credits), EUR 149/mo Growth (50k), EUR 399/mo Scale (250k) |
 | Managed EU Self-Hosting & Ops | https://ackly.app/eu-ops/ | Ongoing | EUR 149 audit (credited), from EUR 490 migration, EUR 199/month ops |
 | AWS RDS PostgreSQL 14 Upgrade | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight, EUR 500 audit (credited), EUR 1,200 to 2,500 upgrade, EUR 199/month aftercare, self-serve agent exit kit EUR 59 Solo or EUR 99 Team |
 | Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps, self-serve agent fix kit EUR 49 Solo or EUR 99 Agency |
