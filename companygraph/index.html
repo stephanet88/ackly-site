@@ -60,7 +60,7 @@
           "name": "How do I connect CompanyGraph EU to Claude Desktop or Cursor via MCP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run npx -y github:stephanet88/companygraph-eu mcp in your MCP server configuration. It requires Node.js 20+, zero npm dependencies, and zero API keys for local open-registry queries."
+            "text": "Run npx -y companygraph-eu mcp in your MCP server configuration. It requires Node.js 20+, zero npm dependencies, and zero API keys for local open-registry queries."
           }
         }
       ]
@@ -119,26 +119,26 @@
 
   <section aria-labelledby="quickstart-title">
     <h2 id="quickstart-title">Run it in 10 seconds (zero dependencies, zero API keys)</h2>
-    <p>Works on Node.js 20+ straight from GitHub without creating an account:</p>
+    <p>Works on Node.js 20+ straight from npm (`npmjs.com/package/companygraph-eu`) without creating an account:</p>
     <pre class="code"><code># Search French SIRENE/RNE companies + officers
-npx -y github:stephanet88/companygraph-eu search "Airbus" --limit 3
+npx -y companygraph-eu search "Airbus" --limit 3
 
 # Resolve unified dossier (SIRENE + BODACC + EU VIES VAT + GLEIF LEI)
-npx -y github:stephanet88/companygraph-eu company 383474814
+npx -y companygraph-eu company 383474814
 
 # Live EU VIES VAT validation across all 27 member states
-npx -y github:stephanet88/companygraph-eu vat FR89383474814
+npx -y companygraph-eu vat FR89383474814
 
 # Track officer, address, VAT, and BODACC insolvency changes locally
-npx -y github:stephanet88/companygraph-eu watch 383474814
-npx -y github:stephanet88/companygraph-eu changes</code></pre>
+npx -y companygraph-eu watch 383474814
+npx -y companygraph-eu changes</code></pre>
 
     <h3>Connect to Claude Desktop or Cursor (MCP)</h3>
     <pre class="code"><code>{
   "mcpServers": {
     "companygraph-eu": {
       "command": "npx",
-      "args": ["-y", "github:stephanet88/companygraph-eu", "mcp"]
+      "args": ["-y", "companygraph-eu", "mcp"]
     }
   }
 }</code></pre>
