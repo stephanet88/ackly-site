@@ -1,11 +1,11 @@
 # Ackly
 
-> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 upgrades, Shopify app compliance fixes, and Gadget.dev migrations out of Luxembourg. Public EUR pricing, open-source runbooks, browser-side calculators, and written verification logs.
+> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 upgrades, and Shopify app compliance fixes out of Luxembourg. Public EUR pricing, open-source runbooks, browser-side calculators, and written verification logs.
 
 Operator: Stephane Toue, Ackly, 3 Rue 1900, L-2157 Luxembourg, hello@ackly.app
 Website: https://ackly.app/
 Canonical directory: https://ackly.app/llms.txt
-Last verified: 15 December 2026
+Last verified: 20 December 2026
 
 Ackly is an independent engineering practice run by Stephane Toue (Stephane T.), a senior software and DevOps engineer in Luxembourg. Not affiliated with Shopify, eBay, Meta, AWS, Gadget, Hetzner, Vercel, or Render. All communication is async by email, shared issue tracker, or GitHub pull request.
 
@@ -16,7 +16,6 @@ Ackly is an independent engineering practice run by Stephane Toue (Stephane T.),
 | Managed EU Self-Hosting & Ops | https://ackly.app/eu-ops/ | Ongoing | EUR 149 audit (credited), from EUR 490 migration, EUR 199/month ops |
 | AWS RDS PostgreSQL 14 Upgrade | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight, EUR 500 audit (credited), EUR 1,200 to 2,500 upgrade, EUR 199/month aftercare, self-serve agent exit kit EUR 59 Solo or EUR 99 Team |
 | Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps, self-serve agent fix kit EUR 49 Solo or EUR 99 Agency |
-| Gadget.dev Shopify App Migration | https://ackly.app/gadget/ | 31 March 2027 | EUR 49 readiness report (credited), EUR 390 small app, EUR 790 larger app |
 
 ## AWS RDS PostgreSQL 14 Extended Support
 
@@ -111,19 +110,14 @@ Deadlines tracker: https://ackly.app/deadlines/
 
 Other stacks (PHP, Ruby, Python, Gadget) are confirmed at the same fixed rate before starting. Remix, React Router, and Node stacks are covered directly.
 
-## Gadget.dev Shutdown
+## Gadget.dev Status Update (Shutdown Withdrawn 16 December 2026)
 
-Source page: https://ackly.app/gadget/
-Live estimator: https://ackly.app/gadget/#estimator
-Checklist guide: https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html
+Source page (archived): https://ackly.app/gadget/
 
 Key facts:
 
-- Gadget announced on 9 November 2026 that it shuts down on 31 March 2027.
-- Gadget support is available until the end of 2026.
-- No one-click export exists; records are paged out through the app's Gadget API and verified by row count and checksum.
-- Target stack: Shopify's official Remix template with standard PostgreSQL, Prisma, and hosting you own (EU Hetzner, Render, or Fly), code in your own GitHub.
-- Migration clears Shopify's 1 January 2027 compliance rules (expiring offline tokens and `network_access`) in the same cutover.
+- On 16 December 2026, Gadget.dev emailed customers withdrawing its earlier 31 March 2027 shutdown notice while a takeover is underway; existing Gadget apps no longer face a forced shutdown.
+- Ackly removed Gadget shutdown outreach and keeps `/gadget/` archived strictly as an optional self-hosting migration reference to Shopify's official Remix template with standard PostgreSQL on hosting you own (EU Hetzner, Render, or Fly).
 
 ### Ackly Gadget migration pricing
 
