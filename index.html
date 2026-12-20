@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ackly: EU self-hosting, Shopify app fixes and Gadget migrations</title>
-<meta name="description" content="Ackly: fixed-price moves to Hetzner EU servers you own, Shopify app compliance fixes and Gadget.dev migrations at public prices, and small Shopify apps that show their work.">
+<title>Ackly: EU self-hosting, RDS PostgreSQL 14 upgrades and Shopify app fixes</title>
+<meta name="description" content="Ackly: fixed-price moves to Hetzner EU servers you own, AWS RDS PostgreSQL 14 upgrades, Shopify app compliance fixes at public prices, and small Shopify apps that show their work.">
 <link rel="canonical" href="https://ackly.app/">
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/">
 <meta property="og:title" content="Ackly: EU self-hosting and Shopify engineering">
-<meta property="og:description" content="Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, Shopify Jan 1 compliance fixes (EUR 149 / EUR 390 agency sweep), and Gadget.dev migrations.">
+<meta property="og:description" content="Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, AWS RDS PostgreSQL 14 upgrades, and Shopify Jan 1 compliance fixes (EUR 149 / EUR 390 agency sweep).">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +32,6 @@
       <ul>
         <li><a href="eu-ops/">EU self-hosting</a></li>
         <li><a href="rds/">RDS PG14</a></li>
-        <li><a href="gadget/">Gadget migration</a></li>
         <li><a href="compliance/">Compliance fix</a></li>
         <li><a href="deadlines/">Deadlines</a></li>
         <li><a href="backup/">Backup</a></li>
@@ -45,13 +44,13 @@
   <section id="top" aria-labelledby="hero-title">
     <dl class="waybill">
       <div><dt>Based in</dt><dd>the EU</dd></div>
-      <div><dt>Contents</dt><dd>4 services, 3 apps, 2 free tools</dd></div>
+      <div><dt>Contents</dt><dd>3 services, 3 apps, 2 free tools</dd></div>
       <div><dt>Support</dt><dd>A person, at <a href="mailto:hello@ackly.app">hello@ackly.app</a></dd></div>
     </dl>
 
     <div class="hero">
       <h1 id="hero-title">EU self-hosting and Shopify engineering that shows its work.</h1>
-      <p class="lede">Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, Gadget.dev migrations, and Shopify app compliance fixes. Every job carries a flat, public price and leaves a log you can read.</p>
+      <p class="lede">Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, AWS RDS PostgreSQL 14 upgrades, and Shopify app compliance fixes. Every job carries a flat, public price and leaves a log you can read.</p>
       <p>Ackly is built by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer.</p>
     </div>
 
@@ -85,15 +84,6 @@
           <p class="item__job">Delisted for a missing IP allowlist, or facing the 1 January rules on tokens and network access? Single app fixed in 48 hours (pay after), or Partner agency sweep up to 5 apps.</p>
           <span class="item__price">EUR 149 single · EUR 390 agency</span>
           <span class="stamp">Before 1 Jan 2027</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
-      <li class="item" style="--stamp: oklch(0.50 0.17 28)">
-        <a class="item__link" href="gadget/">
-          <h3 class="item__name">Gadget.dev app migration</h3>
-          <p class="item__job">Gadget shuts down on 31 March 2027. We move your Shopify app to Remix + Postgres on hosting you own, starting with a EUR 49 readiness report credited to the job.</p>
-          <span class="item__price">From EUR 390</span>
-          <span class="stamp">Before 31 Mar 2027</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
@@ -162,7 +152,6 @@
       <li><a href="fix/will-my-shopify-app-be-delisted.html">Will my Shopify app be delisted? A 30-second check</a></li>
       <li><a href="fix/shopify-app-delisted-ip-allowlist.html">Your Shopify app was delisted for a missing IP allowlist</a></li>
       <li><a href="fix/shopify-network-access-declaration.html">Shopify network access declaration: what to put in allowed_sources</a></li>
-      <li><a href="fix/gadget-shutdown-shopify-app.html">Gadget.dev is shutting down: what to do with your Shopify app</a></li>
     </ul>
     <h3 class="group">Shopify stores selling on eBay</h3>
     <ul class="fixes">
