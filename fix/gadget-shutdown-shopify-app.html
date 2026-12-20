@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gadget.dev is shutting down: Shopify app checklist</title>
-<meta name="description" content="Gadget.dev shuts down on 31 March 2027. A checklist for Shopify apps built on it: what to inventory, how to get data out, where to move, and the 1 Jan deadline first.">
+<title>Moving a Shopify app off Gadget.dev (16 Dec 2026 status update)</title>
+<meta name="description" content="Update 16 Dec 2026: Gadget.dev withdrew its 31 March 2027 shutdown while a takeover is underway. Optional self-hosting checklist for Shopify apps moving to Remix and Postgres.">
 <link rel="canonical" href="https://ackly.app/fix/gadget-shutdown-shopify-app.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ackly.app/fix/gadget-shutdown-shopify-app.html">
-<meta property="og:title" content="Gadget.dev is shutting down: Shopify app checklist">
-<meta property="og:description" content="Gadget.dev shuts down on 31 March 2027. A plain migration checklist for Shopify apps built on Gadget.">
+<meta property="og:title" content="Moving a Shopify app off Gadget.dev (16 Dec 2026 status update)">
+<meta property="og:description" content="Update 16 Dec 2026: Gadget.dev withdrew its 31 March 2027 shutdown. Optional self-hosting checklist for Shopify apps on Gadget.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/ackly.css">
 <style>
@@ -23,8 +23,8 @@
 <header class="band"><div class="band__inner"><a class="mark" href="../" aria-label="Ackly, home"><span>Ackly <span class="mark__product">Gadget migration</span></span></a><nav aria-label="Site"><ul><li><a href="../deadlines/">Deadlines</a></li><li><a href="../compliance/">Compliance fix</a></li><li><a href="../gadget/">Gadget exit</a></li><li><a href="../eu-ops/">EU ops</a></li></ul></nav></div></header>
 <main id="main" class="sheet">
 <section>
-<h1>Gadget.dev is shutting down. What to do with your Shopify app.</h1>
-<p class="lede">Gadget announced on 9 November 2026 that it shuts down on 31 March 2027, with support available until the end of 2026. If your Shopify app runs on Gadget, your backend, database and hosting all go with it. Here is a plain checklist.</p>
+<h1>Moving a Shopify app off Gadget.dev (Status update: 16 Dec 2026)</h1>
+<p class="lede"><strong>Update (16 December 2026):</strong> Gadget.dev withdrew its previously announced 31 March 2027 shutdown while a takeover is underway. An emergency exit is no longer forced, though teams who still want full code, database, and OAuth token ownership can use this optional self-hosting checklist.</p>
 <p>Written by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer who builds Shopify apps under Ackly.</p>
 <h2>1. Inventory what Gadget does for you</h2>
 <ul>
@@ -44,8 +44,8 @@
 <li>Move the data, then point the app URL and webhooks to the new version.</li>
 <li>Keep the Gadget app running until the new one has handled real traffic.</li>
 </ol>
-<h2>The deadline that comes first</h2>
-<p>Before Gadget goes dark, Shopify delists public apps still on non-expiring offline tokens, on <a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">1 January 2027</a>. Public apps also need an <a href="shopify-app-delisted-ip-allowlist.html">IP allowlist</a> already. A migration is the right moment to fix both.</p>
+<h2>The Shopify deadlines that still apply</h2>
+<p>Even with Gadget's shutdown withdrawn, Shopify still delists public apps using non-expiring offline tokens on <a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">1 January 2027</a> and enforces <a href="shopify-app-delisted-ip-allowlist.html">IP allowlists</a> and <code>[network_access]</code> declarations.</p>
 <div class="cta"><strong>Rather have it done?</strong> We move Shopify apps off Gadget at fixed public EUR prices, starting with a EUR 49 readiness report (credited in full toward the migration, or refunded if it isn't useful). <a href="../gadget/">Prices and how it works</a>.</div>
 <h2>Related</h2>
 <ul><li><a href="will-my-shopify-app-be-delisted.html">Will my Shopify app be delisted? A 30 second check</a></li><li><a href="shopify-app-delisted-ip-allowlist.html">Shopify app delisted for a missing IP allowlist</a></li></ul>

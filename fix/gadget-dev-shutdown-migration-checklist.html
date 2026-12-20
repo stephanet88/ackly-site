@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gadget.dev shutdown migration checklist</title>
-<meta name="description" content="Gadget.dev shutdown migration checklist for Shopify apps: announced 9 November 2026, platform closes 31 March 2027, dormant shops keep legacy tokens past 1 April 2027 unless you force re-auth. Exact steps, data export, and fixed EUR pricing.">
+<title>Gadget.dev optional self-hosting migration checklist (16 Dec 2026 update)</title>
+<meta name="description" content="Update 16 Dec 2026: Gadget.dev withdrew its 31 March 2027 shutdown while a takeover is underway. Optional migration checklist for Shopify apps moving to Remix + Postgres, plus the 1 April 2027 legacy token cutoff.">
 <link rel="canonical" href="https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html">
 <meta name="theme-color" content="#0f1318">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html">
-<meta property="og:title" content="Gadget.dev shutdown migration checklist">
-<meta property="og:description" content="A practical migration checklist for Shopify apps on Gadget.dev before the 31 March 2027 shutdown and the 1 April 2027 legacy token cutoff.">
+<meta property="og:title" content="Gadget.dev optional self-hosting migration checklist (16 Dec 2026 update)">
+<meta property="og:description" content="Update 16 Dec 2026: Gadget.dev withdrew its 31 March 2027 shutdown. Optional migration checklist for Shopify apps and the 1 April 2027 legacy token cutoff.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html#article","headline":"Gadget.dev shutdown migration checklist","description":"Gadget.dev announced its shutdown on 9 November 2026 and closes on 31 March 2027. A migration checklist for Shopify apps: inventory, data export, Remix and Postgres target, OAuth token ownership, and the dormant shop re-authentication trap after 1 April 2027.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"publisher":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","logo":{"@type":"ImageObject","url":"https://ackly.app/assets/og-ackly.png"}},"mainEntityOfPage":{"@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html"},"about":[{"@type":"Thing","name":"Gadget.dev shutdown"},{"@type":"Thing","name":"Shopify app migration off Gadget.dev"}],"citation":["https://gadget.dev/blog/gadget-wind-down","https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027"]},{"@type":"FAQPage","@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html#faq","mainEntity":[{"@type":"Question","name":"When does Gadget.dev shut down?","acceptedAnswer":{"@type":"Answer","text":"Gadget announced its shutdown on 9 November 2026. The platform shuts down on 31 March 2027, with support available until the end of 2026. Shopify apps still hosted on Gadget need their backend, database, routes, webhooks, and admin UI moved before that date."}},{"@type":"Question","name":"Does Gadget automatically migrate unopened shops to expiring offline tokens?","acceptedAnswer":{"@type":"Answer","text":"No. Gadget does not silently migrate unopened shops in the background. Merchant re-authentication happens only when a merchant opens the app, so dormant shops remain on legacy offline tokens and hit Shopify's HTTP 403 cutoff on 1 April 2027 unless you exchange or reissue their tokens server-side."}},{"@type":"Question","name":"What Shopify deadlines hit a Gadget app before shutdown?","acceptedAnswer":{"@type":"Answer","text":"Public apps face a 1 January 2027 delisting check for non-expiring offline tokens over a rolling 14-day window and need an enforced IP allowlist; public apps without one are uninstalled from every store and removed from the App Store on 15 January 2027. From 1 January 2027 every custom app installed outside its owning org needs an IP allowlist, whatever its creation date. HTTP 403 for legacy tokens starts 1 April 2027."}},{"@type":"Question","name":"What should a Gadget migration target?","acceptedAnswer":{"@type":"Answer","text":"Move to Shopify's official Remix or React Router app template with a standard Postgres database, code in your own GitHub repository, and hosting you control. That keeps OAuth token issuance and refresh in your own app and avoids another proprietary platform shutdown."}}]},{"@type":"BreadcrumbList","@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ackly","item":"https://ackly.app/"},{"@type":"ListItem","position":2,"name":"Gadget exit","item":"https://ackly.app/gadget/"},{"@type":"ListItem","position":3,"name":"Gadget.dev shutdown migration checklist","item":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html#article","headline":"Gadget.dev optional self-hosting migration checklist (16 Dec 2026 update)","description":"Update 16 December 2026: Gadget.dev withdrew its 31 March 2027 shutdown notice while a takeover is underway. Optional migration checklist for Shopify apps moving to Remix and Postgres, including the 1 April 2027 dormant shop legacy token cutoff.","datePublished":"2026-12-14","dateModified":"2026-12-20","inLanguage":"en","author":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/"},"publisher":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","logo":{"@type":"ImageObject","url":"https://ackly.app/assets/og-ackly.png"}},"mainEntityOfPage":{"@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html"},"about":[{"@type":"Thing","name":"Gadget.dev status update"},{"@type":"Thing","name":"Shopify app migration off Gadget.dev"}],"citation":["https://gadget.dev/blog/gadget-wind-down","https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027"]},{"@type":"FAQPage","@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html#faq","mainEntity":[{"@type":"Question","name":"Is Gadget.dev still shutting down on 31 March 2027?","acceptedAnswer":{"@type":"Answer","text":"No. Gadget.dev withdrew its 31 March 2027 shutdown notice on 16 December 2026 while a takeover is underway. Teams can remain on Gadget or use this checklist for an optional move to standard Remix and Postgres."}},{"@type":"Question","name":"Does Gadget automatically migrate unopened shops to expiring offline tokens?","acceptedAnswer":{"@type":"Answer","text":"No. Gadget does not silently migrate unopened shops in the background. Merchant re-authentication happens only when a merchant opens the app, so dormant shops remain on legacy offline tokens and hit Shopify's HTTP 403 cutoff on 1 April 2027 unless you exchange or reissue their tokens server-side."}},{"@type":"Question","name":"What Shopify deadlines still apply to Gadget-hosted apps?","acceptedAnswer":{"@type":"Answer","text":"Public apps face a 1 January 2027 delisting check for non-expiring offline tokens over a rolling 14-day window and need an enforced IP allowlist; public apps without one are uninstalled from every store and removed from the App Store on 15 January 2027. From 1 January 2027 every custom app installed outside its owning org needs an IP allowlist, whatever its creation date. HTTP 403 for legacy tokens starts 1 April 2027."}},{"@type":"Question","name":"What should an optional Gadget migration target?","acceptedAnswer":{"@type":"Answer","text":"Move to Shopify's official Remix or React Router app template with a standard Postgres database, code in your own GitHub repository, and hosting you control. That keeps OAuth token issuance and refresh in your own app."}}]},{"@type":"BreadcrumbList","@id":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ackly","item":"https://ackly.app/"},{"@type":"ListItem","position":2,"name":"Gadget exit","item":"https://ackly.app/gadget/"},{"@type":"ListItem","position":3,"name":"Gadget.dev optional self-hosting migration checklist","item":"https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html"}]}]}</script>
 <style>
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); }
   @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500-latin.woff2") format("woff2"); }
@@ -172,15 +172,15 @@
 <main id="main">
   <section class="wrap hero" aria-labelledby="hero-title">
     <dl class="meta">
-      <div><dt class="label">Announced</dt><dd>9 Nov 2026</dd></div>
-      <div><dt class="label">Gadget shutdown</dt><dd>31 Mar 2027</dd></div>
+      <div><dt class="label">Status</dt><dd>Shutdown withdrawn 16 Dec 2026</dd></div>
+      <div><dt class="label">Original notice</dt><dd>9 Nov 2026 (archived)</dd></div>
       <div><dt class="label">Legacy token cutoff</dt><dd>1 Apr 2027, HTTP 403</dd></div>
-      <div><dt class="label">Verified</dt><dd>14 Dec 2026</dd></div>
+      <div><dt class="label">Verified</dt><dd>20 Dec 2026</dd></div>
     </dl>
-    <h1 id="hero-title">Gadget.dev shutdown migration checklist</h1>
+    <h1 id="hero-title">Gadget.dev optional self-hosting migration checklist</h1>
     <div class="answer">
-      <p class="label">Direct answer</p>
-      <p>Gadget.dev announced its shutdown on 9 November 2026 and the platform closes on 31 March 2027. Gadget does not silently migrate unopened shops in the background: merchant re-authentication happens only when a merchant opens the app, so dormant shops keep legacy offline tokens past 1 April 2027 unless you force re-auth or exchange tokens server-side.</p>
+      <p class="label">Direct answer (updated 16 Dec 2026)</p>
+      <p>Gadget.dev withdrew its previously announced 31 March 2027 shutdown on 16 December 2026 while a takeover is underway, so an emergency move is no longer forced. However, Shopify's 1 January and 1 April 2027 expiring-token cutoffs still apply, and Gadget does not silently migrate unopened shops in the background unless you exchange or reissue dormant offline tokens server-side.</p>
     </div>
     <p class="lede">Moving a Shopify app off Gadget is a backend, database, OAuth, and cutover project, not a DNS change. This checklist covers the data extraction order, the dormant merchant trap, the dual deadline collision, and a migration target you own.</p>
     <div class="actions">
@@ -308,20 +308,20 @@
         <h2 id="faq-title">Developer questions</h2>
         <div class="faq">
           <details open>
-            <summary>When does Gadget.dev shut down?</summary>
-            <p>Gadget announced its shutdown on 9 November 2026. The platform shuts down on 31 March 2027, with support available until the end of 2026. Shopify apps still hosted on Gadget need their backend, database, routes, webhooks, and admin UI moved before that date.</p>
+            <summary>Is Gadget.dev still shutting down on 31 March 2027?</summary>
+            <p>No. Gadget.dev withdrew its 31 March 2027 shutdown notice on 16 December 2026 while a takeover is underway. Teams can stay on Gadget or use this checklist for an optional move to standard Remix and Postgres.</p>
           </details>
           <details>
             <summary>Does Gadget automatically migrate unopened shops to expiring offline tokens?</summary>
             <p>No. Gadget does not silently migrate unopened shops in the background. Merchant re-authentication happens only when a merchant opens the app, so dormant shops remain on legacy offline tokens and hit Shopify's HTTP 403 cutoff on 1 April 2027 unless you exchange or reissue their tokens server-side.</p>
           </details>
           <details>
-            <summary>What Shopify deadlines hit a Gadget app before shutdown?</summary>
+            <summary>What Shopify deadlines still apply to Gadget-hosted apps?</summary>
             <p>Public apps face a 1 January 2027 delisting check for non-expiring offline tokens over a rolling 14-day window and need an enforced IP allowlist; public apps without one are uninstalled from every store and removed from the App Store on 15 January 2027. From 1 January 2027 every custom app installed outside its owning organization needs an IP allowlist, whatever its creation date. HTTP 403 for legacy tokens starts 1 April 2027.</p>
           </details>
           <details>
-            <summary>What should a Gadget migration target?</summary>
-            <p>Move to Shopify's official Remix or React Router app template with a standard Postgres database, code in your own GitHub repository, and hosting you control. That keeps OAuth token issuance and refresh in your own app and avoids another proprietary platform shutdown.</p>
+            <summary>What should an optional Gadget migration target?</summary>
+            <p>Move to Shopify's official Remix or React Router app template with a standard Postgres database, code in your own GitHub repository, and hosting you control. That keeps OAuth token issuance and refresh in your own app.</p>
           </details>
         </div>
       </div>
@@ -331,7 +331,7 @@
       <p class="sec__num"><span>05</span>Pricing</p>
       <div>
         <h2 id="pricing-title">Fixed, public EUR migration pricing</h2>
-        <p class="sec__intro">Run the browser estimator first to see your recommended tier, days remaining until 31 March 2027, and dual-deadline token risk. Every migration ships with a written row-count and checksum cutover ledger.</p>
+        <p class="sec__intro">Run the browser estimator first to see your recommended tier and dual-deadline token risk. Every optional migration ships with a written row-count and checksum cutover ledger.</p>
         <ul class="ledger">
           <li class="line">
             <span class="line__ref">G-01</span>

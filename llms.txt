@@ -28,10 +28,10 @@ Full reference: https://ackly.app/llms-full.txt
 
 - [Shopify App Delisted for Missing IP Allowlist](https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html)
 - [Shopify Network Access Declaration (`allowed_sources`)](https://ackly.app/fix/shopify-network-access-declaration.html)
-- [Gadget.dev Shutdown: Shopify App Migration Guide](https://ackly.app/fix/gadget-shutdown-shopify-app.html)
+- [Moving a Shopify App off Gadget.dev (Archived — Shutdown Withdrawn 16 Dec 2026)](https://ackly.app/fix/gadget-shutdown-shopify-app.html)
 - [Shopify deprecated offline token still detected](https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html)
 - [Shopify network access 30 URL limit](https://ackly.app/fix/shopify-network-access-30-url-limit.html)
-- [Gadget.dev shutdown migration checklist](https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html)
+- [Gadget.dev optional self-hosting migration checklist (Archived — Shutdown Withdrawn 16 Dec 2026)](https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html)
 
 ## AWS RDS PostgreSQL 14 & EU Hosting Fix Guides
 
