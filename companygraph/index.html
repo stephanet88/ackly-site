@@ -71,10 +71,19 @@
 <style>
   pre.code { background: #16181d; color: #f1f3f7; padding: 1rem 1.1rem; border-radius: 8px; overflow-x: auto; max-width: 100%; box-sizing: border-box; font-size: .84rem; line-height: 1.5; }
   .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.2rem 0; border: 1px solid var(--rule); border-radius: 8px; }
-  table.cmp { width: 100%; min-width: 580px; border-collapse: collapse; margin: 0; font-size: .92rem; background: var(--paper, #fff); }
+  table.cmp { width: 100%; border-collapse: collapse; margin: 0; font-size: .92rem; }
   table.cmp th, table.cmp td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
   table.cmp tbody tr:last-child td { border-bottom: 0; }
   table.cmp th { color: var(--ink-2); font-weight: 600; background: rgba(0, 0, 0, .02); }
+  @media (max-width: 640px) {
+    .table-wrap { border: 0; overflow: visible; }
+    table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; box-sizing: border-box; }
+    table.cmp thead { display: none; }
+    table.cmp tr { border: 1px solid var(--rule); border-radius: 8px; padding: .75rem .9rem; margin-bottom: .85rem; background: var(--sheet, #fff); }
+    table.cmp td { border: 0; padding: .3rem 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; }
+    table.cmp td:first-child { display: block; font-size: 1rem; padding-bottom: .45rem; margin-bottom: .25rem; border-bottom: 1px solid var(--rule); }
+    table.cmp td:not(:first-child)::before { content: attr(data-label); color: var(--ink-2); font-weight: 600; font-size: .82rem; }
+  }
   .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
   .btn { display: inline-block; padding: .7rem 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); }
   .btn--primary { background: var(--ink); color: #fff; }
@@ -156,31 +165,31 @@ npx -y companygraph-eu changes</code></pre>
       <tbody>
         <tr>
           <td><strong>CompanyGraph EU (Local MIT)</strong></td>
-          <td>EUR 0</td>
-          <td>Direct upstream limits</td>
-          <td>7 MCP tools + local watch diff</td>
-          <td>Etalab 2.0, EU VIES, GLEIF CC0 + SHA-256 hash</td>
+          <td data-label="Entry Price">EUR 0</td>
+          <td data-label="Monthly Volume">Direct upstream limits</td>
+          <td data-label="MCP + Diff">7 MCP tools + local watch diff</td>
+          <td data-label="Provenance">Etalab 2.0, EU VIES, GLEIF CC0 + SHA-256 hash</td>
         </tr>
         <tr>
           <td><strong>CompanyGraph EU (Founding Hosted)</strong></td>
-          <td>EUR 49/mo Starter · EUR 149/mo Growth · EUR 399/mo Scale</td>
-          <td>10,000 to 250,000 credits/mo</td>
-          <td>24/7 Postgres SCD-2 history + signed HMAC webhooks + UK/DE adapters</td>
-          <td>Official open registries only, zero login scraping</td>
+          <td data-label="Entry Price">EUR 49/mo Starter · EUR 149/mo Growth · EUR 399/mo Scale</td>
+          <td data-label="Monthly Volume">10,000 to 250,000 credits/mo</td>
+          <td data-label="MCP + Diff">24/7 Postgres SCD-2 history + signed HMAC webhooks + UK/DE adapters</td>
+          <td data-label="Provenance">Official open registries only, zero login scraping</td>
         </tr>
         <tr>
-          <td>OpenCorporates API</td>
-          <td>GBP 2,250/yr (~GBP 225/mo)</td>
-          <td>500 calls/mo</td>
-          <td>REST only</td>
-          <td>Proprietary license</td>
+          <td><strong>OpenCorporates API</strong></td>
+          <td data-label="Entry Price">GBP 2,250/yr (~GBP 225/mo)</td>
+          <td data-label="Monthly Volume">500 calls/mo</td>
+          <td data-label="MCP + Diff">REST only</td>
+          <td data-label="Provenance">Proprietary license</td>
         </tr>
         <tr>
-          <td>Ad-hoc Apify / registry scrapers</td>
-          <td>Per-result + actor breakage</td>
-          <td>Varies, schema breaks on portal edits</td>
-          <td>Manual wiring</td>
-          <td>Fragile HTML scraping</td>
+          <td><strong>Ad-hoc Apify / registry scrapers</strong></td>
+          <td data-label="Entry Price">Per-result + actor breakage</td>
+          <td data-label="Monthly Volume">Varies, schema breaks on portal edits</td>
+          <td data-label="MCP + Diff">Manual wiring</td>
+          <td data-label="Provenance">Fragile HTML scraping</td>
         </tr>
       </tbody>
     </table>
