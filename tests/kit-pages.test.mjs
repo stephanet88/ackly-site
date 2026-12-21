@@ -20,7 +20,7 @@ for (const [name, p] of Object.entries(pages)) {
   assert.doesNotMatch(html, /refund|href="[^"]*\.zip/i);
 }
 const thanks = read("thank-you");
-for (const u of ["/rds/#kit", "/compliance/#kit", "mailto:hello@ackly.app?subject="]) assert.ok(thanks.includes(u), u);
+for (const u of ["/rds/", "/compliance/", "/companygraph/", "mailto:hello@ackly.app?subject="]) assert.ok(thanks.includes(u), u);
 for (const p of ["rds", "compliance", "aws-tax", "thank-you"]) assert.doesNotMatch(read(p), /[–—]/, p);
 
 // --- analytics: webdriver guard on every counted page, before count.js (which runs #toggle-goatcounter even with no_onload)

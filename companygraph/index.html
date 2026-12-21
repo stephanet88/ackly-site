@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CompanyGraph EU: Open-Source EU Company Registry, VAT, BODACC Insolvency &amp; LEI API + MCP</title>
-<meta name="description" content="Zero-dependency EU Company Registry, BODACC insolvency, EU VIES VAT (27 states) and GLEIF LEI CLI and MCP server over official open registries. Open-source local MIT tool plus hosted 24/7 watch webhooks from EUR 49/month.">
+<title>CompanyGraph EU: Open-Source European Company Registry (FR, NO, FI, CZ), VAT, BODACC &amp; LEI API + MCP</title>
+<meta name="description" content="Zero-dependency European Company Registry (France SIRENE/RNE, Norway Bronnoysundregistrene, Finland PRH YTJ, Czech ARES), BODACC insolvency, EU27 VIES VAT and GLEIF LEI CLI and MCP server on npm. MIT local tool plus hosted 24/7 webhooks from EUR 49/month.">
 <link rel="canonical" href="https://ackly.app/companygraph/">
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/companygraph/">
-<meta property="og:title" content="CompanyGraph EU: EU Company Registry, VAT, BODACC &amp; LEI API + MCP">
-<meta property="og:description" content="Official EU open-registry data (SIRENE, BODACC, EU VIES VAT, GLEIF LEI) as one normalized JSON schema and MCP server. Free local MIT CLI/MCP, or hosted 24/7 webhooks from EUR 49/month vs OpenCorporates GBP 225/month for 500 calls.">
+<meta property="og:title" content="CompanyGraph EU: European Company Registry (FR, NO, FI, CZ), VAT, BODACC &amp; LEI API + MCP">
+<meta property="og:description" content="7 official open European registries (FR SIRENE/RNE, BODACC, NO Brreg, FI PRH YTJ, CZ ARES, EU27 VIES VAT, GLEIF LEI) as one normalized JSON schema and npm MCP server. Free MIT local CLI/MCP, or hosted 24/7 webhooks from EUR 49/month vs OpenCorporates GBP 225/month for 500 calls.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
       "url": "https://ackly.app/companygraph/",
       "codeRepository": "https://github.com/stephanet88/companygraph-eu",
       "license": "https://opensource.org/licenses/MIT",
-      "description": "Zero-dependency EU Company Registry, BODACC insolvency, EU VIES VAT and GLEIF LEI CLI and MCP server built strictly over official open European registries.",
+      "description": "Zero-dependency European Company Registry (France SIRENE/RNE, Norway Bronnoysundregistrene, Finland PRH YTJ, Czech ARES), BODACC insolvency, EU27 VIES VAT and GLEIF LEI CLI and MCP server built strictly over official open European registries.",
       "offers": [
         { "@type": "Offer", "name": "Open-Source Local CLI & MCP", "price": "0", "priceCurrency": "EUR" },
         { "@type": "Offer", "name": "Founding Hosted Starter API (10,000 credits/mo)", "price": "49", "priceCurrency": "EUR" },
@@ -52,7 +52,7 @@
           "name": "Does CompanyGraph EU scrape LinkedIn or login-gated portals?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. CompanyGraph EU queries only official open European government and public registries: INSEE SIRENE/RNE (Licence Ouverte Etalab 2.0), BODACC commercial and insolvency notices (Etalab 2.0), European Commission VIES VAT REST service (all 27 EU member states), and GLEIF LEI (CC0 1.0). Every response carries a SHA-256 provenance block."
+            "text": "No. CompanyGraph EU queries only official open European government and public registries: INSEE SIRENE/RNE and BODACC (France, Licence Ouverte Etalab 2.0), Bronnoysundregistrene (Norway, NLOD 2.0), PRH YTJ (Finland, CC BY 4.0), Ministry of Finance ARES (Czech Republic), European Commission VIES VAT REST service (all 27 EU member states), and GLEIF LEI (CC0 1.0). Every response carries a SHA-256 provenance block."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "How do I connect CompanyGraph EU to Claude Desktop or Cursor via MCP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run npx -y companygraph-eu mcp in your MCP server configuration. It requires Node.js 20+, zero npm dependencies, and zero API keys for local open-registry queries."
+            "text": "Run npx -y -p companygraph-eu companygraph-mcp in your MCP server configuration. It requires Node.js 20+, zero npm dependencies, and zero API keys for local open-registry queries."
           }
         }
       ]
@@ -113,7 +113,7 @@
 <main id="main" class="sheet">
   <section id="top" aria-labelledby="hero-title">
     <dl class="waybill">
-      <div><dt>Sources</dt><dd>SIRENE, BODACC, EU VIES, GLEIF LEI</dd></div>
+      <div><dt>Sources</dt><dd>FR SIRENE/BODACC, NO Brreg, FI PRH, CZ ARES, EU27 VIES, GLEIF</dd></div>
       <div><dt>Local CLI &amp; MCP</dt><dd>MIT Open Source (EUR 0)</dd></div>
       <div><dt>Hosted 24/7 API</dt><dd>Founding access from EUR 49/mo</dd></div>
     </dl>
@@ -131,16 +131,22 @@
   <section aria-labelledby="quickstart-title">
     <h2 id="quickstart-title">Run it in 10 seconds (zero dependencies, zero API keys)</h2>
     <p>Works on Node.js 20+ straight from npm (`npmjs.com/package/companygraph-eu`) without creating an account:</p>
-    <pre class="code"><code># Search French SIRENE/RNE companies + officers
-npx -y companygraph-eu search "Airbus" --limit 3
+    <pre class="code"><code># Search France (FR), Norway (NO), Finland (FI), Czechia (CZ), or ALL in parallel
+npx -y companygraph-eu search "Airbus" --country FR --limit 3
+npx -y companygraph-eu search "Equinor" --country NO --limit 2
+npx -y companygraph-eu search "Nokia" --country FI --limit 2
+npx -y companygraph-eu search "Alza.cz" --country CZ --limit 2
 
-# Resolve unified dossier (SIRENE + BODACC + EU VIES VAT + GLEIF LEI)
+# Resolve unified dossier (national registry + BODACC + EU27 VIES VAT + GLEIF LEI)
 npx -y companygraph-eu company 383474814
+npx -y companygraph-eu company NO:923609016
+npx -y companygraph-eu company 0112038-9
+npx -y companygraph-eu company CZ:27082440
 
 # Live EU VIES VAT validation across all 27 member states
 npx -y companygraph-eu vat FR89383474814
 
-# Track officer, address, VAT, and BODACC insolvency changes locally
+# Track officer, status, address, VAT, and BODACC insolvency changes locally
 npx -y companygraph-eu watch 383474814
 npx -y companygraph-eu changes</code></pre>
 
@@ -149,7 +155,7 @@ npx -y companygraph-eu changes</code></pre>
   "mcpServers": {
     "companygraph-eu": {
       "command": "npx",
-      "args": ["-y", "companygraph-eu", "mcp"]
+      "args": ["-y", "-p", "companygraph-eu", "companygraph-mcp"]
     }
   }
 }</code></pre>
@@ -197,10 +203,13 @@ npx -y companygraph-eu changes</code></pre>
   </section>
 
   <section aria-labelledby="sources-title">
-    <h2 id="sources-title">Verified official open registries (zero gray-area scraping)</h2>
+    <h2 id="sources-title">7 verified official open registries (zero gray-area scraping)</h2>
     <ul class="fixes">
-      <li><strong>INSEE SIRENE &amp; RNE (France):</strong> legal identity, status, NAF activity, headquarters coordinates, officers (dirigeants), deterministic EU VAT derivation (Licence Ouverte / Etalab 2.0).</li>
+      <li><strong>INSEE SIRENE &amp; RNE (France):</strong> legal identity, status, NAF activity, annual finances where published, headquarters coordinates, officers (dirigeants), deterministic EU VAT derivation (Licence Ouverte / Etalab 2.0).</li>
       <li><strong>BODACC (France):</strong> 51.8M+ commercial announcements, liquidations, redressements judiciaires, sauvegardes, modifications, and radiations (Licence Ouverte / Etalab 2.0).</li>
+      <li><strong>Brønnøysundregistrene (Norway):</strong> Norwegian company profiles, employee counts, NACE codes, bankruptcy and liquidation flags, and MVA VAT registration status (NLOD 2.0).</li>
+      <li><strong>PRH YTJ (Finland):</strong> Finnish Business IDs, EUIDs, legal forms, NACE lines, addresses, and derived Finnish VAT numbers (CC BY 4.0).</li>
+      <li><strong>Ministry of Finance ARES (Czech Republic):</strong> Czech IČO records, DIČ VAT numbers, NACE codes, and active insolvency register flags (Official Open Public Register).</li>
       <li><strong>European Commission VIES REST:</strong> live EU VAT verification across all 27 member states plus Northern Ireland (XI).</li>
       <li><strong>GLEIF LEI API:</strong> ISO 17442 global legal entity identifiers, registration authorities, and entity status (CC0 1.0).</li>
       <li><strong>Hosted Founding Roadmap (demand-driven):</strong> UK Companies House (OGL v3) and German Handelsregister / OffeneRegister bulk snapshots added for Founding API teams.</li>
