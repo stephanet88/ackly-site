@@ -90,6 +90,7 @@
       <li><strong>Les champs provisoires</strong> <code>activitePrincipaleNAF25UniteLegale</code>, <code>activitePrincipaleNAF25Etablissement</code> et <code>activite_principale_naf25</code>, qui disparaissent.</li>
     </ul>
     <p>L'import du fichier stock, lui, s'arrête avec une erreur s'il attend une liste fixe de colonnes : la dernière, celle du code NAF 2025 provisoire, est retirée entre le 5 et le 6 janvier. Le fichier du 1er janvier la contient encore.</p>
+    <p>Sur API Entreprise, la v3 ne donnera plus que l'ancien code, recalculé quand c'est possible et vide sinon. Le code NAF 2025 est dans la v4.</p>
     <p>Les périodes passées gardent l'ancienne liste. Les deux vont donc cohabiter dans vos données.</p>
   </section>
 
@@ -130,6 +131,7 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
     <ul class="sources">
       <li><a href="https://www.insee.fr/fr/information/9053325">Insee, lettre Sirene open data</a> : dates et champs de la bascule.</li>
       <li><a href="https://www.insee.fr/fr/information/8617910">Insee, tables de correspondance NAF rév. 2 et NAF 2025</a>.</li>
+      <li><a href="https://entreprise.api.gouv.fr/nouveautes">API Entreprise</a> : annonce du 25 novembre 2026 sur la bascule et la v4.</li>
       <li><a href="https://recherche-entreprises.api.gouv.fr/openapi.json">API Recherche d'entreprises</a> : le champ provisoire est supprimé à compter du 1er janvier 2027.</li>
     </ul>
     <p>Page indépendante, sans lien avec l'Insee. Vérifiée le 22 décembre 2026.</p>
