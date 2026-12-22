@@ -159,6 +159,8 @@ p { max-width: 65ch; text-wrap: pretty; }
   border: 0; border-radius: 3px; padding: 0.95rem 1.4rem; white-space: nowrap;
   transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out);
 }
+a.button { display: inline-block; text-align: center; text-decoration: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; margin-top: 1.25rem; }
 .button:hover { filter: brightness(1.08); }
 .button:active { transform: scale(0.97); }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
