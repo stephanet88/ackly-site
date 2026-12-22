@@ -77,6 +77,8 @@ def load(src):
     for r in csv.DictReader((src / "frequences.csv").open()):
         counts[r["naf_rev2"]].append((r["naf_2025"], int(r["entreprises"])))
         total[r["naf_rev2"]] = int(r["total_ancien_code"])
+    young = {r["naf_rev2"]: [int(r[k]) for k in ("creees_avant", "hors_table_avant", "creees_depuis_sept_2025", "hors_table_depuis_sept_2025")]
+             for r in csv.DictReader((src / "recentes.csv").open())}
     levels = list(csv.DictReader((src / "niveaux.csv").open()))
     section = {r["NIV5"]: (r["NIV1"], r["Libelle-NIV1"].capitalize()) for r in levels}
     top = sorted(total, key=lambda c: (-total[c], c))[:HOW_MANY]
@@ -86,9 +88,10 @@ def load(src):
         codes[c] = {
             "label": old[c]["label"], "table": old[c]["naf2025"], "total": total[c],
             "shown": [(n, k) for n, k in rows if k * 200 >= total[c]],  # 0.5 % and more
-            "count": dict(rows),
+            "count": dict(rows), "young": young[c],
         }
-    return codes, new, text, section, sum(total[c] for c in top) / sum(total.values())
+    everyone = [sum(r[i] for c, r in young.items() if c != "81.10Z") for i in range(4)]  # condominiums would hide the rest
+    return codes, new, text, section, sum(total[c] for c in top) / sum(total.values()), everyone
 
 
 STYLE = """
@@ -228,6 +231,11 @@ def code_page(code, d, new, text, neighbours, codes):
 {blocks}  </section>
 """
 
+    recent, (before, odd_before, since, odd_since) = "", d["young"]
+    if since >= 100 and odd_since >= 0.03 * since and odd_since * before > odd_before * since and to in table:
+        recent = (f'<p class="alert"><strong>Votre entreprise est née depuis septembre 2025 ? Regardez de près.</strong> Parmi les entreprises en {code} '
+                  f"créées depuis cette date, {pct(odd_since, since)} ont reçu un code que la table officielle ne prévoit pas, contre {pct(odd_before, before)} des plus anciennes.</p>")
+
     near = "".join(f'<li><a href="../{slug(c)}/"><b>{c}</b> {esc(codes[c]["label"])}</a></li>\n' for c in neighbours)
     main = f"""  <section aria-labelledby="hero-title">
     <dl class="waybill">
@@ -253,6 +261,7 @@ def code_page(code, d, new, text, neighbours, codes):
   <section id="mon-entreprise" aria-labelledby="mine-title">
     <h2 id="mine-title">Et pour mon entreprise ?</h2>
     <p>Les chiffres plus haut parlent de l'ensemble des entreprises. Votre code exact est celui que l'Insee a donné à la vôtre. Vous pouvez le voir en ligne.</p>
+    {recent}
     <ol>
       <li>Prenez votre numéro SIREN. Vous ne le connaissez pas ? Cherchez votre entreprise dans l'<a href="{ANNUAIRE}">Annuaire des Entreprises</a>.</li>
       <li>Allez sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> et regardez votre nouveau code APE.</li>
@@ -298,7 +307,7 @@ SEARCH = """<script>
 """
 
 
-def hub_page(codes, section, share):
+def hub_page(codes, section, share, everyone):
     groups = collections.defaultdict(list)
     for c, d in codes.items():
         groups[section[d["shown"][0][0]]].append(c)
@@ -316,6 +325,7 @@ def hub_page(codes, section, share):
     main = f"""  <section aria-labelledby="hero-title">
     <h1 id="hero-title">Quel est votre nouveau code APE en 2027 ?</h1>
     <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les {len(codes)} codes les plus courants, qui couvrent {round(100 * share)}{NBSP}% des entreprises actives.</p>
+    <p class="alert"><strong>Votre entreprise est née depuis septembre 2025 ? Vérifiez la vôtre en premier.</strong> {pct(everyone[3], everyone[2])} de ces entreprises ont reçu un code que la table officielle de l'Insee ne prévoit pas, contre {pct(everyone[1], everyone[0])} des plus anciennes (copropriétés à part). Une correction se demande sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> jusqu'au 31 décembre 2026.</p>
     <div class="lookup" id="recherche" hidden>
       <label for="q">Votre ancien code, ou un mot de votre métier</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="56.10C ou boulangerie">
@@ -344,7 +354,7 @@ def sitemap(codes):
 
 def main(src, only=None):
     """only: a few codes to write for a first look; the sitemap is then left alone."""
-    codes, new, text, section, share = load(pathlib.Path(src))
+    codes, new, text, section, share, everyone = load(pathlib.Path(src))
     out, order = ROOT / "code-ape", list(codes)
     for i, c in enumerate(order):
         if only and c not in only:
@@ -355,7 +365,7 @@ def main(src, only=None):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(code_page(c, codes[c], new, text, neighbours, codes))
     out.mkdir(exist_ok=True)
-    (out / "index.html").write_text(hub_page(codes, section, share))
+    (out / "index.html").write_text(hub_page(codes, section, share, everyone))
     if not only:
         sitemap(codes)
     print(f"{len(only or codes)} code pages, {100 * share:.1f} % of companies")

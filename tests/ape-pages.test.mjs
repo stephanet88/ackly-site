@@ -57,6 +57,22 @@ for (const path of pages) {
 assert.equal(titles.size, 201);
 assert.equal(descriptions.size, 201);
 
+// The warning for companies born since September 2025 carries the shares of recentes.csv.
+const fr = (a, b) => (100 * a / b).toFixed(1).replace(".", ",");
+let warned = 0;
+for (const line of read("../naf-2025/recentes.csv").trim().split("\n").slice(1)) {
+  const [code, before, oddBefore, since, oddSince] = line.split(",").map((x, i) => (i ? +x : x));
+  if (!top.includes(code)) continue;
+  const said = read(`code-ape/${slug(code)}/index.html`).replaceAll("\u00a0", " ").match(/créées depuis cette date, ([\d,]+) % .*? contre (?:moins de )?([\d,]+) %/);
+  if (!said) continue;
+  warned++;
+  assert.ok(since >= 100 && oddSince / since >= 0.03, code);
+  assert.equal(said[1], fr(oddSince, since), code);
+  assert.ok(said[2] === fr(oddBefore, before) || said[2] === "0,1", code);
+}
+assert.ok(warned > 60, String(warned));
+assert.match(read("code-ape/index.html").replaceAll("\u00a0", " "), /8,9 % de ces entreprises .*? contre 0,8 %/);
+
 // Every printed share and count is the one in frequences.csv, and every code of 0.5 % or more is printed.
 for (const code of top) {
   const page = read(`code-ape/${slug(code)}/index.html`).replaceAll("\u00a0", " ");
@@ -74,7 +90,7 @@ for (const code of top) {
   assert.equal(other ? +other[1].replaceAll(" ", "") : 0, total[code] - shown, code);
   // A split shows every code of the official table.
   if (table[code].length > 1) for (const to of table[code]) assert.ok(page.includes(`<b>${to}</b> `), `${code} split ${to}`);
-  assert.equal(page.includes("ne prévoit pas"), !table[code].includes(printed[0][1]), code);
+  assert.equal(page.includes("La table officielle de l'Insee ne prévoit pas"), !table[code].includes(printed[0][1]), code);
   assert.ok(page.includes(`${code} ou ${code.replace(".", "")}`), code);
   assert.ok(page.includes('href="../../naf-2025/"') && page.includes('href="../"'), code);
 }
