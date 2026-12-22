@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CompanyGraph EU: Open-Source European Company Registry (FR, NO, FI, CZ), VAT, BODACC &amp; LEI API + MCP</title>
-<meta name="description" content="Zero-dependency European Company Registry (France SIRENE/RNE, Norway Bronnoysundregistrene, Finland PRH YTJ, Czech ARES), BODACC insolvency, EU27 VIES VAT and GLEIF LEI CLI and MCP server on npm. MIT local tool plus hosted 24/7 webhooks from EUR 49/month.">
+<title>CompanyGraph EU: Open-Source European Company Registry (FR, NO, FI, CZ), VAT, BODACC &amp; LEI, CLI + MCP</title>
+<meta name="description" content="Zero-dependency European Company Registry (France SIRENE/RNE, Norway Bronnoysundregistrene, Finland PRH YTJ, Czech ARES), BODACC insolvency, EU27 VIES VAT and GLEIF LEI CLI and MCP server on npm. Free MIT tool that runs on your computer. The hosted version is not built yet.">
 <link rel="canonical" href="https://ackly.app/companygraph/">
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/companygraph/">
-<meta property="og:title" content="CompanyGraph EU: European Company Registry (FR, NO, FI, CZ), VAT, BODACC &amp; LEI API + MCP">
-<meta property="og:description" content="7 official open European registries (FR SIRENE/RNE, BODACC, NO Brreg, FI PRH YTJ, CZ ARES, EU27 VIES VAT, GLEIF LEI) as one normalized JSON schema and npm MCP server. Free MIT local CLI/MCP, or hosted 24/7 webhooks from EUR 49/month vs OpenCorporates GBP 225/month for 500 calls.">
+<meta property="og:title" content="CompanyGraph EU: European Company Registry (FR, NO, FI, CZ), VAT, BODACC &amp; LEI, CLI + MCP">
+<meta property="og:description" content="7 official open European registries (FR SIRENE/RNE, BODACC, NO Brreg, FI PRH YTJ, CZ ARES, EU27 VIES VAT, GLEIF LEI) as one normalized JSON schema and npm MCP server. Free MIT tool on your computer. The hosted version is not built yet.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,10 +30,7 @@
       "license": "https://opensource.org/licenses/MIT",
       "description": "Zero-dependency European Company Registry (France SIRENE/RNE, Norway Bronnoysundregistrene, Finland PRH YTJ, Czech ARES), BODACC insolvency, EU27 VIES VAT and GLEIF LEI CLI and MCP server built strictly over official open European registries.",
       "offers": [
-        { "@type": "Offer", "name": "Open-Source Local CLI & MCP", "price": "0", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Founding Hosted Starter API (10,000 credits/mo)", "price": "49", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Founding Hosted Growth API (50,000 credits/mo)", "price": "149", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Founding Hosted Scale API (250,000 credits/mo)", "price": "399", "priceCurrency": "EUR" }
+        { "@type": "Offer", "name": "Open-Source Local CLI & MCP", "price": "0", "priceCurrency": "EUR" }
       ]
     },
     {
@@ -44,7 +41,7 @@
           "name": "How does CompanyGraph EU compare to OpenCorporates API pricing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "OpenCorporates entry API is GBP 2,250/year (about GBP 225/month) for 500 calls/month. CompanyGraph EU offers a free zero-dependency MIT local CLI and MCP server today, plus Founding Hosted API access starting at EUR 49/month for 10,000 credits with 24/7 watch webhooks."
+            "text": "OpenCorporates entry API is GBP 2,250 a year or GBP 225 a month for 500 calls a month. CompanyGraph EU is a free MIT CLI and MCP server that runs on your computer. The hosted version is not built yet."
           }
         },
         {
@@ -116,7 +113,7 @@
     <dl class="waybill">
       <div><dt>Sources</dt><dd>FR SIRENE/BODACC, NO Brreg, FI PRH, CZ ARES, EU27 VIES, GLEIF</dd></div>
       <div><dt>Local CLI &amp; MCP</dt><dd>MIT Open Source (EUR 0)</dd></div>
-      <div><dt>Hosted 24/7 API</dt><dd>Founding access from EUR 49/mo</dd></div>
+      <div><dt>Hosted version</dt><dd>Not built yet</dd></div>
     </dl>
 
     <div class="hero">
@@ -124,14 +121,14 @@
       <p class="lede">Stop paying GBP 225/month for 500 OpenCorporates API calls or maintaining brittle registry scrapers. Query official open European registries with deterministic SHA-256 provenance hashes, local change-watch diffs, and 7 ready-to-use MCP tools for Claude, Cursor, and KYB pipelines.</p>
       <div class="cta-row">
         <a class="btn btn--primary" href="https://github.com/stephanet88/companygraph-eu">Run Free Open-Source MCP on GitHub</a>
-        <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=CompanyGraph%20EU%20Founding%20API%20Access">Reserve Founding Hosted API (EUR 49/mo)</a>
+        <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=CompanyGraph%20EU%20hosted%20version">I would use a hosted version</a>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="quickstart-title">
     <h2 id="quickstart-title">Run it in 10 seconds (zero dependencies, zero API keys)</h2>
-    <p>Works on Node.js 20+ straight from npm (`npmjs.com/package/companygraph-eu`) without creating an account:</p>
+    <p>Works on Node.js 20+ straight from npm (<a href="https://www.npmjs.com/package/companygraph-eu">companygraph-eu</a>) without creating an account:</p>
     <pre class="code"><code># Search France (FR), Norway (NO), Finland (FI), Czechia (CZ), or ALL in parallel
 npx -y companygraph-eu search "Airbus" --country FR --limit 3
 npx -y companygraph-eu search "Equinor" --country NO --limit 2
@@ -163,7 +160,7 @@ npx -y companygraph-eu changes</code></pre>
   </section>
 
   <section aria-labelledby="compare-title">
-    <h2 id="compare-title">Why teams switch from OpenCorporates and scrapers</h2>
+    <h2 id="compare-title">Compared with OpenCorporates and scrapers</h2>
     <div class="table-wrap">
     <table class="cmp">
       <thead>
@@ -178,15 +175,15 @@ npx -y companygraph-eu changes</code></pre>
           <td data-label="Provenance">Etalab 2.0, EU VIES, GLEIF CC0 + SHA-256 hash</td>
         </tr>
         <tr>
-          <td><strong>CompanyGraph EU (Founding Hosted)</strong></td>
-          <td data-label="Entry Price">EUR 49/mo Starter · EUR 149/mo Growth · EUR 399/mo Scale</td>
-          <td data-label="Monthly Volume">10,000 to 250,000 credits/mo</td>
-          <td data-label="MCP + Diff">24/7 Postgres SCD-2 history + signed HMAC webhooks + UK/DE adapters</td>
-          <td data-label="Provenance">Official open registries only, zero login scraping</td>
+          <td><strong>CompanyGraph EU hosted (not built yet)</strong></td>
+          <td data-label="Entry Price">Planned from EUR 49/mo</td>
+          <td data-label="Monthly Volume">Not decided</td>
+          <td data-label="MCP + Diff">Planned: change alerts</td>
+          <td data-label="Provenance">Official open registries only</td>
         </tr>
         <tr>
           <td><strong>OpenCorporates API</strong></td>
-          <td data-label="Entry Price">GBP 2,250/yr (~GBP 225/mo)</td>
+          <td data-label="Entry Price">GBP 2,250/yr or GBP 225/mo</td>
           <td data-label="Monthly Volume">500 calls/mo</td>
           <td data-label="MCP + Diff">REST only</td>
           <td data-label="Provenance">Proprietary license</td>
@@ -213,19 +210,18 @@ npx -y companygraph-eu changes</code></pre>
       <li><strong>Ministry of Finance ARES (Czech Republic):</strong> Czech IČO records, DIČ VAT numbers, NACE codes, and active insolvency register flags (Official Open Public Register).</li>
       <li><strong>European Commission VIES REST:</strong> live EU VAT verification across all 27 member states plus Northern Ireland (XI).</li>
       <li><strong>GLEIF LEI API:</strong> ISO 17442 global legal entity identifiers, registration authorities, and entity status (CC0 1.0).</li>
-      <li><strong>Hosted Founding Roadmap (demand-driven):</strong> UK Companies House (OGL v3) and German Handelsregister / OffeneRegister bulk snapshots added for Founding API teams.</li>
     </ul>
   </section>
 
   <section aria-labelledby="pricing-title">
-    <h2 id="pricing-title">Founding Hosted API Access (24/7 Webhooks &amp; Multi-Registry Cache)</h2>
-    <p>Need always-on caching, 24/7 nightly diffing, HMAC-signed insolvency and officer-change webhooks, or UK/DE registry adapters without running your own Postgres worker? Founding teams lock in transparent monthly tiers:</p>
+    <h2 id="pricing-title">Hosted version</h2>
+    <p>The hosted version is not built yet. If you would use it, write and tell me what you want to watch. These are the prices I have in mind:</p>
     <ul class="fixes">
-      <li><strong>Starter (EUR 49/mo):</strong> 10,000 credits/mo, 25 watched companies, HMAC webhooks, 30-day change history, MCP included.</li>
-      <li><strong>Growth (EUR 149/mo):</strong> 50,000 credits/mo, 200 watched companies, 90-day change history, UK Companies House + DE bulk adapters.</li>
-      <li><strong>Scale (EUR 399/mo):</strong> 250,000 credits/mo, 1,000 watched companies, 1-year change history, invoice billing.</li>
+      <li><strong>EUR 49 a month:</strong> 25 companies watched.</li>
+      <li><strong>EUR 149 a month:</strong> 200 companies, plus the UK and Germany.</li>
+      <li><strong>EUR 399 a month:</strong> 1,000 companies.</li>
     </ul>
-    <p>Write to <a href="mailto:hello@ackly.app?subject=CompanyGraph%20EU%20Founding%20API%20Access">hello@ackly.app</a> with your target countries and monthly lookup or watch volume. Replies within one business day from Luxembourg.</p>
+    <div class="cta-row"><a class="btn btn--primary" href="mailto:hello@ackly.app?subject=CompanyGraph%20EU%20hosted%20version">I would use a hosted version</a></div>
   </section>
 </main>
 

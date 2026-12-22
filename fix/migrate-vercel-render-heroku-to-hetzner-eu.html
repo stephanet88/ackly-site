@@ -54,7 +54,7 @@
           "name": "What does Hetzner EU infrastructure cost per month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Typical list prices excluding VAT are about EUR 15 per month DIY for a 5-person stack: app compute around EUR 10.49, a 1 TB EU Storage Box around EUR 3.81, and Caddy 2 TLS and monitoring at EUR 0. Calculator presets show about EUR 18 per month for a small SaaS node, EUR 45 per month for production HA-ready with off-site backup, and EUR 80 per month for heavy app plus staging. Add EUR 199 per month if Ackly runs async ops."
+            "text": "Hetzner list prices excluding VAT, checked 22 December 2026, are about EUR 34 per month DIY for a 5-person stack: app compute around EUR 30, a 1 TB EU Storage Box around EUR 3, and Caddy 2 TLS and monitoring at EUR 0. Calculator presets show about EUR 34 per month for a small SaaS node, EUR 77 per month for production HA-ready with off-site backup, and EUR 122 per month for heavy app plus staging. Add EUR 199 per month if Ackly runs async ops."
           }
         },
         {
@@ -261,7 +261,7 @@
         <h1>Migrate Vercel, Render or Heroku to Hetzner EU</h1>
         <div class="answer" id="answer">
           <span class="label">Direct answer</span>
-          <p id="answer-text">Small apps under EUR 250 per month should stay on Vercel, Render, or Heroku, or self-manage a VPS, unless EU data residency requires moving. Above EUR 500 per month, a Hetzner EU node with backups costs EUR 15 to 45 per month. Ackly audits start at EUR 149, credited to migration, with optional ops at EUR 199 per month.</p>
+          <p id="answer-text">Small apps under EUR 250 per month should stay on Vercel, Render, or Heroku, or self-manage a VPS, unless EU data residency requires moving. Above EUR 500 per month, a Hetzner EU node with backups costs about EUR 34 to 77 per month. Ackly audits start at EUR 149, credited to migration, with optional ops at EUR 199 per month.</p>
         </div>
         <div class="actions">
           <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
@@ -274,14 +274,14 @@
         <figcaption class="term__bar"><span class="term__file">monthly_ledger.txt</span><span>5-person EU SaaS stack</span><span class="term__exit">12 months</span></figcaption>
 <pre><span class="t-d"># Example: EUR 650/mo PaaS vs Hetzner CCX23 + backup + ops</span>
 Current US PaaS    EUR 650/mo x 12 = <span class="t-warn">EUR 7,800/yr</span>
-Hetzner CCX23      EUR 45/mo infra
+Hetzner CCX23      EUR 77/mo infra
 Ackly async ops    EUR 199/mo (optional)
-Total managed EU   EUR 244/mo x 12 = <span class="t-ok">EUR 2,928/yr</span>
+Total managed EU   EUR 276/mo x 12 = <span class="t-ok">EUR 3,312/yr</span>
 
-<span class="t-ok">Net 12-month savings: +EUR 4,872</span>
+<span class="t-ok">Net 12-month savings: +EUR 4,488</span>
 One-time audit + migration: EUR 149 + EUR 490 = EUR 639
-<span class="t-c">Year 1 after setup: +EUR 4,233</span>
-Payback: EUR 639 / EUR 406 saved per month = <span class="t-c">~48 days</span>
+<span class="t-c">Year 1 after setup: +EUR 3,849</span>
+Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
 
 <span class="t-d"># Honest boundary: under EUR 250/mo, stay on PaaS or self-manage.</span>
 <span class="t-d"># Hetzner list prices exclude VAT.</span></pre>
@@ -296,15 +296,15 @@ Payback: EUR 639 / EUR 406 saved per month = <span class="t-c">~48 days</span>
       <p class="sec__intro">These are list prices excluding VAT for a typical 5-person EU SaaS stack. Hetzner infrastructure is cheap, but it does not manage itself. The table shows the real monthly range and separates DIY infrastructure from optional Ackly ops at EUR 199/mo.</p>
       <div class="scroll-table">
         <table class="cost">
-          <caption>Typical 5-person EU SaaS stack. US managed PaaS ranges reflect Vercel, Render, or Heroku usage overages, managed Postgres, and multi-seat plans. Hetzner figures are list prices excluding VAT.</caption>
+          <caption>Typical 5-person EU SaaS stack. US managed PaaS ranges reflect Vercel, Render, or Heroku usage overages, managed Postgres, and multi-seat plans. Hetzner figures are list prices excluding VAT, checked 22 December 2026.</caption>
           <thead>
             <tr><th>Layer</th><th>US managed PaaS</th><th>Your Hetzner EU node</th></tr>
           </thead>
           <tbody>
-            <tr><th>App compute and 20 TB bandwidth</th><td>EUR 110 to 550/mo</td><td class="ok">EUR 10.49/mo<small>4 vCPU, 8 GB RAM</small></td></tr>
-            <tr><th>PostgreSQL and encrypted off-site backups</th><td>EUR 70 to 280/mo</td><td class="ok">EUR 3.81/mo<small>1 TB EU Storage Box</small></td></tr>
+            <tr><th>App compute and 20 TB bandwidth</th><td>EUR 110 to 550/mo</td><td class="ok">about EUR 30/mo<small>CPX32: 4 vCPU, 8 GB RAM</small></td></tr>
+            <tr><th>PostgreSQL and encrypted off-site backups</th><td>EUR 70 to 280/mo</td><td class="ok">about EUR 3/mo<small>1 TB EU Storage Box</small></td></tr>
             <tr><th>TLS, security headers, uptime and disk alerts</th><td>EUR 30 to 95/mo</td><td class="ok">EUR 0<small>Caddy 2 plus automated checks</small></td></tr>
-            <tr class="is-total"><th>Total monthly infrastructure</th><td class="warn">EUR 500 to 1,500+/mo</td><td class="ok">~EUR 15/mo DIY<small>or ~EUR 244/mo with HA preset (EUR 45) plus EUR 199/mo Ackly ops</small></td></tr>
+            <tr class="is-total"><th>Total monthly infrastructure</th><td class="warn">EUR 500 to 1,500+/mo</td><td class="ok">~EUR 34/mo DIY<small>or ~EUR 276/mo with HA preset (EUR 77) plus EUR 199/mo Ackly ops</small></td></tr>
           </tbody>
         </table>
       </div>
@@ -315,9 +315,9 @@ Payback: EUR 639 / EUR 406 saved per month = <span class="t-c">~48 days</span>
             <tr><th>Profile</th><th>Hetzner setup</th><th>Monthly infra (excl. VAT)</th></tr>
           </thead>
           <tbody>
-            <tr><th>Small SaaS</th><td>Hetzner CX32 plus EU Storage Box</td><td>~EUR 18/mo</td></tr>
-            <tr><th>Production HA-Ready</th><td>Hetzner CCX23 plus off-site EU backup</td><td>~EUR 45/mo</td></tr>
-            <tr><th>Heavy App plus Staging</th><td>2x Hetzner CPX41 plus backups</td><td>~EUR 80/mo</td></tr>
+            <tr><th>Small SaaS</th><td>Hetzner CPX32 plus EU Storage Box</td><td>~EUR 34/mo</td></tr>
+            <tr><th>Production HA-Ready</th><td>Hetzner CCX23 plus off-site EU backup</td><td>~EUR 77/mo</td></tr>
+            <tr><th>Heavy App plus Staging</th><td>2x Hetzner CPX42 plus backups</td><td>~EUR 122/mo</td></tr>
           </tbody>
         </table>
       </div>
@@ -343,7 +343,7 @@ Payback: EUR 639 / EUR 406 saved per month = <span class="t-c">~48 days</span>
           </tbody>
         </table>
       </div>
-      <p>Payback example from the calculator: EUR 650/mo PaaS versus EUR 45/mo HA-ready infra plus EUR 199/mo ops equals EUR 406/mo saved. Upfront EUR 149 audit plus EUR 490 migration totals EUR 639, which pays back in about 48 days and leaves EUR 4,233 saved in Year 1 after setup. Without the retainer, infra-only savings are larger, but you own patching, backups, and upgrades.</p>
+      <p>Payback example from the calculator: EUR 650/mo PaaS versus EUR 77/mo HA-ready infra plus EUR 199/mo ops equals EUR 374/mo saved. Upfront EUR 149 audit plus EUR 490 migration totals EUR 639, which pays back in about 52 days and leaves EUR 3,849 saved in Year 1 after setup. Without the retainer, infra-only savings are larger, but you own patching, backups, and upgrades.</p>
     </div>
   </section>
 
@@ -447,7 +447,7 @@ Payback: EUR 639 / EUR 406 saved per month = <span class="t-c">~48 days</span>
         </details>
         <details>
           <summary>What does Hetzner EU infrastructure cost per month?</summary>
-          <p>Typical list prices excluding VAT are about EUR 15 per month DIY for a 5-person stack: app compute around EUR 10.49, a 1 TB EU Storage Box around EUR 3.81, and Caddy 2 TLS and monitoring at EUR 0. Calculator presets show about EUR 18 per month for a small SaaS node, EUR 45 per month for production HA-ready with off-site backup, and EUR 80 per month for heavy app plus staging. Add EUR 199 per month if Ackly runs async ops.</p>
+          <p>Hetzner list prices excluding VAT, checked 22 December 2026, are about EUR 34 per month DIY for a 5-person stack: app compute around EUR 30, a 1 TB EU Storage Box around EUR 3, and Caddy 2 TLS and monitoring at EUR 0. Calculator presets show about EUR 34 per month for a small SaaS node, EUR 77 per month for production HA-ready with off-site backup, and EUR 122 per month for heavy app plus staging. Add EUR 199 per month if Ackly runs async ops.</p>
         </details>
         <details>
           <summary>What does the Ackly migration off Vercel, Render, or Heroku include?</summary>

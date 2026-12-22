@@ -416,7 +416,7 @@
       <div>
         <h2 id="cost-title">Typical monthly infrastructure savings</h2>
         <table class="cost">
-          <caption>Typical 5-person EU SaaS stack. Hetzner prices are list prices excluding VAT; your audit gives exact sizing.</caption>
+          <caption>Typical 5-person EU SaaS stack. Hetzner list prices excluding VAT, checked 22 December 2026; your audit gives exact sizing.</caption>
           <thead>
             <tr><th scope="col">Layer</th><th scope="col">US managed PaaS</th><th scope="col">Your Hetzner EU node</th></tr>
           </thead>
@@ -424,12 +424,12 @@
             <tr>
               <th scope="row">App compute &amp; bandwidth (20 TB incl.)</th>
               <td data-label="US managed PaaS">EUR 110 to 550 / mo</td>
-              <td data-label="Hetzner EU">EUR 10.49 / mo<small>4 vCPU, 8 GB RAM</small></td>
+              <td data-label="Hetzner EU">about EUR 30 / mo<small>CPX32: 4 vCPU, 8 GB RAM</small></td>
             </tr>
             <tr>
               <th scope="row">PostgreSQL + encrypted off-site backups</th>
               <td data-label="US managed PaaS">EUR 70 to 280 / mo</td>
-              <td data-label="Hetzner EU">EUR 3.81 / mo<small>1 TB EU Storage Box</small></td>
+              <td data-label="Hetzner EU">about EUR 3 / mo<small>1 TB EU Storage Box</small></td>
             </tr>
             <tr>
               <th scope="row">TLS, security headers, uptime &amp; disk alerts</th>
@@ -439,7 +439,7 @@
             <tr class="is-total">
               <th scope="row">Hetzner infrastructure total (DIY after migration)</th>
               <td data-label="US managed PaaS">EUR 500 to 1,500+ / mo</td>
-              <td data-label="Hetzner EU" class="eu">~EUR 15 / mo<small>fixed (or ~EUR 214/mo with optional Ackly ops)</small></td>
+              <td data-label="Hetzner EU" class="eu">about EUR 34 / mo<small>or about EUR 233 with monthly care</small></td>
             </tr>
           </tbody>
         </table>
@@ -489,9 +489,9 @@
                   <span class="calc-profile__body">
                     <span class="calc-profile__txt">
                       <span class="calc-profile__name">Small SaaS</span>
-                      <span class="calc-profile__spec">Hetzner CX32 + EU Storage Box</span>
+                      <span class="calc-profile__spec">Hetzner CPX32 + EU Storage Box</span>
                     </span>
-                    <span class="calc-profile__price">~EUR 18<small>/mo</small></span>
+                    <span class="calc-profile__price">~EUR 34<small>/mo</small></span>
                   </span>
                 </label>
                 <label class="calc-profile">
@@ -501,7 +501,7 @@
                       <span class="calc-profile__name">Production HA-Ready</span>
                       <span class="calc-profile__spec">Hetzner CCX23 + off-site EU backup</span>
                     </span>
-                    <span class="calc-profile__price">~EUR 45<small>/mo</small></span>
+                    <span class="calc-profile__price">~EUR 77<small>/mo</small></span>
                   </span>
                 </label>
                 <label class="calc-profile">
@@ -509,9 +509,9 @@
                   <span class="calc-profile__body">
                     <span class="calc-profile__txt">
                       <span class="calc-profile__name">Heavy App + Staging</span>
-                      <span class="calc-profile__spec">2x Hetzner CPX41 + backups</span>
+                      <span class="calc-profile__spec">2x Hetzner CPX42 + backups</span>
                     </span>
-                    <span class="calc-profile__price">~EUR 80<small>/mo</small></span>
+                    <span class="calc-profile__price">~EUR 122<small>/mo</small></span>
                   </span>
                 </label>
               </div>
@@ -541,21 +541,21 @@
                 <dd id="calc-us12">EUR 7,800</dd>
               </div>
               <div class="is-eu">
-                <dt>Hetzner EU infra + ops<small id="calc-eu12-meta">EUR 45 infra + EUR 199 ops = EUR 244/mo</small></dt>
-                <dd id="calc-eu12">EUR 2,928</dd>
+                <dt>Hetzner EU infra + ops<small id="calc-eu12-meta">EUR 77 infra + EUR 199 ops = EUR 276/mo</small></dt>
+                <dd id="calc-eu12">EUR 3,312</dd>
               </div>
             </dl>
 
             <div class="calc-savings">
               <span class="label" id="calc-savings-label">Net 12-month savings</span>
-              <strong id="calc-savings" data-sign="positive">+EUR 4,872</strong>
-              <span class="calc-savings__meta" id="calc-savings-meta">Year 1 after EUR 639 setup: +EUR 4,233</span>
+              <strong id="calc-savings" data-sign="positive">+EUR 4,488</strong>
+              <span class="calc-savings__meta" id="calc-savings-meta">Year 1 after EUR 639 setup: +EUR 3,849</span>
             </div>
 
             <dl class="calc-ledger">
               <div>
-                <dt>Payback on EUR 149 audit + EUR 490 migration<small id="calc-payback-meta">EUR 639 upfront ÷ EUR 406/mo saved = ~48 days</small></dt>
-                <dd id="calc-payback">1.6 months</dd>
+                <dt>Payback on EUR 149 audit + EUR 490 migration<small id="calc-payback-meta">EUR 639 upfront ÷ EUR 374/mo saved = ~52 days</small></dt>
+                <dd id="calc-payback">1.7 months</dd>
               </div>
             </dl>
 
@@ -746,9 +746,9 @@ age-encryption.org/v1
   'use strict';
 
   var PROFILES = {
-    small: { label: 'Small SaaS', spec: 'Hetzner CX32 + EU Storage Box', infraMonthly: 18 },
-    ha: { label: 'Production HA-Ready', spec: 'Hetzner CCX23 + off-site EU backup', infraMonthly: 45 },
-    heavy: { label: 'Heavy App + Staging', spec: '2x Hetzner CPX41 + backups', infraMonthly: 80 }
+    small: { label: 'Small SaaS', spec: 'Hetzner CPX32 + EU Storage Box', infraMonthly: 34 },
+    ha: { label: 'Production HA-Ready', spec: 'Hetzner CCX23 + off-site EU backup', infraMonthly: 77 },
+    heavy: { label: 'Heavy App + Staging', spec: '2x Hetzner CPX42 + backups', infraMonthly: 122 }
   };
   var CONFIG = {
     auditFee: 149,

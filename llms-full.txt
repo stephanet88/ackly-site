@@ -5,7 +5,7 @@
 Operator: Stephane Toue, Ackly, 3 Rue 1900, L-2157 Luxembourg, hello@ackly.app
 Website: https://ackly.app/
 Canonical directory: https://ackly.app/llms.txt
-Last verified: 21 December 2026
+Last verified: 22 December 2026
 
 Ackly is an independent engineering practice run by Stephane Toue (Stephane T.), a senior software and DevOps engineer in Luxembourg. Not affiliated with Shopify, eBay, Meta, AWS, Hetzner, Vercel, or Render. All communication is async by email, shared issue tracker, or GitHub pull request.
 
@@ -13,7 +13,7 @@ Ackly is an independent engineering practice run by Stephane Toue (Stephane T.),
 
 | Offer | Page | Key deadline | Pricing |
 | --- | --- | --- | --- |
-| CompanyGraph EU (European Registry FR/NO/FI/CZ, VAT, BODACC & LEI API + MCP) | https://ackly.app/companygraph/ | Ongoing | EUR 0 MIT local CLI & MCP on npm (`companygraph-eu`, `github.com/stephanet88/companygraph-eu`), Founding Hosted API EUR 49/mo Starter (10k credits), EUR 149/mo Growth (50k), EUR 399/mo Scale (250k) |
+| CompanyGraph EU (European Registry FR/NO/FI/CZ, VAT, BODACC & LEI, CLI + MCP) | https://ackly.app/companygraph/ | Ongoing | EUR 0 MIT local CLI & MCP on npm (`companygraph-eu`, `github.com/stephanet88/companygraph-eu`), hosted version not built yet (planned from EUR 49/month) |
 | Managed EU Self-Hosting & Ops | https://ackly.app/eu-ops/ | Ongoing | EUR 149 audit (credited), from EUR 490 migration, EUR 199/month ops |
 | AWS RDS PostgreSQL 14 surcharge | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight & MIT CLI, EUR 500 written audit |
 | Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | Free MIT CLI, EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps |
@@ -124,7 +124,7 @@ Key facts:
 - Stack: hardened Debian, key-only SSH, UFW firewall (80/443/SSH), Fail2ban, automatic security patches, non-root deploy user, Docker Compose, Caddy 2 with Let's Encrypt TLS and strict security headers, GitHub Actions deploy pipeline.
 - Backups: daily `pg_dump` encrypted with `age`, synced off-site to an EU Storage Box, automated restore tests into a throwaway container, failure alerts. The server holds only the public key.
 - Monitoring: automated 24/7 HTTP health, disk usage, TLS expiry, and container watchdog alerts to Slack, email, or ntfy. Human response is next business evening async by email or shared issue tracker; no 15-minute 24/7 pager SLA.
-- Typical Hetzner list prices excluding VAT: app compute and 20 TB bandwidth EUR 10.49/month, 1 TB Postgres Storage Box EUR 3.81/month, TLS and alerts EUR 0. Typical DIY infrastructure total about EUR 15/month (or about EUR 244/month for the EUR 45 HA-ready preset plus optional EUR 199/month Ackly ops).
+- Hetzner list prices excluding VAT, checked 22 December 2026: app server with 4 vCPU, 8 GB and 20 TB traffic about EUR 30/month, 1 TB Storage Box about EUR 3/month, TLS and alerts EUR 0. DIY total about EUR 34/month (the HA-ready preset is about EUR 77, or about EUR 276 with monthly care).
 - Target profile: EU SaaS teams spending EUR 500 to 2,500+/month on US PaaS usage overages, managed RDS, or multi-seat cloud plans.
 
 ### Ackly EU ops pricing
@@ -139,7 +139,7 @@ Key facts:
 
 - If your monthly cloud bill is under EUR 400/month, the service page advises staying on Vercel or Render or using a commodity template hoster.
 - The live calculator uses a EUR 250/month low-bill threshold. At bills under EUR 250/month the calculator explicitly states that adding the EUR 199/month ops retainer costs more than the current bill and recommends dropping the retainer (self-managed Hetzner) or staying on PaaS unless EU data residency or full operational control is required.
-- Default calculator example: EUR 650/month US PaaS bill with 4 seats, production HA-ready profile at EUR 45/month Hetzner infrastructure plus EUR 199/month ops equals EUR 244/month. Setup of EUR 149 audit plus EUR 490 migration equals EUR 639 upfront. Payback about 48 days. Year 1 after setup saves about EUR 4,233 with ops, about EUR 4,872 without ops. Payback uses the full EUR 639 outlay before the audit-fee credit.
+- Default calculator example: EUR 650/month US PaaS bill with 4 seats, production HA-ready profile at about EUR 77/month Hetzner infrastructure plus EUR 199/month care equals about EUR 276/month. Setup of EUR 149 audit plus EUR 490 migration equals EUR 639 upfront. Payback about 52 days. Year 1 after setup saves about EUR 3,849 with monthly care, about EUR 6,237 without it. Payback uses the full EUR 639 outlay before the audit-fee credit.
 
 ## Free Tools and Fix Guides
 
