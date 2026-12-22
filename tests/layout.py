@@ -19,6 +19,7 @@ FIND = """() => {
   const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const [a, b] = [items[i], items[j]];
+    if (a.closest('svg') && b.closest('svg')) continue; // two pins on a map may be neighbours, the list under it has them all
     if (!a.contains(b) && !b.contains(a) && rects(a).some(r => rects(b).some(q => hit(r, q)))) out.push(`"${name(a)}" touches "${name(b)}"`);
   }
   for (const e of items) { const s = getComputedStyle(e);
