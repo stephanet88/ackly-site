@@ -10,11 +10,12 @@ const splits = oldCodes.filter((c) => table.naf_rev2_vers_naf_2025[c].length > 1
 
 // Every number and rule printed on the page comes from INSEE's table.
 assert.equal(oldCodes.length, 732);
-assert.equal(newCodes.length, 746);
+assert.equal(newCodes.length, 747);
 assert.equal(oldCodes.filter((c) => newCodes.includes(c)).length, 0);
 assert.equal(splits.length, 216);
 assert.ok(oldCodes.every((c) => /[A-FZ]$/.test(c)));
-assert.ok(newCodes.every((c) => /[G-LY]$/.test(c)));
+assert.ok(newCodes.every((c) => /[GHJKLY]$/.test(c)));
+assert.deepEqual(newCodes.filter((c) => !table.naf_2025_vers_naf_rev2[c].length), ["46.89Y"]);
 assert.deepEqual(table.naf_rev2_vers_naf_2025["62.01Z"], ["62.10Y"]);
 assert.deepEqual(table.naf_rev2_vers_naf_2025["56.10C"], ["56.11J", "56.12Y"]);
 for (const c of oldCodes) for (const n of table.naf_rev2_vers_naf_2025[c]) assert.ok(table.naf_2025_vers_naf_rev2[n].includes(c));

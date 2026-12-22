@@ -80,7 +80,7 @@
     <h3>La table officielle ne suffit pas</h3>
     <p>Dans les fichiers de l'Insee, le nouveau code est donné entreprise par entreprise. J'ai comparé la table au fichier du 1er décembre : sur 15,3&nbsp;millions d'entreprises actives qui ont les deux codes, <strong>408&nbsp;051 ont reçu un code que la table ne prévoit pas</strong>.</p>
     <p>Le cas le plus net est celui des copropriétés, en 81.10Z. La table donne 81.10Y. En vrai, 158&nbsp;651 entreprises sur 161&nbsp;513 passent en 94.99Y. Les 216 codes qui se divisent demandent aussi de regarder entreprise par entreprise : 56.10C devient surtout 56.11J, parfois 56.12Y.</p>
-    <p>Donc : prenez le code de chaque entreprise dans le fichier du 1er janvier, et gardez la table pour celles que vous ne retrouvez pas. <a href="https://github.com/stephanet88/naf-2025/blob/main/frequences.csv">Le décompte pour chaque ancien code est ici</a>.</p>
+    <p>Donc : prenez le code de chaque entreprise dans le fichier du 1er janvier, et gardez la table pour celles que vous ne retrouvez pas. <a href="https://github.com/stephanet88/naf-2025/blob/main/frequences.csv">Le décompte pour chaque ancien code est ici</a>. Étude Locale a fait <a href="https://www.data.gouv.fr/datasets/nouveaux-codes-ape-2027-etablissements-par-ancien-et-nouveau-code-naf-rev-2-et-naf-2025">le même calcul par établissement</a> et trouve 2,6&nbsp;% d'écart, contre 2,7&nbsp;% ici.</p>
   </section>
 
   <section aria-labelledby="casse-title">
@@ -107,7 +107,7 @@ git grep -nIiE 'activite_?principale|code_?(naf|ape)|(naf|ape)_?code'
 git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
     <p>La seconde commande remonte aussi quelques faux positifs, par exemple des références de produits.</p>
     <h3>Reconnaître la liste d'un code</h3>
-    <p>La dernière lettre suffit. De A à F, ou Z : ancienne liste. De G à L, ou Y : NAF 2025. C'est vrai pour tous les codes de la table officielle de l'Insee.</p>
+    <p>La dernière lettre suffit. A à F, ou Z : ancienne liste. G, H, J, K, L ou Y : NAF 2025. C'est <a href="https://www.insee.fr/fr/information/9002028">la règle de l'Insee</a>, et elle est vraie pour tous les codes des deux listes.</p>
     <div class="lookup">
       <label for="code">Que devient un ancien code ?</label>
       <input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="62.01Z">
@@ -123,7 +123,7 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
       <li>Les tests, avec des entreprises réelles avant et après la bascule.</li>
     </ul>
     <p>Je suis Stéphane Toué, développeur Python et PostgreSQL au Luxembourg, francophone. J'ai fait cette réparation sur <a href="https://github.com/stephanet88/companygraph-eu/commit/1309c8c">mes propres outils</a>, pas encore chez un client. Si votre code est trop gros pour ce prix, je vous le dis avant de commencer.</p>
-    <p>Si vous utilisez seulement Dolibarr, <a href="https://www.dolistore.com/product.php?id=3572&amp;l=fr">un module du Dolistore à 50 EUR</a> convertit déjà les codes de vos tiers. Vous n'avez pas besoin de moi.</p>
+    <p>Si vous utilisez seulement Dolibarr, <a href="https://www.dolistore.com/product.php?id=3572&amp;l=fr">un module du Dolistore à 50 EUR</a> convertit déjà les codes de vos tiers. Vous n'avez pas besoin de moi. Et si vous avez seulement une liste de clients, <a href="https://outils-ec.fr/code-ape-2027">Outils EC</a> donne les nouveaux codes gratuitement, jusqu'à 5&nbsp;000 lignes par fichier.</p>
     <div class="cta-row">
       <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=NAF%202025%20dans%20notre%20code">Écrire à hello@ackly.app</a>
     </div>
@@ -180,7 +180,7 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
       });
       real(code, old[1].map(function (x) { return x[0]; }));
     } else if (recent) {
-      say(code + " (" + recent[0] + ") est déjà un code NAF 2025. Anciens codes liés : " + recent[1].join(", ") + ".");
+      say(code + " (" + recent[0] + ") est déjà un code NAF 2025. " + (recent[1].length ? "Anciens codes liés : " + recent[1].join(", ") + "." : "Aucun ancien code n'y mène dans la table officielle."));
     } else say(code + " n'est dans aucune des deux listes.");
   }
   input.addEventListener("input", function () {
