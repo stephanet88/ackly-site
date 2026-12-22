@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page has no inline script or style. Inline styles are allowed only because Chrome's own PDF viewer needs them to preview a PDF she adds. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; frame-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Curriculum Library</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" id="skip" href="#main">Skip to the content</a>
+<p class="notice">Demo with Montana's published content standards. The teaching files are made up. Nothing you add leaves your browser.</p>
+<header class="top">
+  <a class="brand" href="#/">Curriculum Library</a>
+  <div class="role">
+    <label for="role">See it as</label>
+    <select id="role"></select>
+    <a href="#/roles">What can each role do?</a>
+  </div>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+<main id="main" tabindex="-1"><p>Loading the standards.</p></main>
+<footer>
+  <p>The standards come from the Montana Office of Public Instruction's public feed, read on December 22, 2026. This demo is not made or approved by that office.</p>
+  <p>Files you add stay in the memory of this browser tab. They are gone when you close or reload the page.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="picker" aria-labelledby="picker-title"></dialog>
+<noscript><p class="notice">This demo needs JavaScript turned on.</p></noscript>
+<script src="data/index.js"></script>
+<script src="data/samples.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
