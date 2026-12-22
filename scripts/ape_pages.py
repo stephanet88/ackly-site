@@ -166,7 +166,7 @@ def shell(path, title, description, main, script="", index=True):
 </main>
 
 {footer("fr")}
-{script}<script>window.goatcounter={{no_onload:navigator.webdriver===true}}</script>
+{script}<script>window.goatcounter={{no_onload:navigator.webdriver===true||Intl.DateTimeFormat().resolvedOptions().timeZone==="Europe/Luxembourg"}}</script>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/assets/intent.js" defer></script>
 </body>

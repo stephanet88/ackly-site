@@ -27,20 +27,21 @@ for (const p of ["rds", "compliance", "aws-tax", "thank-you"]) assert.doesNotMat
 
 // --- analytics: webdriver guard on every counted page, before count.js (which runs #toggle-goatcounter even with no_onload)
 const root = new URL("../", import.meta.url);
-const GUARD = "<script>window.goatcounter={no_onload:navigator.webdriver===true}</script>\n<script data-goatcounter=";
+const GUARD = "<script>window.goatcounter={no_onload:navigator.webdriver===true||Intl.DateTimeFormat().resolvedOptions().timeZone===\"Europe/Luxembourg\"}</script>\n<script data-goatcounter=";
 const counted = readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".html") && readFileSync(new URL(f, root), "utf8").includes("gc.zgo.at/count.js"));
 assert.ok(counted.length >= 34, `${counted.length} counted pages`);
 for (const f of counted) assert.ok(readFileSync(new URL(f, root), "utf8").includes(GUARD), `guard: ${f}`);
 for (const f of counted) assert.ok(readFileSync(new URL(f, root), "utf8").includes('<script src="/assets/intent.js" defer></script>'), `intent: ${f}`);
-const guard = (webdriver) => { const window = {}; new Function("window", "navigator", GUARD.match(/<script>(.*?)<\/script>/)[1])(window, { webdriver }); return window.goatcounter.no_onload; };
-assert.deepEqual([guard(true), guard(false), guard(undefined)], [true, false, false]);
+const clock = (timeZone) => ({ DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone }) }) });
+const guard = (webdriver, zone = "America/Denver") => { const window = {}; new Function("window", "navigator", "Intl", GUARD.match(/<script>(.*?)<\/script>/)[1])(window, { webdriver }, clock(zone)); return window.goatcounter.no_onload; };
+assert.deepEqual([guard(true), guard(false), guard(undefined), guard(false, "Europe/Luxembourg"), guard(false, "Europe/Paris")], [true, false, false, true, false]);
 
 // --- intent.js, run against a fake DOM
 const intent = readFileSync(new URL("assets/intent.js", root), "utf8");
-function load(pathname, { webdriver = false, ready = true } = {}) {
+function load(pathname, { webdriver = false, ready = true, zone = "America/Denver" } = {}) {
   const on = {}, sent = [], gc = { count: (v) => { assert.equal(v.event, true); sent.push(v.path); } };
   const window = ready ? { goatcounter: gc } : { goatcounter: {} };
-  new Function("window", "document", "navigator", "location", intent)(window, { addEventListener: (t, f) => (on[t] = f) }, { webdriver }, { pathname });
+  new Function("window", "document", "navigator", "location", "Intl", intent)(window, { addEventListener: (t, f) => (on[t] = f) }, { webdriver }, { pathname }, clock(zone));
   const fire = (type, match, extra = {}) => on[type]?.({ isTrusted: true, button: 0, target: { closest: (sel) => match[sel] ?? null }, ...extra });
   return { sent, window, gc, fire, link: (href, extra) => fire("click", { "a[href]": { href } }, extra) };
 }
@@ -65,6 +66,7 @@ for (const [page, name] of [["/", "home"], ["/naf-2025/", "naf-2025"], ["/compan
   assert.deepEqual(t.sent, [`ev/mail-${name}`, `ev/mail-${name}`], page);
 }
 t = load("/", { webdriver: true }); t.link("mailto:hello@ackly.app"); assert.deepEqual(t.sent, []);
+t = load("/", { zone: "Europe/Luxembourg" }); t.link("mailto:hello@ackly.app"); assert.deepEqual(t.sent, []); // us
 t = load("/"); t.link("mailto:hello@ackly.app", { isTrusted: false }); assert.deepEqual(t.sent, []);
 // copy buttons, and each tool once per page load (retried if count.js was not ready yet)
 t = load("/aws-tax/"); t.fire("click", { button: { id: "copy-cli" } }); assert.deepEqual(t.sent, ["ev/copy-cli-rds"]);

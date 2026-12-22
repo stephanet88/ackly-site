@@ -1,6 +1,7 @@
 // Buyer-intent events for GoatCounter. Never blocks or changes a click; count() itself honours #toggle-goatcounter.
 (function () {
-  if (navigator.webdriver) return;
+  // Luxembourg is us: the phone forgets #toggle-goatcounter and the home address changes, the time zone does not
+  if (navigator.webdriver || Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/Luxembourg") return;
   var STRIPE = {
     "4gM14n2308bK9SSguicfK0g": "rds-audit",
     "aFa7sL230cs05CC91QcfK0c": "shopify-sweep",
