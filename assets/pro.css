@@ -3,7 +3,7 @@
 :root {
   --bg: oklch(0.99 0 0); --panel: oklch(0.965 0.004 262); --term: oklch(0.945 0.006 262); --rule: oklch(0.87 0.006 262); --rule-strong: oklch(0.62 0.01 262);
   --text: oklch(0.22 0.02 262); --text-2: oklch(0.40 0.02 262); --text-3: oklch(0.46 0.02 262);
-  --ok: oklch(0.45 0.11 155); --warn: oklch(0.47 0.12 62); --accent: oklch(0.42 0.19 264); --focus: oklch(0.55 0.15 62);
+  --ok: oklch(0.45 0.11 155); --warn: oklch(0.47 0.12 62); --accent: oklch(0.42 0.19 264); --bad: oklch(0.50 0.19 29); --fail: oklch(0.50 0.19 29); --focus: oklch(0.55 0.15 62);
   --band: oklch(0.85 0.16 86); --band-ink: oklch(0.22 0.02 262); --band-ink-2: oklch(0.36 0.05 80); --sheet-pad: clamp(1rem, 4vw, 3.5rem);
 }
 body { background: var(--band); color: var(--text); }
@@ -50,3 +50,4 @@ main .wrap { padding-inline: var(--sheet-pad); }
 .band nav a, .mark { color: var(--band-ink); min-height: 0; }
 .mark svg { color: inherit; }
 @media (max-width: 47.99rem) { .band nav ul { gap: 0.4rem 1rem; font-size: 0.9rem; flex-wrap: wrap; } }
+.note + .term, .note + pre { margin-top: 1.25rem; }
