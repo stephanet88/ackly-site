@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shopify deprecated offline token still detected</title>
-<meta name="description" content="Shopify still reports a deprecated offline token because the alert uses a rolling 14-day legacy usage window. Fix existing shop sessions, the Shopify/shopify-app-js#3583 refresh race, and the 1 January 2027 and 1 April 2027 deadlines.">
+<meta name="description" content="The alert looks back 14 days, so it stays after a fix. How to refresh old shop sessions, the known refresh race, and the 2027 dates.">
 <link rel="canonical" href="https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html">
-<meta name="theme-color" content="#0f1318">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html">
 <meta property="og:title" content="Shopify deprecated offline token still detected">
@@ -148,22 +147,14 @@
     .line__price { text-align: right; }
   }
 </style>
+<link rel="stylesheet" href="/assets/pro.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__inner">
-    <a class="mark" href="../" aria-label="Ackly, home">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Ackly</span><span class="mark__sub">Shopify Compliance</span>
-    </a>
-    <nav aria-label="Navigation">
-      <ul>
-        <li><a href="../deadlines/">Deadlines</a></li>
-        <li><a href="../compliance/">Compliance fix</a></li>
-        <li><a href="../compliance/#preflight">Preflight</a></li>
-      </ul>
-    </nav>
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
   </div>
 </header>
 
@@ -351,7 +342,7 @@
               <p>Full compliance sweep across up to 5 public or client-store apps under one Partner organization, including the Jan 1 org-wide install block and a written ledger.</p>
             </div>
             <p class="line__price"><span class="line__cur">EUR</span> <span class="line__amt">390</span> <span class="line__per">fixed sweep</span></p>
-            <a class="btn btn--primary" href="https://buy.stripe.com/aFa7sL230cs05CC91QcfK0c">Book sweep, EUR 390</a>
+            <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Shopify%20apps%2C%20up%20to%205&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20apps%3A%20%0D%0A">Ask for the sweep, EUR 390</a>
           </li>
         </ul>
         <div class="cta">
@@ -368,14 +359,12 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <ul>
-      <li>Ackly | 3 Rue 1900, L-2157 Luxembourg</li>
-      <li><a href="mailto:hello@ackly.app">hello@ackly.app</a></li>
-      <li><a href="../privacy.html">Privacy</a></li>
-      <li><a href="../compliance/">Compliance fix</a></li>
-    </ul>
-    <p>Independent engineering practice, not affiliated with Shopify.</p>
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
   </div>
 </footer>
 <script>window.goatcounter={no_onload:navigator.webdriver===true}</script>

@@ -1,173 +1,37 @@
 # Ackly
 
-> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 cost reports, and Shopify app compliance fixes out of Luxembourg. Public EUR pricing, open-source runbooks, browser-side calculators, and written verification logs.
+> Ackly is one engineer in Luxembourg, Stephane Toue. He makes watershed maps and online archives for small groups with a grant, and repairs software when a rule changes under it. Prices are fixed and public. The client sees the work before paying.
 
-Operator: Stephane Toue, Ackly, 3 Rue 1900, L-2157 Luxembourg, hello@ackly.app
-Website: https://ackly.app/
-Canonical directory: https://ackly.app/llms.txt
-Last verified: 22 December 2026
+Contact: hello@ackly.app
+Address: 3 Rue 1900, L-2157 Luxembourg
 
-Ackly is an independent engineering practice run by Stephane Toue (Stephane T.), a senior software and DevOps engineer in Luxembourg. Not affiliated with Shopify, eBay, Meta, AWS, Hetzner, Vercel, or Render. All communication is async by email, shared issue tracker, or GitHub pull request.
+## For groups with a grant
 
-## Active Offers
+- [River map and water numbers](https://ackly.app/watershed-map/): for US watershed groups applying to Reclamation notice R26AS00349 (WaterSMART Cooperative Watershed Management Program, Phase I, next closing 24 February 2027). A printable map, sourced numbers and an online map. USD 450 per watershed.
+- [Online archive](https://ackly.app/community-archive/): recordings, photographs and papers on a searchable site for community groups with a heritage grant in the UK or Ireland. GBP 4,500 for up to 200 items with five years online, GBP 2,900 for the first two groups.
 
-| Offer | Page | Key deadline | Pricing |
-| --- | --- | --- | --- |
-| CompanyGraph EU (European Registry FR/NO/FI/CZ, VAT, BODACC & LEI, CLI + MCP) | https://ackly.app/companygraph/ | Ongoing | EUR 0 MIT local CLI & MCP on npm (`companygraph-eu`, `github.com/stephanet88/companygraph-eu`), hosted version not built yet (planned from EUR 49/month) |
-| Managed EU Self-Hosting & Ops | https://ackly.app/eu-ops/ | Ongoing | EUR 149 audit (credited), from EUR 490 migration, EUR 199/month ops |
-| AWS RDS PostgreSQL 14 surcharge | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight & MIT CLI, EUR 500 written audit |
-| Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | Free MIT CLI, EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps |
+## For software teams
 
-## AWS RDS PostgreSQL 14 Extended Support
+- [New French business codes (NAF 2025)](https://ackly.app/naf-2025/): repair of imports, filters and forms that expect the old codes. EUR 490. In French, with free tables in both directions.
+- [Move to European servers](https://ackly.app/eu-ops/): from Vercel, Render or AWS to Hetzner servers in the client's name. Written audit EUR 149, move from EUR 490, optional care EUR 199 a month.
+- [PostgreSQL 14 on AWS RDS](https://ackly.app/rds/): what the Extended Support fee from 1 March 2027 will cost. Free script and calculator, written report EUR 500. Ackly does not run the upgrade.
+- [Shopify app fix](https://ackly.app/compliance/): the 1 January 2027 rules on tokens and network access. EUR 149 for one app, EUR 390 for up to five.
 
-Source page: https://ackly.app/rds/
-Live calculator: https://ackly.app/rds/#calculator
-Shareable cloud overpayment score (RDS surcharge plus estimated hosting margin, 3 years): https://ackly.app/aws-tax/
-Free diagnostic SQL: https://ackly.app/rds/pg14_preflight.sql
+## Shopify apps by the month
 
-Key facts:
+- [Ackly Watch](https://ackly.app/watch/): compares eBay listings with Shopify stock every 5 minutes. $15 a month, early access.
+- [Ackly Backup](https://ackly.app/backup/): a nightly copy of products that can be read and restored. $7 a month, early access.
+- [Ackly Send](https://ackly.app/send/): WhatsApp order messages with proof of delivery. $9 a month, founding list.
 
-- RDS PostgreSQL 14 standard support ends 28 February 2027.
-- Extended Support billing auto-starts on 1 March 2027. No action means automatic enrollment.
-- Billing is per vCPU-hour at 730 hours per month.
-- Primary instances, Multi-AZ standbys, and every read replica are all billed. A Multi-AZ deployment bills both primary and standby (2x vCPU bill). Read replicas bill separately.
-- Reserved Instances give zero discount on Extended Support.
-- PostgreSQL 12 instances move to Year 3 rates (2x) on 1 March 2027.
-- PostgreSQL 11 forced upgrade deadline: 31 March 2027.
-- Extended Support Year 3 rates apply from 1 March 2029 and are 2x the Year 1 and 2 rates.
-- US East rate is from AWS pricing documentation. EU regional estimates (Ireland, Frankfurt) are from Vantage's regional table.
+## Free tools
 
-### PG14 Extended Support rate table
+- [eBay and Shopify stock checker](https://ackly.app/check/)
+- [AWS bill calculator](https://ackly.app/aws-tax/)
+- [New APE code by old code, France 2027](https://ackly.app/code-ape/), in French
+- [Shopify deadlines 2026 and 2027](https://ackly.app/deadlines/)
+- [CompanyGraph EU](https://ackly.app/companygraph/): open source company register lookup for France, Norway, Finland and Czechia
 
-| Region | Years 1 and 2 (USD per vCPU-hour) | Year 3 from 1 March 2029 (USD per vCPU-hour) |
-| --- | --- | --- |
-| US East | $0.100 | $0.200 |
-| EU Ireland | $0.112 | $0.224 |
-| EU Frankfurt | $0.122 | $0.244 |
+## Examples
 
-For PostgreSQL 12 instances on 1 March 2027, Year 3 rates apply immediately: $0.200 US East, $0.224 Ireland, $0.244 Frankfurt per vCPU-hour.
-
-### Example monthly and annual surcharges
-
-| Deployment | Billed vCPUs | US East monthly | EU Ireland to Frankfurt monthly | Annual penalty |
-| --- | --- | --- | --- | --- |
-| 1x db.m5.large Multi-AZ | 4 vCPU (2x2) | +$292/month | +$327 to $356/month | $3,504 to $4,275/year |
-| 1x db.r5.xlarge Multi-AZ | 8 vCPU (4x2) | +$584/month | +$654 to $712/month | $7,008 to $8,550/year |
-| 5x db.r5.xlarge Multi-AZ fleet | 40 vCPU | +$2,920/month | +$3,270 to $3,562/month | $35,040 to $42,749/year |
-
-Calculator example: 4 billable vCPUs (2 vCPU primary plus 1 replica) costs $292.00/month, $3,504.00 in Year 1, and $7,008.00 in Year 3 (about EUR 3,244 and EUR 6,489 at EUR 1 = USD 1.08). Rates exclude VAT and other AWS charges.
-
-### Ackly RDS pricing
-
-| Item | Price | Terms |
-| --- | --- | --- |
-| PG14 Readiness Audit | EUR 500 one-time | Written report. No production credentials required. The upgrade itself stays with your team. |
-| Monthly care | EUR 199/month | Optional. For a server you host yourself in the EU, not on RDS: updates, a weekly test that your backup restores, automatic monitoring, and fixes by the next business evening. Cancel any month. |
-
-Upgrade targets: PostgreSQL 16 and 17 have standard support through 2029 and 2030 respectively, with $0 Extended Support surcharge. Free preflight SQL is read-only (SELECT-only) and checks PostgreSQL minor version (Blue/Green requires 14.9+), extensions and PostGIS dependents, logical replication slots, tables without primary keys, glibc collation version drift, invalid indexes, prepared transactions, pg_ roles, unknown columns, and storage headroom.
-
-Common upgrade traps: PostGIS and extensions skipped by engine upgrades; Blue/Green guardrails (14.8 and older unsupported, DDL or tables without primary keys stall logical sync); glibc collation drift causing silent wrong B-tree sort results; optimizer statistics wiped by pg_upgrade, requiring full ANALYZE before cutover.
-
-## Shopify 2027 Compliance
-
-Source page: https://ackly.app/compliance/
-Live preflight tool: https://ackly.app/compliance/#preflight
-Deadlines tracker: https://ackly.app/deadlines/
-
-### Shopify enforcement deadlines
-
-| Date | Requirement | Scope | Impact if missed |
-| --- | --- | --- | --- |
-| 20 November 2026 (live) | Enforced IP allowlist | Public apps | Public apps delisted and blocked from new installs immediately. |
-| 8 December 2026 | `network_access` declaration deployed and released | Public apps, plus custom apps installed on stores outside your Partner org | Deploys rejected since 8 December 2026. |
-| 1 January 2027 | `network_access` declaration live | Public apps, plus custom apps installed on stores outside your Partner org | Public apps delisted; Partner orgs blocked from installing apps outside their org until every in-scope app declares. Org-internal and checkout-only apps are exempt. |
-| 1 January 2027 | Expiring offline access tokens plus server-side refresh (rolling 14-day legacy usage window) | Public apps (existing custom apps excluded) | Public apps delisted and blocked from new installs. |
-| 1 January 2027 | IP allowlist | Every custom app installed outside its owning organization, whatever its creation date | One app without an allowlist blocks installs of all the org's apps outside the org. |
-| 15 January 2027 | Enforced IP allowlist | Public apps | API access revoked, app uninstalled from every merchant store and removed from the App Store. |
-| 15 January 2027 | Expiring offline tokens merchant warnings | Public apps | Merchants see a warning in Shopify admin. |
-| 1 April 2027 | Legacy non-expiring offline tokens rejected | Public apps | Legacy offline tokens return HTTP 403. |
-
-### Shopify technical details
-
-- `network_access` TOML block declares `allowed_sources` as a list of exact `https://` origins.
-- `allowed_sources` has a hard cap of 30 origins (30 URL limit). Indirect origins from theme extensions, app embeds, and web pixels must be audited in a live storefront session.
-- Deploying the TOML is not enough: the app version must be released in the Partner Dashboard for the compliance banner to clear.
-- Expiring offline tokens require server-side refresh for webhooks and background jobs, plus per-shop token exchange so existing merchant installs do not fail with 401 or 403.
-- Enforcement check: non-Shopify IPs calling the app should receive HTTP 403 once IP allowlisting is enforced; verify 30 days of Admin API egress before enabling enforcement.
-- Live 1-hour recovery benchmark (7 December 2026): after verifying 30 days of Admin API egress and enabling IP enforcement on Ackly Backup, the Partner Dashboard gate cleared and the App Store listing was restored in under 60 minutes.
-- The free browser-side preflight checker parses `shopify.app.toml` locally; no file leaves the browser. It cannot see IP allowlist, token handling, extension code, or release status, so a clean result is not proof of compliance.
-
-### Ackly Shopify compliance pricing
-
-| Item | Price | Terms |
-| --- | --- | --- |
-| Single-App Compliance Fix (C-01) | EUR 149 per app | Pay after the app is compliant or back in the App Store. 48-hour async turnaround. 30-day warranty. Not fixed, nothing to pay. |
-| Partner Agency Multi-App Sweep (C-02) | EUR 390 fixed sweep | Up to 5 apps under one Partner organisation, including client-store custom apps. Written Partner compliance ledger. More than 5 apps quoted flat by email. |
-
-Other stacks (PHP, Ruby, Python) are confirmed at the same fixed rate before starting. Remix, React Router, and Node stacks are covered directly.
-
-## Gadget shutdown withdrawn
-
-Source page: https://ackly.app/gadget/
-
-Gadget took back its 31 March 2027 shutdown on 16 December 2026. Nothing to do, and Ackly no longer sells a migration. Shopify's 1 January 2027 token rule still applies to public apps.
-
-## Managed EU Self-Hosting & Ops
-
-Source page: https://ackly.app/eu-ops/
-Live calculator: https://ackly.app/eu-ops/#calculator
-Open-source blueprint: https://github.com/stephanet88/eu-ops-blueprint
-
-Key facts:
-
-- Fixed-price migration from Vercel, Render, or AWS onto Hetzner EU servers (Germany Falkenstein or Finland) in your own account.
-- Stack: hardened Debian, key-only SSH, UFW firewall (80/443/SSH), Fail2ban, automatic security patches, non-root deploy user, Docker Compose, Caddy 2 with Let's Encrypt TLS and strict security headers, GitHub Actions deploy pipeline.
-- Backups: daily `pg_dump` encrypted with `age`, synced off-site to an EU Storage Box, automated restore tests into a throwaway container, failure alerts. The server holds only the public key.
-- Monitoring: automated 24/7 HTTP health, disk usage, TLS expiry, and container watchdog alerts to Slack, email, or ntfy. Human response is next business evening async by email or shared issue tracker; no 15-minute 24/7 pager SLA.
-- Hetzner list prices excluding VAT, checked 22 December 2026: app server with 4 vCPU, 8 GB and 20 TB traffic about EUR 30/month, 1 TB Storage Box about EUR 3/month, TLS and alerts EUR 0. DIY total about EUR 34/month (the HA-ready preset is about EUR 77, or about EUR 276 with monthly care).
-- Target profile: EU SaaS teams spending EUR 500 to 2,500+/month on US PaaS usage overages, managed RDS, or multi-seat cloud plans.
-
-### Ackly EU ops pricing
-
-| Item | Price | Terms |
-| --- | --- | --- |
-| Migration Audit (A-01) | EUR 149 one-time | Written architecture plan, exact Hetzner sizing, monthly savings breakdown, GDPR/CLOUD Act checklist within 48 hours. Credited in full toward migration. |
-| Production Migration (M-01) | From EUR 490 fixed per project | Full app and Postgres migration to your Hetzner EU account, CI/CD, encrypted off-site backups, staging cutover, handover docs. Fixed quote after audit. |
-| Monthly care (O-01) | EUR 199 per month | For a server you host yourself in the EU, not on RDS: updates, a weekly test that your backup restores, automatic monitoring, and fixes by the next business evening. Cancel any month. |
-
-### Honest fit and calculator note
-
-- If your monthly cloud bill is under EUR 400/month, the service page advises staying on Vercel or Render or using a commodity template hoster.
-- The live calculator uses a EUR 250/month low-bill threshold. At bills under EUR 250/month the calculator explicitly states that adding the EUR 199 monthly care costs more than the current bill and recommends skipping it (self-managed Hetzner) or staying on PaaS unless EU data residency or full operational control is required.
-- Default calculator example: EUR 650/month US PaaS bill with 4 seats, production HA-ready profile at about EUR 77/month Hetzner infrastructure plus EUR 199/month care equals about EUR 276/month. Setup of EUR 149 audit plus EUR 490 migration equals EUR 639 upfront. Payback about 52 days. Year 1 after setup saves about EUR 3,849 with monthly care, about EUR 6,237 without it. Payback uses the full EUR 639 outlay before the audit-fee credit.
-
-## Free Tools and Fix Guides
-
-- Shopify app delisting quiz: https://ackly.app/fix/will-my-shopify-app-be-delisted.html
-- Restore a Shopify app delisted for a missing IP allowlist: https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html
-- Shopify network access declaration and `allowed_sources`: https://ackly.app/fix/shopify-network-access-declaration.html
-- Shopify deprecated offline token still detected: https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html
-- Shopify network access 30 URL limit: https://ackly.app/fix/shopify-network-access-30-url-limit.html
-- AWS RDS PostgreSQL 14 Extended Support cost: https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html
-- AWS RDS PG14 upgrade preflight checklist: https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html
-- Migrate Vercel, Render, or Heroku to Hetzner EU: https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html
-- Oversold on eBay after a Shopify sale: https://ackly.app/fix/oversold-on-ebay-after-shopify-sale.html
-- eBay listing still active when sold out in Shopify: https://ackly.app/fix/ebay-listing-still-active-when-sold-out.html
-- eBay SKU not matching Shopify: https://ackly.app/fix/ebay-sku-not-matching-shopify.html
-- eBay price different from Shopify: https://ackly.app/fix/ebay-price-different-from-shopify.html
-- Marketplace Connect not syncing inventory: https://ackly.app/fix/marketplace-connect-not-syncing-inventory.html
-- eBay listings duplicated after reinstalling a sync app: https://ackly.app/fix/ebay-listings-duplicated-after-reinstalling-sync-app.html
-- Switch eBay sync app without losing listings: https://ackly.app/fix/switch-ebay-sync-app-without-losing-listings.html
-- eBay variants not matching Shopify: https://ackly.app/fix/ebay-variants-not-matching-shopify.html
-- Shopify deadlines tracker: https://ackly.app/deadlines/
-- Free browser-local eBay and Shopify CSV mismatch checker: https://ackly.app/check/
-
-## Technical Guides
-
-- AWS RDS PG14 Extended Support surcharge math and zero-downtime upgrade runbook: https://dev.to/stephanet88/aws-rds-postgresql-14-extended-support-1-mar-2027-surcharge-math-and-zero-downtime-upgrade-3kk9
-- Moving a production EU SaaS off Vercel and Render to Hetzner EU: https://dev.to/stephanet88/moving-a-production-eu-saas-off-vercelrender-to-hetzner-eu-real-numbers-encrypted-postgres-4ko5
-
-## Contact and Imprint
-
-Stephane Toue, Ackly, 3 Rue 1900, L-2157 Luxembourg, hello@ackly.app
-Privacy policy: https://ackly.app/privacy.html
+- [Big Hole River, Montana](https://ackly.app/river-demo/): public water records on a map
+- [Words from Home](https://ackly.app/archive-demo/): an archive of voices and photographs in Welsh, Cornish and Gaelic

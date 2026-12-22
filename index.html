@@ -3,194 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ackly: EU self-hosting, RDS PostgreSQL 14 costs and Shopify app fixes</title>
-<meta name="description" content="Ackly: fixed-price moves to Hetzner EU servers you own, AWS RDS PostgreSQL 14 cost reports, Shopify app compliance fixes at public prices, and small Shopify apps that show their work.">
+<title>Ackly: maps, archives and code fixes you see before you pay</title>
+<meta name="description" content="One engineer in Luxembourg. River maps, online archives and software repairs at a fixed public price. You see it working, then you pay.">
 <link rel="canonical" href="https://ackly.app/">
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/">
-<meta property="og:title" content="Ackly: EU self-hosting and Shopify engineering">
-<meta property="og:description" content="Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, AWS RDS PostgreSQL 14 cost reports, and Shopify Jan 1 compliance fixes (EUR 149 / EUR 390 agency sweep).">
+<meta property="og:title" content="Ackly: you see it working before you pay">
+<meta property="og:description" content="One engineer in Luxembourg. River maps, online archives and software repairs at a fixed public price. You see it working, then you pay.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/ackly.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ackly", "url": "https://ackly.app/", "email": "hello@ackly.app", "founder": {"@type": "Person", "name": "Stephane T.", "sameAs": "https://www.linkedin.com/in/tioye/"}}</script>
-<style>.group { font-size: 1.05rem; letter-spacing: .02em; color: var(--ink-2); margin: 2.5rem 0 .25rem; }</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ackly.app/#org","name":"Ackly","url":"https://ackly.app/","email":"hello@ackly.app","description":"One engineer in Luxembourg. River maps, online archives and software repairs at a fixed public price. You see it working, then you pay.","founder":{"@type":"Person","name":"Stephane Toue","jobTitle":"Senior DevOps engineer","sameAs":["https://www.linkedin.com/in/tioye/","https://github.com/stephanet88"]},"address":{"@type":"PostalAddress","streetAddress":"3 Rue 1900","postalCode":"L-2157","addressLocality":"Luxembourg","addressCountry":"LU"}},{"@type":"WebSite","name":"Ackly","url":"https://ackly.app/","inLanguage":"en","publisher":{"@id":"https://ackly.app/#org"}}]}</script>
 </head>
 <body class="watch home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="band">
   <div class="band__inner">
-    <a class="mark" href="#top" aria-label="Ackly, home">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Ackly</span>
-    </a>
-    <nav aria-label="Products">
-      <ul>
-        <li><a href="naf-2025/" hreflang="fr">NAF 2025 (FR)</a></li>
-        <li><a href="companygraph/">CompanyGraph EU</a></li>
-        <li><a href="eu-ops/">EU self-hosting</a></li>
-        <li><a href="rds/">RDS PG14</a></li>
-        <li><a href="compliance/">Compliance fix</a></li>
-        <li><a href="deadlines/">Deadlines</a></li>
-        <li><a href="backup/">Backup</a></li>
-      </ul>
-    </nav>
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
   </div>
 </header>
 
 <main id="main" class="sheet">
   <section id="top" aria-labelledby="hero-title">
     <dl class="waybill">
-      <div><dt>Based in</dt><dd>the EU</dd></div>
-      <div><dt>Contents</dt><dd>4 services, 3 apps, 2 free tools</dd></div>
-      <div><dt>Support</dt><dd>A person, at <a href="mailto:hello@ackly.app">hello@ackly.app</a></dd></div>
+      <div><dt>Based in</dt><dd>Luxembourg</dd></div>
+      <div><dt>Prices</dt><dd>Fixed, on the page</dd></div>
+      <div><dt>Write to</dt><dd><a href="mailto:hello@ackly.app">hello@ackly.app</a></dd></div>
     </dl>
 
     <div class="hero">
-      <h1 id="hero-title">EU self-hosting and Shopify engineering that shows its work.</h1>
-      <p class="lede">Fixed-price moves off Vercel, Render and AWS to Hetzner EU servers you own, AWS RDS PostgreSQL 14 cost reports, and Shopify app compliance fixes. Every job carries a flat, public price and leaves a log you can read.</p>
-      <p>Ackly is built by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer.</p>
+      <h1 id="hero-title">You see it working before you pay.</h1>
+      <div class="hero__side">
+        <p class="lede">I make maps and online archives for small groups, and I repair software when a rule changes under it. You get a price and a date in writing. You pay once the work is in front of you and does what we agreed.</p>
+        <p class="actions"><a class="button" href="#examples">Open an example</a> <a href="#contact">Tell me what you need</a></p>
+      </div>
     </div>
+  </section>
 
-    <h2 class="group" id="eu-ops">EU infrastructure &amp; open-data APIs</h2>
-    <ul class="manifest" aria-label="EU infrastructure and APIs">
+  <section id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Three things you can open right now.</h2>
+    <ul class="examples">
+      <li><a href="river-demo/"><img src="assets/shots/river.webp" width="800" height="500" alt="Map of the Big Hole River watershed in Montana with its rivers, towns and measuring stations"><h3>A river in Montana</h3></a><p>The Big Hole watershed from public records: its streams, who measures them, and where nobody does.</p></li>
+      <li><a href="archive-demo/"><img src="assets/shots/archive.webp" width="800" height="500" alt="Front page of an online archive with recordings and old photographs"><h3>Voices from home</h3></a><p>Recordings and photographs in Welsh, Cornish and Gaelic. Search a word and jump to the second it is said.</p></li>
+      <li><a href="code-ape/" hreflang="fr"><img src="assets/shots/ape.webp" width="800" height="500" alt="French page that finds the new business code for an old one"><h3>New codes for French firms</h3></a><p>Every company in France gets a new code in January. I counted 15.3 million of them so you can see which one. In French.</p></li>
+    </ul>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">What I can do for you.</h2>
+    <h3 class="group" id="grants">For groups with a grant</h3>
+    <ul class="manifest" aria-label="For groups with a grant">
+      <li class="item" style="--stamp: oklch(0.50 0.17 28)">
+        <a class="item__link" href="watershed-map/">
+          <h4 class="item__name">River map and water numbers</h4>
+          <p class="item__job">For US watershed groups applying to Reclamation’s WaterSMART grant. A printable map, sourced numbers for your pages, and an online map.</p>
+          <span class="item__price">USD 450</span>
+          <span class="stamp">Due 24 Feb 2027</span>
+          <span class="item__go" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      <li class="item" style="--stamp: oklch(0.47 0.12 62)">
+        <a class="item__link" href="community-archive/">
+          <h4 class="item__name">Online archive</h4>
+          <p class="item__job">Your recordings, photographs and papers on a site people can search, kept online for the years your grant asks for.</p>
+          <span class="item__price">GBP 4,500</span>
+          <span class="stamp">2 places at 2,900</span>
+          <span class="item__go" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+    </ul>
+    <h3 class="group" id="software">For software teams</h3>
+    <ul class="manifest" aria-label="For software teams">
       <li class="item" style="--stamp: oklch(0.50 0.17 28)">
         <a class="item__link" href="naf-2025/" hreflang="fr">
-          <h3 class="item__name">NAF 2025 code repair (France)</h3>
-          <p class="item__job">French business codes change in January. I repair the code that depends on them. EUR 490, paid after delivery. Page in French.</p>
-          <span class="item__price">EUR 490, paid after delivery</span>
+          <h4 class="item__name">New French business codes</h4>
+          <p class="item__job">French companies change NAF code in January. I repair the imports, filters and forms that still expect the old one. Page in French.</p>
+          <span class="item__price">EUR 490</span>
           <span class="stamp">January 2027</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
       <li class="item" style="--stamp: oklch(0.42 0.19 264)">
-        <a class="item__link" href="companygraph/">
-          <h3 class="item__name">CompanyGraph EU (CLI + MCP)</h3>
-          <p class="item__job">Zero-dependency CLI and MCP server for official EU company registries (SIRENE/RNE, BODACC insolvency, EU VIES VAT across 27 states, GLEIF LEI) with SHA-256 provenance and watch diffs.</p>
-          <span class="item__price">Free on your computer · hosted not built yet</span>
-          <span class="stamp">Open-source MCP</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
-      <li class="item" style="--stamp: oklch(0.42 0.19 264)">
         <a class="item__link" href="eu-ops/">
-          <h3 class="item__name">Managed EU Self-Hosting &amp; Ops</h3>
-          <p class="item__job">Move your EU SaaS off Vercel, Render, or AWS to your own Hetzner EU servers (Docker, Caddy, encrypted Postgres backups, monitoring), with optional monthly care.</p>
-          <span class="item__price">From EUR 490 · EUR 199/mo care</span>
-          <span class="stamp">Open-source blueprint</span>
+          <h4 class="item__name">Move to European servers</h4>
+          <p class="item__job">Your app off Vercel, Render or AWS and onto Hetzner servers in your own name, with backups that get test restored.</p>
+          <span class="item__price">From EUR 490</span>
+          <span class="stamp">Free blueprint</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
       <li class="item" style="--stamp: oklch(0.50 0.17 28)">
         <a class="item__link" href="rds/">
-          <h3 class="item__name">AWS RDS PostgreSQL 14 surcharge</h3>
-          <p class="item__job">Avoid the 1 March 2027 RDS Extended Support surcharge ($0.10 to $0.122/vCPU-hr). Free read-only pg14_preflight.sql, calculator, and a EUR 500 written readiness report.</p>
-          <span class="item__price">Free script · EUR 500 report</span>
+          <h4 class="item__name">PostgreSQL 14 on AWS</h4>
+          <p class="item__job">Amazon charges extra for it from 1 March 2027. The check script is free. The report says what it means for each of your databases.</p>
+          <span class="item__price">EUR 500</span>
           <span class="stamp">Before 1 Mar 2027</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
-    </ul>
-
-    <h2 class="group" id="shopify">For Shopify apps and stores</h2>
-    <ul class="manifest" aria-label="Shopify products">
       <li class="item" style="--stamp: oklch(0.50 0.17 28)">
         <a class="item__link" href="compliance/">
-          <h3 class="item__name">Shopify app compliance fix</h3>
-          <p class="item__job">Delisted for a missing IP allowlist, or facing the 1 January rules on tokens and network access? Single app fixed in 48 hours (pay after), or Partner agency sweep up to 5 apps.</p>
-          <span class="item__price">EUR 149 single · EUR 390 agency</span>
+          <h4 class="item__name">Shopify app fix</h4>
+          <p class="item__job">Your app was delisted, or the 1 January rules on tokens and network access are about to catch it.</p>
+          <span class="item__price">EUR 149</span>
           <span class="stamp">Before 1 Jan 2027</span>
           <span class="item__go" aria-hidden="true">&rarr;</span>
         </a>
       </li>
-      <li class="item" style="--stamp: oklch(0.47 0.12 62)">
-        <a class="item__link" href="watch/">
-          <h3 class="item__name">Ackly Watch</h3>
-          <p class="item__job">Compares every eBay listing with your Shopify stock and price every 5 minutes, and emails you the moment they drift.</p>
-          <span class="item__price">$15 / month</span>
-          <span class="stamp">Early access</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
-      <li class="item" style="--stamp: oklch(0.47 0.12 62)">
-        <a class="item__link" href="backup/">
-          <h3 class="item__name">Ackly Backup</h3>
-          <p class="item__job">A nightly copy of your products that you can read, download as a CSV and restore, with a check that it matches.</p>
-          <span class="item__price">$7 / month</span>
-          <span class="stamp">Early access</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
-      <li class="item" style="--stamp: oklch(0.42 0.19 264)">
-        <a class="item__link" href="send/">
-          <h3 class="item__name">Ackly Send</h3>
-          <p class="item__job">WhatsApp order messages, with proof that each one arrived.</p>
-          <span class="item__price">$9 / month, locked</span>
-          <span class="stamp">Founding list</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
-      <li class="item" style="--stamp: oklch(0.43 0.02 262)">
-        <a class="item__link" href="check/">
-          <h3 class="item__name">Free eBay sync checker</h3>
-          <p class="item__job">Drop in your eBay and Shopify exports and see every mismatch. It runs in your browser, so the files never leave your computer.</p>
-          <span class="item__price">Free</span>
-          <span class="stamp stamp--quiet">No signup</span>
-          <span class="item__go" aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
     </ul>
   </section>
 
-  <section aria-labelledby="proof-title">
-    <h2 id="proof-title">Every job writes a log you can read.</h2>
-    <p class="lede">Here is what one night looks like with our setup. It is an example, not a client: the database is backed up, encrypted, copied elsewhere and test restored, then the Shopify app is checked.</p>
-    <div class="log" data-log>
-      <div class="log__head" aria-hidden="true"><span>Time (UTC)</span><span>Check</span><span>Detail</span><span>Status</span></div>
-      <ol class="scans" aria-label="Example ops and migration log">
-        <li class="scan__day">fsn1-app-01, Hetzner EU (Germany). Postgres 16 and one public Shopify app. Friday 11 December</li>
-        <li class="scan"><time datetime="2026-12-11T02:00:01Z">02:00:01</time><span class="scan__event">Backup: pg_dump app</span><span class="scan__detail">Postgres 16 in Docker, compressed with gzip -9</span><span class="stamp">Dumped</span></li>
-        <li class="scan"><time datetime="2026-12-11T02:00:38Z">02:00:38</time><span class="scan__event">Encrypted with age</span><span class="scan__detail">app-20261211T020001Z.sql.gz.age, 38 MB. The server holds only the public key.</span><span class="stamp">Encrypted</span></li>
-        <li class="scan"><time datetime="2026-12-11T02:00:44Z">02:00:44</time><span class="scan__event">Copied off-site</span><span class="scan__detail">rclone to a Hetzner Storage Box in Finland. 14 days kept.</span><span class="stamp">Copied</span></li>
-        <li class="scan"><time datetime="2026-12-11T02:15:07Z">02:15:07</time><span class="scan__event">Restore test</span><span class="scan__detail">Decrypted into a throwaway postgres:16 container. 41 tables, row counts match production.</span><span class="stamp">Restored</span></li>
-        <li class="scan"><time datetime="2026-12-11T02:20:02Z">02:20:02</time><span class="scan__event">Shopify: IP allowlist</span><span class="scan__detail">Enforced. Admin API calls only from the server's EU egress IP.</span><span class="stamp">Pass</span></li>
-        <li class="scan scan--exception"><time datetime="2026-12-11T02:20:03Z">02:20:03</time><span class="scan__event">Shopify: offline token</span><span class="scan__detail">1 store still on a non-expiring offline token. Rejected after 1 January 2027.</span><span class="stamp stamp--exception">Exception</span></li>
-        <li class="scan"><time datetime="2026-12-11T02:20:05Z">02:20:05</time><span class="scan__event">Ticket opened</span><span class="scan__detail">Store, token type, deadline and the fix, in the shared tracker</span><span class="stamp stamp--quiet">Logged</span></li>
-        <li class="scan"><time datetime="2026-12-11T19:42:10Z">19:42:10</time><span class="scan__event">Re-check after fix</span><span class="scan__detail">Expiring offline tokens with refresh, on all stores. allowed_sources declared.</span><span class="stamp">Pass</span></li>
-      </ol>
-      <p class="log__caption">Example log with a sample host and figures, following the steps in our <a href="https://github.com/stephanet88/eu-ops-blueprint">open-source blueprint</a>. A real log keeps every run, so you can show a customer or an auditor when each backup was taken and when it last restored.</p>
-    </div>
+  <section aria-labelledby="how-title">
+    <h2 id="how-title">How a job goes.</h2>
+    <ol class="route">
+      <li><h3>You write</h3><p>A few lines about what you need and by when. No call unless you want one.</p></li>
+      <li><h3>You get a price</h3><p>One number and one date, in writing. If I am the wrong person, I say so.</p></li>
+      <li><h3>You see it</h3><p>I send the link or the file. You try it, and I fix what is not right.</p></li>
+      <li><h3>You pay</h3><p>By card, once it does what we agreed. If it does not, you owe nothing.</p></li>
+    </ol>
+    <p>A big job is cut into steps, and each step works the same way. Monthly services can be stopped at any time. The files and the code are yours.</p>
   </section>
-  <section aria-labelledby="fixes-title">
-    <h2 id="fixes-title">Problems we have written fixes for.</h2>
-    <h3 class="group">Shopify app developers</h3>
-    <ul class="fixes">
-      <li><a href="fix/will-my-shopify-app-be-delisted.html">Will my Shopify app be delisted? A 30-second check</a></li>
-      <li><a href="fix/shopify-app-delisted-ip-allowlist.html">Your Shopify app was delisted for a missing IP allowlist</a></li>
-      <li><a href="fix/shopify-network-access-declaration.html">Shopify network access declaration: what to put in allowed_sources</a></li>
+
+  <section id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">Small tools, ready to use.</h2>
+    <h3 class="group">Free, no sign up</h3>
+    <ul class="fixes fixes--two">
+      <li><a href="check/">eBay and Shopify stock checker<small>Drop in two exports and see every mismatch. The files never leave your computer.</small></a></li>
+      <li><a href="aws-tax/">AWS bill calculator<small>What your monthly bill could be elsewhere, and what PostgreSQL 14 adds from March.</small></a></li>
+      <li><a href="code-ape/" hreflang="fr">New APE code finder<small>The new code for each of the 200 most common old ones. In French.</small></a></li>
+      <li><a href="deadlines/">Shopify deadlines<small>Every dated rule for app makers in 2026 and 2027, with its source.</small></a></li>
+      <li><a href="companygraph/">CompanyGraph EU<small>Look up European companies in the official registers from your own computer.</small></a></li>
+      <li><a href="naf-2025/" hreflang="fr">NAF 2025 tables<small>Old codes to new ones and back, with how many companies took each path. In French.</small></a></li>
     </ul>
-    <h3 class="group">Shopify stores selling on eBay</h3>
-    <ul class="fixes">
+    <h3 class="group">For Shopify stores, by the month</h3>
+    <ul class="fixes fixes--two">
+      <li><a href="watch/">Ackly Watch, $15 a month<small>Compares your eBay listings with your Shopify stock every 5 minutes. Early access.</small></a></li>
+      <li><a href="backup/">Ackly Backup, $7 a month<small>A nightly copy of your products that you can read and restore. Early access.</small></a></li>
+      <li><a href="send/">Ackly Send, $9 a month<small>WhatsApp order messages with proof that each one arrived. Founding list.</small></a></li>
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="who-title">
+    <h2 id="who-title">Who you are writing to.</h2>
+    <p class="lede">I’m Stephane Toue, a senior DevOps engineer in Luxembourg, and Ackly is just me. There is no sales team and no handover. I answer for every job.</p>
+    <p>Write in English or French. My profile is on <a href="https://www.linkedin.com/in/tioye/">LinkedIn</a> and my open code is on <a href="https://github.com/stephanet88">GitHub</a>.</p>
+    <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=I%20need%20help%20with">Write to hello@ackly.app</a></p>
+  </section>
+
+  <section id="guides" aria-labelledby="guides-title">
+    <h2 id="guides-title">Written guides, free to use.</h2>
+    <h3 class="group">Selling on eBay and Shopify</h3>
+    <ul class="fixes fixes--two">
       <li><a href="fix/oversold-on-ebay-after-shopify-sale.html">You sold the last one on Shopify, then eBay sold it again</a></li>
       <li><a href="fix/ebay-listing-still-active-when-sold-out.html">Sold out in Shopify, still live on eBay</a></li>
-      <li><a href="fix/ebay-sku-not-matching-shopify.html">Your eBay SKUs don&#8217;t match Shopify</a></li>
-      <li><a href="fix/ebay-price-different-from-shopify.html">Your eBay prices don&#8217;t match Shopify</a></li>
-      <li><a href="fix/marketplace-connect-not-syncing-inventory.html">Marketplace Connect isn&#8217;t syncing your inventory to eBay</a></li>
-      <li><a href="fix/ebay-listings-duplicated-after-reinstalling-sync-app.html">Your eBay listings are duplicated or no longer update after you reinstalled or switched a sync app</a></li>
-      <li><a href="fix/switch-ebay-sync-app-without-losing-listings.html">Switching eBay sync apps without ending or duplicating your listings</a></li>
-      <li><a href="fix/ebay-variants-not-matching-shopify.html">Your eBay variations don&#8217;t match your Shopify variants</a></li>
+      <li><a href="fix/ebay-sku-not-matching-shopify.html">Your eBay SKUs don’t match Shopify</a></li>
+      <li><a href="fix/ebay-price-different-from-shopify.html">Your eBay prices don’t match Shopify</a></li>
+      <li><a href="fix/marketplace-connect-not-syncing-inventory.html">Marketplace Connect isn’t syncing your stock</a></li>
+      <li><a href="fix/ebay-variants-not-matching-shopify.html">Your eBay variations don’t match your variants</a></li>
+      <li><a href="fix/ebay-listings-duplicated-after-reinstalling-sync-app.html">Duplicate eBay listings after a reinstall</a></li>
+      <li><a href="fix/switch-ebay-sync-app-without-losing-listings.html">Switch eBay sync apps and keep your listings</a></li>
+    </ul>
+    <h3 class="group">Making a Shopify app</h3>
+    <ul class="fixes fixes--two">
+      <li><a href="fix/will-my-shopify-app-be-delisted.html">Will my Shopify app be delisted? A 30 second check</a></li>
+      <li><a href="fix/shopify-app-delisted-ip-allowlist.html">Your app was delisted for a missing IP allowlist</a></li>
+      <li><a href="fix/shopify-network-access-declaration.html">What to put in allowed_sources</a></li>
+      <li><a href="fix/shopify-network-access-30-url-limit.html">More than 30 addresses in network access</a></li>
+      <li><a href="fix/shopify-deprecated-offline-token-still-detected.html">Old offline token still detected</a></li>
+      <li><a href="fix/gadget-shutdown-shopify-app.html">Gadget took back its shutdown</a></li>
+    </ul>
+    <h3 class="group">Servers and databases</h3>
+    <ul class="fixes fixes--two">
+      <li><a href="fix/aws-rds-postgresql-14-extended-support-cost.html">What PostgreSQL 14 Extended Support costs on AWS</a></li>
+      <li><a href="fix/aws-rds-pg14-upgrade-preflight-checklist.html">Checklist before you upgrade PostgreSQL 14 on RDS</a></li>
+      <li><a href="fix/migrate-vercel-render-heroku-to-hetzner-eu.html">Move from Vercel, Render or Heroku to Hetzner</a></li>
     </ul>
   </section>
 </main>
 
 <footer class="foot">
   <div class="foot__inner">
-    <p>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg</p>
-    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="privacy.html">Privacy</a> · Not affiliated with Shopify, eBay or Meta.</p>
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
   </div>
 </footer>
 <script src="assets/ackly.js" defer></script>

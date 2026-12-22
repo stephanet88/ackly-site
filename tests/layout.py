@@ -14,7 +14,8 @@ FIND = """() => {
   if (over > 1) out.push('scrolls sideways by ' + over + 'px');
   const skip = e => e.closest('[aria-hidden=true], .skip, details:not([open])');
   const name = e => (e.innerText || e.value || e.name || e.tagName).trim().slice(0, 40);
-  const items = [...document.querySelectorAll('a, button, input, select, textarea')].filter(e => vis(e) && !skip(e) && getComputedStyle(e).position !== 'fixed' && !e.closest('header'));
+  const fixed = e => { for (; e; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') return true; return false; }; // a bar that stays on screen passes over things
+  const items = [...document.querySelectorAll('a, button, input, select, textarea')].filter(e => vis(e) && !skip(e) && !fixed(e) && !e.closest('header'));
   const rects = e => [...e.getClientRects()].filter(r => r.width > 1);
   const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {

@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Managed EU Self-Hosting &amp; Ops | Move off Vercel, Render &amp; AWS to Hetzner EU | Ackly</title>
+<title>Move from Vercel, Render or AWS to Hetzner EU | Ackly</title>
 <meta name="description" content="Fixed-price migration off Vercel, Render and AWS to your own Hetzner EU servers, plus optional monthly care for EU SaaS teams and agencies.">
 <link rel="canonical" href="https://ackly.app/eu-ops/">
-<meta name="theme-color" content="#0f1318">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/eu-ops/">
 <meta property="og:title" content="Managed EU Self-Hosting &amp; Ops | Ackly">
@@ -17,7 +16,7 @@
 <link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Managed EU Self-Hosting and Ops","serviceType":"EU infrastructure migration and Linux/Docker operations","provider":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","email":"hello@ackly.app","address":{"@type":"PostalAddress","streetAddress":"3 Rue 1900","postalCode":"L-2157","addressLocality":"Luxembourg","addressCountry":"LU"}},"areaServed":"EU","url":"https://ackly.app/eu-ops/","offers":[{"@type":"Offer","name":"Migration Audit","price":"149","priceCurrency":"EUR","url":"https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09"},{"@type":"Offer","name":"Production Migration","price":"490","priceCurrency":"EUR"},{"@type":"Offer","name":"Monthly care","price":"199","priceCurrency":"EUR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Managed EU Self-Hosting and Ops","serviceType":"EU infrastructure migration and Linux/Docker operations","provider":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","email":"hello@ackly.app","address":{"@type":"PostalAddress","streetAddress":"3 Rue 1900","postalCode":"L-2157","addressLocality":"Luxembourg","addressCountry":"LU"}},"areaServed":"EU","url":"https://ackly.app/eu-ops/","offers":[{"@type":"Offer","name":"Migration Audit","price":"149","priceCurrency":"EUR","url":"https://ackly.app/eu-ops/#pricing-audit"},{"@type":"Offer","name":"Production Migration","price":"490","priceCurrency":"EUR"},{"@type":"Offer","name":"Monthly care","price":"199","priceCurrency":"EUR"}]}</script>
 <style>
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -317,25 +316,15 @@
     .caret { background: CanvasText; }
   }
 </style>
+<link rel="stylesheet" href="/assets/pro.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap top__inner">
-    <a class="mark" href="/" aria-label="Ackly, home">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Ackly</span><span class="mark__sub">EU Ops</span>
-    </a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#cost">Cost</a></li>
-        <li><a href="#calculator">Calculator</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="https://github.com/stephanet88/eu-ops-blueprint">GitHub Blueprint</a></li>
-      </ul>
-    </nav>
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
   </div>
 </header>
 
@@ -353,7 +342,7 @@
         <h1 id="hero-title">Move your EU SaaS off US cloud billing without hiring a DevOps engineer.</h1>
         <p class="lede">Fixed-price migration from Vercel, Render, or AWS to your own Hetzner EU servers, with optional monthly care afterwards. You own the servers, the domain, and every line of config.</p>
         <div class="actions">
-          <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Move%20to%20European%20servers&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20app%20runs%20on%3A%20%0D%0AWhat%20we%20pay%20a%20month%3A%20%0D%0AWhat%20it%20is%20built%20with%3A%20%0D%0A">Ask for the audit, EUR 149</a>
           <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=EU%20Self-Hosting%20Audit&amp;body=Current%20stack%20(framework%20%2B%20DB)%3A%0ACurrent%20monthly%20hosting%20bill%3A%0AMain%20reason%20(cost%20%2F%20GDPR%20%2F%20lock-in)%3A">Questions first? Email us</a>
           <a class="btn btn--ghost" href="https://github.com/stephanet88/eu-ops-blueprint">Inspect GitHub blueprint</a>
         </div>
@@ -564,7 +553,7 @@
             <p class="calc-honest" id="calc-honest" hidden aria-live="polite"><strong>Honest take:</strong> <span id="calc-honest-text"></span><span id="calc-honest-detail"></span></p>
 
             <div class="calc-cta">
-              <a class="btn btn--primary" id="calc-cta-audit" href="#pricing-audit">Book EUR 149 audit &darr;</a>
+              <a class="btn btn--primary" id="calc-cta-audit" href="#pricing-audit">See the EUR 149 audit &darr;</a>
               <a class="btn btn--ghost" id="calc-cta-ops" href="#pricing-ops">See monthly care, EUR 199 &darr;</a>
             </div>
             <p class="calc-fine">Hetzner figures are list prices excluding VAT; payback uses the full EUR 639 one-time outlay before the audit-fee credit if you proceed.</p>
@@ -658,13 +647,13 @@ age-encryption.org/v1
               <h3>Migration Audit</h3>
               <p>Written architecture plan, exact Hetzner sizing, monthly savings breakdown, and GDPR/CLOUD Act checklist within 48 hours. Credited in full if you proceed.</p>
               <ul class="line__terms">
-                <li>One-time</li>
+                <li>Paid after you have it</li>
                 <li>Delivered in 48 h</li>
                 <li>Credited to migration</li>
               </ul>
             </div>
-            <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">149</span></span><span class="line__per">one-time</span></p>
-            <a class="btn btn--primary" id="pricing-audit" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Pay EUR 149 (Stripe)</a>
+            <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">149</span></span><span class="line__per">paid after</span></p>
+            <a class="btn btn--primary" id="pricing-audit" href="mailto:hello@ackly.app?subject=Move%20to%20European%20servers&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20app%20runs%20on%3A%20%0D%0AWhat%20we%20pay%20a%20month%3A%20%0D%0AWhat%20it%20is%20built%20with%3A%20%0D%0A">Ask for the audit</a>
           </li>
 
           <li class="line">
@@ -717,7 +706,7 @@ age-encryption.org/v1
           <p class="sec__intro">Built and run by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior software and Linux/DevOps engineer based in Luxembourg. No offshore handoffs, no proprietary control plane lock-in: every script and Compose file lives in your own Git repository.</p>
         </div>
         <div class="actions">
-          <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Move%20to%20European%20servers&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20app%20runs%20on%3A%20%0D%0AWhat%20we%20pay%20a%20month%3A%20%0D%0AWhat%20it%20is%20built%20with%3A%20%0D%0A">Ask for the audit, EUR 149</a>
           <a class="btn btn--ghost" href="mailto:hello@ackly.app">hello@ackly.app</a>
         </div>
       </div>
@@ -726,16 +715,12 @@ age-encryption.org/v1
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <ul>
-      <li>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg</li>
-      <li><a href="mailto:hello@ackly.app">hello@ackly.app</a></li>
-      <li><a href="/fix/migrate-vercel-render-heroku-to-hetzner-eu.html">Migration Checklist</a></li>
-      <li><a href="/companygraph/">CompanyGraph EU</a></li>
-      <li><a href="/privacy.html">Privacy</a></li>
-      <li><a href="https://github.com/stephanet88/eu-ops-blueprint">GitHub Blueprint</a></li>
-    </ul>
-    <p>Independent service, not affiliated with Hetzner, Vercel, or Render.</p>
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
   </div>
 </footer>
 <script id="eu-ops-calculator-js">

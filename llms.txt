@@ -1,56 +1,37 @@
 # Ackly
 
-> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 cost reports, and Shopify app compliance fixes out of Luxembourg. Public EUR pricing, open-source runbooks, interactive browser-side calculators, and written verification logs.
+> Ackly is one engineer in Luxembourg, Stephane Toue. He makes watershed maps and online archives for small groups with a grant, and repairs software when a rule changes under it. Prices are fixed and public. The client sees the work before paying.
 
 Contact: hello@ackly.app
-Location: Luxembourg, European Union
-Website: https://ackly.app/
-Full reference: https://ackly.app/llms-full.txt
+Address: 3 Rue 1900, L-2157 Luxembourg
 
-## Active Services (Fixed EUR Pricing)
+## For groups with a grant
 
-- [NAF 2025 code repair (France, 5 to 6 January 2027)](https://ackly.app/naf-2025/): INSEE replaces NAF Rev. 2 with NAF 2025 inside the same Sirene fields for active companies. None of the 732 old codes exists in the new list of 747, and 216 old codes split. Free check commands and a [JSON table in both directions](https://ackly.app/naf-2025/correspondance.json). Both lists with names and INSEE's text for every split: https://github.com/stephanet88/naf-2025. Repair of one codebase EUR 490, paid after delivery. Page in French. INSEE's own mapping is not enough: 408,051 of 15.3 million active companies got a code it does not list, mostly condominium associations (81.10Z to 94.99Y). [Counts per code](https://github.com/stephanet88/naf-2025/blob/main/frequences.csv).
-- [New APE code by old code (France, 2027)](https://ackly.app/code-ape/): one page for each of the 200 most common old codes, with the new code INSEE gave and how many companies got it. Free. Pages in French.
-- [CompanyGraph EU (European Company Registry FR/NO/FI/CZ, VAT, BODACC Insolvency & LEI, CLI + MCP)](https://ackly.app/companygraph/): Open-source zero-dependency Node.js CLI and MCP server on npm (`companygraph-eu`, `https://github.com/stephanet88/companygraph-eu`, MIT, EUR 0 local) unifying 7 official open European registries: France INSEE SIRENE/RNE & BODACC 51.8M+ insolvency notices (Etalab 2.0), Norway Bronnoysundregistrene (NLOD 2.0), Finland PRH YTJ (CC BY 4.0), Czech ARES, European Commission VIES VAT across all 27 member states, and GLEIF LEI (CC0 1.0) with SHA-256 provenance, n8n workflow template, and change-watch diffing. The hosted version is not built yet; planned prices start at EUR 49/month.
-- [Managed EU Self-Hosting & Ops](https://ackly.app/eu-ops/): Fixed-price migration off Vercel, Render, or AWS onto dedicated Hetzner EU servers you own (Debian, Docker Compose, Caddy TLS, age-encrypted off-site Postgres backups, automated restore drills). EUR 149 architecture audit (credited in full), from EUR 490 migration, optional monthly care at EUR 199. Live tool: [US PaaS vs Hetzner EU cost and payback calculator](https://ackly.app/eu-ops/#calculator).
-- [AWS RDS PostgreSQL 14 surcharge (1 March 2027)](https://ackly.app/rds/): Avoid AWS RDS Extended Support surcharges ($0.100 to $0.122/vCPU-hr auto-starting 1 March 2027 on primary, Multi-AZ standbys, and read replicas; PG12 doubles to Year 3 rates same day). Free read-only preflight SQL, free MIT `rds-pg14-audit` CLI, EUR 500 written readiness audit. Ackly does not run the RDS upgrade itself. Live tool: [PG14 Extended Support surcharge calculator](https://ackly.app/rds/#calculator).
-- [Shopify App Compliance Fix (1 January 2027 Cliff)](https://ackly.app/compliance/): Fix delisted or at-risk Shopify apps for enforced IP allowlists, `network_access` TOML declarations (`allowed_sources`, max 30 origins) and Partner releases, and expiring offline tokens (merchant admin warnings start 15 January 2027 on public apps). Free MIT `shopify-jan1-audit` CLI, EUR 149 single app (pay after fix, 48h async turnaround), or EUR 390 Partner agency sweep for up to 5 apps. Live tool: [shopify.app.toml preflight checker](https://ackly.app/compliance/#preflight).
-- [Gadget shutdown withdrawn](https://ackly.app/gadget/): Gadget took back its 31 March 2027 shutdown on 16 December 2026. Nothing to do, and Ackly no longer sells a migration.
+- [River map and water numbers](https://ackly.app/watershed-map/): for US watershed groups applying to Reclamation notice R26AS00349 (WaterSMART Cooperative Watershed Management Program, Phase I, next closing 24 February 2027). A printable map, sourced numbers and an online map. USD 450 per watershed.
+- [Online archive](https://ackly.app/community-archive/): recordings, photographs and papers on a searchable site for community groups with a heritage grant in the UK or Ireland. GBP 4,500 for up to 200 items with five years online, GBP 2,900 for the first two groups.
 
-## Free Zero-Signup Diagnostic Tools & Open-Source Blueprints
+## For software teams
 
-- [Am I Overpaying AWS? Cloud and RDS Tax Calculator](https://ackly.app/aws-tax/): Browser-only tool. Monthly spend, RDS PG14 vCPUs, hosting stack and team size give a cloud overpayment score out of 100, the 3-year PG14 Extended Support surcharge from 1 March 2027, and a downloadable PNG card. Surcharge uses AWS rates; hosting margin shares are planning assumptions.
-- [pg14_preflight.sql](https://ackly.app/rds/pg14_preflight.sql): Read-only (`SELECT`-only) PostgreSQL 14 upgrade readiness script checking extensions, PostGIS dependents, `wal_level`, logical replication slots, tables without primary keys, glibc collation drift, invalid indexes, prepared transactions, and storage headroom.
-- [eu-ops-blueprint](https://github.com/stephanet88/eu-ops-blueprint): Open-source hardened Hetzner EU deployment scripts (Debian, UFW, Docker Compose, Caddy, `age`-encrypted off-site Postgres backups, restore verification).
-- [Will My Shopify App Be Delisted? Quiz](https://ackly.app/fix/will-my-shopify-app-be-delisted.html): Interactive 30-second check covering public apps, client-store custom apps, and org-internal exemptions.
-- [Shopify Deadlines Tracker](https://ackly.app/deadlines/): Live calendar of Shopify 2026 and 2027 enforcement dates.
-- [Free eBay / Shopify Sync Checker](https://ackly.app/check/): Browser-local CSV mismatch checker (files never leave the browser).
+- [New French business codes (NAF 2025)](https://ackly.app/naf-2025/): repair of imports, filters and forms that expect the old codes. EUR 490. In French, with free tables in both directions.
+- [Move to European servers](https://ackly.app/eu-ops/): from Vercel, Render or AWS to Hetzner servers in the client's name. Written audit EUR 149, move from EUR 490, optional care EUR 199 a month.
+- [PostgreSQL 14 on AWS RDS](https://ackly.app/rds/): what the Extended Support fee from 1 March 2027 will cost. Free script and calculator, written report EUR 500. Ackly does not run the upgrade.
+- [Shopify app fix](https://ackly.app/compliance/): the 1 January 2027 rules on tokens and network access. EUR 149 for one app, EUR 390 for up to five.
 
-## Shopify Compliance Fix Guides
+## Shopify apps by the month
 
-- [Shopify App Delisted for Missing IP Allowlist](https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html)
-- [Shopify Network Access Declaration (`allowed_sources`)](https://ackly.app/fix/shopify-network-access-declaration.html)
-- [Shopify deprecated offline token still detected](https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html)
-- [Shopify network access 30 URL limit](https://ackly.app/fix/shopify-network-access-30-url-limit.html)
+- [Ackly Watch](https://ackly.app/watch/): compares eBay listings with Shopify stock every 5 minutes. $15 a month, early access.
+- [Ackly Backup](https://ackly.app/backup/): a nightly copy of products that can be read and restored. $7 a month, early access.
+- [Ackly Send](https://ackly.app/send/): WhatsApp order messages with proof of delivery. $9 a month, founding list.
 
-## AWS RDS PostgreSQL 14 & EU Hosting Fix Guides
+## Free tools
 
-- [AWS RDS PostgreSQL 14 Extended Support cost](https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html)
-- [AWS RDS PG14 upgrade preflight checklist](https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html)
-- [Migrate Vercel, Render, or Heroku to Hetzner EU](https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html)
+- [eBay and Shopify stock checker](https://ackly.app/check/)
+- [AWS bill calculator](https://ackly.app/aws-tax/)
+- [New APE code by old code, France 2027](https://ackly.app/code-ape/), in French
+- [Shopify deadlines 2026 and 2027](https://ackly.app/deadlines/)
+- [CompanyGraph EU](https://ackly.app/companygraph/): open source company register lookup for France, Norway, Finland and Czechia
 
-## eBay / Shopify Sync Fix Guides
+## Examples
 
-- [Oversold on eBay after a Shopify sale](https://ackly.app/fix/oversold-on-ebay-after-shopify-sale.html)
-- [eBay listing still active when sold out in Shopify](https://ackly.app/fix/ebay-listing-still-active-when-sold-out.html)
-- [eBay SKU not matching Shopify](https://ackly.app/fix/ebay-sku-not-matching-shopify.html)
-- [eBay price different from Shopify](https://ackly.app/fix/ebay-price-different-from-shopify.html)
-- [Marketplace Connect not syncing inventory](https://ackly.app/fix/marketplace-connect-not-syncing-inventory.html)
-- [eBay listings duplicated after reinstalling a sync app](https://ackly.app/fix/ebay-listings-duplicated-after-reinstalling-sync-app.html)
-- [Switch eBay sync app without losing listings](https://ackly.app/fix/switch-ebay-sync-app-without-losing-listings.html)
-- [eBay variants not matching Shopify](https://ackly.app/fix/ebay-variants-not-matching-shopify.html)
-
-## Technical Guides
-
-- [AWS RDS PG14 Extended Support Surcharge Math & Zero-Downtime Upgrade Runbook](https://dev.to/stephanet88/aws-rds-postgresql-14-extended-support-1-mar-2027-surcharge-math-and-zero-downtime-upgrade-3kk9)
-- [Moving a Production EU SaaS off Vercel/Render to Hetzner EU](https://dev.to/stephanet88/moving-a-production-eu-saas-off-vercelrender-to-hetzner-eu-real-numbers-encrypted-postgres-4ko5)
+- [Big Hole River, Montana](https://ackly.app/river-demo/): public water records on a map
+- [Words from Home](https://ackly.app/archive-demo/): an archive of voices and photographs in Welsh, Cornish and Gaelic

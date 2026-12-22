@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Big Hole watershed: who measures, and where nobody does</title>
+<meta name="description" content="Public water samples in the 86 subwatersheds of Big Hole watershed, shown by how long ago somebody last took one.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="data/basin.js" defer></script>
+<script src="data/sites.js" defer></script>
+<script src="logic.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#blind">Skip the map, go to the list</a>
+<header>
+  <p class="note">Made from public data read on December 22, 2026.</p>
+  <h1>Big Hole watershed: where are we blind?</h1>
+  <p class="lead">Who measures the river, what they measure, how long ago, and where nobody does.</p>
+</header>
+<main>
+  <noscript><p class="lead">This map needs JavaScript. It loads nothing from other sites.</p></noscript>
+  <form id="filters" aria-label="Choose what the map shows">
+    <fieldset><legend>What is measured</legend><div class="pills" id="topic"></div></fieldset>
+    <fieldset><legend>Who measures</legend><div class="pills" id="who"></div></fieldset>
+    <div class="field"><label for="since">Count records since</label>
+      <select id="since"><option value="0">any year</option><option>2000</option><option>2010</option><option>2015</option><option>2020</option><option>2024</option></select></div>
+  </form>
+  <p id="answer" role="status"></p>
+  <div class="board">
+    <section class="mapbox" aria-labelledby="maphead">
+      <h2 id="maphead" class="hidden">Map</h2>
+      <p id="maphelp" class="hidden">One stop for the Tab key. Arrow keys move between subwatersheds, Enter opens one, Escape closes it. The list under the map holds the same facts as text.</p>
+      <div id="map"></div>
+      <p id="picked"></p>
+      <div class="mapfoot">
+        <div><p class="legendhead">Last record</p><ul id="legend"></ul></div>
+        <button type="button" id="zoom" disabled>Zoom in</button>
+      </div>
+    </section>
+    <section id="detail" aria-live="polite" aria-label="Chosen subwatershed" tabindex="-1"></section>
+  </div>
+  <section id="blind" tabindex="-1" aria-labelledby="blindhead">
+    <div class="blindtop"><div><h2 id="blindhead">Blind spots</h2><p id="blindnote"></p></div>
+    <button type="button" id="csv">Download the list (CSV)</button></div>
+    <ol id="rank"></ol>
+    <button type="button" id="more" aria-expanded="false" aria-controls="rank"></button>
+  </section>
+  <section class="read">
+    <h2>What this map cannot see</h2>
+    <p class="big">Public portals show only what somebody uploaded. Local studies, cities, water districts, universities, fish surveys on paper and spreadsheets on a desk are not here. A blank place means no public record, and it does not mean nobody ever went. That missing layer is the part only the people of this basin can bring.</p>
+    <h2>How to read it</h2>
+    <dl>
+      <div><dt>The basin</dt><dd>USGS 8 digit 10020004 (Big Hole), all 86 subwatersheds.</dd></div>
+      <div><dt>What counts</dt><dd>Samples and field readings from streams, lakes, canals and wetlands. A lab result of “not detected” counts. Quality checks, empty rows and sites that were registered but never sampled do not.</dd></div>
+      <div><dt>What is left out</dt><dd>Wells, springs, treatment plant outfalls, storm drains, mine drains and cleanup sites. They tell a different story from the river itself.</dd></div>
+      <div><dt>Sampling days</dt><dd>One site on one day counts once, however many bottles were filled.</dd></div>
+      <div><dt>Borders</dt><dd>A site within 200 meters (about 650 feet) of a border counts for both sides, because many sit right where one stream leaves and the next begins. Totals for the whole basin count it once.</dd></div>
+      <div><dt>Delay</dt><dd>Results reach the portals late. When this was read, the newest state sample on file was from October 8, 2026, so a place can be fresher than it looks.</dd></div>
+      <div><dt>The questions</dt><dd>Metals means trace metals in water, such as arsenic, lead, zinc and mercury. Older fecal coliform counts are not mixed into E. coli. Flow includes readings by hand and gauges that record by themselves. A gauge line runs from first to last record and may hide pauses.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <p>Sources, all public and free: <a href="https://www.waterqualitydata.us/">Water Quality Portal</a> (EPA, USGS and partners), <a href="https://api.waterdata.usgs.gov/">USGS Water Data</a> for USGS samples, gauges and flow, <a href="https://www.usgs.gov/national-hydrography/watershed-boundary-dataset">USGS Watershed Boundary Dataset</a>, <a href="https://www.usgs.gov/national-hydrography">USGS National Hydrography Dataset</a> and the US Census Bureau for towns. Drawn from files kept with this page. Nothing is loaded from elsewhere and nothing about you is recorded.</p>
+</footer>
+</body>
+</html>

@@ -7,6 +7,7 @@ Usage:
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -23,12 +24,21 @@ def url_for_path(path):
     return f"https://{HOST}/{path}"
 
 
+def says(ref, path):
+    """What a reader gets from a page: title, description and body. None when it is missing or kept out of search."""
+    r = subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, text=True)
+    if r.returncode or 'name="robots" content="noindex' in r.stdout:
+        return None
+    return re.findall(r"<title>.*?</title>|<meta name=\"description\"[^>]*>|<main.*?</main>", r.stdout, re.S)
+
+
 def changed_html(base, head):
+    """Only pages whose own words changed: a new header or footer on every page is not news for a search engine."""
     out = subprocess.run(
         ["git", "diff", "--name-only", base, head, "--", "*.html"],
         check=True, capture_output=True, text=True,
     ).stdout
-    return sorted({url_for_path(p) for p in out.splitlines() if p.strip()})
+    return sorted({url_for_path(p) for p in out.splitlines() if p.strip() and says(head, p) not in (None, says(base, p))})
 
 
 def ping(urls):

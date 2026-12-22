@@ -4,8 +4,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 const read = (p) => readFileSync(new URL(`../${p}/index.html`, import.meta.url), "utf8");
 const S = "https://buy.stripe.com/";
 const pages = {
-  rds: { retired: ["9B69AT4b89fO0ii1zocfK0j", "5kQ7sL23077G1mm1zocfK0k"], active: ["4gM14n2308bK9SSguicfK0g"], repo: "rds-pg14-audit" },
-  compliance: { retired: ["3cIeVddLIgIg8OOa5UcfK0h", "14A4gzgXUeA85CC2DscfK0i"], active: ["aFa7sL230cs05CC91QcfK0c", "aFa28r374bnWaWWb9YcfK0b"], repo: "shopify-jan1-audit" },
+  rds: { retired: ["9B69AT4b89fO0ii1zocfK0j", "5kQ7sL23077G1mm1zocfK0k"], active: [], repo: "rds-pg14-audit" },
+  compliance: { retired: ["3cIeVddLIgIg8OOa5UcfK0h", "14A4gzgXUeA85CC2DscfK0i"], active: ["aFa28r374bnWaWWb9YcfK0b"], repo: "shopify-jan1-audit" },
 };
 for (const [name, p] of Object.entries(pages)) {
   const html = read(name);
@@ -13,7 +13,7 @@ for (const [name, p] of Object.entries(pages)) {
   for (const id of p.retired) assert.ok(!html.includes(S + id), `${name}: retired kit ${id}`);
   assert.ok(!html.includes('class="kit-rail"'), `${name}: retired kit-rail`);
   assert.ok(!html.includes('id="kit"'), `${name}: retired #kit`);
-  // Active service checkouts & MIT audit CLIs stay intact
+  // You see it before you pay (23 Dec 2026): the only checkout link left is the one that settles a finished Shopify fix
   for (const id of p.active) assert.ok(html.includes(S + id), `${name}: active ${id}`);
   assert.ok(html.includes(`https://github.com/stephanet88/${p.repo}"`));
   // no refund promise (not approved), no public ZIP link
@@ -50,9 +50,9 @@ const stripe = {
 };
 for (const [id, name] of Object.entries(stripe)) {
   const t = load("/rds/"); t.link(S + id); assert.deepEqual(t.sent, [`ev/stripe-${name}`]);
-  assert.ok(["rds", "compliance", "eu-ops"].some((p) => read(p).includes(S + id)), id);
 }
-let t = load("/eu-ops/");
+let t = load("/watershed-map/"); t.link("https://ackly.app/watershed-map/big-hole-example.pdf"); assert.deepEqual(t.sent, ["ev/pdf-watershed-map"]);
+t = load("/eu-ops/");
 t.link(`${S}someUnknownLink`); t.link("https://github.com/stephanet88/rds-pg14-audit"); t.link("https://github.com/stephanet88/shopify-jan1-audit");
 t.link("https://github.com/stephanet88/eu-ops-blueprint"); t.link("https://ackly.app/rds/");
 assert.deepEqual(t.sent, ["ev/stripe-other", "ev/github-rds-cli", "ev/github-shopify-cli"]);
@@ -104,7 +104,7 @@ for (const f of htmlFiles) {
     if (path === "" || path.endsWith("/")) path += "index.html";
     const target = new URL(path, root);
     assert.ok(existsSync(target) && statSync(target).isFile(), `${f}: broken link ${raw}`);
-    if (u.hash.length > 1 && path.endsWith(".html")) assert.ok(readFileSync(target, "utf8").includes(`id="${u.hash.slice(1)}"`), `${f}: broken anchor ${raw}`);
+    if (u.hash.length > 1 && !/^#(t=|\/)/.test(u.hash) && path.endsWith(".html")) assert.ok(readFileSync(target, "utf8").includes(`id="${u.hash.slice(1)}"`), `${f}: broken anchor ${raw}`);
   }
 }
 console.log("site links ok");

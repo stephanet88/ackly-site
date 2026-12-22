@@ -35,6 +35,7 @@
     var repo = href.match(/^https:\/\/github\.com\/stephanet88\/(rds-pg14-audit|shopify-jan1-audit)(?![\w-])/);
     if (pay) send("stripe-" + (STRIPE[pay[1]] || "other"));
     else if (repo) send(repo[1] === "rds-pg14-audit" ? "github-rds-cli" : "github-shopify-cli");
+    else if (/^https:\/\/ackly\.app\/.*\.pdf$/.test(href)) send("pdf-" + (location.pathname.split("/")[1] || "home"));
     else if (/^mailto:hello@ackly\.app(\?|$)/.test(href)) send("mail-" + (location.pathname.split("/")[1] || "home"));
     var b = e.target.closest("button");
     if (b && COPY[b.id]) send("copy-" + COPY[b.id]);

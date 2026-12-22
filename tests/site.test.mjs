@@ -1,0 +1,43 @@
+// Run: node --test tests/site.test.mjs
+// One site: same header and footer, titles and descriptions that fit, honest prices, nothing in search that should not be.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const read = (f) => readFileSync(new URL(f, root), "utf8");
+execFileSync("python3", ["scripts/frame.py", "--check"], { cwd: root });
+
+const demo = /^(archive|directory|standards|weber|river)-demo\//;
+const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".html") && !/^(\.git|node_modules)\//.test(f));
+const sitemap = [...read("sitemap.xml").matchAll(/<loc>https:\/\/ackly\.app\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+const text = (h) => h.replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+const titles = new Map(), descriptions = new Map();
+for (const f of files) {
+  const html = read(f), hidden = /<meta name="robots" content="noindex/.test(html);
+  const url = f.replace(/index\.html$/, "");
+  if (demo.test(f)) { assert.ok(hidden, `${f}: demos stay out of search`); continue; }
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${f}: one h1`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  assert.doesNotMatch(html, /aggregateRating|"Review"|trusted by/i, `${f}: no invented praise`);
+  if (hidden || !sitemap.includes(url)) { assert.ok(!hidden || !sitemap.includes(url), `${f}: hidden but in the sitemap`); continue; }
+  if (f.startsWith("code-ape/")) continue; // has its own test
+  const title = text(html.match(/<title>([^<]+)</)[1]), desc = text(html.match(/name="description" content="([^"]*)/)[1]);
+  assert.ok(title.length <= 60, `${f}: title ${title.length}`);
+  assert.ok(desc.length >= 50 && desc.length <= 160, `${f}: description ${desc.length}`);
+  assert.ok(!titles.has(title) && !descriptions.has(desc), `${f}: same title or description as another page`);
+  titles.set(title, f); descriptions.set(desc, f);
+}
+for (const u of sitemap) assert.ok(files.includes(u === "" || u.endsWith("/") ? u + "index.html" : u), `sitemap: ${u}`);
+
+// The same price on the homepage, on the offer's own page and in llms.txt.
+const prices = { "watershed-map/": "USD 450", "community-archive/": "GBP 4,500", "naf-2025/": /490/, "eu-ops/": "490", "rds/": "EUR 500", "compliance/": "EUR 149", "watch/": "$15", "backup/": "$7", "send/": "$9" };
+const near = (page, u) => { const t = read(page); const i = t.indexOf(page === "llms.txt" ? `ackly.app/${u}` : `href="${u}"`, page === "llms.txt" ? 0 : t.indexOf("<main")); assert.ok(i > 0, `${page}: ${u}`); return t.slice(i, i + 700); };
+for (const [u, p] of Object.entries(prices)) {
+  const has = (s) => (p instanceof RegExp ? p.test(s) : s.includes(p));
+  assert.ok(has(near("index.html", u)), `home: ${u} ${p}`);
+  assert.ok(has(near("llms.txt", u)), `llms.txt: ${u} ${p}`);
+  assert.ok(has(read(u + "index.html")), `${u}: ${p}`);
+}
+assert.equal(read("llms.txt"), read("llms-full.txt"));
+console.log(`site ok, ${titles.size} pages with their own title`);

@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RDS PostgreSQL 14 Extended Support: free script, calculator and written report | Ackly</title>
-<meta name="description" content="Free open source script and read-only SQL that show what the 1 March 2027 RDS PostgreSQL 14 surcharge will cost you, and a EUR 500 written readiness report.">
+<title>RDS PostgreSQL 14 surcharge: free script and report | Ackly</title>
+<meta name="description" content="What the 1 March 2027 PostgreSQL 14 surcharge will cost you on AWS. Free read only script and calculator, and a written report for EUR 500.">
 <link rel="canonical" href="https://ackly.app/rds/">
-<meta name="theme-color" content="#0f1318">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/rds/">
 <meta property="og:title" content="AWS RDS PostgreSQL 14 Extended Support: what it will cost you | Ackly">
@@ -27,7 +26,7 @@
       "provider": { "@type": "Organization", "name": "Ackly", "url": "https://ackly.app/" },
       "areaServed": "EU",
       "offers": [
-        { "@type": "Offer", "name": "PG14 Upgrade Readiness Audit", "price": "500", "priceCurrency": "EUR", "url": "https://buy.stripe.com/4gM14n2308bK9SSguicfK0g" },
+        { "@type": "Offer", "name": "PG14 Upgrade Readiness Audit", "price": "500", "priceCurrency": "EUR", "url": "https://ackly.app/rds/#pricing" },
         { "@type": "Offer", "name": "Monthly care", "price": "199", "priceCurrency": "EUR" }
       ]
     },
@@ -212,27 +211,19 @@
     .ledger__row dd { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="/assets/pro.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top__inner">
-    <a class="mark" href="../">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Ackly <span class="mark__sub">rds-pg14</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul>
-        <li><a href="#math">Surcharge math</a></li>
-        <li><a href="#calculator">Calculator</a></li>
-        <li><a href="#preflight">Free preflight SQL</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="../eu-ops/">EU Self-Hosting</a></li>
-      </ul>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <section class="hero">
     <dl class="meta">
       <div><dt class="label">PG14 billing cliff</dt><dd>1 March 2027</dd></div>
@@ -250,7 +241,7 @@
         <h1>Get off RDS PostgreSQL 14 before the 1 March 2027 surcharge hits.</h1>
         <p class="lede">On <strong>1 March 2027</strong>, AWS auto-enrolls every remaining RDS PostgreSQL 14 instance into Extended Support at <strong>$0.10 to $0.122/vCPU-hr</strong> (doubled for Multi-AZ standbys, billed on every read replica, zero Reserved Instance discount). The script and the calculator below are free. Want it in writing? Ask me anything first at <a href="mailto:hello@ackly.app?subject=RDS%20PG14%20question">hello@ackly.app</a>. For EUR 500 I read your script output and write the plan your team runs. Your AWS access stays with you.</p>
         <div class="actions">
-          <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=PostgreSQL%2014%20report&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWe%20run%20about%20this%20many%20PostgreSQL%2014%20databases%20on%20AWS%3A%20%0D%0ARegion%3A%20%0D%0A">Ask for the report, EUR 500</a>
           <a class="btn btn--ghost" href="./pg14_preflight.sql" download>Download pg14_preflight.sql (Free)</a>
         </div>
       </div>
@@ -376,7 +367,7 @@
                 <p class="roi__line" id="out-roi-active">Year 1 surcharge <strong id="out-roi-year1">≈ EUR 3,244</strong>, or $0 if you upgrade in time. The free CLI finds every affected database in your code. The EUR 500 report tells your team how to upgrade each one.</p>
                 <p class="roi__line" id="out-roi-empty" hidden>No billable vCPUs selected yet. Add a primary or replica to see your Year 1 surcharge.</p>
                 <div class="card__buy">
-                  <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+                  <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=PostgreSQL%2014%20report&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWe%20run%20about%20this%20many%20PostgreSQL%2014%20databases%20on%20AWS%3A%20%0D%0ARegion%3A%20%0D%0A">Ask for the report, EUR 500</a>
                   <a class="btn btn--ghost" href="https://github.com/stephanet88/rds-pg14-audit">Free MIT CLI on GitHub</a>
                 </div>
               </div>
@@ -416,13 +407,13 @@
         <article class="card card--hl">
           <div class="label">Written report</div>
           <h3>PG14 Readiness Audit</h3>
-          <div class="price">EUR 500 <small>one-time</small></div>
+          <div class="price">EUR 500 <small>paid after you have it</small></div>
           <ul>
             <li>Exact Extended Support surcharge exposure across all instances, standbys, and replicas</li>
             <li>Full analysis of your <code>pg14_preflight.sql</code> output (zero prod credentials needed)</li>
             <li>Written decision tree (in-place vs Blue/Green vs logical replication) + blocker fix list</li>
           </ul>
-          <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=PostgreSQL%2014%20report&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWe%20run%20about%20this%20many%20PostgreSQL%2014%20databases%20on%20AWS%3A%20%0D%0ARegion%3A%20%0D%0A">Ask for the report, EUR 500</a>
         </article>
 
         <article class="card">
@@ -450,9 +441,12 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__inner">
-    <p>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg · <a href="mailto:hello@ackly.app">hello@ackly.app</a></p>
-    <p><a href="../fix/aws-rds-pg14-upgrade-preflight-checklist.html">PG14 Preflight Checklist</a> · <a href="../eu-ops/">EU Self-Hosting</a> · <a href="../compliance/">Shopify Compliance</a> · <a href="../companygraph/">CompanyGraph EU</a> · <a href="../privacy.html">Privacy</a></p>
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
   </div>
 </footer>
 <script id="pg14-calc">

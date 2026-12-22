@@ -37,7 +37,11 @@ for (const path of pages) {
   titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
   descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)[1]);
   const url = "https://ackly.app/" + path.replace("index.html", "");
-  assert.equal(sitemap.split(`<loc>${url}</loc>`).length, 2, url);
+  // A code where 97 % or more got the same new one is answered by the hub: that page stays out of search.
+  const code = top.find((c) => path.includes(`/${slug(c)}/`));
+  const plain = code && Math.max(...Object.values(rows[code]).map((r) => r.n)) >= 0.97 * total[code];
+  assert.equal(html.includes('<meta name="robots" content="noindex, follow">'), Boolean(plain), url);
+  assert.equal(sitemap.split(`<loc>${url}</loc>`).length, plain ? 1 : 2, url);
   assert.ok(html.includes(`<link rel="canonical" href="${url}">`), path);
   const body = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, "");
   assert.doesNotMatch(body, /\bNaN\b|undefined|\bNone\b|[\u2013\u2014]|\bIA\b/, path);

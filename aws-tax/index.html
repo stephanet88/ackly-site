@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Am I Overpaying AWS? 2027 Cloud &amp; RDS Tax Calculator | Ackly</title>
-<meta name="description" content="Four inputs, five seconds. Get a cloud overpayment score out of 100, your AWS RDS PostgreSQL 14 Extended Support surcharge from March 2027, and an estimated hosting markup versus Hetzner EU. Runs in your browser, no signup.">
+<title>AWS bill calculator with 2027 PostgreSQL 14 fees | Ackly</title>
+<meta name="description" content="Four inputs, no signup. See what your AWS bill could be on European servers and what PostgreSQL 14 Extended Support adds from March 2027.">
 <link rel="canonical" href="https://ackly.app/aws-tax/">
-<meta name="theme-color" content="#0f1318">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/aws-tax/">
 <meta property="og:site_name" content="Ackly">
@@ -363,26 +362,19 @@
     .btn:hover { transform: none; }
   }
 </style>
+<link rel="stylesheet" href="/assets/pro.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top__inner">
-    <a class="mark" href="https://ackly.app/">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Ackly <span class="mark__sub">cloud-tax-check</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul>
-        <li><a href="#calculator">Calculator</a></li>
-        <li><a href="#funnel">Exit the tax</a></li>
-        <li><a href="#math">Check our math</a></li>
-        <li><a href="https://ackly.app/eu-ops/">EU self-hosting</a></li>
-      </ul>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero wrap">
     <p class="kicker">The 2027 Cloud &amp; RDS Tax Calculator</p>
     <h1>Am I overpaying AWS?</h1>
@@ -631,18 +623,12 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__grid">
-    <div>
-      <strong>Ackly</strong> · Stephane Toue<br>
-      3 Rue 1900, L-2157 Luxembourg<br>
-      <a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Privacy</a>
-    </div>
-    <div class="foot__links">
-      <a href="https://ackly.app/rds/">ackly.app/rds</a>
-      <a href="https://ackly.app/eu-ops/">ackly.app/eu-ops</a>
-      <a href="https://github.com/stephanet88/rds-pg14-audit" target="_blank" rel="noopener">github.com/stephanet88/rds-pg14-audit</a>
-    </div>
-    <p>Tool output is an estimate based on your inputs, published AWS list rates and our own margin assumptions. It is not a quote or an audit. AWS and PostgreSQL are trademarks of their respective owners. Ackly is not affiliated with AWS. Your inputs are never sent to us.</p>
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
   </div>
 </footer>
 

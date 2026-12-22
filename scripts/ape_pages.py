@@ -10,6 +10,8 @@ import pathlib
 import re
 import sys
 
+from frame import footer, header
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOW_MANY = 200
 CHECKED, CHECKED_FR = "2026-12-22", "22 décembre 2026"  # the day the official pages were last read
@@ -117,11 +119,18 @@ STYLE = """
   .fixes small { display: block; color: var(--ink-2); font-weight: 400; }
 """
 
-MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
 
 
-def shell(path, title, description, main, script=""):
+NOINDEX = '\n<meta name="robots" content="noindex, follow">'
+CLEAR = 0.97  # from here on nearly everybody got the same code: the hub answers it, so the page stays out of search
+
+
+def clear(d):
+    return d["shown"][0][1] >= CLEAR * d["total"]
+
+
+def shell(path, title, description, main, script="", index=True):
     up = "../" * path.count("/")
     url = f"https://ackly.app/{path}"
     main = re.sub(r"(?<=«) | (?=[»?:])", NBSP, main)  # French spacing: never a lone quote or "?" on a new line
@@ -133,7 +142,7 @@ def shell(path, title, description, main, script=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{"" if index else NOINDEX}
 <meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -150,30 +159,13 @@ def shell(path, title, description, main, script=""):
 <body class="watch">
 <a class="skip" href="#main">Aller au contenu</a>
 
-<header class="band">
-  <div class="band__inner">
-    <a class="mark" href="{up}" aria-label="Ackly, accueil">
-      {MARK}
-      <span>Ackly</span>
-    </a>
-    <nav aria-label="Codes APE">
-      <ul>
-        <li><a href="{hub}"{' aria-current="page"' if path == "code-ape/" else ""}>Tous les codes APE</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+{header("/" + path, "fr")}
 
 <main id="main" class="sheet">
 {main}
 </main>
 
-<footer class="foot">
-  <div class="foot__inner">
-    <p>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg</p>
-    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="{up}privacy.html">Confidentialité</a></p>
-  </div>
-</footer>
+{footer("fr")}
 {script}<script>window.goatcounter={{no_onload:navigator.webdriver===true}}</script>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/assets/intent.js" defer></script>
@@ -284,7 +276,7 @@ def code_page(code, d, new, text, neighbours, codes):
   </section>"""
     title = f"Code APE {code} ({short(label)}) : le nouveau code en 2027"
     description = f"{code} ou {bare}, {short(label)} : {pct(first, total)} des entreprises actives ont reçu le code {to}. Voyez les autres codes et comment vérifier le vôtre."
-    return shell(f"code-ape/{slug(code)}/", title, description, main)
+    return shell(f"code-ape/{slug(code)}/", title, description, main, index=not clear(d))
 
 
 SEARCH = """<script>
@@ -346,7 +338,7 @@ def hub_page(codes, section, share, everyone):
 def sitemap(codes):
     path = ROOT / "sitemap.xml"
     lines = [x for x in path.read_text().splitlines(keepends=True) if "ackly.app/code-ape/" not in x]
-    urls = ["code-ape/"] + [f"code-ape/{slug(c)}/" for c in codes]
+    urls = ["code-ape/"] + [f"code-ape/{slug(c)}/" for c, d in codes.items() if not clear(d)]
     end = next(i for i, x in enumerate(lines) if "</urlset>" in x)
     lines[end:end] = [f"  <url><loc>https://ackly.app/{u}</loc><lastmod>{CHECKED}</lastmod></url>\n" for u in urls]
     path.write_text("".join(lines))

@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Migrate Vercel, Render or Heroku to Hetzner EU (Cost Math) | Ackly</title>
-<meta name="description" content="Honest cost math and migration checklist for moving Vercel, Render, or Heroku apps to Hetzner EU servers. EUR 149 credited audit, fixed migration from EUR 490, optional EU ops at EUR 199/mo. Stay on PaaS under EUR 250/mo.">
+<title>Migrate Vercel, Render or Heroku to Hetzner EU | Ackly</title>
+<meta name="description" content="Cost math and a checklist for moving an app to Hetzner servers in the EU, and when to stay where you are: under EUR 250 a month it rarely pays.">
 <link rel="canonical" href="https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html">
-<meta name="theme-color" content="#0f1318">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5c242">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html">
 <meta property="og:title" content="Migrate Vercel, Render or Heroku to Hetzner EU (Cost Math)">
@@ -226,28 +225,19 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<link rel="stylesheet" href="/assets/pro.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top__inner">
-    <a class="mark" href="../">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Ackly <span class="mark__sub">eu-ops-migration</span>
-    </a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#cost">Cost math</a></li>
-        <li><a href="#fit">Stay or migrate</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#checklist">Checklist</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="../eu-ops/#calculator">Calculator</a></li>
-      </ul>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <section class="hero">
     <dl class="meta">
       <div><dt class="label">Migration audit</dt><dd>EUR 149, credited</dd></div>
@@ -264,7 +254,7 @@
           <p id="answer-text">Small apps under EUR 250 per month should stay on Vercel, Render, or Heroku, or self-manage a VPS, unless EU data residency requires moving. Above EUR 500 per month, a Hetzner EU node with backups costs about EUR 34 to 77 per month. Ackly audits start at EUR 149, credited to migration, with optional ops at EUR 199 per month.</p>
         </div>
         <div class="actions">
-          <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Move%20to%20European%20servers&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20app%20runs%20on%3A%20%0D%0AWhat%20we%20pay%20a%20month%3A%20%0D%0AWhat%20it%20is%20built%20with%3A%20%0D%0A">Ask for the audit, EUR 149</a>
           <a class="btn btn--ghost" href="../eu-ops/#calculator">Open EU vs PaaS Calculator</a>
           <a class="btn btn--ghost" href="https://github.com/stephanet88/eu-ops-blueprint">Inspect GitHub Blueprint</a>
         </div>
@@ -362,7 +352,7 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
             <li>Monthly savings breakdown and GDPR / CLOUD Act checklist</li>
             <li>Credited in full if you proceed with the migration</li>
           </ul>
-          <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Move%20to%20European%20servers&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20app%20runs%20on%3A%20%0D%0AWhat%20we%20pay%20a%20month%3A%20%0D%0AWhat%20it%20is%20built%20with%3A%20%0D%0A">Ask for the audit, EUR 149</a>
         </article>
         <article class="card">
           <div class="label">M-01, fixed quote after audit</div>
@@ -459,9 +449,12 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__inner">
-    <p>Ackly | 3 Rue 1900, L-2157 Luxembourg</p>
-    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> | <a href="../eu-ops/">EU Self-Hosting</a> | <a href="https://github.com/stephanet88/eu-ops-blueprint">GitHub Blueprint</a> | <a href="../rds/">RDS PG14 Upgrade</a> | <a href="../privacy.html">Privacy</a></p>
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
   </div>
 </footer>
 <script>window.goatcounter={no_onload:navigator.webdriver===true}</script>

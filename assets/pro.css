@@ -1,0 +1,52 @@
+/* Turns the long technical pages (own inline styles, once dark) into the same yellow band and white sheet as the rest.
+   Loaded after the inline style. Terminals and code samples stay dark on purpose. */
+:root {
+  --bg: oklch(0.99 0 0); --panel: oklch(0.965 0.004 262); --term: oklch(0.945 0.006 262); --rule: oklch(0.87 0.006 262); --rule-strong: oklch(0.62 0.01 262);
+  --text: oklch(0.22 0.02 262); --text-2: oklch(0.40 0.02 262); --text-3: oklch(0.46 0.02 262);
+  --ok: oklch(0.45 0.11 155); --warn: oklch(0.47 0.12 62); --accent: oklch(0.42 0.19 264); --focus: oklch(0.55 0.15 62);
+  --band: oklch(0.85 0.16 86); --band-ink: oklch(0.22 0.02 262); --band-ink-2: oklch(0.36 0.05 80); --sheet-pad: clamp(1rem, 4vw, 3.5rem);
+}
+body { background: var(--band); color: var(--text); }
+main, main.wrap { max-width: 72rem; margin: 0 auto; background: var(--bg); box-shadow: 0 1px 0 oklch(0 0 0 / 0.08), 0 24px 48px -24px oklch(0.15 0.05 262 / 0.35); }
+main.wrap { padding-inline: var(--sheet-pad); }
+main .wrap { padding-inline: var(--sheet-pad); }
+.term { --term: oklch(0.165 0.012 256);
+  --panel: oklch(0.198 0.013 256); --rule: oklch(0.285 0.012 256); --rule-strong: oklch(0.43 0.014 256);
+  --text: oklch(0.965 0.004 256); --text-2: oklch(0.81 0.012 256); --text-3: oklch(0.69 0.014 256);
+  --ok: oklch(0.82 0.13 158); --warn: oklch(0.84 0.13 78); --fail: oklch(0.75 0.15 25); --accent: oklch(0.80 0.09 245);
+  color: var(--text-2);
+}
+.term code { background: none; border: 0; padding: 0; }
+
+/* Header and footer: the same rules as in ackly.css, change both */
+.band { --body: "Barlow", system-ui, sans-serif; border: 0; }
+.foot { border: 0; background: none; margin: 0; padding: 0; }
+.skip { position: absolute; left: 1rem; top: -4rem; padding: 0.5rem 0.75rem; background: var(--bg); color: var(--text); z-index: calc(var(--z-sticky) + 1); }
+.skip:focus { top: 1rem; }
+/* Manifest band */
+.band { color: var(--band-ink); }
+.band__inner {
+  max-width: 72rem; margin: 0 auto; padding: 1rem var(--sheet-pad);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+}
+.mark { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 600; letter-spacing: 0.01em; }
+.mark svg { width: 1.3rem; height: 1.3rem; }
+.mark__product { font-weight: 400; color: var(--band-ink-2); }
+.band nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+.band nav a { text-decoration: none; padding: 0.4rem 0; }
+.band nav a:hover, .band nav a[aria-current] { text-decoration: underline; }
+
+/* Footer, the same on every page (scripts/frame.py) */
+.foot { color: var(--band-ink); }
+.foot__inner { max-width: 72rem; margin: 0 auto; padding: 2.5rem var(--sheet-pad) 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 1.75rem 2rem; font-size: 0.95rem; }
+.foot p { margin: 0; color: var(--band-ink-2); }
+.foot ul { list-style: none; margin: 0.35rem 0 0; padding: 0; }
+.foot li a { display: inline-block; padding: 0.3rem 0; text-decoration: none; }
+.foot li a:hover { text-decoration: underline; }
+.foot a { color: var(--band-ink); }
+.foot .foot__title { font-weight: 600; color: var(--band-ink); }
+.foot__who { display: grid; gap: 0.6rem; align-content: start; }
+
+.band nav a, .mark { color: var(--band-ink); min-height: 0; }
+.mark svg { color: inherit; }
+@media (max-width: 47.99rem) { .band nav ul { gap: 0.4rem 1rem; font-size: 0.9rem; flex-wrap: wrap; } }
