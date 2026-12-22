@@ -30,6 +30,10 @@
   .lookup input { font: inherit; width: 9rem; padding: .6rem .75rem; border: 1px solid var(--field-border); border-radius: 6px; text-transform: uppercase; }
   .lookup input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .lookup output { display: block; margin-top: .75rem; min-height: 3.2em; overflow-wrap: anywhere; }
+  .lookup output p { margin: 0 0 .5rem; }
+  .lookup details { border-top: 1px solid var(--field-border); padding: .5rem 0; }
+  .lookup summary { cursor: pointer; }
+  .lookup details p { margin: .5rem 0 0; white-space: pre-line; }
 </style>
 </head>
 <body class="watch">
@@ -72,6 +76,7 @@
   <section aria-labelledby="avant-title">
     <h2 id="avant-title">À faire avant le 5 janvier</h2>
     <p><strong>Gardez une copie des fichiers stock Sirene du 1er janvier.</strong> C'est la dernière version où l'Insee donne l'ancien et le nouveau code de chaque entreprise. La suivante, entre le 5 et le 6 janvier, n'aura plus que le nouveau.</p>
+    <p>Les deux listes avec leurs noms, et le texte de l'Insee pour chaque division, sont aussi <a href="https://github.com/stephanet88/naf-2025">sur GitHub, en JSON et CSV</a>.</p>
     <p>Pour 516 anciens codes, une table suffit. Les 216 autres se divisent : 56.10C devient 56.11J ou 56.12Y selon l'entreprise. Là, il faut regarder entreprise par entreprise, et ce fichier donne les deux codes côte à côte.</p>
   </section>
 
@@ -101,7 +106,7 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
     <div class="lookup">
       <label for="code">Que devient un ancien code ?</label>
       <input id="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="62.01Z">
-      <output for="code" id="resultat" aria-live="polite">Tapez un code, avec ou sans point.</output>
+      <output for="code" id="resultat" aria-live="polite"><p>Tapez un code, avec ou sans point.</p></output>
     </div>
   </section>
 
@@ -139,19 +144,30 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
 <script>
 (function () {
   var input = document.getElementById("code"), out = document.getElementById("resultat"), table;
+  function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+  function say(text) { out.replaceChildren(el("p", text)); }
   function show() {
     var raw = input.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
-    if (!/^\d{4}[A-Z]$/.test(raw)) { out.textContent = "Tapez un code, avec ou sans point."; return; }
-    var code = raw.slice(0, 2) + "." + raw.slice(2);
-    var next = table.naf_rev2_vers_naf_2025[code], prev = table.naf_2025_vers_naf_rev2[code];
-    if (next) out.textContent = next.length === 1 ? code + " devient " + next[0] + "." : code + " se divise en " + next.length + " codes : " + next.join(", ") + ".";
-    else if (prev) out.textContent = code + " est déjà un code NAF 2025. Anciens codes liés : " + prev.join(", ") + ".";
-    else out.textContent = code + " n'est dans aucune des deux listes.";
+    if (!/^\d{4}[A-Z]$/.test(raw)) return say("Tapez un code, avec ou sans point.");
+    var code = raw.slice(0, 2) + "." + raw.slice(2), old = table.ancien[code], recent = table.nouveau[code];
+    if (old && old[1].length === 1) {
+      var to = old[1][0][0];
+      say(code + " (" + old[0] + ") devient " + to + " (" + table.nouveau[to][0] + ").");
+    } else if (old) {
+      say(code + " (" + old[0] + ") se divise en " + old[1].length + " codes. Ouvrez une ligne pour lire le texte de l'Insee :");
+      old[1].forEach(function (x) {
+        var d = el("details");
+        d.append(el("summary", x[0] + " " + table.nouveau[x[0]][0]), el("p", x[1].replace(/ (?=• )/g, "\n")));
+        out.append(d);
+      });
+    } else if (recent) {
+      say(code + " (" + recent[0] + ") est déjà un code NAF 2025. Anciens codes liés : " + recent[1].join(", ") + ".");
+    } else say(code + " n'est dans aucune des deux listes.");
   }
   input.addEventListener("input", function () {
     if (table) return show();
-    fetch("correspondance.json").then(function (r) { return r.json(); }).then(function (j) { table = j; show(); })
-      .catch(function () { out.textContent = "La table n'a pas pu être chargée. Elle est aussi en téléchargement plus haut."; });
+    fetch("recherche.json").then(function (r) { return r.json(); }).then(function (j) { table = j; show(); })
+      .catch(function () { say("La table n'a pas pu être chargée. Elle est aussi en téléchargement plus haut."); });
   });
 })();
 </script>
