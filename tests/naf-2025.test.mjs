@@ -34,9 +34,16 @@ for (const [c, [total, ...top]] of Object.entries(lookup.reel)) {
 }
 
 const page = read("naf-2025/index.html");
-for (const s of ["0 sur 732", "<dd>216</dd>", "62.10Y", "408&nbsp;051", "158&nbsp;651 entreprises sur 161&nbsp;513", "490 EUR"]) assert.ok(page.includes(s), s);
+for (const s of ["0 sur 732", "<dd>216</dd>", "408&nbsp;051", "158&nbsp;651 entreprises sur 161&nbsp;513", "490 EUR"]) assert.ok(page.includes(s), s);
 // The ANSSI fix was a free contribution, never a client.
 assert.match(page, /contribution libre dans <a href="https:\/\/github\.com\/betagouv\/anssi-portail\/pull\/2436">[^.]*\. Je n'ai pas encore de client/);
+// First screen and offer (22 Dec 2026): who it is for, the price, a way to ask, the table still one link away.
+for (const s of ["Rien ne plante, mais un filtre sur un ancien code ne trouvera plus les entreprises actives. La vérification est gratuite.",
+  'href="mailto:hello@ackly.app?subject=Question%20NAF%202025">Poser une question</a>', 'href="correspondance.json" download>',
+  "Vous ne codez pas ? Envoyez cette page à la personne qui s'occupe de votre logiciel.", "La facture arrive avec la livraison."]) assert.ok(page.includes(s), s);
+assert.ok(page.indexOf("Vous ne codez pas") < page.indexOf("git grep"));
+assert.ok(read("index.html").includes('href="naf-2025/"'));
+for (const f of ["llms.txt", "llms-full.txt"]) assert.doesNotMatch(read(f), /new list of 746/, f);
 assert.ok(!/[\u2013\u2014]/.test(page));
 assert.ok(read("sitemap.xml").includes("https://ackly.app/naf-2025/"));
 console.log("naf-2025 ok");
