@@ -70,7 +70,7 @@
           "name": "Is it cheaper to upgrade RDS PostgreSQL 14 or pay Extended Support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For a db.m6g.xlarge Multi-AZ with one read replica (12 vCPUs), Year 1 Extended Support costs $10,512 in US East/West, $11,773.44 in EU Ireland, or $12,824.64 in EU Frankfurt. A fixed-price upgrade to PostgreSQL 16 or 17 starts at EUR 1,200 to 2,500 with a EUR 500 readiness audit credited toward the upgrade, so most production fleets pay back the upgrade within the first months."
+            "text": "For a db.m6g.xlarge Multi-AZ with one read replica (12 vCPUs), Year 1 Extended Support costs $10,512 in US East/West, $11,773.44 in EU Ireland, or $12,824.64 in EU Frankfurt. Upgrading to PostgreSQL 16 or 17 before 1 March 2027 brings that to $0."
           }
         }
       ]
@@ -349,17 +349,16 @@ EU Frankfurt   $0.244 x 12 x 730 = <span class="t-warn">$2,137.44/mo</span>
     <p class="sec__num"><span>04</span>Upgrade math</p>
     <div>
       <h2>Paying the surcharge vs upgrading to PostgreSQL 16 or 17.</h2>
-      <p class="sec__intro">For the 12 vCPU example above, one year of Extended Support costs $10,512 to $12,824.64, and three years costs $42,048 to $51,298.08. An Ackly upgrade to PostgreSQL 16 or 17 is fixed at <strong>EUR 1,200 to 2,500</strong> after a <strong>EUR 500 readiness audit</strong> that is credited in full toward the upgrade when you proceed within 30 days. Standard Support for PostgreSQL 16 and 17 then runs for years without the surcharge.</p>
+      <p class="sec__intro">For the 12 vCPU example above, one year of Extended Support costs $10,512 to $12,824.64, and three years costs $42,048 to $51,298.08. Upgrade to PostgreSQL 16 or 17 in time and the surcharge is $0, with Standard Support for years after that.</p>
       <div class="cards">
         <article class="card card--hl">
           <div class="label">Readiness first</div>
           <h3>PG14 Readiness Audit</h3>
-          <div class="price">EUR 500 <small>credited in full</small></div>
+          <div class="price">EUR 500 <small>one-time</small></div>
           <ul>
             <li>Exact surcharge exposure across primaries, Multi-AZ standbys, and every read replica</li>
             <li>Review of your <a href="../rds/pg14_preflight.sql">pg14_preflight.sql</a> output with zero production credentials</li>
             <li>Written path choice: in-place upgrade, Blue/Green, or logical replication</li>
-            <li>Credited toward the fixed-price upgrade within 30 days</li>
           </ul>
           <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
         </article>
@@ -375,15 +374,15 @@ EU Frankfurt   $0.244 x 12 x 730 = <span class="t-warn">$2,137.44/mo</span>
           <a class="btn btn--ghost" href="../rds/#calculator">Estimate your surcharge</a>
         </article>
         <article class="card">
-          <div class="label">Full migration details</div>
-          <h3>RDS PG14 upgrade service</h3>
-          <div class="price">EUR 1,200 to 2,500 <small>fixed</small></div>
+          <div class="label">For AWS consultancies</div>
+          <h3>One page per client</h3>
+          <div class="price">By email <small>fixed quote</small></div>
           <ul>
-            <li>Snapshot restore rehearsal and timing before production</li>
-            <li>Blue/Green switchover under one minute or logical replication cutover</li>
-            <li>Extension upgrades, ANALYZE, collation REINDEX, and rollback checklist</li>
+            <li>I run the free script across your clients' Terraform files or AWS exports</li>
+            <li>You get one page per client with the exact fee, ready to send under your name</li>
+            <li>I have not run RDS in production myself, so the upgrade stays with your team</li>
           </ul>
-          <a class="btn btn--ghost" href="../rds/#pricing">See upgrade scope and pricing</a>
+          <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=RDS%20PG14%20pages%20for%20our%20clients">Ask for a quote</a>
         </article>
       </div>
     </div>
@@ -408,7 +407,7 @@ EU Frankfurt   $0.244 x 12 x 730 = <span class="t-warn">$2,137.44/mo</span>
         </details>
         <details>
           <summary>Is it cheaper to upgrade RDS PostgreSQL 14 or pay Extended Support?</summary>
-          <p>For a db.m6g.xlarge Multi-AZ with one read replica (12 vCPUs), Year 1 Extended Support costs $10,512 in US East/West, $11,773.44 in EU Ireland, or $12,824.64 in EU Frankfurt. A fixed-price upgrade to PostgreSQL 16 or 17 starts at EUR 1,200 to 2,500 with a EUR 500 readiness audit credited toward the upgrade, so most production fleets pay back the upgrade within the first months.</p>
+          <p>For a db.m6g.xlarge Multi-AZ with one read replica (12 vCPUs), Year 1 Extended Support costs $10,512 in US East/West, $11,773.44 in EU Ireland, or $12,824.64 in EU Frankfurt. Upgrading to PostgreSQL 16 or 17 before 1 March 2027 brings that to $0.</p>
         </details>
       </div>
     </div>

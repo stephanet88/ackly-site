@@ -266,7 +266,7 @@
         </div>
         <div class="actions">
           <a class="btn btn--primary" href="../rds/pg14_preflight.sql" download>Download pg14_preflight.sql (Free)</a>
-          <a class="btn btn--ghost" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500, credited)</a>
+          <a class="btn btn--ghost" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
         </div>
       </div>
 
@@ -442,41 +442,39 @@ FROM pg_index WHERE NOT indisvalid;</span></pre>
   <section class="sec" id="service">
     <p class="sec__num"><span>04</span>Fixed scope</p>
     <div>
-      <h2>Run it yourself or hand off the upgrade.</h2>
-      <p class="sec__intro">The preflight SQL is free and the <a href="../rds/#calculator">surcharge calculator</a> is live in your browser. If you want a senior engineer to review the output and run the cutover, pricing is fixed in EUR and delivered async from Luxembourg.</p>
+      <h2>Run it yourself, or get it in writing.</h2>
+      <p class="sec__intro">The preflight SQL is free and the <a href="../rds/#calculator">surcharge calculator</a> is live in your browser. If you want a second pair of eyes on the output, I review it and send a written report. The upgrade itself stays with your team.</p>
       <div class="cards">
         <article class="card card--hl">
-          <div class="label">Step 1, credited in full</div>
+          <div class="label">Written report</div>
           <h3>PG14 Readiness Audit</h3>
           <div class="price">EUR 500 <small>one-time</small></div>
           <ul>
             <li>Exact Extended Support exposure across primaries, standbys, and replicas</li>
             <li>Full analysis of your <a href="../rds/pg14_preflight.sql">pg14_preflight.sql</a> output, zero production credentials needed</li>
             <li>Written decision tree and blocker fix list</li>
-            <li>100% credited toward the upgrade booked within 30 days</li>
           </ul>
           <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
         </article>
         <article class="card">
-          <div class="label">Step 2, fixed price</div>
-          <h3>Low-Downtime Upgrade</h3>
-          <div class="price">EUR 1,200 to 2,500 <small>fixed</small></div>
+          <div class="label">For AWS consultancies</div>
+          <h3>One page per client</h3>
+          <div class="price">By email <small>fixed quote</small></div>
           <ul>
-            <li>Snapshot restore rehearsal and timing before production</li>
-            <li>Blue/Green switchover under one minute or logical replication cutover to PG 16 or 17</li>
-            <li>Extension upgrades, parameter group rebuild, ANALYZE, collation REINDEX</li>
-            <li>ExtendedSupport billing alarm and written rollback checklist</li>
+            <li>I run the free script across your clients' Terraform files or AWS exports</li>
+            <li>You get one page per client with the exact fee, ready to send under your name</li>
+            <li>I have not run RDS in production myself, so the upgrade stays with your team</li>
           </ul>
-          <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=RDS%20PG14%20Upgrade%20Scope">Email fleet size for fixed quote</a>
+          <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=RDS%20PG14%20pages%20for%20our%20clients">Ask for a quote</a>
         </article>
         <article class="card">
           <div class="label">Optional, recurring</div>
           <h3>Async Postgres and EU Ops</h3>
           <div class="price">EUR 199 <small>/month</small></div>
           <ul>
-            <li>Quarterly minor upgrades and backup restore drills</li>
-            <li>Collation, bloat, and ExtendedSupport cost monitoring</li>
-            <li>Or migration off RDS onto hardened Hetzner EU Postgres</li>
+            <li>For PostgreSQL servers you host yourself in the EU, not for RDS</li>
+            <li>Quarterly minor version updates and a tested backup restore</li>
+            <li>Collation, bloat and disk monitoring</li>
             <li>Cancel any month, zero lock-in</li>
           </ul>
           <a class="btn btn--ghost" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Start Monthly Ops (EUR 199/mo)</a>

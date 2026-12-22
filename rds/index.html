@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RDS PostgreSQL 14 Extended Support: Free CLI + EUR 59 Agent Exit Kit | Ackly</title>
-<meta name="description" content="Free MIT CLI and read-only preflight SQL, EUR 59/99 self-serve Agent Exit Kit emailed in 2 minutes, and EUR 500 credited readiness audit for the 1 March 2027 RDS PostgreSQL 14 surcharge.">
+<title>RDS PostgreSQL 14 Extended Support: free script, calculator and written report | Ackly</title>
+<meta name="description" content="Free open source script and read-only SQL that show what the 1 March 2027 RDS PostgreSQL 14 surcharge will cost you, and a EUR 500 written readiness report.">
 <link rel="canonical" href="https://ackly.app/rds/">
 <meta name="theme-color" content="#0f1318">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/rds/">
-<meta property="og:title" content="AWS RDS PostgreSQL 14 Extended Support Upgrade | Ackly">
-<meta property="og:description" content="Avoid the 1 March 2027 RDS PG14 surcharge ($0.10 to $0.122/vCPU-hr). Free read-only preflight SQL, EUR 500 readiness audit, and fixed-price low-downtime upgrade.">
+<meta property="og:title" content="AWS RDS PostgreSQL 14 Extended Support: what it will cost you | Ackly">
+<meta property="og:description" content="Avoid the 1 March 2027 RDS PG14 surcharge ($0.10 to $0.122/vCPU-hr). Free read-only preflight SQL, calculator, and EUR 500 written readiness report.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,11 +23,11 @@
   "@graph": [
     {
       "@type": "Service",
-      "name": "AWS RDS PostgreSQL 14 Low-Downtime Upgrade & Readiness Audit",
+      "name": "AWS RDS PostgreSQL 14 Readiness Audit",
       "provider": { "@type": "Organization", "name": "Ackly", "url": "https://ackly.app/" },
       "areaServed": "EU",
       "offers": [
-        { "@type": "Offer", "name": "PG14 Upgrade Readiness Audit (credited toward upgrade)", "price": "500", "priceCurrency": "EUR", "url": "https://buy.stripe.com/4gM14n2308bK9SSguicfK0g" },
+        { "@type": "Offer", "name": "PG14 Upgrade Readiness Audit", "price": "500", "priceCurrency": "EUR", "url": "https://buy.stripe.com/4gM14n2308bK9SSguicfK0g" },
         { "@type": "Offer", "name": "Async Postgres & EU Ops Aftercare", "price": "199", "priceCurrency": "EUR", "url": "https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a" }
       ]
     },
@@ -248,7 +248,7 @@
     <div class="hero__grid">
       <div>
         <h1>Get off RDS PostgreSQL 14 before the 1 March 2027 surcharge hits.</h1>
-        <p class="lede">On <strong>1 March 2027</strong>, AWS auto-enrolls every remaining RDS PostgreSQL 14 instance into Extended Support at <strong>$0.10 to $0.122/vCPU-hr</strong> (doubled for Multi-AZ standbys, billed on every read replica, zero Reserved Instance discount). Fixed-price readiness audit and low-downtime Blue/Green or logical-replication upgrades from Luxembourg.</p>
+        <p class="lede">On <strong>1 March 2027</strong>, AWS auto-enrolls every remaining RDS PostgreSQL 14 instance into Extended Support at <strong>$0.10 to $0.122/vCPU-hr</strong> (doubled for Multi-AZ standbys, billed on every read replica, zero Reserved Instance discount). The script and the calculator below are free. If you want it in writing, I review your setup and send a report your team can work from.</p>
         <div class="actions">
           <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
           <a class="btn btn--ghost" href="./pg14_preflight.sql" download>Download pg14_preflight.sql (Free)</a>
@@ -287,7 +287,7 @@
             <tr><th>1x db.r5.xlarge Multi-AZ</th><td>8 vCPU (4x2)</td><td class="warn">+$584/mo</td><td class="warn">+$654 to $712/mo</td><td class="warn">$7,008 to $8,550/yr</td></tr>
             <tr><th>5x db.r5.xlarge Multi-AZ fleet</th><td>40 vCPU</td><td class="warn">+$2,920/mo</td><td class="warn">+$3,270 to $3,562/mo</td><td class="warn">$35,040 to $42,749/yr</td></tr>
             <tr><th>PG12 instances on 1 Mar 2027</th><td>Year 3 rate (2x)</td><td class="warn">$0.20/vCPU-hr</td><td class="warn">$0.224 to $0.244/vCPU-hr</td><td class="warn">2x all rows above</td></tr>
-            <tr><th>Fixed-price upgrade to PG16/17</th><td>One-time</td><td class="ok">EUR 1,200 to 2,500</td><td class="ok">Standard support to 2029/2030</td><td class="ok">$0 surcharge</td></tr>
+            <tr><th>Upgraded to PG16/17 in time</th><td>0 vCPU</td><td class="ok">$0</td><td class="ok">$0, standard support to 2029/2030</td><td class="ok">$0</td></tr>
           </tbody>
         </table>
       </div>
@@ -372,14 +372,14 @@
                 </div>
               </dl>
               <div class="roi">
-                <p class="roi__line" id="out-roi-active">Year 1 surcharge <strong id="out-roi-year1">≈ EUR 3,244</strong> vs the fixed <strong>EUR 500 credited Readiness Audit</strong> (<strong id="out-roi-multiple">6.5×</strong>). Payback: <strong id="out-roi-payback">8 weeks (56 days)</strong> of Year 1 surcharge.</p>
-                <p class="roi__line" id="out-roi-empty" hidden>No billable vCPUs selected yet. Add a primary or replica to compare your Year 1 surcharge against the fixed <strong>EUR 500 credited Readiness Audit</strong>.</p>
+                <p class="roi__line" id="out-roi-active">Year 1 surcharge <strong id="out-roi-year1">≈ EUR 3,244</strong>, or $0 if you upgrade in time. The free CLI finds every affected database in your code. The EUR 500 report tells your team how to upgrade each one.</p>
+                <p class="roi__line" id="out-roi-empty" hidden>No billable vCPUs selected yet. Add a primary or replica to see your Year 1 surcharge.</p>
                 <div class="card__buy">
                   <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
                   <a class="btn btn--ghost" href="https://github.com/stephanet88/rds-pg14-audit">Free MIT CLI on GitHub</a>
                 </div>
               </div>
-              <p class="ledger__note">EUR values are approximate at EUR 1 = USD 1.08. Excludes VAT and other AWS charges; the EUR 500 audit fee is 100% credited toward the fixed-price upgrade within 30 days.</p>
+              <p class="ledger__note">EUR values are approximate at EUR 1 = USD 1.08. Excludes VAT and other AWS charges.</p>
             </div>
           </div>
         </div>
@@ -409,33 +409,31 @@
   <section class="sec" id="pricing">
     <div class="sec__num"><span>04</span>Fixed EUR pricing</div>
     <div>
-      <h2>Start with a credited readiness audit, or run our preflight yourself.</h2>
-      <p class="sec__intro">Every engagement is delivered async from Luxembourg by a senior software and DevOps engineer. No retainers required; you keep full AWS account ownership, Terraform/CLI runbook, and rollback plan.</p>
+      <h2>Run the preflight yourself, or get a written report.</h2>
+      <p class="sec__intro">Everything is done in writing from Luxembourg. I never need access to your AWS account, and the upgrade itself stays with your team.</p>
       <div class="cards">
         <article class="card card--hl">
-          <div class="label">Step 1 · Credited in full</div>
+          <div class="label">Written report</div>
           <h3>PG14 Readiness Audit</h3>
           <div class="price">EUR 500 <small>one-time</small></div>
           <ul>
             <li>Exact Extended Support surcharge exposure across all instances, standbys, and replicas</li>
             <li>Full analysis of your <code>pg14_preflight.sql</code> output (zero prod credentials needed)</li>
             <li>Written decision tree (in-place vs Blue/Green vs logical replication) + blocker fix list</li>
-            <li>100% credited if you book the upgrade within 30 days</li>
           </ul>
           <a class="btn btn--primary" href="https://buy.stripe.com/4gM14n2308bK9SSguicfK0g">Book Readiness Audit (EUR 500)</a>
         </article>
 
         <article class="card">
-          <div class="label">Step 2 · Fixed-price execution</div>
-          <h3>Low-Downtime Upgrade</h3>
-          <div class="price">EUR 1,200 to 2,500 <small>fixed</small></div>
+          <div class="label">For AWS consultancies</div>
+          <h3>One page per client</h3>
+          <div class="price">By email <small>fixed quote</small></div>
           <ul>
-            <li>Full snapshot restore rehearsal &amp; timing before touching production</li>
-            <li>RDS Blue/Green (&lt;1 min switchover) or logical replication cutover to PG16/17</li>
-            <li>Extension upgrades, parameter group rebuild, post-cutover <code>ANALYZE</code> &amp; collation REINDEX</li>
-            <li>ExtendedSupport CloudWatch billing alarm + written rollback checklist</li>
+            <li>I run the free script across your clients' Terraform files or AWS exports</li>
+            <li>You get one page per client with the exact fee, ready to send under your name</li>
+            <li>I have not run RDS in production myself, so the upgrade stays with your team</li>
           </ul>
-          <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=RDS%20PG14%20Upgrade%20Scope">Email fleet size for fixed quote</a>
+          <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=RDS%20PG14%20pages%20for%20our%20clients">Ask for a quote</a>
         </article>
 
         <article class="card">
@@ -443,9 +441,9 @@
           <h3>Async Postgres &amp; EU Ops</h3>
           <div class="price">EUR 199 <small>/month</small></div>
           <ul>
-            <li>Quarterly minor-version upgrades &amp; backup restore drills</li>
-            <li>Collation, bloat, and AWS ExtendedSupport / cost-spike monitoring</li>
-            <li>Or full migration off RDS onto hardened Hetzner EU encrypted Postgres</li>
+            <li>For PostgreSQL servers you host yourself in the EU, not for RDS</li>
+            <li>Quarterly minor version updates and a tested backup restore</li>
+            <li>Collation, bloat and disk monitoring</li>
             <li>Cancel any month; zero lock-in</li>
           </ul>
           <a class="btn btn--ghost" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Start Monthly Ops (EUR 199/mo)</a>
@@ -469,7 +467,6 @@
   var MONTHS_PER_YEAR = 12;
   var DAYS_PER_YEAR = 365;
   var EUR_USD = 1.08;
-  var AUDIT_EUR = 500;
   var RATES = {
     "us-east": { y1: 0.1, y2: 0.2, label: "US East" },
     "eu-ireland": { y1: 0.112, y2: 0.224, label: "EU Ireland" },
@@ -504,8 +501,6 @@
     var year2 = roundMoney(monthlyYear2 * MONTHS_PER_YEAR);
     var year1Eur = year1 / EUR_USD;
     var year2Eur = year2 / EUR_USD;
-    var auditUsd = AUDIT_EUR * EUR_USD;
-    var paybackDays = billableVcpus > 0 ? auditUsd / (year1 / DAYS_PER_YEAR) : null;
     return {
       region: rateKey,
       regionLabel: rates.label,
@@ -521,10 +516,7 @@
       year1: year1,
       year2: year2,
       year1Eur: year1Eur,
-      year2Eur: year2Eur,
-      auditUsd: auditUsd,
-      paybackDays: paybackDays,
-      year1MultipleOfAudit: year1Eur / AUDIT_EUR
+      year2Eur: year2Eur
     };
   }
 
@@ -536,33 +528,17 @@
     return Math.round(Number(n)).toLocaleString("en-US");
   }
 
-  function formatPayback(days) {
-    if (days === null || !isFinite(days)) return null;
-    if (days < 1) {
-      var hours = Math.max(1, Math.round(days * 24));
-      return hours + (hours === 1 ? " hour" : " hours") + " (under 1 day)";
-    }
-    var totalDays = Math.round(days);
-    if (totalDays < 7) return totalDays + (totalDays === 1 ? " day" : " days");
-    var weeks = Math.floor(totalDays / 7);
-    var remDays = totalDays % 7;
-    var out = weeks + (weeks === 1 ? " week" : " weeks");
-    if (remDays) out += " " + remDays + (remDays === 1 ? " day" : " days");
-    return out + " (" + formatInt(totalDays) + " days)";
-  }
 
   var PG14Calc = {
     HOURS_PER_MONTH: HOURS_PER_MONTH,
     MONTHS_PER_YEAR: MONTHS_PER_YEAR,
     DAYS_PER_YEAR: DAYS_PER_YEAR,
     EUR_USD: EUR_USD,
-    AUDIT_EUR: AUDIT_EUR,
     RATES: RATES,
     clampNumber: clampNumber,
     computeQuote: computeQuote,
     formatMoney: formatMoney,
-    formatInt: formatInt,
-    formatPayback: formatPayback
+    formatInt: formatInt
   };
   if (typeof window !== "undefined") window.PG14Calc = PG14Calc;
   if (typeof module !== "undefined" && module.exports) module.exports = PG14Calc;
@@ -587,9 +563,7 @@
     year2Eur: byId("out-year2-eur"),
     roiActive: byId("out-roi-active"),
     roiEmpty: byId("out-roi-empty"),
-    roiYear1: byId("out-roi-year1"),
-    roiMultiple: byId("out-roi-multiple"),
-    roiPayback: byId("out-roi-payback")
+    roiYear1: byId("out-roi-year1")
   };
   var required = ["region", "instance", "custom", "primaries", "replicas", "multiAz", "vcpus", "monthly", "year1", "year2"];
   for (var i = 0; i < required.length; i++) {
@@ -622,8 +596,6 @@
         els.roiActive.hidden = false;
         els.roiEmpty.hidden = true;
         els.roiYear1.textContent = "≈ EUR " + formatInt(q.year1Eur);
-        els.roiMultiple.textContent = q.year1MultipleOfAudit.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "×";
-        els.roiPayback.textContent = formatPayback(q.paybackDays);
       }
     }
   }

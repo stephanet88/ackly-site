@@ -72,3 +72,7 @@ for (const [p, ids] of Object.entries({ "aws-tax": ["inputs", "copy-cli", "copy-
   for (const id of ids) assert.ok(read(p).includes(`id="${id}"`), `${p} #${id}`);
 assert.doesNotMatch(intent, /preventDefault|[–—]/);
 console.log("kit pages ok");
+
+// He has not run RDS in production: no page may sell the upgrade itself (22 Dec 2026).
+for (const f of ["index.html", "404.html", "rds/index.html", "aws-tax/index.html", "llms.txt", "llms-full.txt", "fix/aws-rds-pg14-upgrade-preflight-checklist.html", "fix/aws-rds-postgresql-14-extended-support-cost.html"])
+  assert.doesNotMatch(readFileSync(new URL("../" + f, import.meta.url), "utf8"), /1,200 ?(to|–) ?2,500|Low-Downtime Upgrade|credited (100% )?toward the (fixed-price )?upgrade|Agent Exit Kit/i, f);

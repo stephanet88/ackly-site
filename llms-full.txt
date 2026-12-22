@@ -1,6 +1,6 @@
 # Ackly
 
-> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 upgrades, and Shopify app compliance fixes out of Luxembourg. Public EUR pricing, open-source runbooks, browser-side calculators, and written verification logs.
+> Fixed-price EU infrastructure engineering, AWS RDS PostgreSQL 14 cost reports, and Shopify app compliance fixes out of Luxembourg. Public EUR pricing, open-source runbooks, browser-side calculators, and written verification logs.
 
 Operator: Stephane Toue, Ackly, 3 Rue 1900, L-2157 Luxembourg, hello@ackly.app
 Website: https://ackly.app/
@@ -15,7 +15,7 @@ Ackly is an independent engineering practice run by Stephane Toue (Stephane T.),
 | --- | --- | --- | --- |
 | CompanyGraph EU (European Registry FR/NO/FI/CZ, VAT, BODACC & LEI API + MCP) | https://ackly.app/companygraph/ | Ongoing | EUR 0 MIT local CLI & MCP on npm (`companygraph-eu`, `github.com/stephanet88/companygraph-eu`), Founding Hosted API EUR 49/mo Starter (10k credits), EUR 149/mo Growth (50k), EUR 399/mo Scale (250k) |
 | Managed EU Self-Hosting & Ops | https://ackly.app/eu-ops/ | Ongoing | EUR 149 audit (credited), from EUR 490 migration, EUR 199/month ops |
-| AWS RDS PostgreSQL 14 Upgrade | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight & MIT CLI, EUR 500 audit (credited), EUR 1,200 to 2,500 upgrade, EUR 199/month aftercare |
+| AWS RDS PostgreSQL 14 surcharge | https://ackly.app/rds/ | 1 March 2027 | Free SQL preflight & MIT CLI, EUR 500 written audit |
 | Shopify App Compliance Fix | https://ackly.app/compliance/ | 1 January 2027 | Free MIT CLI, EUR 149 single app (pay after fix), EUR 390 agency sweep up to 5 apps |
 
 ## AWS RDS PostgreSQL 14 Extended Support
@@ -61,9 +61,8 @@ Calculator example: 4 billable vCPUs (2 vCPU primary plus 1 replica) costs $292.
 
 | Item | Price | Terms |
 | --- | --- | --- |
-| PG14 Readiness Audit | EUR 500 one-time | Credited 100% toward the fixed-price upgrade if booked within 30 days. No production credentials required. |
-| Low-Downtime Upgrade | EUR 1,200 to 2,500 fixed | RDS Blue/Green (under 1 minute switchover) or logical replication cutover to PG16 or PG17. |
-| Async Postgres & EU Ops | EUR 199/month | Optional. Quarterly minor upgrades, restore drills, ExtendedSupport and cost-spike monitoring. Cancel any month. |
+| PG14 Readiness Audit | EUR 500 one-time | Written report. No production credentials required. The upgrade itself stays with your team. |
+| Async Postgres & EU Ops | EUR 199/month | Optional, for PostgreSQL servers you host yourself in the EU, not for RDS. Quarterly minor updates, restore drills, disk and bloat monitoring. Cancel any month. |
 
 Upgrade targets: PostgreSQL 16 and 17 have standard support through 2029 and 2030 respectively, with $0 Extended Support surcharge. Free preflight SQL is read-only (SELECT-only) and checks PostgreSQL minor version (Blue/Green requires 14.9+), extensions and PostGIS dependents, logical replication slots, tables without primary keys, glibc collation version drift, invalid indexes, prepared transactions, pg_ roles, unknown columns, and storage headroom.
 
