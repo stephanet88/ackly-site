@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ackly.app/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/naf-2025/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ackly.app/companygraph/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://ackly.app/eu-ops/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://ackly.app/rds/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://ackly.app/aws-tax/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ackly.app/companygraph/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ackly.app/eu-ops/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ackly.app/rds/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ackly.app/aws-tax/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/deadlines/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/gadget/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/compliance/</loc><lastmod>2026-12-22</lastmod></url>
@@ -22,8 +22,8 @@
   <url><loc>https://ackly.app/fix/shopify-network-access-30-url-limit.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ackly.app/fix/marketplace-connect-not-syncing-inventory.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ackly.app/fix/ebay-sku-not-matching-shopify.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ackly.app/fix/oversold-on-ebay-after-shopify-sale.html</loc><lastmod>2026-12-13</lastmod></url>
