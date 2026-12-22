@@ -8,7 +8,7 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 ## For groups with a grant
 
 - [River map and water numbers](https://ackly.app/watershed-map/): for US watershed groups applying to Reclamation notice R26AS00349 (WaterSMART Cooperative Watershed Management Program, Phase I, next closing 24 February 2027). A printable map, sourced numbers and an online map. USD 450 per watershed.
-- [Online archive](https://ackly.app/community-archive/): recordings, photographs and papers on a searchable site for community groups with a heritage grant in the UK or Ireland. GBP 4,500 for up to 200 items with five years online, GBP 2,900 for the first two groups.
+- [Online archive](https://ackly.app/community-archive/): recordings, photographs and papers on a searchable site for community groups with a heritage grant in the UK or Ireland. GBP 4,500 for up to 200 items with five years online, GBP 2,900 for the first two groups. The first ten items go online on a private link for free, before any payment.
 
 ## For software teams
 
