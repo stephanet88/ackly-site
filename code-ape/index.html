@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveau code APE 2027 : cherchez votre ancien code</title>
+<meta name="description" content="Tous les codes APE changent le 1er janvier 2027. Cherchez votre ancien code ou votre métier et voyez le nouveau code que l'Insee a donné aux entreprises.">
+<link rel="canonical" href="https://ackly.app/code-ape/">
+<meta name="theme-color" content="#f5c242">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://ackly.app/code-ape/">
+<meta property="og:title" content="Nouveau code APE 2027 : cherchez votre ancien code">
+<meta property="og:description" content="Tous les codes APE changent le 1er janvier 2027. Cherchez votre ancien code ou votre métier et voyez le nouveau code que l'Insee a donné aux entreprises.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/ackly.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  h1 { max-width: 20ch; font-size: clamp(2rem, 4.6vw, 3.4rem); }
+  h2 + p, h3 + p { margin-top: .75rem; }
+  h3 { margin-top: 2rem; }
+  .counts { list-style: none; margin: 1.5rem 0; padding: 0; border-top: 2px solid var(--rule-strong); max-width: 40rem; }
+  .counts li { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .counts b { font: 600 1.35rem/1.2 var(--data); }
+  .counts strong { font: 600 1.35rem/1.2 var(--data); text-align: right; }
+  .counts span { grid-column: 1 / -1; }
+  .counts small { grid-column: 1 / -1; color: var(--ink-2); font-size: .9rem; }
+  .alert { background: var(--exception-wash); padding: 1rem; border-radius: 4px; }
+  .insee { max-width: 65ch; color: var(--ink-2); }
+  .insee ul { padding-left: 1.1rem; }
+  .split summary { cursor: pointer; padding: .8rem 0; border-bottom: 1px solid var(--rule); max-width: 50rem; }
+  .btn { display: inline-block; margin-top: 1.25rem; padding: .7rem 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; background: var(--ink); color: #fff; }
+  .lookup { margin-top: 1.5rem; max-width: 34rem; }
+  .lookup label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  .lookup input { font: inherit; width: 100%; padding: .6rem .75rem; border: 1px solid var(--field-border); border-radius: 6px; }
+  .lookup input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .fixes b { font-family: var(--data); margin-right: .4rem; }
+  .fixes small { display: block; color: var(--ink-2); font-weight: 400; }
+</style>
+</head>
+<body class="watch">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="../" aria-label="Ackly, accueil">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Ackly</span>
+    </a>
+    <nav aria-label="Codes APE">
+      <ul>
+        <li><a href="./" aria-current="page">Tous les codes APE</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section aria-labelledby="hero-title">
+    <h1 id="hero-title">Quel est votre nouveau code APE en 2027 ?</h1>
+    <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les 200 codes les plus courants, qui couvrent 95 % des entreprises actives.</p>
+    <div class="lookup" id="recherche" hidden>
+      <label for="q">Votre ancien code, ou un mot de votre métier</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="56.10C ou boulangerie">
+      <p id="nombre" aria-live="polite"></p>
+    </div>
+  </section>
+  <section data-section aria-labelledby="s-A">
+    <h2 id="s-A">Agriculture, sylviculture et pêche</h2>
+    <ul class="fixes">
+<li data-code="01.11Z"><a href="01-11z/"><b>01.11Z</b> Culture de céréales (à l'exception du riz), de légumineuses et de graines oléagineuses<small>Le plus souvent 01.11Y en 2027</small></a></li>
+<li data-code="01.13Z"><a href="01-13z/"><b>01.13Z</b> Culture de légumes, de melons, de racines et de tubercules<small>Le plus souvent 01.13Y en 2027</small></a></li>
+<li data-code="01.19Z"><a href="01-19z/"><b>01.19Z</b> Autres cultures non permanentes<small>Le plus souvent 01.19Y en 2027</small></a></li>
+<li data-code="01.21Z"><a href="01-21z/"><b>01.21Z</b> Culture de la vigne<small>Le plus souvent 01.21Y en 2027</small></a></li>
+<li data-code="01.24Z"><a href="01-24z/"><b>01.24Z</b> Culture de fruits à pépins et à noyau<small>Le plus souvent 01.24Y en 2027</small></a></li>
+<li data-code="01.41Z"><a href="01-41z/"><b>01.41Z</b> Élevage de vaches laitières<small>Le plus souvent 01.41Y en 2027</small></a></li>
+<li data-code="01.42Z"><a href="01-42z/"><b>01.42Z</b> Élevage d'autres bovins et de buffles<small>Le plus souvent 01.42Y en 2027</small></a></li>
+<li data-code="01.43Z"><a href="01-43z/"><b>01.43Z</b> Élevage de chevaux et d'autres équidés<small>Le plus souvent 01.43Y en 2027</small></a></li>
+<li data-code="01.45Z"><a href="01-45z/"><b>01.45Z</b> Élevage d'ovins et de caprins<small>Le plus souvent 01.45Y en 2027</small></a></li>
+<li data-code="01.47Z"><a href="01-47z/"><b>01.47Z</b> Élevage de volailles<small>Le plus souvent 01.47Y en 2027</small></a></li>
+<li data-code="01.49Z"><a href="01-49z/"><b>01.49Z</b> Élevage d'autres animaux<small>Le plus souvent 01.48J en 2027</small></a></li>
+<li data-code="01.50Z"><a href="01-50z/"><b>01.50Z</b> Culture et élevage associés<small>Le plus souvent 01.50Y en 2027</small></a></li>
+<li data-code="01.61Z"><a href="01-61z/"><b>01.61Z</b> Activités de soutien aux cultures<small>Le plus souvent 01.61Y en 2027</small></a></li>
+<li data-code="01.62Z"><a href="01-62z/"><b>01.62Z</b> Activités de soutien à la production animale<small>Le plus souvent 01.62Y en 2027</small></a></li>
+<li data-code="02.10Z"><a href="02-10z/"><b>02.10Z</b> Sylviculture et autres activités forestières<small>Le plus souvent 02.10Y en 2027</small></a></li>
+<li data-code="02.20Z"><a href="02-20z/"><b>02.20Z</b> Exploitation forestière<small>Le plus souvent 02.20Y en 2027</small></a></li>
+<li data-code="02.40Z"><a href="02-40z/"><b>02.40Z</b> Services de soutien à l'exploitation forestière<small>Le plus souvent 02.40Y en 2027</small></a></li>
+<li data-code="03.11Z"><a href="03-11z/"><b>03.11Z</b> Pêche en mer<small>Le plus souvent 03.11Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-C">
+    <h2 id="s-C">Industrie manufacturière</h2>
+    <ul class="fixes">
+<li data-code="10.71C"><a href="10-71c/"><b>10.71C</b> Boulangerie et boulangerie-pâtisserie<small>Le plus souvent 10.71H en 2027</small></a></li>
+<li data-code="10.71D"><a href="10-71d/"><b>10.71D</b> Pâtisserie<small>Le plus souvent 10.71J en 2027</small></a></li>
+<li data-code="13.92Z"><a href="13-92z/"><b>13.92Z</b> Fabrication d'articles textiles, sauf habillement<small>Le plus souvent 13.92Y en 2027</small></a></li>
+<li data-code="14.13Z"><a href="14-13z/"><b>14.13Z</b> Fabrication de vêtements de dessus<small>Le plus souvent 14.21Y en 2027</small></a></li>
+<li data-code="14.19Z"><a href="14-19z/"><b>14.19Z</b> Fabrication d'autres vêtements et accessoires<small>Le plus souvent 14.29Y en 2027</small></a></li>
+<li data-code="16.29Z"><a href="16-29z/"><b>16.29Z</b> Fabrication d'objets divers en bois ; fabrication d'objets en liège, vannerie et sparterie<small>Le plus souvent 16.28Y en 2027</small></a></li>
+<li data-code="18.12Z"><a href="18-12z/"><b>18.12Z</b> Autre imprimerie (labeur)<small>Le plus souvent 18.12Y en 2027</small></a></li>
+<li data-code="18.13Z"><a href="18-13z/"><b>18.13Z</b> Activités de pré-presse<small>Le plus souvent 18.13Y en 2027</small></a></li>
+<li data-code="23.41Z"><a href="23-41z/"><b>23.41Z</b> Fabrication d'articles céramiques à usage domestique ou ornemental<small>Le plus souvent 23.41Y en 2027</small></a></li>
+<li data-code="25.62B"><a href="25-62b/"><b>25.62B</b> Mécanique industrielle<small>Le plus souvent 25.53Y en 2027</small></a></li>
+<li data-code="31.09B"><a href="31-09b/"><b>31.09B</b> Fabrication d’autres meubles et industries connexes de l’ameublement<small>Le plus souvent 31.00J en 2027</small></a></li>
+<li data-code="32.13Z"><a href="32-13z/"><b>32.13Z</b> Fabrication d’articles de bijouterie fantaisie et articles similaires<small>Le plus souvent 32.13Y en 2027</small></a></li>
+<li data-code="32.50A"><a href="32-50a/"><b>32.50A</b> Fabrication de matériel médico-chirurgical et dentaire<small>Le plus souvent 32.50Y en 2027</small></a></li>
+<li data-code="32.99Z"><a href="32-99z/"><b>32.99Z</b> Autres activités manufacturières n.c.a.<small>Le plus souvent 32.99Y en 2027</small></a></li>
+<li data-code="33.12Z"><a href="33-12z/"><b>33.12Z</b> Réparation de machines et équipements mécaniques<small>Le plus souvent 33.12Y en 2027</small></a></li>
+<li data-code="33.20A"><a href="33-20a/"><b>33.20A</b> Installation de structures métalliques, chaudronnées et de tuyauterie<small>Le plus souvent 33.20Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-D">
+    <h2 id="s-D">Production et distribution d’électricité, de gaz, de vapeur et d’air conditionné</h2>
+    <ul class="fixes">
+<li data-code="35.11Z"><a href="35-11z/"><b>35.11Z</b> Production d'électricité<small>Le plus souvent 35.12Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-E">
+    <h2 id="s-E">Production et distribution d’eau ; assainissement, gestion des déchets et dépollution</h2>
+    <ul class="fixes">
+<li data-code="38.32Z"><a href="38-32z/"><b>38.32Z</b> Récupération de déchets triés<small>Le plus souvent 38.21Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-F">
+    <h2 id="s-F">Construction</h2>
+    <ul class="fixes">
+<li data-code="41.20A"><a href="41-20a/"><b>41.20A</b> Construction de maisons individuelles<small>Le plus souvent 41.00G en 2027</small></a></li>
+<li data-code="41.20B"><a href="41-20b/"><b>41.20B</b> Construction d'autres bâtiments<small>Le plus souvent 41.00H en 2027</small></a></li>
+<li data-code="42.99Z"><a href="42-99z/"><b>42.99Z</b> Construction d'autres ouvrages de génie civil n.c.a.<small>Le plus souvent 42.99Y en 2027</small></a></li>
+<li data-code="43.12A"><a href="43-12a/"><b>43.12A</b> Travaux de terrassement courants et travaux préparatoires<small>Le plus souvent 43.12G en 2027</small></a></li>
+<li data-code="43.21A"><a href="43-21a/"><b>43.21A</b> Travaux d'installation électrique dans tous locaux<small>Le plus souvent 43.21G en 2027</small></a></li>
+<li data-code="43.22A"><a href="43-22a/"><b>43.22A</b> Travaux d'installation d'eau et de gaz en tous locaux<small>Le plus souvent 43.22G en 2027</small></a></li>
+<li data-code="43.22B"><a href="43-22b/"><b>43.22B</b> Travaux d'installation d'équipements thermiques et de climatisation<small>Le plus souvent 43.22H en 2027</small></a></li>
+<li data-code="43.29A"><a href="43-29a/"><b>43.29A</b> Travaux d'isolation<small>Le plus souvent 43.23Y en 2027</small></a></li>
+<li data-code="43.31Z"><a href="43-31z/"><b>43.31Z</b> Travaux de plâtrerie<small>Le plus souvent 43.31Y en 2027</small></a></li>
+<li data-code="43.32A"><a href="43-32a/"><b>43.32A</b> Travaux de menuiserie bois et PVC<small>Le plus souvent 43.32G en 2027</small></a></li>
+<li data-code="43.32B"><a href="43-32b/"><b>43.32B</b> Travaux de menuiserie métallique et serrurerie<small>Le plus souvent 43.32H en 2027</small></a></li>
+<li data-code="43.33Z"><a href="43-33z/"><b>43.33Z</b> Travaux de revêtement des sols et des murs<small>Le plus souvent 43.33Y en 2027</small></a></li>
+<li data-code="43.34Z"><a href="43-34z/"><b>43.34Z</b> Travaux de peinture et vitrerie<small>Le plus souvent 43.34G en 2027</small></a></li>
+<li data-code="43.39Z"><a href="43-39z/"><b>43.39Z</b> Autres travaux de finition<small>Le plus souvent 43.35Y en 2027</small></a></li>
+<li data-code="43.91A"><a href="43-91a/"><b>43.91A</b> Travaux de charpente<small>Le plus souvent 43.41G en 2027</small></a></li>
+<li data-code="43.91B"><a href="43-91b/"><b>43.91B</b> Travaux de couverture par éléments<small>Le plus souvent 43.41H en 2027</small></a></li>
+<li data-code="43.99A"><a href="43-99a/"><b>43.99A</b> Travaux d'étanchéification<small>Le plus souvent 43.41J en 2027</small></a></li>
+<li data-code="43.99C"><a href="43-99c/"><b>43.99C</b> Travaux de maçonnerie générale et gros œuvre de bâtiment<small>Le plus souvent 43.91Y en 2027</small></a></li>
+<li data-code="43.99D"><a href="43-99d/"><b>43.99D</b> Autres travaux spécialisés de construction<small>Le plus souvent 43.99H en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-G">
+    <h2 id="s-G">Commerce</h2>
+    <ul class="fixes">
+<li data-code="45.11Z"><a href="45-11z/"><b>45.11Z</b> Commerce de voitures et de véhicules automobiles légers<small>Le plus souvent 47.81Y en 2027</small></a></li>
+<li data-code="45.32Z"><a href="45-32z/"><b>45.32Z</b> Commerce de détail d'équipements automobiles<small>Le plus souvent 47.82Y en 2027</small></a></li>
+<li data-code="46.18Z"><a href="46-18z/"><b>46.18Z</b> Intermédiaires spécialisés dans le commerce d'autres produits spécifiques<small>Le plus souvent 46.18Y en 2027</small></a></li>
+<li data-code="46.19B"><a href="46-19b/"><b>46.19B</b> Autres intermédiaires du commerce en produits divers<small>Le plus souvent 46.19H en 2027</small></a></li>
+<li data-code="46.34Z"><a href="46-34z/"><b>46.34Z</b> Commerce de gros (commerce interentreprises) de boissons<small>Le plus souvent 46.34Y en 2027</small></a></li>
+<li data-code="46.42Z"><a href="46-42z/"><b>46.42Z</b> Commerce de gros (commerce interentreprises) d'habillement et de chaussures<small>Le plus souvent 46.42Y en 2027</small></a></li>
+<li data-code="46.49Z"><a href="46-49z/"><b>46.49Z</b> Commerce de gros (commerce interentreprises) d'autres biens domestiques<small>Le plus souvent 46.49Y en 2027</small></a></li>
+<li data-code="46.69B"><a href="46-69b/"><b>46.69B</b> Commerce de gros (commerce interentreprises) de fournitures et équipements industriels divers<small>Le plus souvent 46.64J en 2027</small></a></li>
+<li data-code="46.73A"><a href="46-73a/"><b>46.73A</b> Commerce de gros (commerce interentreprises) de bois et de matériaux de construction<small>Le plus souvent 46.83G en 2027</small></a></li>
+<li data-code="46.90Z"><a href="46-90z/"><b>46.90Z</b> Commerce de gros (commerce interentreprises) non spécialisé<small>Le plus souvent 46.90Y en 2027</small></a></li>
+<li data-code="47.11B"><a href="47-11b/"><b>47.11B</b> Commerce d'alimentation générale<small>Le plus souvent 47.11G en 2027</small></a></li>
+<li data-code="47.11D"><a href="47-11d/"><b>47.11D</b> Supermarchés<small>Le plus souvent 47.11J en 2027</small></a></li>
+<li data-code="47.19B"><a href="47-19b/"><b>47.19B</b> Autres commerces de détail en magasin non spécialisé<small>Le plus souvent 47.12H en 2027</small></a></li>
+<li data-code="47.22Z"><a href="47-22z/"><b>47.22Z</b> Commerce de détail de viandes et de produits à base de viande en magasin spécialisé<small>Le plus souvent 47.22Y en 2027</small></a></li>
+<li data-code="47.25Z"><a href="47-25z/"><b>47.25Z</b> Commerce de détail de boissons en magasin spécialisé<small>Le plus souvent 47.25Y en 2027</small></a></li>
+<li data-code="47.26Z"><a href="47-26z/"><b>47.26Z</b> Commerce de détail de produits à base de tabac en magasin spécialisé<small>Le plus souvent 47.92H en 2027</small></a></li>
+<li data-code="47.29Z"><a href="47-29z/"><b>47.29Z</b> Autres commerces de détail alimentaires en magasin spécialisé<small>Le plus souvent 47.27H en 2027</small></a></li>
+<li data-code="47.59A"><a href="47-59a/"><b>47.59A</b> Commerce de détail de meubles<small>Le plus souvent 47.55G en 2027</small></a></li>
+<li data-code="47.59B"><a href="47-59b/"><b>47.59B</b> Commerce de détail d'autres équipements du foyer<small>Le plus souvent 47.55H en 2027</small></a></li>
+<li data-code="47.61Z"><a href="47-61z/"><b>47.61Z</b> Commerce de détail de livres en magasin spécialisé<small>Le plus souvent 47.61Y en 2027</small></a></li>
+<li data-code="47.62Z"><a href="47-62z/"><b>47.62Z</b> Commerce de détail de journaux et papeterie en magasin spécialisé<small>Le plus souvent 47.62Y en 2027</small></a></li>
+<li data-code="47.64Z"><a href="47-64z/"><b>47.64Z</b> Commerce de détail d'articles de sport en magasin spécialisé<small>Le plus souvent 47.63Y en 2027</small></a></li>
+<li data-code="47.71Z"><a href="47-71z/"><b>47.71Z</b> Commerce de détail d'habillement en magasin spécialisé<small>Le plus souvent 47.71Y en 2027</small></a></li>
+<li data-code="47.73Z"><a href="47-73z/"><b>47.73Z</b> Commerce de détail de produits pharmaceutiques en magasin spécialisé<small>Le plus souvent 47.73Y en 2027</small></a></li>
+<li data-code="47.75Z"><a href="47-75z/"><b>47.75Z</b> Commerce de détail de parfumerie et de produits de beauté en magasin spécialisé<small>Le plus souvent 47.75Y en 2027</small></a></li>
+<li data-code="47.76Z"><a href="47-76z/"><b>47.76Z</b> Commerce de détail de fleurs, plantes, graines, engrais, animaux de compagnie et aliments pour ces animaux en magasin spécialisé<small>Le plus souvent 47.76Y en 2027</small></a></li>
+<li data-code="47.78A"><a href="47-78a/"><b>47.78A</b> Commerces de détail d'optique<small>Le plus souvent 47.74G en 2027</small></a></li>
+<li data-code="47.78C"><a href="47-78c/"><b>47.78C</b> Autres commerces de détail spécialisés divers<small>Le plus souvent 47.78H en 2027</small></a></li>
+<li data-code="47.79Z"><a href="47-79z/"><b>47.79Z</b> Commerce de détail de biens d'occasion en magasin<small>Le plus souvent 47.79H en 2027</small></a></li>
+<li data-code="47.81Z"><a href="47-81z/"><b>47.81Z</b> Commerce de détail alimentaire sur éventaires et marchés<small>Le plus souvent 47.21Y en 2027</small></a></li>
+<li data-code="47.82Z"><a href="47-82z/"><b>47.82Z</b> Commerce de détail de textiles, d'habillement et de chaussures sur éventaires et marchés<small>Le plus souvent 47.71Y en 2027</small></a></li>
+<li data-code="47.89Z"><a href="47-89z/"><b>47.89Z</b> Autres commerces de détail sur éventaires et marchés<small>Le plus souvent 47.12H en 2027</small></a></li>
+<li data-code="47.91A"><a href="47-91a/"><b>47.91A</b> Vente à distance sur catalogue général<small>Le plus souvent 47.12H en 2027</small></a></li>
+<li data-code="47.91B"><a href="47-91b/"><b>47.91B</b> Vente à distance sur catalogue spécialisé<small>Le plus souvent 47.71Y en 2027</small></a></li>
+<li data-code="47.99A"><a href="47-99a/"><b>47.99A</b> Vente à domicile<small>Le plus souvent 47.12H en 2027</small></a></li>
+<li data-code="47.99B"><a href="47-99b/"><b>47.99B</b> Vente par automates et autres commerces de détail hors magasin, éventaires ou marchés n.c.a.<small>Le plus souvent 47.12H en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-H">
+    <h2 id="s-H">Transports et entreposage</h2>
+    <ul class="fixes">
+<li data-code="49.32Z"><a href="49-32z/"><b>49.32Z</b> Transports de voyageurs par taxis<small>Le plus souvent 49.33G en 2027</small></a></li>
+<li data-code="49.41A"><a href="49-41a/"><b>49.41A</b> Transports routiers de fret interurbains<small>Le plus souvent 49.41G en 2027</small></a></li>
+<li data-code="49.41B"><a href="49-41b/"><b>49.41B</b> Transports routiers de fret de proximité<small>Le plus souvent 49.41H en 2027</small></a></li>
+<li data-code="53.20Z"><a href="53-20z/"><b>53.20Z</b> Autres activités de poste et de courrier<small>Le plus souvent 53.20H en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-I">
+    <h2 id="s-I">Hébergement et restauration</h2>
+    <ul class="fixes">
+<li data-code="55.10Z"><a href="55-10z/"><b>55.10Z</b> Hôtels et hébergement similaire<small>Le plus souvent 55.10Y en 2027</small></a></li>
+<li data-code="55.20Z"><a href="55-20z/"><b>55.20Z</b> Hébergement touristique et autre hébergement de courte durée<small>Le plus souvent 55.20Y en 2027</small></a></li>
+<li data-code="56.10A"><a href="56-10a/"><b>56.10A</b> Restauration traditionnelle<small>Le plus souvent 56.11G en 2027</small></a></li>
+<li data-code="56.10C"><a href="56-10c/"><b>56.10C</b> Restauration de type rapide<small>Le plus souvent 56.11J en 2027</small></a></li>
+<li data-code="56.21Z"><a href="56-21z/"><b>56.21Z</b> Services des traiteurs<small>Le plus souvent 56.21Y en 2027</small></a></li>
+<li data-code="56.30Z"><a href="56-30z/"><b>56.30Z</b> Débits de boissons<small>Le plus souvent 56.30Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-J">
+    <h2 id="s-J">Édition, diffusion et activités de production et de distribution de contenu</h2>
+    <ul class="fixes">
+<li data-code="58.11Z"><a href="58-11z/"><b>58.11Z</b> Édition de livres<small>Le plus souvent 58.11Y en 2027</small></a></li>
+<li data-code="58.13Z"><a href="58-13z/"><b>58.13Z</b> Édition de journaux<small>Le plus souvent 58.12Y en 2027</small></a></li>
+<li data-code="58.14Z"><a href="58-14z/"><b>58.14Z</b> Édition de revues et périodiques<small>Le plus souvent 58.13Y en 2027</small></a></li>
+<li data-code="58.29C"><a href="58-29c/"><b>58.29C</b> Edition de logiciels applicatifs<small>Le plus souvent 58.29Y en 2027</small></a></li>
+<li data-code="59.11A"><a href="59-11a/"><b>59.11A</b> Production de films et de programmes pour la télévision<small>Le plus souvent 59.11G en 2027</small></a></li>
+<li data-code="59.11B"><a href="59-11b/"><b>59.11B</b> Production de films institutionnels et publicitaires<small>Le plus souvent 59.11H en 2027</small></a></li>
+<li data-code="59.11C"><a href="59-11c/"><b>59.11C</b> Production de films pour le cinéma<small>Le plus souvent 59.11J en 2027</small></a></li>
+<li data-code="59.12Z"><a href="59-12z/"><b>59.12Z</b> Post-production de films cinématographiques, de vidéo et de programmes de télévision<small>Le plus souvent 59.12Y en 2027</small></a></li>
+<li data-code="59.20Z"><a href="59-20z/"><b>59.20Z</b> Enregistrement sonore et édition musicale<small>Le plus souvent 59.20Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-K">
+    <h2 id="s-K">Télécommunications, programmation informatique, conseil, infrastructure informatique et autres activités de service d'information</h2>
+    <ul class="fixes">
+<li data-code="62.01Z"><a href="62-01z/"><b>62.01Z</b> Programmation informatique<small>Le plus souvent 62.10Y en 2027</small></a></li>
+<li data-code="62.02A"><a href="62-02a/"><b>62.02A</b> Conseil en systèmes et logiciels informatiques<small>Le plus souvent 62.20G en 2027</small></a></li>
+<li data-code="62.09Z"><a href="62-09z/"><b>62.09Z</b> Autres activités informatiques<small>Le plus souvent 62.90Y en 2027</small></a></li>
+<li data-code="63.11Z"><a href="63-11z/"><b>63.11Z</b> Traitement de données, hébergement et activités connexes<small>Le plus souvent 63.10Y en 2027</small></a></li>
+<li data-code="63.12Z"><a href="63-12z/"><b>63.12Z</b> Portails Internet<small>Le plus souvent 63.91Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-L">
+    <h2 id="s-L">Activités financières et d’assurance</h2>
+    <ul class="fixes">
+<li data-code="64.20Z"><a href="64-20z/"><b>64.20Z</b> Activités des sociétés holding<small>Le plus souvent 64.21Y en 2027</small></a></li>
+<li data-code="64.30Z"><a href="64-30z/"><b>64.30Z</b> Fonds de placement et entités financières similaires<small>Le plus souvent 64.32Y en 2027</small></a></li>
+<li data-code="66.19A"><a href="66-19a/"><b>66.19A</b> Supports juridiques de gestion de patrimoine mobilier<small>Le plus souvent 66.19G en 2027</small></a></li>
+<li data-code="66.19B"><a href="66-19b/"><b>66.19B</b> Autres activités auxiliaires de services financiers, hors assurance et caisses de retraite, n.c.a.<small>Le plus souvent 66.19H en 2027</small></a></li>
+<li data-code="66.22Z"><a href="66-22z/"><b>66.22Z</b> Activités des agents et courtiers d'assurances<small>Le plus souvent 66.22Y en 2027</small></a></li>
+<li data-code="66.30Z"><a href="66-30z/"><b>66.30Z</b> Gestion de fonds<small>Le plus souvent 66.30Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-M">
+    <h2 id="s-M">Activités immobilières</h2>
+    <ul class="fixes">
+<li data-code="41.10A"><a href="41-10a/"><b>41.10A</b> Promotion immobilière de logements<small>Le plus souvent 68.12Y en 2027</small></a></li>
+<li data-code="41.10D"><a href="41-10d/"><b>41.10D</b> Supports juridiques de programmes<small>Le plus souvent 68.32G en 2027</small></a></li>
+<li data-code="68.10Z"><a href="68-10z/"><b>68.10Z</b> Activités des marchands de biens immobiliers<small>Le plus souvent 68.11Y en 2027</small></a></li>
+<li data-code="68.20A"><a href="68-20a/"><b>68.20A</b> Location de logements<small>Le plus souvent 68.20G en 2027</small></a></li>
+<li data-code="68.20B"><a href="68-20b/"><b>68.20B</b> Location de terrains et d'autres biens immobiliers<small>Le plus souvent 68.20H en 2027</small></a></li>
+<li data-code="68.31Z"><a href="68-31z/"><b>68.31Z</b> Agences immobilières<small>Le plus souvent 68.31Y en 2027</small></a></li>
+<li data-code="68.32A"><a href="68-32a/"><b>68.32A</b> Administration d'immeubles et autres biens immobiliers<small>Le plus souvent 68.32H en 2027</small></a></li>
+<li data-code="68.32B"><a href="68-32b/"><b>68.32B</b> Supports juridiques de gestion de patrimoine immobilier<small>Le plus souvent 68.32G en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-N">
+    <h2 id="s-N">Activités spécialisées, scientifiques et techniques</h2>
+    <ul class="fixes">
+<li data-code="69.10Z"><a href="69-10z/"><b>69.10Z</b> Activités juridiques<small>Le plus souvent 69.10Y en 2027</small></a></li>
+<li data-code="69.20Z"><a href="69-20z/"><b>69.20Z</b> Activités comptables<small>Le plus souvent 69.20Y en 2027</small></a></li>
+<li data-code="70.10Z"><a href="70-10z/"><b>70.10Z</b> Activités des sièges sociaux<small>Le plus souvent 70.10Y en 2027</small></a></li>
+<li data-code="70.21Z"><a href="70-21z/"><b>70.21Z</b> Conseil en relations publiques et communication<small>Le plus souvent 73.30Y en 2027</small></a></li>
+<li data-code="70.22Z"><a href="70-22z/"><b>70.22Z</b> Conseil pour les affaires et autres conseils de gestion<small>Le plus souvent 70.20Y en 2027</small></a></li>
+<li data-code="71.11Z"><a href="71-11z/"><b>71.11Z</b> Activités d'architecture<small>Le plus souvent 71.11Y en 2027</small></a></li>
+<li data-code="71.12B"><a href="71-12b/"><b>71.12B</b> Ingénierie, études techniques<small>Le plus souvent 71.12Y en 2027</small></a></li>
+<li data-code="71.20B"><a href="71-20b/"><b>71.20B</b> Analyses, essais et inspections techniques<small>Le plus souvent 71.20H en 2027</small></a></li>
+<li data-code="72.19Z"><a href="72-19z/"><b>72.19Z</b> Recherche-développement en autres sciences physiques et naturelles<small>Le plus souvent 72.10H en 2027</small></a></li>
+<li data-code="73.11Z"><a href="73-11z/"><b>73.11Z</b> Activités des agences de publicité<small>Le plus souvent 73.11Y en 2027</small></a></li>
+<li data-code="74.10Z"><a href="74-10z/"><b>74.10Z</b> Activités spécialisées de design<small>Le plus souvent 74.12Y en 2027</small></a></li>
+<li data-code="74.20Z"><a href="74-20z/"><b>74.20Z</b> Activités photographiques<small>Le plus souvent 74.20Y en 2027</small></a></li>
+<li data-code="74.30Z"><a href="74-30z/"><b>74.30Z</b> Traduction et interprétation<small>Le plus souvent 74.30Y en 2027</small></a></li>
+<li data-code="74.90A"><a href="74-90a/"><b>74.90A</b> Activité des économistes de la construction<small>Le plus souvent 74.99Y en 2027</small></a></li>
+<li data-code="74.90B"><a href="74-90b/"><b>74.90B</b> Activités spécialisées, scientifiques et techniques diverses<small>Le plus souvent 74.99Y en 2027</small></a></li>
+<li data-code="75.00Z"><a href="75-00z/"><b>75.00Z</b> Activités vétérinaires<small>Le plus souvent 75.00Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-O">
+    <h2 id="s-O">Activités de service administratif et de soutien</h2>
+    <ul class="fixes">
+<li data-code="77.11A"><a href="77-11a/"><b>77.11A</b> Location de courte durée de voitures et de véhicules automobiles légers<small>Le plus souvent 77.11Y en 2027</small></a></li>
+<li data-code="77.21Z"><a href="77-21z/"><b>77.21Z</b> Location et location-bail d'articles de loisirs et de sport<small>Le plus souvent 77.21Y en 2027</small></a></li>
+<li data-code="77.29Z"><a href="77-29z/"><b>77.29Z</b> Location et location-bail d'autres biens personnels et domestiques<small>Le plus souvent 77.22Y en 2027</small></a></li>
+<li data-code="77.39Z"><a href="77-39z/"><b>77.39Z</b> Location et location-bail d'autres machines, équipements et biens matériels n.c.a.<small>Le plus souvent 77.39Y en 2027</small></a></li>
+<li data-code="78.30Z"><a href="78-30z/"><b>78.30Z</b> Autre mise à disposition de ressources humaines<small>Le plus souvent 78.20H en 2027</small></a></li>
+<li data-code="79.90Z"><a href="79-90z/"><b>79.90Z</b> Autres services de réservation et activités connexes<small>Le plus souvent 79.90Y en 2027</small></a></li>
+<li data-code="80.10Z"><a href="80-10z/"><b>80.10Z</b> Activités de sécurité privée<small>Le plus souvent 80.01Y en 2027</small></a></li>
+<li data-code="81.21Z"><a href="81-21z/"><b>81.21Z</b> Nettoyage courant des bâtiments<small>Le plus souvent 81.21Y en 2027</small></a></li>
+<li data-code="81.22Z"><a href="81-22z/"><b>81.22Z</b> Autres activités de nettoyage des bâtiments et nettoyage industriel<small>Le plus souvent 81.22Y en 2027</small></a></li>
+<li data-code="81.29B"><a href="81-29b/"><b>81.29B</b> Autres activités de nettoyage n.c.a.<small>Le plus souvent 81.23H en 2027</small></a></li>
+<li data-code="81.30Z"><a href="81-30z/"><b>81.30Z</b> Services d'aménagement paysager<small>Le plus souvent 81.30Y en 2027</small></a></li>
+<li data-code="82.11Z"><a href="82-11z/"><b>82.11Z</b> Services administratifs combinés de bureau<small>Le plus souvent 82.10Y en 2027</small></a></li>
+<li data-code="82.19Z"><a href="82-19z/"><b>82.19Z</b> Photocopie, préparation de documents et autres activités spécialisées de soutien de bureau<small>Le plus souvent 82.10Y en 2027</small></a></li>
+<li data-code="82.30Z"><a href="82-30z/"><b>82.30Z</b> Organisation de foires, salons professionnels et congrès<small>Le plus souvent 82.30Y en 2027</small></a></li>
+<li data-code="82.99Z"><a href="82-99z/"><b>82.99Z</b> Autres activités de soutien aux entreprises n.c.a.<small>Le plus souvent 82.99Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-P">
+    <h2 id="s-P">Administration publique et défense ; sécurité sociale obligatoire</h2>
+    <ul class="fixes">
+<li data-code="84.11Z"><a href="84-11z/"><b>84.11Z</b> Administration publique générale<small>Le plus souvent 84.11Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-Q">
+    <h2 id="s-Q">Enseignement</h2>
+    <ul class="fixes">
+<li data-code="85.31Z"><a href="85-31z/"><b>85.31Z</b> Enseignement secondaire général<small>Le plus souvent 85.31Y en 2027</small></a></li>
+<li data-code="85.42Z"><a href="85-42z/"><b>85.42Z</b> Enseignement supérieur<small>Le plus souvent 85.40Y en 2027</small></a></li>
+<li data-code="85.51Z"><a href="85-51z/"><b>85.51Z</b> Enseignement de disciplines sportives et d'activités de loisirs<small>Le plus souvent 85.51Y en 2027</small></a></li>
+<li data-code="85.52Z"><a href="85-52z/"><b>85.52Z</b> Enseignement culturel<small>Le plus souvent 85.52Y en 2027</small></a></li>
+<li data-code="85.53Z"><a href="85-53z/"><b>85.53Z</b> Enseignement de la conduite<small>Le plus souvent 85.53Y en 2027</small></a></li>
+<li data-code="85.59A"><a href="85-59a/"><b>85.59A</b> Formation continue d'adultes<small>Le plus souvent 85.59G en 2027</small></a></li>
+<li data-code="85.59B"><a href="85-59b/"><b>85.59B</b> Autres enseignements<small>Le plus souvent 85.59H en 2027</small></a></li>
+<li data-code="85.60Z"><a href="85-60z/"><b>85.60Z</b> Activités de soutien à l'enseignement<small>Le plus souvent 85.69Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-R">
+    <h2 id="s-R">Santé humaine et activités d’action sociale</h2>
+    <ul class="fixes">
+<li data-code="86.21Z"><a href="86-21z/"><b>86.21Z</b> Activité des médecins généralistes<small>Le plus souvent 86.21Y en 2027</small></a></li>
+<li data-code="86.22C"><a href="86-22c/"><b>86.22C</b> Autres activités des médecins spécialistes<small>Le plus souvent 86.22Y en 2027</small></a></li>
+<li data-code="86.23Z"><a href="86-23z/"><b>86.23Z</b> Pratique dentaire<small>Le plus souvent 86.23Y en 2027</small></a></li>
+<li data-code="86.90D"><a href="86-90d/"><b>86.90D</b> Activités des infirmiers et des sages-femmes<small>Le plus souvent 86.94G en 2027</small></a></li>
+<li data-code="86.90E"><a href="86-90e/"><b>86.90E</b> Activités des professionnels de la rééducation, de l’appareillage et des pédicures-podologues<small>Le plus souvent 86.95Y en 2027</small></a></li>
+<li data-code="86.90F"><a href="86-90f/"><b>86.90F</b> Activités de santé humaine non classées ailleurs<small>Le plus souvent 86.93Y en 2027</small></a></li>
+<li data-code="88.10A"><a href="88-10a/"><b>88.10A</b> Aide à domicile<small>Le plus souvent 88.10G en 2027</small></a></li>
+<li data-code="88.91A"><a href="88-91a/"><b>88.91A</b> Accueil de jeunes enfants<small>Le plus souvent 88.91G en 2027</small></a></li>
+<li data-code="88.99B"><a href="88-99b/"><b>88.99B</b> Action sociale sans hébergement n.c.a.<small>Le plus souvent 88.99H en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-S">
+    <h2 id="s-S">Arts, sports et activités récréatives</h2>
+    <ul class="fixes">
+<li data-code="90.01Z"><a href="90-01z/"><b>90.01Z</b> Arts du spectacle vivant<small>Le plus souvent 90.20Y en 2027</small></a></li>
+<li data-code="90.02Z"><a href="90-02z/"><b>90.02Z</b> Activités de soutien au spectacle vivant<small>Le plus souvent 90.39H en 2027</small></a></li>
+<li data-code="90.03A"><a href="90-03a/"><b>90.03A</b> Création artistique relevant des arts plastiques<small>Le plus souvent 90.12Y en 2027</small></a></li>
+<li data-code="90.03B"><a href="90-03b/"><b>90.03B</b> Autre création artistique<small>Le plus souvent 90.11Y en 2027</small></a></li>
+<li data-code="93.12Z"><a href="93-12z/"><b>93.12Z</b> Activités de clubs de sports<small>Le plus souvent 93.12Y en 2027</small></a></li>
+<li data-code="93.19Z"><a href="93-19z/"><b>93.19Z</b> Autres activités liées au sport<small>Le plus souvent 93.19Y en 2027</small></a></li>
+<li data-code="93.29Z"><a href="93-29z/"><b>93.29Z</b> Autres activités récréatives et de loisirs<small>Le plus souvent 93.29Y en 2027</small></a></li>
+</ul>
+  </section>
+  <section data-section aria-labelledby="s-T">
+    <h2 id="s-T">Autres activités de services</h2>
+    <ul class="fixes">
+<li data-code="45.20A"><a href="45-20a/"><b>45.20A</b> Entretien et réparation de véhicules automobiles légers<small>Le plus souvent 95.31G en 2027</small></a></li>
+<li data-code="45.40Z"><a href="45-40z/"><b>45.40Z</b> Commerce et réparation de motocycles<small>Le plus souvent 95.32Y en 2027</small></a></li>
+<li data-code="81.10Z"><a href="81-10z/"><b>81.10Z</b> Activités combinées de soutien lié aux bâtiments<small>Le plus souvent 94.99Y en 2027</small></a></li>
+<li data-code="94.11Z"><a href="94-11z/"><b>94.11Z</b> Activités des organisations patronales et consulaires<small>Le plus souvent 94.11Y en 2027</small></a></li>
+<li data-code="94.12Z"><a href="94-12z/"><b>94.12Z</b> Activités des organisations professionnelles<small>Le plus souvent 94.12Y en 2027</small></a></li>
+<li data-code="94.20Z"><a href="94-20z/"><b>94.20Z</b> Activités des syndicats de salariés<small>Le plus souvent 94.20Y en 2027</small></a></li>
+<li data-code="94.91Z"><a href="94-91z/"><b>94.91Z</b> Activités des organisations religieuses<small>Le plus souvent 94.91Y en 2027</small></a></li>
+<li data-code="94.99Z"><a href="94-99z/"><b>94.99Z</b> Autres organisations fonctionnant par adhésion volontaire<small>Le plus souvent 94.99Y en 2027</small></a></li>
+<li data-code="95.11Z"><a href="95-11z/"><b>95.11Z</b> Réparation d'ordinateurs et d'équipements périphériques<small>Le plus souvent 95.10Y en 2027</small></a></li>
+<li data-code="95.29Z"><a href="95-29z/"><b>95.29Z</b> Réparation d'autres biens personnels et domestiques<small>Le plus souvent 95.29H en 2027</small></a></li>
+<li data-code="96.01B"><a href="96-01b/"><b>96.01B</b> Blanchisserie-teinturerie de détail<small>Le plus souvent 96.10H en 2027</small></a></li>
+<li data-code="96.02A"><a href="96-02a/"><b>96.02A</b> Coiffure<small>Le plus souvent 96.21G en 2027</small></a></li>
+<li data-code="96.02B"><a href="96-02b/"><b>96.02B</b> Soins de beauté<small>Le plus souvent 96.22Y en 2027</small></a></li>
+<li data-code="96.04Z"><a href="96-04z/"><b>96.04Z</b> Entretien corporel<small>Le plus souvent 96.23Y en 2027</small></a></li>
+<li data-code="96.09Z"><a href="96-09z/"><b>96.09Z</b> Autres services personnels n.c.a.<small>Le plus souvent 96.99H en 2027</small></a></li>
+</ul>
+  </section>
+
+  <section aria-labelledby="other-title">
+    <h2 id="other-title">Votre code n'est pas dans la liste ?</h2>
+    <p>La <a href="../naf-2025/#verifier">recherche complète</a> connaît tous les anciens codes. Et pour le code exact de votre entreprise, allez sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN.</p>
+    <p class="source">Source : Insee, <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret">fichier stock des entreprises</a> du 1er décembre 2026. Page indépendante, sans lien avec l'Insee. Vérifiée le 22 décembre 2026.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <p>Ackly · Stephane Toue · 3 Rue 1900, L-2157 Luxembourg</p>
+    <p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="../privacy.html">Confidentialité</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var box = document.getElementById("recherche"), input = document.getElementById("q"), out = document.getElementById("nombre");
+  function plain(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(\d\d)\./g, "$1").toLowerCase(); }
+  var rows = [].map.call(document.querySelectorAll("[data-code]"), function (li) { return [li, plain(li.dataset.code + " " + li.textContent)]; });
+  box.hidden = false;
+  input.addEventListener("input", function () {
+    var words = plain(input.value).split(/\s+/).filter(Boolean), found = 0;
+    rows.forEach(function (r) {
+      var ok = words.every(function (w) { return r[1].indexOf(w) >= 0; });
+      r[0].hidden = !ok; if (ok) found++;
+    });
+    document.querySelectorAll("[data-section]").forEach(function (s) { s.hidden = !s.querySelector("[data-code]:not([hidden])"); });
+    out.textContent = !words.length ? "" : found ? found + (found > 1 ? " codes trouvés." : " code trouvé.") : "Rien parmi ces codes. Essayez un autre mot, ou la recherche complète en bas de page.";
+  });
+})();
+</script>
+<script>window.goatcounter={no_onload:navigator.webdriver===true}</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
+</body>
+</html>

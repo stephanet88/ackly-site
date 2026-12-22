@@ -4,6 +4,9 @@ import functools, http.server, pathlib, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# code-ape/ has one page per APE code, all from one template: the hub and these cases stand for them.
+# shortest name, longest name, most new codes, a split, a code outside the official table, and three big ones
+APE_SAMPLE = {"96-02a", "47-76z", "47-91b", "43-99a", "81-10z", "68-20a", "56-10c", "62-01z"}
 FIND = """() => {
   const out = [], vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect();
     return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0 && r.width > 1 && r.height > 1; };
@@ -31,7 +34,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def main(out=None):
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if "node_modules" not in p.parts and ".git" not in p.parts)
+    pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if "node_modules" not in p.parts and ".git" not in p.parts
+                   and (p.relative_to(ROOT).parts[0] != "code-ape" or p.parent.name in APE_SAMPLE | {"code-ape"}))
     bad = 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
