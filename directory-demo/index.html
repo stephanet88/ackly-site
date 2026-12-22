@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- The browser itself refuses any request to another server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f5cf6b">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" id="skip" href="#main"></a>
+<div class="top">
+  <p class="banner" id="banner">Demo with made up listings. These are not real services.</p>
+  <header class="bar">
+    <p class="site" id="site">Resource directory demo</p>
+    <button type="button" class="exit" id="exit">Quick exit</button>
+  </header>
+</div>
+<div class="switches">
+  <nav id="views"></nav>
+  <div id="langs" role="group"></div>
+</div>
+<main id="main" tabindex="-1"><noscript><p class="wrap">This demo needs JavaScript.</p></noscript></main>
+<footer id="foot"></footer>
+<p class="sr" id="live" role="status"></p>
+<script src="logic.js"></script>
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="map-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

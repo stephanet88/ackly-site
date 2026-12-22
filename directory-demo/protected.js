@@ -1,0 +1,27 @@
+// Made up direct contacts. The page asks for this file only after a pretend sign in, never in the public view.
+globalThis.CONTACTS = {
+clinic1: {"phone":"617-555-0150","email":"intake@clinic1.example","desk":"intake"},
+clinic2: {"phone":"508-555-0151","email":"intake@clinic2.example","desk":"nurse"},
+clinic3: {"phone":"978-555-0152","email":"intake@clinic3.example","desk":"coordinator"},
+clinic4: {"phone":"413-555-0153","email":"intake@clinic4.example","desk":"intake"},
+clinic5: {"phone":"978-555-0154","email":"intake@clinic5.example","desk":"nurse"},
+clinic6: {"phone":"508-555-0155","email":"intake@clinic6.example","desk":"coordinator"},
+center1: {"phone":"617-555-0156","email":"intake@center1.example","desk":"intake"},
+center2: {"phone":"617-555-0157","email":"intake@center2.example","desk":"nurse"},
+center3: {"phone":"508-555-0158","email":"intake@center3.example","desk":"coordinator"},
+center4: {"phone":"413-555-0159","email":"intake@center4.example","desk":"intake"},
+center5: {"phone":"413-555-0160","email":"intake@center5.example","desk":"nurse"},
+legal1: {"phone":"617-555-0161","email":"intake@legal1.example","desk":"coordinator"},
+legal2: {"phone":"978-555-0162","email":"intake@legal2.example","desk":"intake"},
+legal3: {"phone":"508-555-0163","email":"intake@legal3.example","desk":"nurse"},
+legal4: {"phone":"413-555-0164","email":"intake@legal4.example","desk":"coordinator"},
+group1: {"phone":"617-555-0165","email":"intake@group1.example","desk":"intake"},
+group2: {"phone":"978-555-0166","email":"intake@group2.example","desk":"nurse"},
+group3: {"phone":"508-555-0167","email":"intake@group3.example","desk":"coordinator"},
+group4: {"phone":"413-555-0168","email":"intake@group4.example","desk":"intake"},
+interp1: {"phone":"508-555-0169","email":"intake@interp1.example","desk":"nurse"},
+interp2: {"phone":"978-555-0170","email":"intake@interp2.example","desk":"coordinator"},
+house1: {"phone":"978-555-0171","email":"intake@house1.example","desk":"intake","address":"51 Sample Street, Framingham"},
+house2: {"phone":"508-555-0172","email":"intake@house2.example","desk":"nurse","address":"52 Sample Street, Plymouth"},
+house3: {"phone":"508-555-0173","email":"intake@house3.example","desk":"coordinator","address":"53 Sample Street, Edgartown"}
+};
