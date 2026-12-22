@@ -3,17 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payment confirmed · Ackly</title>
-<meta name="description" content="Your Ackly Fix Kit is on its way by email.">
+<title>Payment received · Ackly</title>
+<meta name="description" content="Payment received. What happens next.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f5c242">
 <link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ackly.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-  .steps { margin: 1.25rem 0 1.5rem; padding-left: 1.4rem; display: grid; gap: 0.7rem; max-width: 62ch; }
-  .steps ~ p { margin: 0 0 0.9rem; max-width: 62ch; }
-</style>
 </head>
 <body class="watch home">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +24,6 @@
       <ul>
         <li><a href="/eu-ops/">EU self-hosting</a></li>
         <li><a href="/rds/">RDS PG14</a></li>
-        <li><a href="/gadget/">Gadget migration</a></li>
         <li><a href="/compliance/">Compliance fix</a></li>
         <li><a href="/deadlines/">Deadlines</a></li>
         <li><a href="/backup/">Backup</a></li>
@@ -40,21 +35,12 @@
 <main id="main" class="sheet">
   <section aria-labelledby="thanks-title">
     <div class="hero">
-      <h1 id="thanks-title">Payment confirmed. Your Fix Kit is on its way.</h1>
+      <h1 id="thanks-title">Payment received. Thank you.</h1>
       <div>
-        <p class="lede">Your ZIP is being emailed from <strong>hello@ackly.app</strong> to the email address you used at checkout, usually within 2 minutes. You can close this page.</p>
+        <p class="lede">Stephane will write to you from <strong>hello@ackly.app</strong> within one working day to agree what he needs. Just reply to that mail.</p>
+        <p>Nothing arrived? Check your spam folder, then write to <a href="mailto:hello@ackly.app?subject=I%20paid%20and%20heard%20nothing">hello@ackly.app</a>.</p>
       </div>
     </div>
-  </section>
-  <section aria-labelledby="steps-title">
-    <h2 id="steps-title">Set it up in 3 steps</h2>
-    <ol class="steps">
-      <li>Open the email and unzip the kit.</li>
-      <li>Open <code>README.md</code> and paste its one-line prompt into Claude Code, Cursor, Codex or Antigravity. It loads <code>SKILL.md</code> for you.</li>
-      <li>Review the plan or patches your agent writes, then run the audit again after the fixes.</li>
-    </ol>
-    <p><strong>Missing after 10 minutes?</strong> Check spam and promotions, then <a href="mailto:hello@ackly.app?subject=Fix%20Kit%20not%20received&amp;body=Checkout%20email%3A%20%0AKit%20(RDS%20PG14%20or%20Shopify%20Jan%201)%3A%20">send this prefilled email</a> with the address you paid with. I resend manually.</p>
-    <p>Active services: <a href="/rds/">RDS PG14 Upgrade Audit</a> · <a href="/compliance/">Shopify Jan 1 Compliance</a> · <a href="/companygraph/">CompanyGraph EU</a></p>
   </section>
 </main>
 
@@ -67,5 +53,6 @@
 
 <script>window.goatcounter={no_onload:navigator.webdriver===true}</script>
 <script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
 </body>
 </html>
