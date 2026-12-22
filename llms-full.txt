@@ -62,7 +62,7 @@ Calculator example: 4 billable vCPUs (2 vCPU primary plus 1 replica) costs $292.
 | Item | Price | Terms |
 | --- | --- | --- |
 | PG14 Readiness Audit | EUR 500 one-time | Credited 100% toward the fixed-price upgrade if booked within 30 days. No production credentials required. |
-| Zero-Downtime Upgrade | EUR 1,200 to 2,500 fixed | RDS Blue/Green (under 1 minute switchover) or logical replication cutover to PG16 or PG17. |
+| Low-Downtime Upgrade | EUR 1,200 to 2,500 fixed | RDS Blue/Green (under 1 minute switchover) or logical replication cutover to PG16 or PG17. |
 | Async Postgres & EU Ops | EUR 199/month | Optional. Quarterly minor upgrades, restore drills, ExtendedSupport and cost-spike monitoring. Cancel any month. |
 
 Upgrade targets: PostgreSQL 16 and 17 have standard support through 2029 and 2030 respectively, with $0 Extended Support surcharge. Free preflight SQL is read-only (SELECT-only) and checks PostgreSQL minor version (Blue/Green requires 14.9+), extensions and PostGIS dependents, logical replication slots, tables without primary keys, glibc collation version drift, invalid indexes, prepared transactions, pg_ roles, unknown columns, and storage headroom.
