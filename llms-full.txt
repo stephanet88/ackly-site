@@ -7,7 +7,7 @@ Website: https://ackly.app/
 Canonical directory: https://ackly.app/llms.txt
 Last verified: 21 December 2026
 
-Ackly is an independent engineering practice run by Stephane Toue (Stephane T.), a senior software and DevOps engineer in Luxembourg. Not affiliated with Shopify, eBay, Meta, AWS, Gadget, Hetzner, Vercel, or Render. All communication is async by email, shared issue tracker, or GitHub pull request.
+Ackly is an independent engineering practice run by Stephane Toue (Stephane T.), a senior software and DevOps engineer in Luxembourg. Not affiliated with Shopify, eBay, Meta, AWS, Hetzner, Vercel, or Render. All communication is async by email, shared issue tracker, or GitHub pull request.
 
 ## Active Offers
 
@@ -104,25 +104,13 @@ Deadlines tracker: https://ackly.app/deadlines/
 | Single-App Compliance Fix (C-01) | EUR 149 per app | Pay after the app is compliant or back in the App Store. 48-hour async turnaround. 30-day warranty. Not fixed, nothing to pay. |
 | Partner Agency Multi-App Sweep (C-02) | EUR 390 fixed sweep | Up to 5 apps under one Partner organisation, including client-store custom apps. Written Partner compliance ledger. More than 5 apps quoted flat by email. |
 
-Other stacks (PHP, Ruby, Python, Gadget) are confirmed at the same fixed rate before starting. Remix, React Router, and Node stacks are covered directly.
+Other stacks (PHP, Ruby, Python) are confirmed at the same fixed rate before starting. Remix, React Router, and Node stacks are covered directly.
 
-## Gadget.dev Status Update (Shutdown Withdrawn 16 December 2026)
+## Gadget shutdown withdrawn
 
-Source page (archived): https://ackly.app/gadget/
+Source page: https://ackly.app/gadget/
 
-Key facts:
-
-- On 16 December 2026, Gadget.dev emailed customers withdrawing its earlier 31 March 2027 shutdown notice while a takeover is underway; existing Gadget apps no longer face a forced shutdown.
-- Ackly removed Gadget shutdown outreach and keeps `/gadget/` archived strictly as an optional self-hosting migration reference to Shopify's official Remix template with standard PostgreSQL on hosting you own (EU Hetzner, Render, or Fly).
-
-### Ackly Gadget migration pricing
-
-| Item | Price | Scope |
-| --- | --- | --- |
-| Migration Readiness Report (G-01) | EUR 49 one-time | Written map of models, actions, webhooks, jobs, data export plan, Jan 1 compliance status, fixed quote, and delivery date within 48 hours. Credited in full toward migration or refunded if not useful. |
-| Small App Migration (G-02) | EUR 390 fixed | Up to 5 models and 10 actions, routes, or webhooks. Embedded admin UI, data migration, deployment to your repo and hosting. Typical delivery about 10 days. |
-| Larger App Migration + 30 Days Care (G-03) | EUR 790 fixed | Up to 12 models and 25 actions. Background jobs, monitoring, and 30 days of post-launch fixes and cutover support. Typical delivery about 14 days. |
-| Optional Async EU Hetzner Ops (O-01) | EUR 199 per month | Ongoing Linux/Docker patching, weekly encrypted Postgres restore tests, automated monitoring on your own EU Hetzner server. |
+Gadget took back its 31 March 2027 shutdown on 16 December 2026. Nothing to do, and Ackly no longer sells a migration. Shopify's 1 January 2027 token rule still applies to public apps.
 
 ## Managed EU Self-Hosting & Ops
 
@@ -158,10 +146,8 @@ Key facts:
 - Shopify app delisting quiz: https://ackly.app/fix/will-my-shopify-app-be-delisted.html
 - Restore a Shopify app delisted for a missing IP allowlist: https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html
 - Shopify network access declaration and `allowed_sources`: https://ackly.app/fix/shopify-network-access-declaration.html
-- Gadget.dev shutdown Shopify app guide: https://ackly.app/fix/gadget-shutdown-shopify-app.html
 - Shopify deprecated offline token still detected: https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html
 - Shopify network access 30 URL limit: https://ackly.app/fix/shopify-network-access-30-url-limit.html
-- Gadget.dev shutdown migration checklist: https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html
 - AWS RDS PostgreSQL 14 Extended Support cost: https://ackly.app/fix/aws-rds-postgresql-14-extended-support-cost.html
 - AWS RDS PG14 upgrade preflight checklist: https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html
 - Migrate Vercel, Render, or Heroku to Hetzner EU: https://ackly.app/fix/migrate-vercel-render-heroku-to-hetzner-eu.html

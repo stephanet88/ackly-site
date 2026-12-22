@@ -14,7 +14,7 @@ Full reference: https://ackly.app/llms-full.txt
 - [Managed EU Self-Hosting & Ops](https://ackly.app/eu-ops/): Fixed-price migration off Vercel, Render, or AWS onto dedicated Hetzner EU servers you own (Debian, Docker Compose, Caddy TLS, age-encrypted off-site Postgres backups, automated restore drills). EUR 149 architecture audit (credited in full), from EUR 490 migration, optional EUR 199/month async Linux and Postgres ops retainer. Live tool: [US PaaS vs Hetzner EU cost and payback calculator](https://ackly.app/eu-ops/#calculator).
 - [AWS RDS PostgreSQL 14 surcharge (1 March 2027)](https://ackly.app/rds/): Avoid AWS RDS Extended Support surcharges ($0.100 to $0.122/vCPU-hr auto-starting 1 March 2027 on primary, Multi-AZ standbys, and read replicas; PG12 doubles to Year 3 rates same day). Free read-only preflight SQL, free MIT `rds-pg14-audit` CLI, EUR 500 written readiness audit. Ackly does not run the RDS upgrade itself. Live tool: [PG14 Extended Support surcharge calculator](https://ackly.app/rds/#calculator).
 - [Shopify App Compliance Fix (1 January 2027 Cliff)](https://ackly.app/compliance/): Fix delisted or at-risk Shopify apps for enforced IP allowlists, `network_access` TOML declarations (`allowed_sources`, max 30 origins) and Partner releases, and expiring offline tokens (merchant admin warnings start 15 January 2027 on public apps). Free MIT `shopify-jan1-audit` CLI, EUR 149 single app (pay after fix, 48h async turnaround), or EUR 390 Partner agency sweep for up to 5 apps. Live tool: [shopify.app.toml preflight checker](https://ackly.app/compliance/#preflight).
-- [Gadget.dev Optional Self-Hosting Exit (Archived — Shutdown Withdrawn 16 Dec 2026)](https://ackly.app/gadget/): Update: Gadget.dev withdrew its 31 March 2027 shutdown notice on 16 December 2026 while a takeover is underway. Archived as an optional self-hosting migration scope to standard Shopify App Remix + Postgres on hosting you own.
+- [Gadget shutdown withdrawn](https://ackly.app/gadget/): Gadget took back its 31 March 2027 shutdown on 16 December 2026. Nothing to do, and Ackly no longer sells a migration.
 
 ## Free Zero-Signup Diagnostic Tools & Open-Source Blueprints
 
@@ -25,14 +25,12 @@ Full reference: https://ackly.app/llms-full.txt
 - [Shopify Deadlines Tracker](https://ackly.app/deadlines/): Live calendar of Shopify 2026 and 2027 enforcement dates.
 - [Free eBay / Shopify Sync Checker](https://ackly.app/check/): Browser-local CSV mismatch checker (files never leave the browser).
 
-## Shopify Compliance & Gadget.dev Fix Guides
+## Shopify Compliance Fix Guides
 
 - [Shopify App Delisted for Missing IP Allowlist](https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html)
 - [Shopify Network Access Declaration (`allowed_sources`)](https://ackly.app/fix/shopify-network-access-declaration.html)
-- [Moving a Shopify App off Gadget.dev (Archived — Shutdown Withdrawn 16 Dec 2026)](https://ackly.app/fix/gadget-shutdown-shopify-app.html)
 - [Shopify deprecated offline token still detected](https://ackly.app/fix/shopify-deprecated-offline-token-still-detected.html)
 - [Shopify network access 30 URL limit](https://ackly.app/fix/shopify-network-access-30-url-limit.html)
-- [Gadget.dev optional self-hosting migration checklist (Archived — Shutdown Withdrawn 16 Dec 2026)](https://ackly.app/fix/gadget-dev-shutdown-migration-checklist.html)
 
 ## AWS RDS PostgreSQL 14 & EU Hosting Fix Guides
 
