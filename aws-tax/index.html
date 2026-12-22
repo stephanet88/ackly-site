@@ -199,8 +199,8 @@
   .result__eq small { font-size: 0.76rem; line-height: 1.4; color: var(--text-3); }
   .result__fix { display: grid; gap: 0.3rem; padding: 0.8rem 0.9rem; background: oklch(0.16 0.012 256 / 0.65); border: 1px solid var(--rule); border-left: 3px solid var(--zone); border-radius: 6px; }
   .result__fix p { max-width: none; font-size: 0.9rem; line-height: 1.5; color: var(--text-2); }
-  .result__kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
-  .result__kit[hidden] { display: none; }
+  .result__next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+  .result__next[hidden] { display: none; }
   .cli-hint { margin-top: 0 !important; }
   .cli-hint code { padding: 0; border: 0; background: none; color: var(--text-2); font-size: 0.72rem; line-height: 1.55; overflow-wrap: anywhere; }
   .result__note { max-width: none; font-size: 0.76rem; line-height: 1.5; color: var(--text-3); }
@@ -354,7 +354,7 @@
     .foot__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
   }
   @media (min-width: 66rem) {
-    .exit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+    .exit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .exit { padding: 1.05rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -448,10 +448,10 @@
       <fieldset class="q">
         <legend class="q__title"><span class="q__num">03</span> Hosting stack</legend>
         <div class="stacks">
-          <label class="stack"><input type="radio" name="stack" value="paas"><span><strong>Vercel / Render / Heroku</strong><small>Pure PaaS</small></span></label>
-          <label class="stack"><input type="radio" name="stack" value="aws" checked><span><strong>AWS Managed ECS / RDS</strong><small>Mostly AWS</small></span></label>
-          <label class="stack"><input type="radio" name="stack" value="mix"><span><strong>Mix of PaaS + AWS</strong><small>Split footprint</small></span></label>
-          <label class="stack"><input type="radio" name="stack" value="self"><span><strong>Already Self-Hosted EU</strong><small>Hetzner or bare metal</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="paas"><span><strong>Vercel / Render / Heroku</strong><small>Our guess: Hetzner saves 78%</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="aws" checked><span><strong>AWS Managed ECS / RDS</strong><small>Our guess: Hetzner saves 52%</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="mix"><span><strong>Mix of PaaS + AWS</strong><small>Our guess: Hetzner saves 62%</small></span></label>
+          <label class="stack"><input type="radio" name="stack" value="self"><span><strong>Already Self-Hosted EU</strong><small>Our guess: 5% left to save</small></span></label>
         </div>
       </fieldset>
 
@@ -477,15 +477,15 @@
           <p class="result__add" id="res-add">Brutal. The 2027 cliff makes it worse.</p>
         </div>
         <div class="result__total">
-          <span class="label" id="res-total-label">Estimated 3-year waste, from March 2027</span>
+          <span class="label" id="res-total-label">Example: AWS fee plus our saving guess, 3 years</span>
           <div class="result__big" id="res-total">$318,144</div>
-          <p class="result__sub" id="res-total-sub">$106,048 a year, about EUR 98,193 a year at 1.08 USD/EUR.</p>
+          <p class="result__sub" id="res-total-sub">$56,064 is the AWS PostgreSQL 14 fee for these inputs. $262,080 is our guess: Hetzner saving 52% of $14,000 a month.</p>
           <p class="result__config" id="res-config">16 billable vCPU (8 x 2 Multi-AZ) · US East · AWS Managed ECS / RDS · team of 14</p>
         </div>
-        <div class="scroll-table" tabindex="0" role="region" aria-label="3-year waste breakdown">
+        <div class="scroll-table" tabindex="0" role="region" aria-label="3-year breakdown">
           <table class="cost">
             <thead>
-              <tr><th scope="col">Year</th><th scope="col">RDS PG14</th><th scope="col">Margin tax</th><th scope="col">Year total</th></tr>
+              <tr><th scope="col">Year</th><th scope="col">RDS PG14</th><th scope="col">Our guess</th><th scope="col">Year total</th></tr>
             </thead>
             <tbody id="res-rows">
               <tr><th scope="row">Year 1</th><td class="warn">$14,016</td><td class="soft">$87,360</td><td>$101,376</td></tr>
@@ -511,10 +511,10 @@
         </div>
         <div class="result__fix">
           <span class="label">First move</span>
-          <p id="res-fix">Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at $1,168.00/mo in March 2027 and doubles to $2,336.00/mo in March 2029 (16 billable vCPU, US East). Run the free CLI first.</p>
-          <div class="result__kit" id="res-kit">
-            <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" target="_blank" rel="noopener">Get Solo kit, EUR 59</a>
-            <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k" target="_blank" rel="noopener">Get Team kit, EUR 99</a>
+          <p id="res-fix">Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at $1,168.00/mo in March 2027 and doubles to $2,336.00/mo in March 2029 (16 billable vCPU, US East). Run the free CLI first. If you want it in writing, there is a EUR 500 review.</p>
+          <div class="result__next" id="res-next">
+            <a class="btn btn--primary" href="https://github.com/stephanet88/rds-pg14-audit" target="_blank" rel="noopener">Get the free CLI</a>
+            <a class="btn btn--ghost" href="https://ackly.app/rds/">See the EUR 500 review</a>
           </div>
         </div>
         <p class="result__note">Live estimate. Year 1 starts 1 March 2027. RDS rates are the AWS Extended Support list prices for PostgreSQL 10 to 13, which we apply to 14 (730 hours/month). Margin shares are our own planning assumptions, explained under <a href="#math">Check our math</a>. Whole-dollar amounts omit .00; the headline rounds to the nearest dollar.</p>
@@ -539,8 +539,8 @@
     <p class="funnel__state" id="funnel-state">Your PG14 surcharge starts at $1,168.00/mo on 1 March 2027 and doubles to $2,336.00/mo in March 2029. Start free with the CLI, then pick the exit that fits.</p>
 
     <div class="exit-grid">
-      <article class="exit">
-        <div class="exit__tag"><span>Free · MIT</span></div>
+      <article class="exit exit--hl" id="exit-cli">
+        <div class="exit__tag"><span>Free · MIT</span><b class="exit__flag">Best next step</b></div>
         <h3>Run the PG14 audit CLI first</h3>
         <p>Zero-dependency, read-only preflight for your Postgres fleet. It prices the 2027 surcharge from AWS CLI JSON, Terraform, CDK, or CloudFormation before you touch production.</p>
         <div class="cmd">
@@ -553,23 +553,12 @@
         </div>
       </article>
 
-      <article class="exit" id="exit-kit">
-        <div class="exit__tag"><span>Self-serve · Emailed in minutes</span><b class="exit__flag">Best next step</b></div>
-        <h3>RDS PG14 Exit Kit</h3>
-        <p>Hand <code>SKILL.md</code> to Claude Code, Cursor, Codex, or Antigravity. Your agent prices the surcharge, reviews your preflight output, and writes the upgrade and rollback plan, asking you before any AWS change.</p>
-        <div class="exit__actions">
-          <a class="btn btn--primary" href="https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j" target="_blank" rel="noopener">Solo kit, EUR 59</a>
-          <a class="btn btn--ghost" href="https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k" target="_blank" rel="noopener">Team kit, EUR 99</a>
-        </div>
-        <p class="exit__fine">Solo covers 1 team or AWS account. Team covers up to 5 repos, AWS accounts, or client accounts. ZIP emailed within minutes of checkout.</p>
-      </article>
-
       <article class="exit">
         <div class="exit__tag"><span>Written report</span></div>
         <h3>PG14 Readiness Audit</h3>
-        <p>I review your setup and write the upgrade plan for your team to run. No access to your AWS account needed. Based in Luxembourg, EU.</p>
+        <p>For EUR 500 I read your script output and write the plan your team runs. Your AWS access stays with you.</p>
         <div class="exit__actions">
-          <a class="btn btn--ghost" href="https://ackly.app/rds/" target="_blank" rel="noopener">See the audit at ackly.app/rds</a>
+          <a class="btn btn--ghost" href="https://ackly.app/rds/" target="_blank" rel="noopener">See the EUR 500 review</a>
         </div>
       </article>
 
@@ -631,8 +620,8 @@
       <h3>How the cloud overpayment score is calculated</h3>
       <ol class="method__steps">
         <li><strong>RDS PG14 surcharge.</strong> Calculated as shown in the tables above. It sits on top of your existing instance bill and is added in full.</li>
-        <li><strong>PaaS / cloud margin tax vs Hetzner EU.</strong> The share of your monthly cloud spend that a lean Hetzner EU setup would not charge: <strong>78%</strong> for Vercel, Render, or Heroku; <strong>62%</strong> for a mix of PaaS and AWS; <strong>52%</strong> for AWS managed ECS and RDS; and <strong>5%</strong> residual for teams already self-hosting in the EU (idle nodes, egress, snapshots). Applied to 12 months of spend in each of the 3 years. This is our planning assumption, not a quote, and it leaves out migration cost and your own ops time.</li>
-        <li><strong>Annual waste</strong> = margin tax + the average annual RDS surcharge over the 3 years. <strong>Waste per engineer</strong> = annual waste divided by team size. <strong>Waste ratio</strong> = annual waste divided by annual cloud spend.</li>
+        <li><strong>Our saving guess.</strong> The share of your monthly cloud spend that a lean Hetzner EU setup would not charge: <strong>78%</strong> for Vercel, Render, or Heroku; <strong>62%</strong> for a mix of PaaS and AWS; <strong>52%</strong> for AWS managed ECS and RDS; and <strong>5%</strong> residual for teams already self-hosting in the EU (idle nodes, egress, snapshots). Applied to 12 months of spend in each of the 3 years. This is our planning assumption, not a quote, and it leaves out migration cost and your own ops time.</li>
+        <li><strong>Annual waste</strong> = our saving guess + the average annual RDS surcharge over the 3 years. <strong>Waste per engineer</strong> = annual waste divided by team size. <strong>Waste ratio</strong> = annual waste divided by annual cloud spend.</li>
         <li><strong>Score</strong> = logistic curve of <code>0.5 x (waste per engineer / $1,000) + 1.2 x (waste ratio - 0.65) - 1.5</code>, clamped to 2 through 99. Higher spend, more PG14 vCPUs, a heavier PaaS stack, or a smaller team all push it up. Under $300/mo with zero PG14 vCPUs, the score is capped at 25 and the card prints the honest verdict.</li>
         <li><strong>Equivalents.</strong> Three-year waste divided by the three-year fully loaded cost of one senior engineer ($180,000/yr x 3 = $540,000), and by $3,999, our reference price for a 16-inch MacBook Pro M4 Max. EUR conversions use 1.08 USD per EUR.</li>
       </ol>
@@ -653,13 +642,13 @@
       <a href="https://ackly.app/eu-ops/">ackly.app/eu-ops</a>
       <a href="https://github.com/stephanet88/rds-pg14-audit" target="_blank" rel="noopener">github.com/stephanet88/rds-pg14-audit</a>
     </div>
-    <p>Tool output is an estimate based on your inputs, published AWS list rates and our own margin assumptions. It is not a quote or an audit. AWS and PostgreSQL are trademarks of their respective owners. Ackly is not affiliated with AWS. Payments are handled by Stripe. Your inputs are never sent to us.</p>
+    <p>Tool output is an estimate based on your inputs, published AWS list rates and our own margin assumptions. It is not a quote or an audit. AWS and PostgreSQL are trademarks of their respective owners. Ackly is not affiliated with AWS. Your inputs are never sent to us.</p>
   </div>
 </footer>
 
 <div class="minibar" id="minibar" hidden>
   <div class="minibar__inner">
-    <span><strong id="minibar-pct">91/100</strong> overpayment · <span id="minibar-total">$318,144</span></span>
+    <span><span id="minibar-tag">Example: </span><strong id="minibar-pct">91/100</strong> overpayment · <span id="minibar-total">$318,144</span></span>
     <a class="minibar__btn" href="#result-card">See result</a>
   </div>
 </div>
@@ -872,7 +861,7 @@
       zone: zone,
       zoneLabel: zoneInfo.label,
       zoneColor: zoneInfo.hex,
-      verdictAddendum: zone === "critical" && vcpus === 0 ? "Brutal. All of it is hosting markup." : zoneInfo.addendum,
+      verdictAddendum: zone === "critical" && vcpus === 0 ? "Brutal. All of it is our hosting guess." : zoneInfo.addendum,
       equivalentEngineers: equivalentEngineers,
       equivalentMacbooks: equivalentMacbooks,
       equivalentEngineersText: engineersText,
@@ -898,12 +887,12 @@
       return "No PG14 on the bill and under $300/mo: nothing worth fixing today. Bookmark this page for the day you inherit an RDS instance.";
     }
     if (r.vcpus > 0) {
-      return "Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at " + formatMoney(r.monthlyY1) + "/mo in March 2027 and doubles to " + formatMoney(r.monthlyY3) + "/mo in March 2029 (" + formatInt(r.billableVcpus) + " billable vCPU, " + r.regionLabel + "). Run the free CLI first.";
+      return "Exit RDS PostgreSQL 14 before 1 March 2027. Your surcharge starts at " + formatMoney(r.monthlyY1) + "/mo in March 2027 and doubles to " + formatMoney(r.monthlyY3) + "/mo in March 2029 (" + formatInt(r.billableVcpus) + " billable vCPU, " + r.regionLabel + "). Run the free CLI first. If you want it in writing, there is a EUR 500 review.";
     }
     if (r.stack === "self") {
       return "You already self-host in the EU. The remaining gap is small: idle nodes, egress, and snapshots. Re-run this if you inherit an AWS RDS instance.";
     }
-    return "No PG14 RDS on the bill. Your biggest leak is the " + r.stackLabel + " margin tax: about " + formatMoney0(r.marginAnnual) + " a year versus a lean Hetzner EU setup. Start with the EUR 149 Hetzner audit below.";
+    return "No PG14 RDS on the bill. We guess a Hetzner setup would cost about " + formatMoney0(r.marginAnnual) + " a year less. Start with the EUR 149 Hetzner audit below.";
   }
 
   function buildFunnelNote(r) {
@@ -916,7 +905,7 @@
     if (r.stack === "self") {
       return "No PG14 RDS on the bill and you already self-host in the EU. Nothing urgent here. The free CLI is still worth a run before your next Postgres major upgrade.";
     }
-    return "No PG14 RDS on the bill. The leak is the margin tax: about " + formatMoney0(r.marginAnnual) + " a year. The free CLI is for any Postgres fleet. The EUR 149 Hetzner audit is the direct fix for the markup.";
+    return "No PG14 RDS on the bill. We guess a Hetzner setup would save about " + formatMoney0(r.marginAnnual) + " a year. The EUR 149 Hetzner audit checks that guess.";
   }
 
   function configLineShort(r) {
@@ -936,13 +925,13 @@
       lines.push("");
       lines.push("\"" + LOW_SPEND_VERDICT + "\"");
       lines.push("Cloud overpayment score: " + r.score + "/100 (low stakes)");
-      lines.push("3-year theoretical gap: " + formatMoney0(r.total3yr) + " (RDS PG14: " + formatMoney0(r.rds3yr) + ", margin tax: " + formatMoney0(r.margin3yr) + ")");
+      lines.push("3-year theoretical gap: " + formatMoney0(r.total3yr) + " (RDS PG14: " + formatMoney0(r.rds3yr) + ", our saving guess: " + formatMoney0(r.margin3yr) + ")");
     } else {
       lines.push("My cloud bill scores " + r.score + "/100 for overpayment.");
       lines.push("");
-      lines.push("3-year waste: " + formatMoney0(r.total3yr));
+      lines.push("3 years, AWS fee plus a saving guess: " + formatMoney0(r.total3yr));
       if (r.rds3yr > 0) lines.push("RDS PG14 surcharge: " + formatMoney0(r.rds3yr));
-      lines.push(r.stackShort + " margin tax vs Hetzner EU: " + formatMoney0(r.margin3yr));
+      lines.push("Guessed Hetzner saving (" + Math.round(r.marginRate * 100) + "% of " + r.stackShort + " spend): " + formatMoney0(r.margin3yr));
       lines.push("= " + r.equivalentEngineersText + " = " + r.equivalentMacbooksShortText);
     }
     if (url) {
@@ -1100,7 +1089,7 @@
     setLetterSpacing(ctx, "1.4px");
     ctx.font = "600 13.5px " + FONT_MONO;
     ctx.fillStyle = PALETTE.text3;
-    ctx.fillText(r.honestLow ? "3-YEAR GAP (TOO SMALL TO OPTIMIZE)" : "EST. 3-YEAR WASTE, FROM MARCH 2027", M, 350);
+    ctx.fillText(r.honestLow ? "3-YEAR GAP (TOO SMALL TO OPTIMIZE)" : "AWS FEE + OUR SAVING GUESS, 3 YEARS", M, 350);
     setLetterSpacing(ctx, "0px");
 
     var totalStr = dollars(r.total3yr);
@@ -1130,7 +1119,7 @@
     ctx.fillText("YEAR", TX, 350);
     ctx.textAlign = "right";
     ctx.fillText("RDS PG14", C2, 350);
-    ctx.fillText("CLOUD TAX", C3, 350);
+    ctx.fillText("OUR GUESS", C3, 350);
     ctx.fillText("YEAR TOTAL", C4, 350);
     setLetterSpacing(ctx, "0px");
 
@@ -1279,13 +1268,14 @@
     eqEng: byId("res-eq-eng"),
     eqMac: byId("res-eq-mac"),
     fix: byId("res-fix"),
-    kit: byId("res-kit"),
+    next: byId("res-next"),
+    minibarTag: byId("minibar-tag"),
     downloadPng: byId("download-png"),
     copyRoast: byId("copy-roast"),
     postX: byId("post-x"),
     toast: byId("toast"),
     funnelState: byId("funnel-state"),
-    exitKit: byId("exit-kit"),
+    exitCli: byId("exit-cli"),
     exitEuops: byId("exit-euops"),
     copyCli: byId("copy-cli"),
     cliCmd: byId("cli-cmd"),
@@ -1397,11 +1387,11 @@
     if (els.totalLabel) {
       els.totalLabel.textContent = r.honestLow
         ? "Theoretical 3-year gap (too small to optimize)"
-        : "Estimated 3-year waste, from March 2027";
+        : (activePreset ? "Example: " : "") + "AWS fee plus our saving guess, 3 years";
     }
     els.total.textContent = Lib.formatMoney0(r.total3yr);
     if (els.totalSub) {
-      els.totalSub.textContent = Lib.formatMoney0(r.annualWaste) + " a year, about EUR " + Lib.formatInt(r.annualWaste / Lib.EUR_USD) + " a year at 1.08 USD/EUR." + (r.honestLow ? " Not worth optimizing at this spend." : "");
+      els.totalSub.textContent = Lib.formatMoney0(r.rds3yr) + " is the AWS PostgreSQL 14 fee for these inputs. " + Lib.formatMoney0(r.margin3yr) + " is our guess: Hetzner saving " + Math.round(r.marginRate * 100) + "% of " + Lib.formatMoney0(r.spend) + " a month." + (r.honestLow ? " Not worth optimizing at this spend." : "");
     }
     if (els.config) els.config.textContent = Lib.configLineLong(r);
     els.rows.innerHTML = r.years.map(rowHtml).join("");
@@ -1411,11 +1401,12 @@
     if (els.eqEng) els.eqEng.textContent = "= " + r.equivalentEngineersText;
     if (els.eqMac) els.eqMac.textContent = "= " + r.equivalentMacbooksText;
     if (els.fix) els.fix.textContent = Lib.buildFixText(r);
-    if (els.kit) els.kit.hidden = r.billableVcpus === 0;
+    if (els.next) els.next.hidden = r.billableVcpus === 0;
+    if (els.minibarTag) els.minibarTag.hidden = !activePreset;
 
     // Funnel personalization
     if (els.funnelState) els.funnelState.textContent = Lib.buildFunnelNote(r);
-    if (els.exitKit) els.exitKit.classList.toggle("exit--hl", r.vcpus > 0);
+    if (els.exitCli) els.exitCli.classList.toggle("exit--hl", r.vcpus > 0);
     if (els.exitEuops) els.exitEuops.classList.toggle("exit--hl", r.vcpus === 0 && !r.honestLow && r.stack !== "self");
 
     // Share text

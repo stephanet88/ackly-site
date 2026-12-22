@@ -32,5 +32,12 @@ for (const p of Object.values(PRESETS)) {
   assert.doesNotMatch(buildRoastText(r, "https://ackly.app/aws-tax/"), /undefined|NaN/);
 }
 assert.doesNotMatch(html, /[–—]|percentile|instant download/i);
-for (const u of ["https://buy.stripe.com/9B69AT4b89fO0ii1zocfK0j", "https://buy.stripe.com/5kQ7sL23077G1mm1zocfK0k", "npx --yes --allow-git=root github:stephanet88/rds-pg14-audit --repo . --region us-east-1", "3 Rue 1900, L-2157 Luxembourg", "ackly.goatcounter.com/count"]) assert.ok(html.includes(u), u);
+for (const u of ["npx --yes --allow-git=root github:stephanet88/rds-pg14-audit --repo . --region us-east-1", "3 Rue 1900, L-2157 Luxembourg", "ackly.goatcounter.com/count", 'href="https://ackly.app/rds/">See the EUR 500 review</a>']) assert.ok(html.includes(u), u);
+// the dead Exit Kits are gone and no payment happens on this page (22 Dec 2026)
+assert.doesNotMatch(html, /buy\.stripe\.com|exit kit|solo kit|team kit/i);
+// the big number is never shown without the guess inside it: each stack option states the share the maths uses
+for (const [stack, { rate }] of Object.entries(mod.exports.MARGIN_RATES))
+  assert.match(html, new RegExp(`value="${stack}"[^>]*><span><strong>[^<]*</strong><small>Our guess: [^<]*\\b${Math.round(rate * 100)}%`), stack);
+assert.match(html, /is our guess: Hetzner saving 52% of \$14,000 a month/);
+assert.match(buildRoastText(computeResult(base), ""), /Guessed Hetzner saving \(52% of AWS spend\): \$262,080/);
 console.log("aws-tax ok");
