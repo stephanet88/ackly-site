@@ -62,7 +62,7 @@ Calculator example: 4 billable vCPUs (2 vCPU primary plus 1 replica) costs $292.
 | Item | Price | Terms |
 | --- | --- | --- |
 | PG14 Readiness Audit | EUR 500 one-time | Written report. No production credentials required. The upgrade itself stays with your team. |
-| Async Postgres & EU Ops | EUR 199/month | Optional, for PostgreSQL servers you host yourself in the EU, not for RDS. Quarterly minor updates, restore drills, disk and bloat monitoring. Cancel any month. |
+| Monthly care | EUR 199/month | Optional. For a server you host yourself in the EU, not on RDS: updates, a weekly test that your backup restores, automatic monitoring, and fixes by the next business evening. Cancel any month. |
 
 Upgrade targets: PostgreSQL 16 and 17 have standard support through 2029 and 2030 respectively, with $0 Extended Support surcharge. Free preflight SQL is read-only (SELECT-only) and checks PostgreSQL minor version (Blue/Green requires 14.9+), extensions and PostGIS dependents, logical replication slots, tables without primary keys, glibc collation version drift, invalid indexes, prepared transactions, pg_ roles, unknown columns, and storage headroom.
 
@@ -133,12 +133,12 @@ Key facts:
 | --- | --- | --- |
 | Migration Audit (A-01) | EUR 149 one-time | Written architecture plan, exact Hetzner sizing, monthly savings breakdown, GDPR/CLOUD Act checklist within 48 hours. Credited in full toward migration. |
 | Production Migration (M-01) | From EUR 490 fixed per project | Full app and Postgres migration to your Hetzner EU account, CI/CD, encrypted off-site backups, staging cutover, handover docs. Fixed quote after audit. |
-| Async EU Ops & Migration Aftercare (O-01) | EUR 199 per month | OS and Docker security patching, weekly encrypted Postgres restore verification, major-version upgrade planning, 24/7 automated monitoring, next-business-evening async fixes. |
+| Monthly care (O-01) | EUR 199 per month | For a server you host yourself in the EU, not on RDS: updates, a weekly test that your backup restores, automatic monitoring, and fixes by the next business evening. Cancel any month. |
 
 ### Honest fit and calculator note
 
 - If your monthly cloud bill is under EUR 400/month, the service page advises staying on Vercel or Render or using a commodity template hoster.
-- The live calculator uses a EUR 250/month low-bill threshold. At bills under EUR 250/month the calculator explicitly states that adding the EUR 199/month ops retainer costs more than the current bill and recommends dropping the retainer (self-managed Hetzner) or staying on PaaS unless EU data residency or full operational control is required.
+- The live calculator uses a EUR 250/month low-bill threshold. At bills under EUR 250/month the calculator explicitly states that adding the EUR 199 monthly care costs more than the current bill and recommends skipping it (self-managed Hetzner) or staying on PaaS unless EU data residency or full operational control is required.
 - Default calculator example: EUR 650/month US PaaS bill with 4 seats, production HA-ready profile at about EUR 77/month Hetzner infrastructure plus EUR 199/month care equals about EUR 276/month. Setup of EUR 149 audit plus EUR 490 migration equals EUR 639 upfront. Payback about 52 days. Year 1 after setup saves about EUR 3,849 with monthly care, about EUR 6,237 without it. Payback uses the full EUR 639 outlay before the audit-fee credit.
 
 ## Free Tools and Fix Guides

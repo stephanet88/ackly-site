@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Managed EU Self-Hosting &amp; Ops | Move off Vercel, Render &amp; AWS to Hetzner EU | Ackly</title>
-<meta name="description" content="Fixed-price migration off Vercel, Render and AWS to your own Hetzner EU servers, plus async monthly Linux/Docker operations for EU SaaS teams and agencies.">
+<meta name="description" content="Fixed-price migration off Vercel, Render and AWS to your own Hetzner EU servers, plus optional monthly care for EU SaaS teams and agencies.">
 <link rel="canonical" href="https://ackly.app/eu-ops/">
 <meta name="theme-color" content="#0f1318">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ackly.app/eu-ops/">
 <meta property="og:title" content="Managed EU Self-Hosting &amp; Ops | Ackly">
-<meta property="og:description" content="Fixed-price migration off Vercel, Render and AWS to your own Hetzner EU servers, plus async monthly Linux/Docker operations.">
+<meta property="og:description" content="Fixed-price migration off Vercel, Render and AWS to your own Hetzner EU servers, plus optional monthly care.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%2398a2b3' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Managed EU Self-Hosting and Ops","serviceType":"EU infrastructure migration and Linux/Docker operations","provider":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","email":"hello@ackly.app","address":{"@type":"PostalAddress","streetAddress":"3 Rue 1900","postalCode":"L-2157","addressLocality":"Luxembourg","addressCountry":"LU"}},"areaServed":"EU","url":"https://ackly.app/eu-ops/","offers":[{"@type":"Offer","name":"Migration Audit","price":"149","priceCurrency":"EUR","url":"https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09"},{"@type":"Offer","name":"Production Migration","price":"490","priceCurrency":"EUR"},{"@type":"Offer","name":"Async EU Ops and Migration Aftercare","price":"199","priceCurrency":"EUR","url":"https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Managed EU Self-Hosting and Ops","serviceType":"EU infrastructure migration and Linux/Docker operations","provider":{"@type":"Organization","name":"Ackly","url":"https://ackly.app/","email":"hello@ackly.app","address":{"@type":"PostalAddress","streetAddress":"3 Rue 1900","postalCode":"L-2157","addressLocality":"Luxembourg","addressCountry":"LU"}},"areaServed":"EU","url":"https://ackly.app/eu-ops/","offers":[{"@type":"Offer","name":"Migration Audit","price":"149","priceCurrency":"EUR","url":"https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09"},{"@type":"Offer","name":"Production Migration","price":"490","priceCurrency":"EUR"},{"@type":"Offer","name":"Monthly care","price":"199","priceCurrency":"EUR"}]}</script>
 <style>
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -351,7 +351,7 @@
     <div class="hero__grid">
       <div>
         <h1 id="hero-title">Move your EU SaaS off US cloud billing without hiring a DevOps engineer.</h1>
-        <p class="lede">Fixed-price migration from Vercel, Render, or AWS to your own Hetzner EU servers, paired with async monthly Linux, Docker, backup, and security operations. You own the servers, the domain, and every line of config.</p>
+        <p class="lede">Fixed-price migration from Vercel, Render, or AWS to your own Hetzner EU servers, with optional monthly care afterwards. You own the servers, the domain, and every line of config.</p>
         <div class="actions">
           <a class="btn btn--primary" href="https://buy.stripe.com/4gM9AT6jgcs0d54guicfK09">Book 48h audit, EUR 149</a>
           <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=EU%20Self-Hosting%20Audit&amp;body=Current%20stack%20(framework%20%2B%20DB)%3A%0ACurrent%20monthly%20hosting%20bill%3A%0AMain%20reason%20(cost%20%2F%20GDPR%20%2F%20lock-in)%3A">Questions first? Email us</a>
@@ -523,8 +523,8 @@
               <input id="calc-retainer" type="checkbox" checked>
               <span class="calc-toggle__track" aria-hidden="true"></span>
               <span class="calc-toggle__body">
-                <span class="calc-toggle__title">Include Ackly EUR 199/mo Async Ops Retainer</span>
-                <span class="calc-toggle__hint">On = managed Hetzner EU ops. Off = self-managed after migration (infra only).</span>
+                <span class="calc-toggle__title">Include monthly care, EUR 199</span>
+                <span class="calc-toggle__hint">On = I look after the server. Off = self-managed after migration (infra only).</span>
               </span>
             </label>
           </div>
@@ -563,7 +563,7 @@
 
             <div class="calc-cta">
               <a class="btn btn--primary" id="calc-cta-audit" href="#pricing-audit">Book EUR 149 audit &darr;</a>
-              <a class="btn btn--ghost" id="calc-cta-ops" href="#pricing-ops">See EUR 199/mo ops &darr;</a>
+              <a class="btn btn--ghost" id="calc-cta-ops" href="#pricing-ops">See monthly care, EUR 199 &darr;</a>
             </div>
             <p class="calc-fine">Anchors jump to the existing Stripe buttons in Pricing below. Hetzner figures are list prices excluding VAT; payback uses the full EUR 639 one-time outlay before the audit-fee credit if you proceed.</p>
           </div>
@@ -683,16 +683,11 @@ age-encryption.org/v1
           <li class="line">
             <span class="line__ref">O-01</span>
             <div class="line__body">
-              <h3>Async EU Ops &amp; Migration Aftercare</h3>
-              <p>Engineering-grade aftercare that click-deploy hosters do not cover: OS &amp; Docker security patching, weekly encrypted Postgres restore verification, major-version upgrade planning, 24/7 automated monitoring, and next-business-evening async fixes directly in your Git repo.</p>
-              <ul class="line__terms">
-                <li>Monthly, per stack</li>
-                <li>Weekly restore test</li>
-                <li>Async, next business evening</li>
-              </ul>
+              <h3>Monthly care</h3>
+              <p>For a server you host yourself in the EU, not on RDS: updates, a weekly test that your backup restores, automatic monitoring, and fixes by the next business evening. Cancel any month.</p>
             </div>
             <p class="line__price"><span><span class="line__cur">EUR</span> <span class="line__amt">199</span></span><span class="line__per">per month</span></p>
-            <a class="btn btn--primary" id="pricing-ops" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Subscribe EUR 199/mo</a>
+            <a class="btn btn--primary" id="pricing-ops" href="mailto:hello@ackly.app?subject=Monthly%20care">Ask about monthly care, EUR 199</a>
           </li>
         </ol>
 
@@ -766,7 +761,7 @@ age-encryption.org/v1
     daysPerMonth: 30.44
   };
 
-  var LOW_BILL_MESSAGE = 'Stay on PaaS or self-manage. A EUR 199/mo retainer does not save you money yet; take only the one-off EUR 149 audit if you need EU data residency.';
+  var LOW_BILL_MESSAGE = 'Stay on PaaS or self-manage. Monthly care at EUR 199 does not save you money yet; take only the one-off EUR 149 audit if you need EU data residency.';
 
   function clamp(value, min, max, fallback) {
     var n = Number(value);
@@ -831,24 +826,24 @@ age-encryption.org/v1
       verdict.title = 'Stay on PaaS or self-manage: not a cost play yet.';
       honestMessage = LOW_BILL_MESSAGE;
       if (negative) {
-        honestDetail = 'At ' + formatEur(monthlyBill) + '/mo, ' + profile.label + ' + EUR 199 retainer = ' + formatEur(euMonthly) + '/mo (' + formatEur(-monthlySavings) + '/mo more than today, ' + formatSignedEur(annualSavings) + ' over 12 months). Drop the retainer (self-managed: ' + formatEur(infraMonthly) + '/mo) or stay on PaaS.';
+        honestDetail = 'At ' + formatEur(monthlyBill) + '/mo, ' + profile.label + ' + EUR 199 care = ' + formatEur(euMonthly) + '/mo (' + formatEur(-monthlySavings) + '/mo more than today, ' + formatSignedEur(annualSavings) + ' over 12 months). Skip monthly care (self-managed: ' + formatEur(infraMonthly) + '/mo) or stay on PaaS.';
       } else if (!includeRetainer) {
         honestDetail = 'Self-managed Hetzner (' + formatEur(infraMonthly) + '/mo) would save ' + formatEur(annualSavings) + '/yr with payback in ' + formatMonths(paybackMonths) + ', but at ' + formatEur(monthlyBill) + '/mo stay on PaaS unless EU data residency or full control is worth the operational work.';
       } else {
-        honestDetail = 'The retainer leaves only ' + formatEur(monthlySavings) + '/mo saved and payback in ' + formatMonths(paybackMonths) + '. Stay on PaaS unless EU data residency is mandatory.';
+        honestDetail = 'With monthly care you save only ' + formatEur(monthlySavings) + '/mo saved and payback in ' + formatMonths(paybackMonths) + '. Stay on PaaS unless EU data residency is mandatory.';
       }
     } else if (negative) {
       verdict.key = 'negative';
       verdict.tone = 'warn';
-      verdict.title = 'Not worth migrating on cost. Stay on PaaS or drop the retainer.';
-      honestMessage = 'At ' + formatEur(monthlyBill) + '/mo, ' + profile.label + ' + EUR 199 retainer = ' + formatEur(euMonthly) + '/mo, which costs ' + formatEur(-monthlySavings) + '/mo more than your current bill. Self-managed infra would be ' + formatEur(infraMonthly) + '/mo. Revisit only if EU data residency or operational control is required.';
+      verdict.title = 'Not worth migrating on cost. Stay on PaaS or skip monthly care.';
+      honestMessage = 'At ' + formatEur(monthlyBill) + '/mo, ' + profile.label + ' + EUR 199 care = ' + formatEur(euMonthly) + '/mo, which costs ' + formatEur(-monthlySavings) + '/mo more than your current bill. Self-managed infra would be ' + formatEur(infraMonthly) + '/mo. Revisit only if EU data residency or operational control is required.';
     } else if (slowPayback) {
       verdict.key = 'thin';
       verdict.tone = 'warn';
       verdict.title = 'Thin cost case: payback takes ' + formatMonths(paybackMonths) + '.';
       honestMessage = 'Annual recurring savings are ' + formatEur(annualSavings) + ' before EUR 639 setup, and payback is ' + formatMonths(paybackMonths) + '. Stay on PaaS unless EU data residency or control justifies it';
       if (includeRetainer && selfManagedPaybackMonths !== null) {
-        honestMessage += '; dropping the retainer cuts payback to ' + formatMonths(selfManagedPaybackMonths);
+        honestMessage += '; skipping monthly care cuts payback to ' + formatMonths(selfManagedPaybackMonths);
       }
       honestMessage += '.';
     } else {

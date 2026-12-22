@@ -67,7 +67,7 @@
         },
         {
           "@type": "Question",
-          "name": "Is there a 24/7 on-call SLA with the EUR 199 per month EU ops retainer?",
+          "name": "Is there 24/7 on call with the EUR 199 monthly care?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Automated monitoring runs 24/7 for HTTP health, disk usage, TLS expiry, and containers, with alerts to Slack, email, or ntfy. Human intervention is async by email or shared issue tracker, next business evening, priced at EUR 199 per month. There is no 15-minute pager SLA, and you keep your Hetzner account, Git repository, and rebuild runbook with zero lock-in."
@@ -275,7 +275,7 @@
 <pre><span class="t-d"># Example: EUR 650/mo PaaS vs Hetzner CCX23 + backup + ops</span>
 Current US PaaS    EUR 650/mo x 12 = <span class="t-warn">EUR 7,800/yr</span>
 Hetzner CCX23      EUR 77/mo infra
-Ackly async ops    EUR 199/mo (optional)
+Monthly care       EUR 199/mo (optional)
 Total managed EU   EUR 276/mo x 12 = <span class="t-ok">EUR 3,312/yr</span>
 
 <span class="t-ok">Net 12-month savings: +EUR 4,488</span>
@@ -293,7 +293,7 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
     <p class="sec__num"><span>01</span>Cost math</p>
     <div>
       <h2>Honest monthly cost math: US PaaS vs Hetzner EU.</h2>
-      <p class="sec__intro">These are list prices excluding VAT for a typical 5-person EU SaaS stack. Hetzner infrastructure is cheap, but it does not manage itself. The table shows the real monthly range and separates DIY infrastructure from optional Ackly ops at EUR 199/mo.</p>
+      <p class="sec__intro">These are list prices excluding VAT for a typical 5-person EU SaaS stack. Hetzner infrastructure is cheap, but it does not manage itself. The table shows the real monthly range and separates DIY infrastructure from optional monthly care at EUR 199/mo.</p>
       <div class="scroll-table">
         <table class="cost">
           <caption>Typical 5-person EU SaaS stack. US managed PaaS ranges reflect Vercel, Render, or Heroku usage overages, managed Postgres, and multi-seat plans. Hetzner figures are list prices excluding VAT, checked 22 December 2026.</caption>
@@ -304,13 +304,13 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
             <tr><th>App compute and 20 TB bandwidth</th><td>EUR 110 to 550/mo</td><td class="ok">about EUR 30/mo<small>CPX32: 4 vCPU, 8 GB RAM</small></td></tr>
             <tr><th>PostgreSQL and encrypted off-site backups</th><td>EUR 70 to 280/mo</td><td class="ok">about EUR 3/mo<small>1 TB EU Storage Box</small></td></tr>
             <tr><th>TLS, security headers, uptime and disk alerts</th><td>EUR 30 to 95/mo</td><td class="ok">EUR 0<small>Caddy 2 plus automated checks</small></td></tr>
-            <tr class="is-total"><th>Total monthly infrastructure</th><td class="warn">EUR 500 to 1,500+/mo</td><td class="ok">~EUR 34/mo DIY<small>or ~EUR 276/mo with HA preset (EUR 77) plus EUR 199/mo Ackly ops</small></td></tr>
+            <tr class="is-total"><th>Total monthly infrastructure</th><td class="warn">EUR 500 to 1,500+/mo</td><td class="ok">~EUR 34/mo DIY<small>or ~EUR 276/mo with HA preset (EUR 77) plus EUR 199/mo monthly care</small></td></tr>
           </tbody>
         </table>
       </div>
       <div class="scroll-table">
         <table class="cost">
-          <caption>Workload presets used by the browser calculator. Infrastructure only; the EUR 199/mo retainer is optional and shown separately.</caption>
+          <caption>Workload presets used by the browser calculator. Infrastructure only; the EUR 199/mo monthly care is optional and shown separately.</caption>
           <thead>
             <tr><th>Profile</th><th>Hetzner setup</th><th>Monthly infra (excl. VAT)</th></tr>
           </thead>
@@ -321,7 +321,7 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
           </tbody>
         </table>
       </div>
-      <p class="note"><strong>Honest boundary: stay on PaaS below EUR 250 per month.</strong> If your Vercel, Render, or Heroku bill is under EUR 250/mo, a EUR 199/mo retainer plus your time will not save money. Stay on PaaS or self-manage a single VPS, unless you specifically need EU data residency, GDPR hosting evidence, or freedom from US CLOUD Act exposure.</p>
+      <p class="note"><strong>Honest boundary: stay on PaaS below EUR 250 per month.</strong> If your Vercel, Render, or Heroku bill is under EUR 250/mo, EUR 199/mo of monthly care plus your time will not save money. Stay on PaaS or self-manage a single VPS, unless you specifically need EU data residency, GDPR hosting evidence, or freedom from US CLOUD Act exposure.</p>
     </div>
   </section>
 
@@ -377,14 +377,10 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
         </article>
         <article class="card">
           <div class="label">O-01, monthly per stack</div>
-          <h3>Async EU Ops and Aftercare</h3>
+          <h3>Monthly care</h3>
           <div class="price">EUR 199 <small>/month</small></div>
-          <ul>
-            <li>OS and Docker security patching, weekly encrypted Postgres restore verification</li>
-            <li>Major version upgrade planning and 24/7 automated monitoring</li>
-            <li>Async fixes next business evening directly in your Git repo; cancel any month</li>
-          </ul>
-          <a class="btn btn--primary" href="https://buy.stripe.com/8x28wPdLIfEcfdc3HwcfK0a">Subscribe EUR 199/mo</a>
+          <p>For a server you host yourself in the EU, not on RDS: updates, a weekly test that your backup restores, automatic monitoring, and fixes by the next business evening. Cancel any month.</p>
+          <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Monthly%20care">Ask about monthly care, EUR 199</a>
         </article>
       </div>
       <p class="source">Run your own numbers in the <a href="../eu-ops/#calculator">US PaaS vs Hetzner EU calculator</a> or read the full <a href="../eu-ops/">EU self-hosting service page</a>.</p>
@@ -454,7 +450,7 @@ Payback: EUR 639 / EUR 374 saved per month = <span class="t-c">~52 days</span>
           <p>The EUR 149 migration audit delivers a written architecture plan, exact Hetzner sizing, monthly savings breakdown, and GDPR and CLOUD Act checklist within 48 hours, credited in full if you proceed. Production migration starts at EUR 490 fixed: hardened Debian node, Docker Compose with Caddy 2, GitHub Actions deploy pipeline, encrypted age Postgres backups with restore tests, monitoring, staging cutover, and handover docs in your own accounts.</p>
         </details>
         <details>
-          <summary>Is there a 24/7 on-call SLA with the EUR 199 per month EU ops retainer?</summary>
+          <summary>Is there 24/7 on call with the EUR 199 monthly care?</summary>
           <p>No. Automated monitoring runs 24/7 for HTTP health, disk usage, TLS expiry, and containers, with alerts to Slack, email, or ntfy. Human intervention is async by email or shared issue tracker, next business evening, priced at EUR 199 per month. There is no 15-minute pager SLA, and you keep your Hetzner account, Git repository, and rebuild runbook with zero lock-in.</p>
         </details>
       </div>
