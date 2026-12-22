@@ -35,6 +35,8 @@ for (const [c, [total, ...top]] of Object.entries(lookup.reel)) {
 
 const page = read("naf-2025/index.html");
 for (const s of ["0 sur 732", "<dd>216</dd>", "62.10Y", "408&nbsp;051", "158&nbsp;651 entreprises sur 161&nbsp;513", "490 EUR"]) assert.ok(page.includes(s), s);
+// The ANSSI fix was a free contribution, never a client.
+assert.match(page, /contribution libre dans <a href="https:\/\/github\.com\/betagouv\/anssi-portail\/pull\/2436">[^.]*\. Je n'ai pas encore de client/);
 assert.ok(!/[\u2013\u2014]/.test(page));
 assert.ok(read("sitemap.xml").includes("https://ackly.app/naf-2025/"));
 console.log("naf-2025 ok");
