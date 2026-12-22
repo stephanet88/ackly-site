@@ -25,8 +25,15 @@ assert.deepEqual(Object.fromEntries(oldCodes.map((c) => [c, lookup.ancien[c][1].
 assert.ok(splits.every((c) => lookup.ancien[c][1].every((x) => x[1].length > 0)));
 assert.ok([...oldCodes.map((c) => lookup.ancien[c][0]), ...newCodes.map((c) => lookup.nouveau[c][0])].every(Boolean));
 
+// What INSEE really gave to active companies, counted by naf-2025/frequences.py.
+assert.deepEqual(lookup.reel["81.10Z"], [161513, ["94.99Y", 158651], ["81.10Y", 2794]]);
+for (const [c, [total, ...top]] of Object.entries(lookup.reel)) {
+  assert.ok(lookup.ancien[c] && top.length > 0 && top.every(([n, k]) => lookup.nouveau[n] && k * 100 >= total), c);
+  assert.ok(top.reduce((s, x) => s + x[1], 0) <= total, c);
+}
+
 const page = read("naf-2025/index.html");
-for (const s of ["0 sur 732", "<dd>216</dd>", "516 anciens codes", "62.10Y", "56.11J ou 56.12Y", "490 EUR"]) assert.ok(page.includes(s), s);
+for (const s of ["0 sur 732", "<dd>216</dd>", "62.10Y", "408&nbsp;051", "158&nbsp;651 entreprises sur 161&nbsp;513", "490 EUR"]) assert.ok(page.includes(s), s);
 assert.ok(!/[\u2013\u2014]/.test(page));
 assert.ok(read("sitemap.xml").includes("https://ackly.app/naf-2025/"));
 console.log("naf-2025 ok");
