@@ -20,3 +20,6 @@ assert.deepEqual(mapped.trim().split("\n"), [
 const empty = execFileSync("python3", [script, "--dry-run", "--base", "HEAD", "--head", "HEAD"], { encoding: "utf8" });
 assert.match(empty, /no changed html pages/);
 console.log("indexnow ok");
+// A page out of search, or one where only the header changed, is never sent.
+const src = readFileSync(new URL("../scripts/indexnow_changed.py", import.meta.url), "utf8");
+assert.ok(src.includes('content="noindex') && src.includes("says(base, p)"));
