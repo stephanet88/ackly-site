@@ -16,7 +16,7 @@
 <link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/ackly.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "PostgreSQL help for small teams", "serviceType": "PostgreSQL support", "url": "https://ackly.app/postgresql/", "areaServed": "Europe", "availableLanguage": ["en", "fr"], "provider": {"@type": "Organization", "@id": "https://ackly.app/#org", "name": "Ackly", "url": "https://ackly.app/"}, "offers": [{"@type": "Offer", "name": "Written check of one PostgreSQL server", "price": "149", "priceCurrency": "EUR", "description": "Paid after you have read it"}, {"@type": "Offer", "name": "Backups set up and restored once", "price": "290", "priceCurrency": "EUR", "description": "Paid once the restore works"}, {"@type": "Offer", "name": "Upgrade or move of one database", "price": "490", "priceCurrency": "EUR", "description": "From this price, fixed before the start, paid once it works"}, {"@type": "Offer", "name": "Monthly care", "price": "199", "priceCurrency": "EUR", "description": "Per month, stop any time"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ackly", "item": "https://ackly.app/"}, {"@type": "ListItem", "position": 2, "name": "PostgreSQL help", "item": "https://ackly.app/postgresql/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "PostgreSQL help for small teams", "serviceType": "PostgreSQL support", "url": "https://ackly.app/postgresql/", "areaServed": ["Europe", "North America"], "availableLanguage": ["en", "fr"], "provider": {"@type": "Organization", "@id": "https://ackly.app/#org", "name": "Ackly", "url": "https://ackly.app/"}, "offers": [{"@type": "Offer", "name": "Written check of one PostgreSQL server", "price": "149", "priceCurrency": "EUR", "description": "Paid after you have read it"}, {"@type": "Offer", "name": "Backups set up and restored once", "price": "290", "priceCurrency": "EUR", "description": "Paid once the restore works"}, {"@type": "Offer", "name": "Upgrade or move of one database", "price": "490", "priceCurrency": "EUR", "description": "From this price, fixed before the start, paid once it works"}, {"@type": "Offer", "name": "Monthly care", "price": "199", "priceCurrency": "EUR", "description": "Per month, stop any time"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ackly", "item": "https://ackly.app/"}, {"@type": "ListItem", "position": 2, "name": "PostgreSQL help", "item": "https://ackly.app/postgresql/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,9 @@
     <div class="hero">
       <h1 id="t">Somebody to look after your PostgreSQL.</h1>
       <div class="hero__side">
-        <p class="lede">For small teams without a database person. Backups that really restore, slow pages made fast, upgrades that somebody planned, and maps on PostGIS.</p>
+        <p class="lede">For small teams without a database person, or with one developer who has no time left for the database. Backups that really restore, slow pages made fast, upgrades that somebody planned, and maps on PostGIS.</p>
         <p>I’m Stephane Toue, a software developer in Luxembourg. For four years I led the backend of a mapping platform in Montreal that ran on PostgreSQL and PostGIS. Ackly is just me: you write to me and I answer.</p>
+        <p>The check for EUR 149 is two pages in plain words: what is fine, what to fix first, and what it would cost.</p>
         <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=Our%20PostgreSQL&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWhat%20bothers%20us%3A%20%0D%0AVersion%20and%20rough%20size%3A%20%0D%0AWhere%20it%20runs%20%28own%20server%2C%20AWS%2C%20Supabase%2C%20other%29%3A%20%0D%0AWhen%20it%20must%20be%20done%3A%20%0D%0A">Tell me what bothers you</a> <a href="#price">See the prices</a></p>
       </div>
     </div>
@@ -94,13 +95,13 @@ psql -X -f pg_ok_look_fix.sql "postgresql://user@host/yourdb" &gt; result.txt
     <div class="charges__grid">
       <div>
         <h2 id="price">Fixed prices, paid when it works.</h2>
-        <p class="charges__aside">Start with the check. You run <a href="https://github.com/stephanet88/pg-ok-look-fix">the free file</a>, look at what it says, and send me the result. No password, no access, no customer data. Within three days you get two pages in plain words: what is fine, what to fix first, and what it would cost. If you then ask me to fix it, the EUR 149 comes off the price.</p>
+        <p class="charges__aside">Start with the check. You run <a href="https://github.com/stephanet88/pg-ok-look-fix">the free file</a>, look at what it says, and send me the result. No password, no access, no customer data. I answer by the next working evening, and you have the two pages within three working days after that. If you then ask me to do the work, the EUR 149 comes off its price.</p>
       </div>
       <div class="bill">
-        <div class="bill__row"><span>Written check, one server</span><span>EUR&nbsp;149</span></div>
+        <div class="bill__row"><span>Written check, every database on one server</span><span>EUR&nbsp;149</span></div>
         <div class="bill__row"><span>Backups set up and restored once</span><span>EUR&nbsp;290</span></div>
         <div class="bill__row"><span>Upgrade or move, one database</span><span>From&nbsp;EUR&nbsp;490</span></div>
-        <div class="bill__row bill__row--total"><span>Monthly care, stop any time</span><span>EUR&nbsp;199</span></div>
+        <div class="bill__row bill__row--total"><span>Monthly care, one server, stop any time</span><span>EUR&nbsp;199 a month</span></div>
         <p class="bill__note">Care is updates, monitoring, a restore test every week, and an answer to your questions by the next working evening. Anything else gets one price in writing before I start.</p>
       </div>
     </div>
