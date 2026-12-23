@@ -6,8 +6,8 @@ import vm from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
-const dirs = () => readdirSync(new URL("code-ape/", root), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-const snapshot = () => [read("sitemap.xml"), read("code-ape/index.html"), ...dirs().map((d) => read(`code-ape/${d}/index.html`))].join("\0");
+const dirs = () => readdirSync(new URL("code-ape/", root), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "questions").map((d) => d.name).sort();
+const snapshot = () => [read("sitemap.xml"), read("code-ape/index.html"), read("code-ape/questions/index.html"), ...dirs().map((d) => read(`code-ape/${d}/index.html`))].join("\0");
 const build = () => execFileSync("python3", ["scripts/ape_pages.py", "../naf-2025"], { cwd: root });
 
 // The committed pages are what the generator writes, and writing twice changes nothing.
@@ -35,7 +35,9 @@ const sitemap = read("sitemap.xml");
 for (const path of pages) {
   const html = read(path);
   titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
-  descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)[1]);
+  const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
+  descriptions.add(desc);
+  assert.ok(desc.length < 155, `${path}: description ${desc.length}`);
   const url = "https://ackly.app/" + path.replace("index.html", "");
   // A code where 97 % or more got the same new one is answered by the hub: that page stays out of search.
   const code = top.find((c) => path.includes(`/${slug(c)}/`));
@@ -80,7 +82,7 @@ assert.match(read("code-ape/index.html").replaceAll("\u00a0", " "), /8,9 % de ce
 // Every printed share and count is the one in frequences.csv, and every code of 0.5 % or more is printed.
 for (const code of top) {
   const page = read(`code-ape/${slug(code)}/index.html`).replaceAll("\u00a0", " ");
-  const printed = [...page.matchAll(/<li><b>(\d\d\.\d\d[A-Z])<\/b><strong>([^<]+) %<\/strong><span>[^<]+<\/span><small>([\d ]+) entreprises<\/small>(<small>Pas prévu[^<]+<\/small>)?<\/li>/g)];
+  const printed = [...page.matchAll(/<li><b>(\d\d\.\d\d[A-Z])<\/b><strong>([^<]+) %<\/strong><span>[^<]+<\/span><small>([\d ]+) entreprises<\/small>(<small>Hors table officielle[^<]+<\/small>)?<\/li>/g)];
   assert.deepEqual(printed.map((m) => m[1]).sort(), Object.keys(rows[code]).filter((to) => rows[code][to].n * 200 >= total[code]).sort(), code);
   let shown = 0;
   for (const [, to, share, n, off] of printed) {
@@ -97,6 +99,7 @@ for (const code of top) {
   assert.equal(page.includes("La table officielle de l'Insee ne prévoit pas"), !table[code].includes(printed[0][1]), code);
   assert.ok(page.includes(`${code} ou ${code.replace(".", "")}`), code);
   assert.ok(page.includes('href="../../naf-2025/"') && page.includes('href="../"'), code);
+  assert.ok(page.includes('href="../questions/"'), `${code}: questions link`);
 }
 assert.ok(read("code-ape/81-10z/index.html").includes("La table officielle de l'Insee ne prévoit pas 94.99Y pour 81.10Z."));
 assert.match(read("code-ape/56-10c/index.html"), /<h1 id="hero-title">56\.10C devient presque toujours 56\.11J<\/h1>/);
@@ -104,6 +107,7 @@ assert.ok(read("naf-2025/index.html").includes('href="../code-ape/"'));
 
 // Hub search: with or without the dot, with or without accents; the list is there without JavaScript.
 const hub = read("code-ape/index.html");
+assert.ok(hub.includes('href="questions/"'), "hub questions link");
 const listed = [...hub.matchAll(/<li data-code="([^"]+)"><a href="[^"]+"><b>[^<]+<\/b> ([^<]+)<small>/g)];
 assert.equal(listed.length, 200);
 const items = listed.map(([, code, label]) => ({ hidden: false, dataset: { code }, textContent: `${code} ${label}` }));

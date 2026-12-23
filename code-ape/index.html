@@ -14,6 +14,7 @@
 <meta property="og:description" content="Tous les codes APE changent le 1er janvier 2027. Cherchez votre ancien code ou votre métier et voyez le nouveau code que l'Insee a donné aux entreprises.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ackly","item":"https://ackly.app/"},{"@type":"ListItem","position":2,"name":"Codes APE","item":"https://ackly.app/code-ape/"}]}</script>
 <link rel="preload" href="../assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/ackly.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -38,6 +39,8 @@
   .lookup input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .fixes b { font-family: var(--data); margin-right: .4rem; }
   .fixes small { display: block; color: var(--ink-2); font-weight: 400; }
+  .more { margin: .9rem 0 0; }
+  .faq { margin-top: 1.5rem; }
 </style>
 </head>
 <body class="watch">
@@ -53,13 +56,14 @@
 <main id="main" class="sheet">
   <section aria-labelledby="hero-title">
     <h1 id="hero-title">Quel est votre nouveau code APE en 2027 ?</h1>
-    <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les 200 codes les plus courants, qui couvrent 95 % des entreprises actives.</p>
-    <p class="alert"><strong>Votre entreprise est née depuis septembre 2025 ? Vérifiez la vôtre en premier.</strong> 8,9 % de ces entreprises ont reçu un code que la table officielle de l'Insee ne prévoit pas, contre 0,8 % des plus anciennes (copropriétés à part). Une correction se demande sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> jusqu'au 31 décembre 2026.</p>
+    <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les 200 codes les plus courants, qui couvrent 94,6 % des entreprises actives (calcul Ackly sur le stock Insee du 1er décembre 2026).</p>
+    <p class="more"><strong>Rien d'obligatoire à faire :</strong> l'Insee change votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN, et une correction s'y demande jusqu'au 31 décembre 2026. <a href="questions/">Toutes les questions fréquentes</a></p>
     <div class="lookup" id="recherche" hidden>
       <label for="q">Votre ancien code, ou un mot de votre métier</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="56.10C ou boulangerie">
       <p id="nombre" aria-live="polite"></p>
     </div>
+    <p class="source">Les codes sont classés par section de la nouvelle NAF 2025.</p>
   </section>
   <section data-section aria-labelledby="s-A">
     <h2 id="s-A">Agriculture, sylviculture et pêche</h2>
@@ -341,7 +345,7 @@
     <ul class="fixes">
 <li data-code="45.20A"><a href="45-20a/"><b>45.20A</b> Entretien et réparation de véhicules automobiles légers<small>Le plus souvent 95.31G en 2027</small></a></li>
 <li data-code="45.40Z"><a href="45-40z/"><b>45.40Z</b> Commerce et réparation de motocycles<small>Le plus souvent 95.32Y en 2027</small></a></li>
-<li data-code="81.10Z"><a href="81-10z/"><b>81.10Z</b> Activités combinées de soutien lié aux bâtiments<small>Le plus souvent 94.99Y en 2027</small></a></li>
+<li data-code="81.10Z"><a href="81-10z/"><b>81.10Z</b> Activités combinées de soutien lié aux bâtiments<small>Le plus souvent 94.99Y en 2027 (hors table officielle : l'Insee indique 81.10Y)</small></a></li>
 <li data-code="94.11Z"><a href="94-11z/"><b>94.11Z</b> Activités des organisations patronales et consulaires<small>Le plus souvent 94.11Y en 2027</small></a></li>
 <li data-code="94.12Z"><a href="94-12z/"><b>94.12Z</b> Activités des organisations professionnelles<small>Le plus souvent 94.12Y en 2027</small></a></li>
 <li data-code="94.20Z"><a href="94-20z/"><b>94.20Z</b> Activités des syndicats de salariés<small>Le plus souvent 94.20Y en 2027</small></a></li>
@@ -360,7 +364,8 @@
   <section aria-labelledby="other-title">
     <h2 id="other-title">Votre code n'est pas dans la liste ?</h2>
     <p>La <a href="../naf-2025/#verifier">recherche complète</a> connaît tous les anciens codes. Et pour le code exact de votre entreprise, allez sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN.</p>
-    <p class="source">Source : Insee, <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret">fichier stock des entreprises</a> du 1er décembre 2026. Page indépendante, sans lien avec l'Insee. Vérifiée le 22 décembre 2026.</p>
+    <p class="alert"><strong>Votre entreprise est née depuis septembre 2025 ? Regardez de près.</strong> 8,9 % de ces entreprises ont reçu un code absent de la table officielle de l'Insee, contre 0,8 % des plus anciennes (hors copropriétés). Un code absent de la table n'est pas forcément une erreur : la table sert à préparer le reclassement et l'Insee attribue le code selon l'activité déclarée.</p>
+    <p class="source">Source : Insee, <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret">fichier stock des entreprises</a> du 1er décembre 2026. Calculs Ackly. Page indépendante, sans lien avec l'Insee. Vérifiée le 23 décembre 2026.</p>
   </section>
 </main>
 

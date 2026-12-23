@@ -28,6 +28,7 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 - [eBay and Shopify stock checker](https://ackly.app/check/)
 - [AWS bill calculator](https://ackly.app/aws-tax/)
 - [New APE code by old code, France 2027](https://ackly.app/code-ape/), in French
+- [New APE code questions, France 2027](https://ackly.app/code-ape/questions/), in French
 - [Shopify deadlines 2026 and 2027](https://ackly.app/deadlines/)
 - [CompanyGraph EU](https://ackly.app/companygraph/): open source company register lookup for France, Norway, Finland and Czechia
 

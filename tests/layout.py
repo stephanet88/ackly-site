@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # code-ape/ has one page per APE code, all from one template: the hub and these cases stand for them.
 # shortest name, longest name, most new codes, a split, a code outside the official table, and three big ones
-APE_SAMPLE = {"96-02a", "47-76z", "47-91b", "43-99a", "81-10z", "68-20a", "56-10c", "62-01z"}
+APE_SAMPLE = {"96-02a", "47-76z", "47-91b", "43-99a", "81-10z", "68-20a", "56-10c", "62-01z", "questions"}
 FIND = """() => {
   const out = [], vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect();
     return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0 && r.width > 1 && r.height > 1; };
