@@ -114,7 +114,7 @@
     $('langs').setAttribute('aria-label', t.langLabel);
     $('langs').replaceChildren(...[['en', 'English'], ['fr', 'Français']].map(([v, text]) =>
       btn(text, () => { ui.lang = v; render(); saveLink(); }, { id: 'lang-' + v, lang: v, 'aria-pressed': String(ui.lang === v) })));
-    $('foot').replaceChildren(h('div', { class: 'wrap' }, [ui.view === 'staff' && t.exitHelp, t.footServer, t.footMemory].filter(Boolean).map(x => h('p', null, x))));
+    $('foot').replaceChildren(h('div', { class: 'wrap' }, [ui.view === 'staff' && t.exitHelp, t.footServer, t.footMemory, t.footMade].filter(Boolean).map(x => h('p', null, x))));
     $('main').replaceChildren(...(ui.view === 'public' ? publicView() : staffView()));
     if (ui.view === 'public') refresh();
     if (focused && focused !== 'main') $(focused)?.focus({ preventScroll: true });

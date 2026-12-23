@@ -119,6 +119,7 @@ globalThis.I18N = {
     actions: { signedIn: 'Signed in', signedOut: 'Signed out', viewedContact: 'Looked at the direct contact', sentEdit: 'Sent an edit', sentSuggestion: 'Suggested a change', sentReport: 'Reported a problem', approved: 'Approved a change', refused: 'Refused a change', reportDone: 'Marked a report as solved', reportClosed: 'Closed a report, no action needed', askedAccount: 'Asked for an account', accountApproved: 'Approved an account', accountRefused: 'Refused an account', imported: 'Imported listings' },
     footServer: 'In the real system, the checks on who can see and change what run on the server. In this demo everything runs in your browser.',
     footMemory: 'Nothing you type here is sent or saved. Reload the page and it starts again.',
+    footMade: 'Made by Stephane Toue, Ackly, Luxembourg: hello@ackly.app',
   },
   fr: {
     counties: { barnstable: 'Barnstable', berkshire: 'Berkshire', bristol: 'Bristol', dukes: 'Dukes', essex: 'Essex', franklin: 'Franklin', hampden: 'Hampden', hampshire: 'Hampshire', middlesex: 'Middlesex', nantucket: 'Nantucket', norfolk: 'Norfolk', plymouth: 'Plymouth', suffolk: 'Suffolk', worcester: 'Worcester' },
@@ -239,5 +240,6 @@ globalThis.I18N = {
     actions: { signedIn: 'Connexion', signedOut: 'Déconnexion', viewedContact: 'Consultation du contact direct', sentEdit: 'Modification envoyée', sentSuggestion: 'Correction proposée', sentReport: 'Problème signalé', approved: 'Modification approuvée', refused: 'Modification refusée', reportDone: 'Signalement réglé', reportClosed: 'Signalement clos sans suite', askedAccount: 'Demande de compte', accountApproved: 'Compte approuvé', accountRefused: 'Compte refusé', imported: 'Import de fiches' },
     footServer: 'Dans le vrai système, les contrôles sur qui peut voir et modifier quoi se font sur le serveur. Dans cette démo, tout se passe dans votre navigateur.',
     footMemory: 'Rien de ce que vous écrivez ici n’est envoyé ni conservé. Rechargez la page et tout recommence.',
+    footMade: 'Fait par Stephane Toue, Ackly, Luxembourg : hello@ackly.app',
   },
 };
