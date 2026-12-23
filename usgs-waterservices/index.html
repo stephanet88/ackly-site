@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USGS WaterServices ends 22 Feb 2027: convert links | Ackly</title>
+<meta name="description" content="USGS turns off WaterServices on 22 February 2027. Paste old water links or code to get the new api.waterdata.usgs.gov link, with a live test. Free.">
+<link rel="canonical" href="https://ackly.app/usgs-waterservices/">
+<meta name="theme-color" content="#f5c242">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ackly.app/usgs-waterservices/">
+<meta property="og:title" content="USGS WaterServices ends 22 Feb 2027: convert links | Ackly">
+<meta property="og:description" content="USGS turns off WaterServices on 22 February 2027. Paste old water links or code to get the new api.waterdata.usgs.gov link, with a live test. Free.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ackly.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "USGS WaterServices ends 22 February 2027: convert old water links", "url": "https://ackly.app/usgs-waterservices/", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "Stephane Toue"}, "publisher": {"@type": "Organization", "@id": "https://ackly.app/#org", "name": "Ackly", "url": "https://ackly.app/"}}</script>
+<style>
+  .finder { margin-top: 1.5rem; }
+  .finder__label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+  .finder textarea { width: 100%; min-height: 11rem; resize: vertical; font: 400 0.95rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--field-border); border-radius: 3px; padding: 0.75rem 0.85rem; }
+  .finder textarea:focus-visible { outline-offset: 0; border-color: var(--focus); }
+  .finder__hint { color: var(--ink-2); font-size: 0.95rem; margin: 0.45rem 0 0; }
+  .finder__bar { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 1rem; }
+  .finder__bar .button { width: auto; min-height: 44px; }
+  .button--quiet { background: var(--sheet); color: var(--ink); border: 1.5px solid var(--field-border); }
+  #finder-status { margin: 1rem 0 0; font-weight: 600; }
+  #finder-status:empty, #copy-status:empty { margin: 0; }
+  .hits, #finder-results { margin-top: 1.25rem; }
+  .hit { border: 1px solid var(--rule); border-top: 2px solid var(--rule-strong); border-radius: 3px; padding: 1rem 1.1rem; margin-top: 1rem; }
+  .hit__head { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: baseline; }
+  .hit__name { font-size: 1.2rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .hit__tag { font: 600 0.78rem/1 var(--data); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 3px; padding: 0.3rem 0.45rem 0.25rem; }
+  .hit__tag--uncertain { color: var(--exception); border-color: var(--exception); }
+  .hit p { margin: 0.5rem 0 0; font-size: 0.97rem; }
+  .hit code { font: 400 0.88rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
+  .hit__old code { color: var(--ink-2); }
+  .hit__url { display: block; margin-top: 0.25rem; padding: 0.55rem 0.65rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 3px; }
+  .hit__url a { overflow-wrap: anywhere; word-break: break-word; }
+  .hit__try { margin-top: 0.65rem; min-height: 44px; width: auto; }
+  .hit__result { color: var(--ink-2); }
+  .hit__result:empty { display: none; }
+  .hit__seen, .hit__source { color: var(--ink-2); font-size: 0.9rem; }
+  .hit__note { color: var(--ink); }
+  .quote-line { color: var(--ink-2); font-size: 0.95rem; }
+  .quote-line strong { color: var(--ink); }
+  .services td, .services th { overflow-wrap: anywhere; word-break: break-word; }
+  .service-url { font: 400 0.86rem/1.45 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
+  .dates q, .services q { quotes: "\201C" "\201D"; }
+  .examples h3 { margin-top: 1.75rem; }
+  .examples h4 { margin: 0.9rem 0 0; font: 600 0.85rem/1.3 var(--data); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.03em; }
+  .examples pre { margin: 0.35rem 0 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 47.99rem) {
+    .finder__bar .button, .hit__try { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section id="top" aria-labelledby="t">
+    <dl class="waybill">
+      <div><dt>Last day for WaterServices</dt><dd>22 February 2027</dd></div>
+      <div><dt>Old public code files on GitHub</dt><dd>6,900</dd></div>
+      <div><dt>New API</dt><dd>api.waterdata.usgs.gov</dd></div>
+      <div><dt>Read on</dt><dd>23 December 2026</dd></div>
+    </dl>
+    <div class="hero">
+      <h1 id="t">USGS turns off WaterServices on 22 February 2027.</h1>
+      <div class="hero__side">
+        <p class="lede">WaterServices at waterservices.usgs.gov slows down now and shuts for good on 22 February 2027. The old NWISWeb pages go too. The replacement is api.waterdata.usgs.gov. Paste an old link or a file of code below to see the new link and what changed.</p>
+        <p class="actions"><a class="button" href="#finder">Check your links</a> <a href="#services">All old services</a> <a href="#dates">Dates</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="finder" aria-labelledby="finder-title">
+    <h2 id="finder-title">Paste your code. Get the new USGS links.</h2>
+    <p>Paste one old link or a whole file. The finder reads links at waterservices.usgs.gov, nwis.waterservices.usgs.gov and waterdata.usgs.gov, including iv, dv, site, stat, gwlevels, measurements, peak and the old NWISWeb pages. It reads both &amp; and &amp;amp; between arguments, and JSON, RDB or WaterML links.</p>
+    <form class="finder" id="finder-form">
+      <label class="finder__label" for="code">Paste old USGS links or code</label>
+      <textarea id="code" name="code" spellcheck="false" autocomplete="off" aria-describedby="finder-hint" placeholder="https://waterservices.usgs.gov/nwis/iv/?format=json&amp;sites=01646500&amp;parameterCd=00060"></textarea>
+      <p class="finder__hint" id="finder-hint">Runs in your browser. What you paste is not sent anywhere and not saved. The Try it button asks USGS for the new link only.</p>
+      <div class="finder__bar">
+        <button class="button" type="submit">Find new links</button>
+      </div>
+    </form>
+    <p id="finder-status" role="status" aria-live="polite"></p>
+    <div id="finder-results" aria-label="Converted links"></div>
+    <noscript><p>The finder needs JavaScript. Every old service, its replacement and the dates are listed below without it.</p></noscript>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Every old service and its replacement.</h2>
+    <p>These pairs come from USGS's migration guide and the NWISWeb decommission blog. Each row carries the sentence from the USGS page.</p>
+    <table class="rules services">
+      <thead><tr><th scope="col">Old service</th><th scope="col">New service</th><th scope="col">What USGS says</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/iv/</span> (no dates, latest)</th><td data-for="New">latest-continuous</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">To get just the most recent continuous value for each time series in the USGS network, use the /latest-continuous endpoint.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/iv/</span> (with dates or period)</th><td data-for="New">continuous</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">These data were previously available from the /iv endpoint on WaterServices, and are now returned by the /continuous endpoint on the USGS Water Data APIs.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/dv/</span> (no dates, latest)</th><td data-for="New">latest-daily</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">To get just the most recent daily value for each time series in the USGS network, use the /latest-daily endpoint.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/dv/</span> (with dates or period)</th><td data-for="New">daily</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">These data were previously available from the /dv endpoint on WaterServices, and are now returned by the /daily endpoint on the USGS Water Data APIs.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/site/</span> (site metadata)</th><td data-for="New">monitoring-locations</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">Requests to /site which either did not include "seriesCatalogOutput" or set "seriesCatalogOutput=false" can be entirely replaced by the /monitoring-locations service.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/site/</span> (seriesCatalogOutput=true)</th><td data-for="New">time-series-metadata (partial)</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">Period of record information for time series data, including both instantaneous values and daily values, is available from the /time-series-metadata endpoint.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/stat/</span></th><td data-for="New">Statistics API (no direct mapping)</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">If you were using https://waterservices.usgs.gov/nwis/stats/ , you should look at the documentation for the statistics API.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a> and <a href="https://api.waterdata.usgs.gov/statistics/v0/docs">Statistics API documentation</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterservices.usgs.gov/nwis/gwlevels/</span></th><td data-for="New">field-measurements</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">This data is now available from the /field-measurements endpoint, alongside field measurements of stream discharge and gage height.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterdata.usgs.gov/measurements</span> and <span class="service-url">/nwis/measurements</span></th><td data-for="New">field-measurements and channel-measurements</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">This data is now available from the /field-measurements endpoint, alongside field measurements of groundwater levels.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row"><span class="service-url">waterdata.usgs.gov/nwis/peak</span></th><td data-for="New">peaks</td><td data-for="What USGS says"><q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">This data is now available from the /peaks endpoint.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">USGS guide</a></td></tr>
+        <tr><th scope="row">NWISWeb <span class="service-url">/nwis/uv</span> (one site)</th><td data-for="New">monitoring location page</td><td data-for="What USGS says"><q cite="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">Continuous data for a specific location will redirect to the Monitoring Location Page (waterdata.usgs.gov/monitoring-location/USGS-01436000).</q> <a href="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">USGS blog</a></td></tr>
+        <tr><th scope="row">All old NWISWeb pages: <span class="service-url">/nwis/uv</span>, <span class="service-url">/nwis/dv</span>, <span class="service-url">/nwis/inventory</span>, <span class="service-url">/nwis/measurements</span>, <span class="service-url">/nwis/peak</span>, <span class="service-url">/nwisweb/graph</span></th><td data-for="New">New API where mapped, otherwise no direct replacement found</td><td data-for="What USGS says"><q cite="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">All remaining NWISWeb pages will be decommissioned this fall and winter, including: /uv /peaks /ratings and /get_ratings /revisions NWISMapper (maps.waterdata.usgs.gov/) All WaterServices URLs at waterservices.usgs.gov/</q> <a href="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">USGS blog</a></td></tr>
+      </tbody>
+    </table>
+    <p>USGS does not print a number for requests without a key. It says: <q cite="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">If you're going to make more than a few queries per hour, you'll need to provide an API key as part of your request.</q> <a href="https://api.waterdata.usgs.gov/docs/ogcapi/keys/">Using API keys</a>.</p>
+  </section>
+
+  <section id="dates" aria-labelledby="dates-title">
+    <h2 id="dates-title">The dates USGS prints.</h2>
+    <p>Slow downs start before the last day. Each line has the sentence from the USGS page.</p>
+    <ul class="plain dates">
+      <li><strong>16 November 2026:</strong> the old service slows down. <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On November 16th, 2026, we will add a 2 second delay to all requests made to WaterServices.</q> <a href="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">USGS blog</a></li>
+      <li><strong>11, 25 January and 1 February 2027:</strong> the delay grows to 10, 30 and then 60 seconds. <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On January 11th, 2027, we will increase this delay to 10 seconds per request.</q> <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On January 25th, 2027, we will increase this delay to 30 seconds per request.</q> <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On February 1st, 2027, we will increase the delay to 60 seconds per request.</q> <a href="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">USGS blog</a></li>
+      <li><strong>27 January and 15 February 2027:</strong> planned outages. <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On January 27th, 2027, we will redirect all requests to waterservices.usgs.gov to this blog post for approximately 24 hours.</q> <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On February 15th, 2027, we will redirect all requests to waterservices.usgs.gov to this blog post for approximately 48 hours.</q> <a href="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">USGS blog</a></li>
+      <li><strong>22 February 2027:</strong> WaterServices is decommissioned and all requests redirect to the old blog post. <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">WaterServices will be decommissioned on February 22nd, 2027.</q> <q cite="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">On February 22nd, 2027, we will redirect all requests to waterservices.usgs.gov to our previous decommissioning blog post.</q> <a href="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">USGS blog</a></li>
+      <li><strong>November 2026 to February 2027:</strong> NWISWeb pages go too. Peaks go on 11 January and uv pages on 16 February. <q cite="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">Campaign 3 is expected to be ongoing from November 2026 through February 2027.</q> <q cite="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">Key dates leading up to final decommissioning in February are: Nov 9, NWISMapper; Nov 16, revisions; Dec 7, ratings, Jan 11, peaks; Feb 1, redirect clean up and Feb 16, uv pages.</q> <a href="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">USGS blog</a></li>
+      <li><strong>After February 2027:</strong> no legacy NWISWeb pages remain. <q cite="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">This is the final decommission of NWISWeb. After February 2027, there will be no longer be any access to legacy NWISWeb pages.</q> <a href="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">USGS blog</a></li>
+    </ul>
+    <p class="source">Read on 23 December 2026: <a href="https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/">degradation post</a>, <a href="https://waterdata.usgs.gov/blog/api-waterservices-decom/">decommission post</a>, <a href="https://waterdata.usgs.gov/blog/nwisweb-decommission-campaign3/">NWISWeb Campaign 3</a>, <a href="https://api.waterdata.usgs.gov/docs/ogcapi/migration/">migration guide</a>.</p>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title" class="examples">
+    <h2 id="examples-title">Copy and paste: before and after.</h2>
+    <p>Each pair asks for the same site and parameter in the old way and the new way. The new API sends <code>access-control-allow-origin: *</code>, so browsers can call it directly.</p>
+
+    <h3>curl</h3>
+    <h4>Before</h4>
+    <pre tabindex="0"><code>curl "https://waterservices.usgs.gov/nwis/iv/?format=json&amp;sites=01646500&amp;parameterCd=00060"</code></pre>
+    <h4>After</h4>
+    <pre tabindex="0"><code>curl "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&amp;monitoring_location_id=USGS-01646500&amp;parameter_code=00060"</code></pre>
+
+    <h3>Python requests</h3>
+    <h4>Before</h4>
+    <pre tabindex="0"><code>import requests
+r = requests.get("https://waterservices.usgs.gov/nwis/iv/", params={
+    "format": "json", "sites": "01646500", "parameterCd": "00060"
+}, timeout=60)
+rows = r.json()["value"]["timeSeries"]
+print(rows[0]["values"][0]["value"][-1])</code></pre>
+    <h4>After</h4>
+    <pre tabindex="0"><code>import requests
+r = requests.get("https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items", params={
+    "f": "json", "monitoring_location_id": "USGS-01646500", "parameter_code": "00060"
+}, timeout=30)
+rows = r.json()["features"]
+print(rows[0]["properties"]["value"], rows[0]["properties"]["time"])</code></pre>
+
+    <h3>JavaScript fetch</h3>
+    <h4>Before</h4>
+    <pre tabindex="0"><code>const res = await fetch("https://waterservices.usgs.gov/nwis/iv/?format=json&amp;sites=01646500&amp;parameterCd=00060");
+const data = await res.json();
+const latest = data.value.timeSeries[0].values[0].value.at(-1);
+console.log(latest.value, latest.dateTime);</code></pre>
+    <h4>After</h4>
+    <pre tabindex="0"><code>const res = await fetch("https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&amp;monitoring_location_id=USGS-01646500&amp;parameter_code=00060");
+const data = await res.json();
+const latest = data.features[0].properties;
+console.log(latest.value, latest.time);</code></pre>
+
+    <h3>R dataRetrieval</h3>
+    <p>The dataRetrieval vignette says: <q cite="https://github.com/DOI-USGS/dataRetrieval/blob/main/vignettes/read_waterdata_functions.Rmd">The read_waterdata_continuous function replaces the readNWISuv function.</q> <a href="https://doi-usgs.github.io/dataRetrieval/articles/read_waterdata_functions.html">dataRetrieval guide</a></p>
+    <h4>Before</h4>
+    <pre tabindex="0"><code>library(dataRetrieval)
+readNWISuv(siteNumbers = "01646500", parameterCd = "00060",
+           startDate = "2026-12-22", endDate = "2026-12-23")</code></pre>
+    <h4>After</h4>
+    <pre tabindex="0"><code>library(dataRetrieval)
+read_waterdata_continuous(monitoring_location_id = "USGS-01646500",
+                          parameter_code = "00060",
+                          time = c("2026-12-22", "2026-12-23"))</code></pre>
+  </section>
+
+  <section id="move" aria-labelledby="move-title">
+    <h2 id="move-title">Moving your own scripts.</h2>
+    <p class="lede">I move yours: one script or one page, USD 290, paid once it runs.</p>
+    <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=Move%20my%20USGS%20water%20links">Write to hello@ackly.app</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/postgresql/">PostgreSQL help</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/postgresql-14/">PostgreSQL 14, host by host</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
+  </div>
+</footer>
+
+<script src="usgs.js" defer></script>
+<script>window.goatcounter={no_onload:navigator.webdriver===true||Intl.DateTimeFormat().resolvedOptions().timeZone==="Europe/Luxembourg"}</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
+</body>
+</html>
