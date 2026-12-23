@@ -27,6 +27,7 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 ## Free tools
 
 - [eBay and Shopify stock checker](https://ackly.app/check/)
+- [pg-first-look](https://github.com/stephanet88/pg-first-look): one read only SQL file, 21 checks of a PostgreSQL database in plain words, PostgreSQL 12 to 19
 - [AWS bill calculator](https://ackly.app/aws-tax/)
 - [New APE code by old code, France 2027](https://ackly.app/code-ape/), in French
 - [New APE code questions, France 2027](https://ackly.app/code-ape/questions/), in French

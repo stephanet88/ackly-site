@@ -302,3 +302,6 @@ h4 { margin: 0; }
   .rules td[data-for]::before { content: attr(data-for) ": "; font-weight: 600; color: var(--ink); }
   .rules th, .rules td { display: block; padding: 0.1rem 0; border: 0; }
 }
+.sheet ul + h3 { margin-top: 1.75rem; }
+.sheet pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 1rem 0; padding: 1rem; overflow-x: auto; max-width: 100%; background: var(--ink); color: var(--sheet); border-radius: 6px; font: 400 0.82rem/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.sheet pre code { font: inherit; }
