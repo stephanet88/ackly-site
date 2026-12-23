@@ -74,7 +74,7 @@ def frame(html: str, url: str) -> str:
 def pages():
     for p in sorted(ROOT.rglob("*.html")):
         rel = p.relative_to(ROOT)
-        if rel.parts[0] not in DEMOS + (".git", "node_modules"):
+        if rel.parts[0] not in DEMOS + (".git", "node_modules") and rel.parent.name != "example":  # an example is a finished document
             yield p, "/" + rel.as_posix().removesuffix("index.html")
 
 

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL check, an example report | Ackly</title>
+<meta name="description" content="An example PostgreSQL check written for an invented shop on a demo database: what to fix this week, what to plan, what is fine, and what it would cost.">
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(/assets/fonts/barlow-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url(/assets/fonts/barlow-500-latin.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(/assets/fonts/barlow-600-latin.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url(/assets/fonts/barlow-700-latin.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url(/assets/fonts/barlow-semi-condensed-500-latin.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url(/assets/fonts/barlow-semi-condensed-600-latin.woff2) format("woff2"); }
+
+:root {
+  --sheet: oklch(0.99 0 0);
+  --ink: oklch(0.22 0.02 262);
+  --ink-2: oklch(0.43 0.02 262);
+  --rule: oklch(0.87 0.006 262);
+  --rule-strong: oklch(0.22 0.02 262);
+  --band: oklch(0.85 0.16 86);
+  --band-ink: oklch(0.22 0.02 262);
+  --stamp: oklch(0.47 0.12 62);
+  --stamp-wash: oklch(0.95 0.05 86);
+  --wash: oklch(0.972 0.022 86);
+  --focus: oklch(0.55 0.15 62);
+  --body: "Barlow", system-ui, sans-serif;
+  --data: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  --code: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--band);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.sheet {
+  max-width: 56rem;
+  margin: 0 auto;
+  background: var(--sheet);
+  box-shadow: 0 1px 0 oklch(0 0 0 / 0.08), 0 24px 48px -24px oklch(0.15 0.05 262 / 0.35);
+}
+.page { padding: clamp(1.15rem, 4.5vw, 3.25rem) clamp(1rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem); }
+.page + .page { border-top: 1px solid var(--rule); }
+
+.topline {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-bottom: 0.7rem; margin-bottom: 0.9rem;
+  border-bottom: 2px solid var(--rule-strong);
+  font: 500 0.82rem/1.4 var(--data); color: var(--ink-2);
+}
+.topline a { color: var(--ink); font-weight: 600; }
+
+h1, h2, h3 { font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
+.meta { margin: 0.35rem 0 1.1rem; font: 500 0.86rem/1.4 var(--data); color: var(--ink-2); }
+.meta code { font-family: var(--code); font-size: 0.88em; }
+
+.answer {
+  margin: 0 0 1.35rem; padding: 0.85rem 1rem 0.9rem;
+  background: var(--wash); border-left: 4px solid var(--band);
+  font-size: clamp(1.02rem, 1.7vw, 1.14rem); line-height: 1.5;
+}
+.answer p { margin: 0; max-width: none; }
+
+h2 {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  padding-top: 0.7rem; margin: 0 0 0.7rem; border-top: 2px solid var(--rule-strong);
+}
+.page-1 h2 { margin-top: 0.2rem; }
+h3 { font-size: 1.14rem; line-height: 1.25; margin: 0 0 0.25rem; letter-spacing: 0; }
+
+p { margin: 0 0 0.55rem; max-width: 65ch; text-wrap: pretty; }
+.item, .plan-item { margin: 0 0 1rem; break-inside: avoid; }
+.item:last-child, .plan-item:last-child { margin-bottom: 0; }
+
+.step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.35em; height: 1.35em; margin-right: 0.3em; vertical-align: 0.08em;
+  background: var(--band); color: var(--band-ink); border-radius: 50%;
+  font: 600 0.86em/1 var(--data);
+}
+
+pre {
+  margin: 0.4rem 0 0.35rem; padding: 0.55rem 0.75rem;
+  background: var(--wash); border-left: 3px solid var(--stamp); border-radius: 2px;
+  font: 400 0.83rem/1.45 var(--code); color: var(--ink);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+code { font-family: var(--code); font-size: 0.88em; overflow-wrap: anywhere; }
+p code, li code { background: var(--wash); padding: 0.05em 0.22em; border-radius: 2px; }
+
+.how { margin: 0.3rem 0 0; font-size: 0.94rem; line-height: 1.48; color: var(--ink-2); }
+.how code { font-size: 0.86em; }
+
+.plan-intro { color: var(--ink-2); margin-bottom: 0.7rem; }
+.figures {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem;
+  margin: 0.55rem 0 0.5rem; padding: 0.55rem 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.fig b { display: block; font: 600 1.22rem/1.15 var(--data); letter-spacing: 0.005em; }
+.fig span { display: block; margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.35; color: var(--ink-2); }
+
+.run-note {
+  margin: 0.75rem 0 0; padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  font-size: 0.94rem; line-height: 1.48; color: var(--ink-2);
+}
+.run-note p { margin: 0; max-width: none; }
+.run-note code { font-size: 0.86em; }
+
+.small-head { margin: 1.1rem 0 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); font-size: 1.08rem; }
+.jobs { list-style: none; margin: 0; padding: 0; }
+.jobs li { margin: 0 0 0.5rem; padding-left: 0.85rem; border-left: 2px solid var(--rule); font-size: 0.96rem; line-height: 1.48; break-inside: avoid; }
+.jobs li:last-child { margin-bottom: 0; }
+.jobs code { font-size: 0.86em; }
+
+.plain-section { margin-top: 1.25rem; }
+.plain-section p { margin-bottom: 0.45rem; }
+.plain-section ul { margin: 0; padding-left: 1.1rem; }
+.plain-section li { margin-bottom: 0.3rem; max-width: 65ch; }
+
+.bill { margin: 0.4rem 0 0.6rem; max-width: 38rem; }
+.bill__row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem;
+  padding: 0.42rem 0; border-bottom: 1px solid var(--rule);
+}
+.bill__row:first-child { border-top: 1.5px solid var(--rule-strong); }
+.bill__row span:last-child { font: 600 1rem/1.25 var(--data); white-space: nowrap; }
+.bill__note { color: var(--ink-2); font-size: 0.95rem; }
+.sign { margin: 1.1rem 0 0; font-weight: 600; font-size: 1.05rem; }
+
+@media (max-width: 560px) {
+  .page { padding: 1.1rem 1rem 1.5rem; }
+  .topline { font-size: 0.78rem; }
+  h1 { font-size: 1.85rem; }
+  .answer { padding: 0.75rem 0.85rem; }
+  .figures { grid-template-columns: 1fr; gap: 0.45rem 0; }
+  .fig b { font-size: 1.15rem; }
+  pre { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+  .bill__row { flex-wrap: wrap; }
+  .bill__row span:last-child { margin-left: auto; }
+}
+
+@page { size: A4; margin: 9mm 12mm 9mm 12mm; }
+
+@media print {
+  html, body { background: #fff; }
+  body { font-size: 8.8pt; line-height: 1.33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: none; margin: 0; box-shadow: none; background: #fff; }
+  .page { padding: 0; }
+  .page + .page { border: 0; break-before: page; margin: 0; padding: 0; }
+  .topline { font-size: 7.7pt; padding-bottom: 4pt; margin-bottom: 5.5pt; border-bottom-width: 1.4pt; }
+  h1 { font-size: 21pt; }
+  .meta { margin: 2pt 0 6.5pt; font-size: 7.9pt; }
+  .answer { margin: 0 0 8pt; padding: 5.5pt 8pt 6pt; border-left-width: 3pt; font-size: 9.5pt; line-height: 1.42; }
+  h2 { font-size: 13.6pt; padding-top: 4pt; margin: 0 0 4pt; border-top-width: 1.2pt; }
+  h3 { font-size: 10.3pt; margin-bottom: 1.2pt; }
+  p { margin-bottom: 3.2pt; }
+  .item, .plan-item { margin-bottom: 6pt; }
+  .step { width: 1.35em; height: 1.35em; }
+  pre { margin: 2.2pt 0 1.8pt; padding: 3pt 4.5pt; font-size: 7.7pt; line-height: 1.34; border-left-width: 2.2pt; break-inside: avoid; }
+  .how { margin-top: 1.8pt; font-size: 8.45pt; line-height: 1.38; }
+  .run-note { margin-top: 6pt; padding: 4.5pt 6pt; font-size: 8.4pt; line-height: 1.4; }
+  .plan-intro { margin-bottom: 4pt; }
+  .figures { margin: 3pt 0 2.5pt; padding: 3pt 0; gap: 0 8pt; }
+  .fig b { font-size: 10.8pt; }
+  .fig span { font-size: 7.4pt; line-height: 1.28; margin-top: 1pt; }
+  .small-head { margin: 6pt 0 2.5pt; padding-top: 3.5pt; font-size: 9.8pt; }
+  .jobs li { margin-bottom: 2.5pt; padding-left: 5.5pt; font-size: 8.45pt; line-height: 1.38; }
+  .plain-section { margin-top: 4pt; }
+  .plain-section p { margin-bottom: 2.6pt; }
+  .plain-section li { margin-bottom: 1.8pt; }
+  .bill { margin: 2pt 0 3.5pt; max-width: 112mm; }
+  .bill__row { padding: 2.3pt 0; }
+  .bill__row span:last-child { font-size: 9.2pt; }
+  .bill__note { font-size: 8.45pt; line-height: 1.38; }
+  .sign { margin-top: 2pt; font-size: 9.4pt; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<section class="page page-1">
+  <div class="topline">
+    <span>An example. The shop is invented, so no client's data is here. The database and every number are real.</span>
+    <a href="/postgresql/">Back to PostgreSQL help</a>
+  </div>
+
+  <h1>PostgreSQL check</h1>
+  <p class="meta">Database <code>shop</code>, PostgreSQL 14.25, checked on 23 December 2026 at 11:05 CET by Stephane Toue, Ackly</p>
+
+  <div class="answer">
+    <p>Your database is in good shape in most ways. Three things need doing this week: somebody left a login open in the middle of a change, an index (the database's lookup list) failed to build and makes your orders page slow, and a second index is missing. The three commands are below, ready to paste. Two bigger jobs can wait for a plan: PostgreSQL 14 stopped getting security fixes on 12 November 2026, and your stock movements run out of numbers around October 2027.</p>
+  </div>
+
+  <h2>Fix this week</h2>
+
+  <article class="item">
+    <h3><span class="step">1</span>Close the login that was left open</h3>
+    <p>At 11:05 a session logged in as <code>shop_admin</code> had been open for 60.2 minutes in the middle of a change to a customer, never saved and never cancelled. While it stays open, nobody else can change that customer, old rows cannot be cleaned up anywhere, and the two index jobs below would wait for it. Ask whoever it was first. Ending it cancels the change, so if they wanted it, they make it again.</p>
+    <pre><code>SELECT pg_terminate_backend(840822);</code></pre>
+    <p class="how">It ends only that one session and the shop does not notice. To check, run <code>SELECT count(*) FROM pg_stat_activity WHERE pid = 840822;</code> and expect 0.</p>
+  </article>
+
+  <article class="item">
+    <h3><span class="step">2</span>Rebuild the index that failed to build</h3>
+    <p>The index <code>idx_orders_placed_at</code> on <code>orders</code> is marked invalid: its build was stopped half way and PostgreSQL kept the broken copy. It is ignored for searches, so the list of the last 30 days of orders reads all 1,200,000 orders, 66.5 ms each time. Every new order still pays to update it.</p>
+    <pre><code>REINDEX INDEX CONCURRENTLY public.idx_orders_placed_at;</code></pre>
+    <p class="how">It took 1.33 s here. <code>CONCURRENTLY</code> builds the new copy beside normal work, so nobody is blocked, but it waits for open transactions: do step 1 first. To check, run <code>SELECT indisvalid, indisready FROM pg_index WHERE indexrelid = 'public.idx_orders_placed_at'::regclass;</code> and expect <code>t | t</code>. The same list then took 0.11 ms.</p>
+  </article>
+
+  <article class="item">
+    <h3><span class="step">3</span>Add the missing lookup on orders by customer</h3>
+    <p><code>orders.customer_id</code> has a foreign key (a rule that every order belongs to a real customer) but no index on it. So deleting a customer reads all 1,200,000 orders to prove none are theirs: 145.5 ms, of which 144.9 ms is that search. It gets slower with every order you take.</p>
+    <pre><code>CREATE INDEX CONCURRENTLY idx_orders_customer_id ON public.orders (customer_id);</code></pre>
+    <p class="how">It took 1.42 s here and blocks nobody. To check, run <code>SELECT indisvalid FROM pg_index WHERE indexrelid = 'public.idx_orders_customer_id'::regclass;</code> and expect <code>t</code>. Deleting a customer then took 0.80 ms.</p>
+  </article>
+
+  <div class="run-note">
+    <p>How to run them: connect with <code>psql</code> as a role that can end sessions and create indexes, keep free disk space for a second copy of each index, and paste each command on its own. A <code>CONCURRENTLY</code> command cannot sit inside a <code>BEGIN</code> block, and if one is interrupted it can leave another broken index behind, so run the check again at the end.</p>
+  </div>
+</section>
+
+<section class="page page-2">
+  <h2>Plan this</h2>
+
+  <article class="plan-item">
+    <h3>Move off PostgreSQL 14</h3>
+    <p>Its last security fixes came out on 12 November 2026, and a hole found from now on stays open until you move. Try the upgrade on a copy first, then do the real one in a quiet hour. The newest release is 19.0.</p>
+  </article>
+
+  <article class="plan-item">
+    <h3>Change the stock movement numbers before they run out</h3>
+    <p>The numbers on <code>stock_movements</code> (the column <code>movement_id</code>) come from a counter that jumps 250 for every movement. At the pace of the last 90 days it hits the largest number the column can hold around 20 October 2027, and from then on no stock movement can be saved. First ask your developer why it jumps 250. If the application does not reserve numbers in blocks, a step of 1 pushes the date out of sight. Some frameworks count on that step, so do not change it before you know. The lasting fix is a bigger number type (<code>bigint</code>) for the column and its counter. It rewrites the table, so do it with the upgrade.</p>
+    <div class="figures">
+      <div class="fig"><b>88.5% used</b><span>1,899,999,750 of 2,147,483,647</span></div>
+      <div class="fig"><b>24,646,500 a month</b><span>295,758 movements in the last 90 days moved it 73,939,500</span></div>
+      <div class="fig"><b>October 2027</b><span>247,483,897 numbers left, about 10 months, around 20 October</span></div>
+    </div>
+  </article>
+
+  <h3 class="small-head">Smaller jobs for a quiet evening</h3>
+  <ul class="jobs">
+    <li>The <code>sessions</code> table holds 972,970 dead rows (deleted but still taking space) beside 27,030 live ones (97.3% dead) because automatic cleanup was switched off for it. Turn it back on with <code>ALTER TABLE public.sessions SET (autovacuum_enabled = true);</code> then clean the dead rows with <code>VACUUM (ANALYZE) public.sessions;</code>. Neither blocks reads or writes, and together they took 1.5 s here. The file stays at 244 MB, but the space inside is used again.</li>
+    <li>Two identical indexes on <code>events.occurred_at</code> do the same job, and every new event updates both. Drop one with <code>DROP INDEX CONCURRENTLY public.events_occurred_at_idx;</code>.</li>
+    <li>The <code>events</code> table has no primary key, the column that gives each row its own identity. A log can live without one, but copying it to a second server or repairing one wrong row gets awkward. Add an <code>event_id</code> in a quiet hour, because it rewrites the table.</li>
+  </ul>
+
+  <section class="plain-section">
+    <h2>Fine as it is</h2>
+    <p>Old transaction numbers are cleaned well before their limit, data checksums are on (a check against damaged pages on disk), and the core safety settings are on. The other lines of the check came back clean, and 2 of 97 connections were in use.</p>
+  </section>
+
+  <section class="plain-section">
+    <h2>What I could not see from this file</h2>
+    <p>Your backups. The file only sees that WAL archiving is off, which means you cannot go back to a chosen minute. A nightly backup may exist elsewhere, and only a real restore proves it works. When did somebody last try one?</p>
+    <p>Your application: which pages feel slow to real visitors, and how often. Some counters also need a week of normal traffic before they mean anything, and this database was built today.</p>
+    <p>The server itself: memory, disk and everything else on it. And the check never reads your rows, so it cannot say whether the data in them is right.</p>
+  </section>
+
+  <section class="plain-section">
+    <h2>What it would cost</h2>
+    <div class="bill">
+      <div class="bill__row"><span>This written check, one server</span><span>EUR 149</span></div>
+      <div class="bill__row"><span>Backups set up and restored once</span><span>EUR 290</span></div>
+      <div class="bill__row"><span>Upgrade or move of one database</span><span>from EUR 490</span></div>
+      <div class="bill__row"><span>Monthly care, stop any time</span><span>EUR 199 a month</span></div>
+    </div>
+    <p class="bill__note">The fixes above cost you nothing if you run them yourself. If you would rather have me do the work, the EUR 149 for this check comes off the price, and anything not in this list gets one price in writing first. For this shop I would start with the backups.</p>
+  </section>
+
+  <p class="sign">Stephane</p>
+</section>
+
+</main>
+</body>
+</html>
