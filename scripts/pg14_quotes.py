@@ -1,18 +1,21 @@
-"""Is every quote on /postgresql-14/, and the words behind every price on /postgresql-cost/, still on the firm's page?
+"""Is every quote on /postgresql-14/ and /database-unpaid-bill/, and the words behind every price on /postgresql-cost/, still on the firm's page?
 python3 scripts/pg14_quotes.py
 Prints what changed. Run it before touching the "read on" date."""
 import concurrent.futures, html, pathlib, re, subprocess
 
 site = pathlib.Path(__file__).resolve().parents[1]
-found = re.findall(r'<q cite="([^"]+)">(.*?)</q>', (site / "postgresql-14/index.html").read_text())
-found += re.findall(r'href="([^"]+)" data-says="([^"]+)"', (site / "postgresql-cost/index.html").read_text())
+pages = "".join((site / d / "index.html").read_text() for d in ("postgresql-14", "postgresql-cost", "database-unpaid-bill"))
+found = re.findall(r'<q cite="([^"]+)">(.*?)</q>', pages) + re.findall(r'href="([^"]+)" data-says="([^"]+)"', pages)
 quotes = [(html.unescape(u), html.unescape(q)) for u, q in found]
 flat = lambda s: re.sub(r"[\s\u200b]+", "", html.unescape(re.sub(r"<[^>]+>", "", s))).replace("’", "'").lower()
 
 
 def look(row):
     url, quote = row
-    got = subprocess.run(["curl", "-sL", "--compressed", "-m", "25", "-A", "Mozilla/5.0", url], capture_output=True).stdout.decode("utf8", "replace")
+    got = subprocess.run(["curl", "-sL", "--compressed", "-m", "25", "-A", "Mozilla/5.0", url], capture_output=True).stdout
+    if got.startswith(b"%PDF"):
+        got = subprocess.run(["pdftotext", "-", "-"], input=got, capture_output=True).stdout
+    got = got.decode("utf8", "replace")
     return url, quote, flat(quote) in flat(got.replace("\\u0026", "&"))
 
 

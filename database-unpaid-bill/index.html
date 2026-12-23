@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card failed? What 15 hosts do to your database</title>
+<meta name="description" content="Heroku deletes everything about 20 days after a second failed charge. AWS and Azure wait about 90 days. Nine of 15 hosts give no day. Each in its own words.">
+<link rel="canonical" href="https://ackly.app/database-unpaid-bill/">
+<meta name="theme-color" content="#f5c242">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ackly.app/database-unpaid-bill/">
+<meta property="og:title" content="Card failed? What 15 hosts do to your database">
+<meta property="og:description" content="Heroku deletes everything about 20 days after a second failed charge. AWS and Azure wait about 90 days. Nine of 15 hosts give no day. Each in its own words.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ackly.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Card failed? What 15 hosts do to your database", "description": "Heroku deletes everything about 20 days after a second failed charge. AWS and Azure wait about 90 days. Nine of 15 hosts give no day. Each in its own words.", "url": "https://ackly.app/database-unpaid-bill/", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "Stephane Toue"}, "publisher": {"@type": "Organization", "@id": "https://ackly.app/#org", "name": "Ackly", "url": "https://ackly.app/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section id="top" aria-labelledby="t">
+    <dl class="waybill">
+      <div><dt>Hosts read</dt><dd>15</dd></div>
+      <div><dt>Heroku</dt><dd>About 20 days</dd></div>
+      <div><dt>Give no day</dt><dd>9</dd></div>
+      <div><dt>Read on</dt><dd>23 December 2026</dd></div>
+    </dl>
+    <div class="hero">
+      <h1 id="t">Your card fails. What happens to your database?</h1>
+      <div class="hero__side">
+        <p class="lede">Heroku deletes everything about 20 days after the second failed charge. Amazon and Microsoft leave about 90 days once they have stopped you. Nine of the fifteen hosts here do not say when your data goes.</p>
+        <p>Cards expire, banks block a payment, the invoice goes to somebody who left. Find your host, and read its own sentence.</p>
+        <p class="actions"><a class="button" href="#days">Hosts with a day</a> <a href="#noday">Hosts without</a> <a href="#do">What to do</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="days">
+    <h2 id="days">Hosts that tell you how long you have.</h2>
+      <table class="rules">
+        <thead><tr><th scope="col">Host</th><th scope="col">What happens first</th><th scope="col">When your data is deleted</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Heroku</th><td data-for="First">After two failed charges you have about 10 days, then the account stops.</td><td data-for="Data deleted">About 10 days later. Apps and data, for good.<br><q cite="https://help.heroku.com/EREVRILX/what-happens-if-i-have-unpaid-heroku-invoices">If payment is not received in that timeframe, the account, including all applications and data, will be automatically deleted without the ability to be recovered.</q> <a href="https://help.heroku.com/EREVRILX/what-happens-if-i-have-unpaid-heroku-invoices" data-says="will have an additional ~10 days to resolve the payment issue before the account is suspended">Their page</a></td></tr>
+          <tr><th scope="row">OVHcloud</th><td data-for="First">With automatic renewal, services stop 7 days after a failed payment. With manual renewal, on the day they expire.</td><td data-for="Data deleted">A few days after the expiry date.<br><q cite="https://docs.ovhcloud.com/en/guides/account-and-service-management/managing-billing-payments-and-services/automatic-renewal">If the amount due is not settled within a few days of the expiry date, its data is irretrievably deleted.</q> <a href="https://docs.ovhcloud.com/en/guides/account-and-service-management/managing-billing-payments-and-services/automatic-renewal">Their page</a> and <a href="https://docs.ovhcloud.com/en/guides/account-and-service-management/managing-billing-payments-and-services/faq-billing" data-says="if payment is not settled after 7 days, your services will be suspended">this one</a></td></tr>
+          <tr><th scope="row">Scaleway</th><td data-for="First">10 days after the due date they may stop your services without notice.</td><td data-for="Data deleted">Up to 10 days after they end the contract.<br><q cite="https://www-uploads.scaleway.com/Conditions_Generales_de_Services_v2026_a0028de41c.pdf">Upon termination of the Services and within a period not exceeding ten (10) days, any Content that has not been previously deleted by the Client and remains stored by means of the terminated Services shall be automatically and permanently deleted</q> <a href="https://www-uploads.scaleway.com/Conditions_Generales_de_Services_v2026_a0028de41c.pdf" data-says="not being settled within ten (10) calendar days, Scaleway reserves the right to suspend all or part of the Services without notice">Their page</a></td></tr>
+          <tr><th scope="row">Amazon Web Services</th><td data-for="First">They can stop the account, and on notice also end what is running. After 30 days they can close it.</td><td data-for="Data deleted">60 days after the account is closed.<br><q cite="https://aws.amazon.com/legal/non-payment-and-service-continuity-terms/">Once AWS closes your account, you have 60 days to reopen your account before it is permanently closed and the remaining content and resources are deleted.</q> <a href="https://aws.amazon.com/legal/non-payment-and-service-continuity-terms/" data-says="AWS has the right, upon notice to you, to terminate your Active Resources">Their page</a></td></tr>
+          <tr><th scope="row">Microsoft Azure</th><td data-for="First">The service is cancelled and you can no longer reach it.</td><td data-for="Data deleted">90 days after the service ends.<br><q cite="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/resolve-past-due-balance">The service is canceled and your resources are no longer available. Your Azure data is deleted 90 days after the service ends.</q> <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/resolve-past-due-balance">Their page</a> and <a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/subscription-states" data-says="a subscription might remain disabled between 1 - 90 days">this one</a></td></tr>
+          <tr><th scope="row">Aiven</th><td data-for="First">14 days after they ask you to pay, they may stop your services.</td><td data-for="Data deleted">At most 90 days after the contract ends. A service switched off for 180 days may go too, with all its backups.<br><q cite="https://aiven.io/terms">The Customer acknowledges that such deletion will also delete all backups of such deleted Cloud Service.</q> <a href="https://aiven.io/terms" data-says="does not pay such Fees despite a request to pay within fourteen (14) days">Their page</a></td></tr>
+        </tbody>
+      </table>
+  </section>
+
+  <section aria-labelledby="noday">
+    <h2 id="noday">Hosts that give no day.</h2>
+    <p>This does not mean they delete quickly. It means you cannot plan on it.</p>
+      <table class="rules">
+        <thead><tr><th scope="col">Host</th><th scope="col">What happens first</th><th scope="col">When your data is deleted</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">DigitalOcean</th><td data-for="First">You cannot create anything new. Later everything is powered down.</td><td data-for="Data deleted">They may delete it, and they say there is no fixed day.<br><q cite="https://docs.digitalocean.com/platform/billing/late-payments/">DigitalOcean does not publish fixed timelines for these stages.</q> <a href="https://docs.digitalocean.com/platform/billing/late-payments/" data-says="we may permanently delete the account&#x27;s resources">Their page</a></td></tr>
+          <tr><th scope="row">Google Cloud</th><td data-for="First">When the billing account is suspended, everything attached to it stops.</td><td data-for="Data deleted">After “a protracted period”.<br><q cite="https://docs.cloud.google.com/billing/docs/how-to/resolve-issues">If your billing account remains invalid for a protracted period, some resources might be removed from the projects associated with your account.</q> <a href="https://docs.cloud.google.com/billing/docs/how-to/resolve-issues">Their page</a> and <a href="https://docs.cloud.google.com/resource-manager/docs/project-suspension-guidelines" data-says="all Google Cloud resources attached to that Cloud Billing account are suspended as well">this one</a></td></tr>
+          <tr><th scope="row">Hetzner</th><td data-for="First">You have 10 days to pay. After reminders they may lock or cancel.</td><td data-for="Data deleted">Case by case.<br><q cite="https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview">Your data may or may not still be available after we have locked or cancelled your Hetzner product or account.</q> <a href="https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview" data-says="You must pay within ten days for all your invoices">Their page</a></td></tr>
+          <tr><th scope="row">Supabase</th><td data-for="First">Your projects are paused, on a paid plan too. You restore them once every invoice is paid.</td><td data-for="Data deleted">No day found.<br><q cite="https://supabase.com/docs/guides/platform/billing-faq">When an invoice becomes overdue, we will pause your projects and downgrade your organization to the Free Plan.</q> <a href="https://supabase.com/docs/guides/platform/billing-faq" data-says="You will be able to restore your projects once you have paid all outstanding invoices">Their page</a></td></tr>
+          <tr><th scope="row">Railway</th><td data-for="First">They try the card again over several days, warn you, then stop your services.</td><td data-for="Data deleted">No day found.<br><q cite="https://docs.railway.com/reference/pricing/faqs">If we do not receive payment, your services are stopped until all open invoices have been paid.</q> <a href="https://docs.railway.com/reference/pricing/faqs" data-says="we retry the payment method on file over several days">Their page</a></td></tr>
+          <tr><th scope="row">Render</th><td data-for="First">They may try again, stop your access or end the account.</td><td data-for="Data deleted">No day found.<br><q cite="https://render.com/terms">Render reserves the right to suspend or terminate your access to any paid aspects of the Service in the event that any invoice remains unpaid following its due date.</q> <a href="https://render.com/terms">Their page</a></td></tr>
+          <tr><th scope="row">Neon</th><td data-for="First">They ask you for another way to pay. Dispute the charge at your bank, and everything may stop until that is settled.</td><td data-for="Data deleted">No day found.<br><q cite="https://neon.com/docs/introduction/support">Once a dispute has been made with the card provider, the account associated with it and all deployments under it may be suspended until it has been resolved.</q> <a href="https://neon.com/docs/introduction/support">Their page</a> and <a href="https://neon.com/docs/introduction/manage-billing" data-says="If an auto-debit payment transaction fails, Neon sends a request to update your payment method">this one</a></td></tr>
+          <tr><th scope="row">Fly.io</th><td data-for="First">They may stop your services when a bill is not paid in full.</td><td data-for="Data deleted">No day found.<br><q cite="https://fly.io/docs/about/billing/">A declined threshold charge is overdue straight away, like any other invoice whose automatic payment is declined.</q> <a href="https://fly.io/docs/about/billing/">Their page</a> and <a href="https://fly.io/legal/terms-of-service/" data-says="if any Fly.io Fees are not paid in full">this one</a></td></tr>
+          <tr><th scope="row">Vultr</th><td data-for="First">They may stop or end your services. In most cases paying brings them back.</td><td data-for="Data deleted">No day found.<br><q cite="https://docs.vultr.com/support/platform/billing/what-if-im-unable-to-pay-my-invoice">Vultr may suspend or terminate your subscription, access to services, or account if payment is not received on time or your payment method fails.</q> <a href="https://docs.vultr.com/support/platform/billing/what-if-im-unable-to-pay-my-invoice" data-says="resolving the outstanding balance will automatically restore access in most cases">Their page</a></td></tr>
+        </tbody>
+      </table>
+  </section>
+
+  <section aria-labelledby="do">
+    <h2 id="do">Ten minutes this week.</h2>
+    <ul class="plain">
+      <li><strong>Look at the card.</strong> When does it expire? Put a reminder a month before. Where the host lets you add a second card, do it. <a href="https://docs.cloud.google.com/billing/docs/how-to/resolve-issues" data-says="You can keep your services running by entering a backup credit card">Google Cloud does</a>.</li>
+      <li><strong>Look at the address that gets the invoices.</strong> It should reach two people who still work with you.</li>
+      <li><strong>Keep one copy somewhere else.</strong> The host’s own backups are usually behind the same locked door. <code>pg_dump -Fc -f copy.dump "postgresql://user@host/yourdb"</code> makes a file you can keep on storage you pay for elsewhere.</li>
+      <li><strong>Restore that copy once.</strong> Into an empty database, and count the rows of your biggest table. Until then you do not know that you have a backup.</li>
+    </ul>
+    <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=A%20copy%20of%20our%20database&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20host%3A%20%0D%0ARough%20size%20of%20the%20database%3A%20%0D%0AWhere%20we%20would%20like%20the%20copy%3A%20%0D%0A">Ask me to set it up</a> <a href="/postgresql/#price">EUR 290, paid once the restore works</a></p>
+  </section>
+
+  <section aria-labelledby="q">
+    <h2 id="q">Two questions people ask.</h2>
+    <div class="faq">
+      <details><summary>I paid. Is it back at once?</summary><p>Often. Heroku says the stop <a href="https://help.heroku.com/EREVRILX/what-happens-if-i-have-unpaid-heroku-invoices" data-says="The suspension is lifted as soon as your successful payment is submitted">is lifted as soon as the payment goes through</a>. At Supabase you restore the projects yourself after paying. It can also go wrong: on 23 November 2026 some Supabase invoices <a href="https://status.supabase.com/incidents/01M843CVR1J1RD508Y1PTFYFSJ" data-says="are not being marked as paid after a subsequent successful payment">still showed as unpaid after people had paid</a>. They fixed it the same day.</p></details>
+      <details><summary>My free Supabase project was paused and I owe nothing. Same thing?</summary><p>No. Free projects <a href="https://supabase.com/docs/guides/platform/free-project-pausing" data-says="show low activity over a 7-day period">with little activity for 7 days</a> are paused to save resources. You can bring one back for up to a year. Once a project is deleted, <a href="https://supabase.com/docs/guides/troubleshooting/restore-project-after-90-days-pause" data-says="all associated data including backups is permanently removed">its backups are gone too</a>.</p></details>
+    </div>
+    <p>I’m Stephane Toue, a software developer in Luxembourg. For four years I led the backend of a mapping platform that ran on PostgreSQL. <a href="/postgresql/">This is how I help small teams</a>, and here is <a href="/postgresql-14/">what 20 hosts do with PostgreSQL 14</a>.</p>
+    <p class="source">All pages were read on 23 December 2026. At Amazon, Microsoft, Google, Scaleway and Hetzner these are the rules for the whole account, and your database is part of it. Terms change, so follow the link before you count on a day. Something out of date, or your host is missing? <a href="mailto:hello@ackly.app?subject=Unpaid%20bill%20page">Tell me</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/postgresql/">PostgreSQL help</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/postgresql-14/">PostgreSQL 14, host by host</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
+  </div>
+</footer>
+<script>window.goatcounter={no_onload:navigator.webdriver===true||Intl.DateTimeFormat().resolvedOptions().timeZone==="Europe/Luxembourg"}</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
+</body>
+</html>

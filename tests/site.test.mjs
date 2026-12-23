@@ -54,6 +54,10 @@ assert.ok(rds.indexOf('<a href="/postgresql/">See my help') > 0 && rds.indexOf('
 const pg14 = read("postgresql-14/index.html");
 assert.equal((pg14.match(/<q cite="https:/g) ?? []).length, 20, "postgresql-14: 20 hosts, 20 quotes");
 assert.equal((pg14.match(/<th scope="row">/g) ?? []).length, 20);
+const unpaid = read("database-unpaid-bill/index.html");
+assert.equal((unpaid.match(/<th scope="row">/g) ?? []).length, 15, "database-unpaid-bill: 15 hosts");
+assert.equal((unpaid.match(/<q cite="https:/g) ?? []).length, 15, "database-unpaid-bill: a sentence for each host");
+assert.equal((unpaid.slice(unpaid.indexOf('id="noday"'), unpaid.indexOf('id="do"')).match(/<th scope="row">/g) ?? []).length, 9, "database-unpaid-bill: nine give no day");
 // The price page: our own rows are marked, say what /postgresql/ says, and every firm's price has the words to look for (scripts/pg14_quotes.py).
 const cost = read("postgresql-cost/index.html");
 const costRows = [...cost.matchAll(/<th scope="row"><a href="(https:[^"]+)" data-says="[^"]+">([^<]+)<\/a>( \(us\))?<\/th><td data-for="Price">([^<]+)/g)];

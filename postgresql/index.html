@@ -52,7 +52,7 @@
     <p>You can do this without me, in five minutes.</p>
     <ul class="plain">
       <li><strong>Is your version still getting fixes?</strong> Run <code>SHOW server_version;</code>. Version 14 and older no longer get security fixes: 14 stopped on 12 November 2026, and <a href="/postgresql-14/">your host may already have a date for it</a>. Version 15 stops on 11 November 2027.</li>
-      <li><strong>When did somebody last restore a backup?</strong> Not make one, restore one. If nobody can name the day, start there.</li>
+      <li><strong>When did somebody last restore a backup?</strong> Not make one, restore one. If nobody can name the day, start there. Some hosts <a href="/database-unpaid-bill/">delete everything a few weeks after a card fails</a>.</li>
       <li><strong>Is the clean up keeping pace?</strong> Run <code>SELECT datname, age(datfrozenxid) FROM pg_database ORDER BY 2 DESC;</code>. On default settings PostgreSQL starts a forced clean up at 200 million. Far above that, ask somebody to look soon.</li>
     </ul>
     <h3>Or let one file look at 21 things.</h3>
