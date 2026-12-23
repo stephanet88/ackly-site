@@ -40,4 +40,10 @@ for (const [u, p] of Object.entries(prices)) {
   assert.ok(has(read(u + "index.html")), `${u}: ${p}`);
 }
 assert.equal(read("llms.txt"), read("llms-full.txt"));
+for (const u of ["watershed-map", "community-archive"]) {  // a grant writer must not land in a list of shop tools
+  const h = readFileSync(new URL(`../${u}/index.html`, import.meta.url), "utf8");
+  assert.ok(!/eBay|Shopify/.test(h), `${u}: shop tools on a grant page`);
+  assert.match(h, /I’m Stephane Toue/, `${u}: says who makes it`);
+}
+assert.ok(readFileSync(new URL("../watershed-map/big-hole-numbers.csv", import.meta.url), "utf8").split("\n").length > 60, "the example spreadsheet the page promises");
 console.log(`site ok, ${titles.size} pages with their own title`);

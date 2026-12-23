@@ -8,6 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEMOS = ("archive-demo", "directory-demo", "standards-demo", "weber-demo", "river-demo")  # they stand for a client's own site
 MARK = ('<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/>'
         '<path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+GRANTS = ("/watershed-map/", "/community-archive/")
 WORDS = {
     "en": {
         "home": "Ackly, home", "nav": "Main", "privacy": "Privacy",
@@ -17,6 +18,13 @@ WORDS = {
                  ("For software teams", [("New French business codes", "/naf-2025/"), ("Move to European servers", "/eu-ops/"), ("PostgreSQL 14 on AWS", "/rds/"), ("Shopify app fix", "/compliance/")]),
                  ("Free tools", [("eBay stock checker", "/check/"), ("AWS bill calculator", "/aws-tax/"), ("Shopify deadlines", "/deadlines/"), ("European company lookup", "/companygraph/"), ("New APE codes (French)", "/code-ape/")]),
                  ("Shopify apps", [("Watch", "/watch/"), ("Backup", "/backup/"), ("Send", "/send/")])],
+    },
+    "grants": {  # a grant writer who sees Shopify apps and an eBay checker in the footer thinks side project (bs1, 23 Dec)
+        "home": "Ackly, home", "nav": "Main", "privacy": "Privacy",
+        "note": "Independent. Not affiliated with any agency, fund or company named on this site.",
+        "menu": [("River maps", "/watershed-map/"), ("Archives", "/community-archive/"), ("Contact", "mailto:hello@ackly.app")],
+        "foot": [("For groups with a grant", [("River map and water numbers", "/watershed-map/"), ("Online archive", "/community-archive/")]),
+                 ("Ackly", [("Everything I make", "/")])],
     },
     "fr": {
         "home": "Ackly, accueil", "nav": "Menu", "privacy": "Confidentialité",
@@ -43,11 +51,11 @@ def footer(lang: str = "en") -> str:
 
 
 def w_skip(lang: str) -> str:
-    return {"en": "Skip to content", "fr": "Aller au contenu"}[lang]
+    return {"fr": "Aller au contenu"}.get(lang, "Skip to content")
 
 
 def frame(html: str, url: str) -> str:
-    lang = "fr" if re.search(r'<html[^>]*lang="fr"', html) else "en"
+    lang = "fr" if re.search(r'<html[^>]*lang="fr"', html) else "grants" if url in GRANTS else "en"
     head, foot = header(url, lang), footer(lang)
     html, n = re.subn(r'<header class="(?:band|top)">.*?</header>', lambda _: head, html, count=1, flags=re.S)
     if not n:
