@@ -117,3 +117,6 @@ footer p{border-top:1px solid var(--line);padding-top:18px;max-width:none}
 }
 @media (prefers-reduced-motion:no-preference){.u{transition:fill .18s ease-out}html{scroll-behavior:smooth}}
 @media (forced-colors:active){.pills label:has(:checked){outline:2px solid Highlight}}
+.places{pointer-events:none}.places text{text-anchor:middle;font-weight:700}.places .partner rect{fill:#1d2a30;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}.places .partner text{fill:#fff}
+.places .work circle{fill:#fff;stroke:#1d2a30;stroke-width:2;vector-effect:non-scaling-stroke}.places .work text{fill:#1d2a30}.places .area{fill:none;stroke:#2c5a24;stroke-width:4;stroke-dasharray:2 5;stroke-linecap:round;vector-effect:non-scaling-stroke}.places .lead{stroke:#1d2a30;stroke-width:1.2;vector-effect:non-scaling-stroke}
+#places{border-top:1px solid var(--line);margin-top:12px;padding:12px 4px 4px}#places ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 18px;font-size:.93rem;line-height:1.35}#places li{display:flex;gap:8px;align-items:flex-start}#places svg{width:20px;height:20px;flex:none}#places span{overflow-wrap:anywhere;min-width:0}

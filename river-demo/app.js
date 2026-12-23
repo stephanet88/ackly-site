@@ -29,7 +29,9 @@ for (const u of UNITS) { gUnits.append(shapes[u.id] = svg('path', { class: 'u', 
 for (const [n, d] of Object.entries(BASIN.rivers)) gLand.append(svg('path', { d, class: 'casing', 'stroke-width': n === BASIN.main ? 5.5 : 3.6 }));
 for (const [n, d] of Object.entries(BASIN.rivers)) gLand.append(svg('path', { d, class: 'river', 'stroke-width': n === BASIN.main ? 3.2 : 1.7 }));
 for (const l of BASIN.lakes) gLand.append(svg('path', { d: l.d, class: 'lake', 'clip-path': 'url(#edge)' }));
-root.append(defs, gUnits, gLand, gRing, gDots, gText); $('map').append(root);
+/* The group's own partners and work areas, when it sent a list. */
+const PLACES = BASIN.places || [], gPlaces = svg('g', { class: 'places', 'aria-hidden': 'true' }), badge = (p, x, y, r) => svg('g', { class: p.kind }, p.kind === 'partner' ? svg('rect', { x: x - r, y: y - r, width: 2 * r, height: 2 * r }) : svg('circle', { cx: x, cy: y, r: r * 1.1 }), svg('text', { x, y: y + r * .45, 'font-size': r * 1.4 }, String(p.no)));
+root.append(defs, gUnits, gLand, gRing, gDots, gText, gPlaces); $('map').append(root);
 
 let box = [0, 0, BASIN.w, BASIN.h];
 const scale = () => ($('map').clientWidth || 700) / box[2];       // screen pixels per drawing unit
@@ -43,9 +45,18 @@ function drawView() {
   const k = scale(), small = $('map').clientWidth < 520, r = (state.zoom ? 5.5 : small ? 2.6 : 3.9) / k;
   defs.firstChild.setAttribute('patternTransform', `rotate(45) scale(${(small ? .6 : .85) / k})`);
   gDots.replaceChildren(...shown.map(s => mark(ORGS[s.o][1], s.x, s.y, r)));
+  const taken = [], R = (small ? 7 : 8.5) / k;
+  gPlaces.replaceChildren(...PLACES.filter(p => p.h).map(p => svg('path', { d: BY[p.h].d, class: 'area' })), ...PLACES.map(p => {
+    let [x, y] = p.c; for (let i = 0; i < 160 && taken.some(t => Math.abs(t[0] - x) < 2.3 * R && Math.abs(t[1] - y) < 2.3 * R); i++) { const a = i * .8, d = R * (2.3 + i * .12); x = p.c[0] + d * Math.cos(a); y = p.c[1] + d * Math.sin(a); }
+    taken.push([x, y]); return svg('g', {}, svg('path', { class: 'lead', d: `M${p.c}L${x} ${y}` }), badge(p, x, y, R));
+  }));
   const px = (small ? 11 : 13) / k, text = [];
-  if (!small || state.zoom) for (const l of BASIN.labels) text.push(svg('text', { class: 'rv', x: l.c[0], y: l.c[1], 'font-size': px }, l.n));
-  for (const t of BASIN.towns) if (!small || state.zoom || t.big) text.push(svg('text', { x: t.c[0], y: t.c[1], 'font-size': px }, t.n));
+  const label = (c, n, cls) => {      // a name moves up or down when a numbered mark sits on it, and stays away when there is no room
+    const w = n.length * px * .29, free = [0, -1, 1].map(i => c[1] + i * (R * 1.2 + px)).find(y => !taken.some(t => Math.abs(t[0] - c[0]) < w + R * 1.1 && Math.abs(t[1] - y + px * .35) < R * 1.1 + px * .5));
+    if (free !== undefined) text.push(svg('text', { ...cls, x: c[0], y: free, 'font-size': px }, n));
+  };
+  if (!small || state.zoom) for (const l of BASIN.labels) label(l.c, l.n, { class: 'rv' });
+  for (const t of BASIN.towns) if (!small || state.zoom || t.big) label(t.c, t.n, {});
   gText.replaceChildren(...text);
 }
 function drawRing() {
@@ -180,4 +191,6 @@ $('csv').addEventListener('click', () => {
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(drawView, 80); }).observe($('map'));
+if (PLACES.length) document.querySelector('.mapbox').append(el('section', { id: 'places', 'aria-label': 'Partners and work areas' }, el('p', { class: 'legendhead' }, 'Partners (square) and work areas (round), from the list of the group'),
+  el('ol', {}, ...PLACES.map(p => el('li', {}, svg('svg', { viewBox: '-9 -9 18 18', class: 'places', 'aria-hidden': 'true' }, badge(p, 0, 0, 7.5)), el('span', {}, el('b', {}, p.n), (p.note ? `, ${p.note}` : '') + (p.h ? ` (${BY[p.h].n})` : '')))))));
 rove(UNITS[0].id); update();
