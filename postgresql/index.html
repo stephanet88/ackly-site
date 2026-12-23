@@ -56,13 +56,13 @@
     </ul>
     <h3>Or let one file look at 21 things.</h3>
     <p>It is free and it only reads. It never opens the rows in your tables, so you can send the result to somebody without sending customer data. It does show the names of your tables.</p>
-    <pre tabindex="0"><code>curl -fsSLO https://raw.githubusercontent.com/stephanet88/pg-first-look/main/pg_first_look.sql
-psql -X -f pg_first_look.sql "postgresql://user@host/yourdb" &gt; first_look.txt
+    <pre tabindex="0"><code>curl -fsSLO https://raw.githubusercontent.com/stephanet88/pg-ok-look-fix/main/pg_ok_look_fix.sql
+psql -X -f pg_ok_look_fix.sql "postgresql://user@host/yourdb" &gt; result.txt
 
 [OK  ] Version          PostgreSQL 16.16 is supported until 2028-11-09
 [LOOK] WAL archiving    WAL archiving is off on this server
 [FIX ] Invalid indexes  Index idx_orders_status on table public.orders is marked invalid</code></pre>
-    <p><a href="https://github.com/stephanet88/pg-first-look">Read the file and a full example on GitHub</a>. PostgreSQL 12 to 19.</p>
+    <p><a href="https://github.com/stephanet88/pg-ok-look-fix">Read the file and a full example on GitHub</a>. PostgreSQL 12 to 19.</p>
     <p class="source">Read on 23 December 2026: PostgreSQL pages on <a href="https://www.postgresql.org/support/versioning/">supported versions</a> and <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND">routine vacuuming</a>.</p>
   </section>
 
@@ -94,7 +94,7 @@ psql -X -f pg_first_look.sql "postgresql://user@host/yourdb" &gt; first_look.txt
     <div class="charges__grid">
       <div>
         <h2 id="price">Fixed prices, paid when it works.</h2>
-        <p class="charges__aside">Start with the check. You run <a href="https://github.com/stephanet88/pg-first-look">the free file</a>, look at what it says, and send me the result. No password, no access, no customer data. Within three days you get two pages in plain words: what is fine, what to fix first, and what it would cost. If you then ask me to fix it, the EUR 149 comes off the price.</p>
+        <p class="charges__aside">Start with the check. You run <a href="https://github.com/stephanet88/pg-ok-look-fix">the free file</a>, look at what it says, and send me the result. No password, no access, no customer data. Within three days you get two pages in plain words: what is fine, what to fix first, and what it would cost. If you then ask me to fix it, the EUR 149 comes off the price.</p>
       </div>
       <div class="bill">
         <div class="bill__row"><span>Written check, one server</span><span>EUR&nbsp;149</span></div>
@@ -113,7 +113,7 @@ psql -X -f pg_first_look.sql "postgresql://user@host/yourdb" &gt; first_look.txt
       <details><summary>We are on AWS and still on version 14.</summary><p>Amazon starts charging extra for that on 1 March 2027. The <a href="/rds/">free script and calculator</a> show how much. For databases on AWS I write the report and the plan, and your team or your AWS partner runs the upgrade.</p></details>
       <details><summary>Do you work with Supabase, Neon or another host?</summary><p>For slow queries, indexes and copies of your backup outside the host, yes. Upgrades there are done with the host’s own button, and I can prepare them with you.</p></details>
       <details><summary>Can we write in French?</summary><p>Oui, bien sûr. Le compte rendu peut aussi être en français.</p></details>
-      <details><summary>Which clients have you done this for?</summary><p>Ackly is new and I have no client story to show you yet. That is why you pay for the check after you have read it, and for the work once it runs. My free file and my tool for version 14 on AWS are <a href="https://github.com/stephanet88/pg-first-look">open on GitHub</a>, so you can judge how I work.</p></details>
+      <details><summary>Which clients have you done this for?</summary><p>Ackly is new and I have no client story to show you yet. That is why you pay for the check after you have read it, and for the work once it runs. My free file and my tool for version 14 on AWS are <a href="https://github.com/stephanet88/pg-ok-look-fix">open on GitHub</a>, so you can judge how I work.</p></details>
     </div>
     <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=Our%20PostgreSQL&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWhat%20bothers%20us%3A%20%0D%0AVersion%20and%20rough%20size%3A%20%0D%0AWhere%20it%20runs%20%28own%20server%2C%20AWS%2C%20Supabase%2C%20other%29%3A%20%0D%0AWhen%20it%20must%20be%20done%3A%20%0D%0A">Tell me what bothers you</a></p>
   </section>
