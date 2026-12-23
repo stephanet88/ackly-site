@@ -39,9 +39,9 @@ for (const path of pages) {
   descriptions.add(desc);
   assert.ok(desc.length < 155, `${path}: description ${desc.length}`);
   const url = "https://ackly.app/" + path.replace("index.html", "");
-  // A code where 97 % or more got the same new one is answered by the hub: that page stays out of search.
+  // A code where 97 % or more got the same new one is answered by the hub: that page stays out of search, unless 100,000 companies have it.
   const code = top.find((c) => path.includes(`/${slug(c)}/`));
-  const plain = code && Math.max(...Object.values(rows[code]).map((r) => r.n)) >= 0.97 * total[code];
+  const plain = code && Math.max(...Object.values(rows[code]).map((r) => r.n)) >= 0.97 * total[code] && total[code] < 100000;
   assert.equal(html.includes('<meta name="robots" content="noindex, follow">'), Boolean(plain), url);
   assert.equal(sitemap.split(`<loc>${url}</loc>`).length, plain ? 1 : 2, url);
   assert.ok(html.includes(`<link rel="canonical" href="${url}">`), path);

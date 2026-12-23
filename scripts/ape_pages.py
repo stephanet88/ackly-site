@@ -147,11 +147,16 @@ ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
 
 
 NOINDEX = '\n<meta name="robots" content="noindex, follow">'
-CLEAR = 0.97  # from here on nearly everybody got the same code: the hub answers it, so the page stays out of search
+CLEAR = 0.97  # from here on nearly everybody got the same code: the hub answers it, see hidden()
 
 
 def clear(d):
     return d["shown"][0][1] >= CLEAR * d["total"]
+
+
+def hidden(d):
+    """Plain answer and few companies: thin page, out of search. Big ones stay in, people type the exact number (sq1, 23 Dec)."""
+    return clear(d) and d["total"] < 100_000
 
 
 def breadcrumb(items):
@@ -275,7 +280,7 @@ def code_page(code, d, new, text, neighbours, codes):
       <div><dt>À partir du</dt><dd>1er janvier 2027</dd></div>
     </dl>
     <h1 id="hero-title">{headline(code, d)}</h1>
-    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}
+    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Le changement est automatique. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}
     <a class="btn" href="#mon-entreprise">Vérifier le mien</a>
   </section>
 
@@ -315,14 +320,15 @@ def code_page(code, d, new, text, neighbours, codes):
     <p class="source">Vous avez un logiciel ou un fichier clients avec ces codes ? Voyez la page <a href="../../naf-2025/">NAF 2025</a>.</p>
     <p class="source">Page indépendante, sans lien avec l'Insee. Vérifiée le {CHECKED_FR}.</p>
   </section>"""
-    title = f"Code APE {code} ({short(label)}) : le nouveau code en 2027"
+    sure = to in table and first >= 0.7 * total
+    title = f"Code APE {bare} ({code}) en 2027 : {f'{to} en' if sure else 'le nouveau code'} NAF 2025"
     if to not in table:
         description = f"{code} ou {bare}, {short(label)} : {pct(first, total)} ont reçu {to}, hors table officielle (l'Insee indique {joined(table)})."
     else:
         description = f"{code} ou {bare}, {short(label)} : {pct(first, total)} des entreprises actives ont reçu {to}. Vérifiez le vôtre."
     ld = breadcrumb([("Ackly", "https://ackly.app/"), ("Codes APE", "https://ackly.app/code-ape/"),
                      (f"Code APE {code}", f"https://ackly.app/code-ape/{slug(code)}/")])
-    return shell(f"code-ape/{slug(code)}/", title, description, main, index=not clear(d), ld=ld)
+    return shell(f"code-ape/{slug(code)}/", title, description, main, index=not hidden(d), ld=ld)
 
 
 SEARCH = """<script>
@@ -585,7 +591,7 @@ def questions_page():
 def sitemap(codes):
     path = ROOT / "sitemap.xml"
     lines = [x for x in path.read_text().splitlines(keepends=True) if "ackly.app/code-ape/" not in x]
-    urls = ["code-ape/", QUESTIONS] + [f"code-ape/{slug(c)}/" for c, d in codes.items() if not clear(d)]
+    urls = ["code-ape/", QUESTIONS] + [f"code-ape/{slug(c)}/" for c, d in codes.items() if not hidden(d)]
     end = next(i for i, x in enumerate(lines) if "</urlset>" in x)
     lines[end:end] = [f"  <url><loc>https://ackly.app/{u}</loc><lastmod>{CHECKED}</lastmod></url>\n" for u in urls]
     path.write_text("".join(lines))

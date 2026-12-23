@@ -1,6 +1,6 @@
 # Ackly
 
-> Ackly is one engineer in Luxembourg, Stephane Toue. He makes watershed maps and online archives for small groups with a grant, and repairs software when a rule changes under it. Prices are fixed and public. The client sees the work before paying.
+> Ackly is one engineer in Luxembourg, Stephane Toue: help with PostgreSQL databases, software repairs when a rule changes under it, and watershed maps and online archives for small groups with a grant. Prices are fixed and public. The client sees the work before paying.
 
 Contact: hello@ackly.app
 Address: 3 Rue 1900, L-2157 Luxembourg
