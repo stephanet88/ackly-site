@@ -15,10 +15,10 @@
     export: 'Export everything'
   };
   const ROLES = {
-    admin: { name: 'System administrator', can: Object.keys(ACTIONS) },
-    manager: { name: 'Content manager', can: ['open', 'add', 'edit', 'replace', 'move', 'remove', 'coverage', 'log'] },
-    teacher: { name: 'Teacher', can: ['open'] },
-    support: { name: 'Technical support', can: ['log'] }
+    admin: { name: 'SSM System Administrator', can: Object.keys(ACTIONS) },
+    manager: { name: 'SSM Content Manager', can: ['open', 'add', 'edit', 'replace', 'move', 'remove', 'coverage', 'log'] },
+    teacher: { name: 'Authorized MECC Educator', can: ['open'] },
+    support: { name: 'Technical Support Administrator', can: ['log'] }
   };
   const can = (role, action) => Object.hasOwn(ROLES, role) && ROLES[role].can.includes(action);
 

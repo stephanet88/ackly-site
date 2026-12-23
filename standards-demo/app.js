@@ -101,9 +101,9 @@ function pickFiles(id, onfiles, multiple) {
 const EXTENSION_HINT = { doc: 'Word', sheet: 'Excel', slides: 'PowerPoint' };
 function preview(f) {
   const kind = L.kindOf(f), src = f.url ? null : srcOf(f);
-  if (kind === 'pdf') return h('iframe', { src, title: `Preview of ${f.name}`, cls: 'pdf' });
+  if (kind === 'pdf') return h('div', {}, h('p', { cls: 'facts pdf-note' }, 'If the page stays blank, this browser cannot show PDFs inside a page. Use Download above.'), h('iframe', { src, title: `Preview of ${f.name}`, cls: 'pdf' }));
   if (kind === 'image') return h('img', { src, alt: f.desc || f.name });
-  if (kind === 'video') return h('video', { src, controls: true, preload: 'auto', 'aria-label': f.name });
+  if (kind === 'video') return h('div', {}, h('video', { src, controls: true, preload: 'auto', 'aria-label': f.name }), h('p', { cls: 'facts' }, 'If the video does not play, this browser cannot play that format. Download it and open it on your device.'));
   return h('p', {}, EXTENSION_HINT[kind] ? `Download this file to open it in ${EXTENSION_HINT[kind]}.` : 'Download this file to open it.');
 }
 function fileCard(f, full) {
@@ -141,6 +141,7 @@ function fileCard(f, full) {
         f.desc && h('p', {}, f.desc),
         f.tags.length > 0 && h('ul', { cls: 'tags', 'aria-label': 'Tags' }, f.tags.map(t => h('li', {}, h('a', { href: searchLink({ show: 'files', q: t }) }, t))))],
       h('p', { cls: 'facts' }, facts),
+      !f.url && can('open') && ['doc', 'sheet', 'slides'].includes(kind) && h('p', { cls: 'facts' }, 'Office previews are not in this demo yet. Download to open this file.'),
       sample && can('open') && h('p', { cls: 'facts' }, 'This sample link is made up, so it does not open. Links you add do.'),
       !can('open') && h('p', { cls: 'facts' }, 'This role sees the name of a file, not what is in it.'),
       acts.length > 0 && h('div', { cls: 'acts' }, acts),
@@ -238,7 +239,7 @@ const PAGES = {
   },
 
   standard: {
-    need: ([fw]) => FW[fw] ? [...new Set([fw, 'math26', 'math11', ...(FW[fw].status === 'old' ? ['changes'] : [])])] : [],
+    need: ([fw]) => !FW[fw] ? [] : FW[fw].status === 'old' ? [...new Set([fw, 'math26', 'changes'])] : [fw],
     view([fw, code]) {
       const s = byKey.get(fw + '|' + code);
       if (!s) return missing();
@@ -317,7 +318,7 @@ const PAGES = {
 
   roles: {
     need: () => [],
-    view: () => ['Roles', [title('What each role can do'), lead('The four roles from the request. Technical support sees very little here. In the finished system an administrator decides what to add.'),
+    view: () => ['Roles', [title('What each role can do'), lead('The four roles from your request, with the names you used. In this demo you switch with the menu at the top; in the finished site each person signs in and sees only their role. Technical support sees the activity log only. In the finished site an administrator can open a door to a file for a set time.'),
       h('p', { cls: 'facts swipe' }, 'Swipe the table sideways to see the rest.'),
         h('div', { cls: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Roles table' }, h('table', { cls: 'roles' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'What'), Object.values(L.ROLES).map(r => h('th', { scope: 'col' }, r.name)))),
@@ -338,7 +339,9 @@ function standardList(list) {
 function adder(s) {
   const input = pickFiles('file-in', files => addFiles(files, s), true), err = h('p', { cls: 'error', id: 'link-err', role: 'alert' });
   const url = h('input', { id: 'link-url', inputmode: 'url', placeholder: 'https://', 'aria-describedby': 'link-err', autocomplete: 'off' }), name = h('input', { id: 'link-name', placeholder: 'What teachers will see', maxlength: '120', autocomplete: 'off' });
-  return h('div', { cls: 'adder' },
+  return h('details', { cls: 'adder-wrap', open: matchMedia('(min-width: 700px)').matches },
+    h('summary', {}, 'Add files or a link'),
+    h('div', { cls: 'adder' },
     h('div', { cls: 'drop', 'data-drop': L.keyOf(s) }, h('p', {}, h('strong', {}, 'Drag files here'), ' from your desktop, as many as you like.'), button('choose', 'Choose files', () => input.click(), 'main'), input,
       h('p', { cls: 'facts' }, 'They stay in this browser tab. Nothing is sent anywhere.')),
     h('form', {
@@ -350,7 +353,7 @@ function adder(s) {
         state.files = [f, ...state.files]; note('Added', f.name, s.code); say(`${f.name} added to ${s.code}.`); state.editing = f.id; render().then(() => $('desc-' + f.id)?.focus());
       }
     }, h('p', {}, h('strong', {}, 'Or add a link'), ' to a Google Doc, Sheet, Slides or web page.'),
-      h('label', { for: 'link-url' }, 'Web address'), url, err, h('label', { for: 'link-name' }, 'Name'), name, h('button', { cls: 'second', id: 'link-add' }, 'Add link')));
+      h('label', { for: 'link-url' }, 'Web address'), url, err, h('label', { for: 'link-name' }, 'Name'), name, h('button', { cls: 'second', id: 'link-add' }, 'Add link'))));
 }
 
 function searchPage(f) {
