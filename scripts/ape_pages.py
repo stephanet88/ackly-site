@@ -14,6 +14,8 @@ from frame import footer, header
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOW_MANY = 200
+# Counted by hand in the Insee stock file of 1 December 2026, second read 23 December.
+MORE = {"56.10A": " Sur ces 2 884 codes inattendus, 932 sont 56.30Y, celui des bars : près d'un sur trois."}
 CHECKED, CHECKED_FR = "2026-12-23", "23 décembre 2026"  # the day the official pages were last read
 STOCK = "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret"
 TABLE = "https://www.insee.fr/fr/information/8617910"
@@ -258,10 +260,12 @@ def code_page(code, d, new, text, neighbours, codes):
 {blocks}  </section>
 """
 
-    recent, (before, odd_before, since, odd_since) = "", d["young"]
+    recent, early, (before, odd_before, since, odd_since) = "", "", d["young"]
     if since >= 100 and odd_since >= 0.03 * since and odd_since * before > odd_before * since and to in table:
         recent = (f'<p class="alert"><strong>Votre entreprise est née depuis septembre 2025 ? Regardez de près.</strong> Parmi les entreprises en {code} '
-                  f"créées depuis cette date, {pct(odd_since, since)} ont reçu un code que la table officielle ne prévoit pas, contre {pct(odd_before, before)} des plus anciennes.</p>")
+                  f"créées depuis cette date, {pct(odd_since, since)} ont reçu un code que la table officielle ne prévoit pas, contre {pct(odd_before, before)} des plus anciennes.{MORE.get(code, "")}</p>")
+        early = (f'\n    <p>Entreprise créée depuis septembre 2025 ? {pct(odd_since, since)} ont reçu un code que la table officielle ne prévoit pas. '
+                 '<a href="#mon-entreprise">Regardez de près</a>.</p>')
 
     near = "".join(f'<li><a href="../{slug(c)}/"><b>{c}</b> {esc(codes[c]["label"])}</a></li>\n' for c in neighbours)
     main = f"""  <section aria-labelledby="hero-title">
@@ -271,7 +275,7 @@ def code_page(code, d, new, text, neighbours, codes):
       <div><dt>À partir du</dt><dd>1er janvier 2027</dd></div>
     </dl>
     <h1 id="hero-title">{headline(code, d)}</h1>
-    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>
+    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}
     <a class="btn" href="#mon-entreprise">Vérifier le mien</a>
   </section>
 

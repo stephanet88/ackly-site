@@ -207,7 +207,7 @@ const PAGES = {
           h('label', { for: 'home-q' }, 'Search the library'), h('div', { cls: 'row' }, q, h('button', { cls: 'main' }, 'Search'))),
         left > 0 && can('move') && h('p', { cls: 'callout' }, h('strong', {}, `${plural(left, 'file')} still ${left === 1 ? 'sits' : 'sit'} on math standards the state replaced on July 1, 2026. `), h('a', { href: '#/changes' }, 'Review the moves')),
         h('h2', {}, 'Or start with a subject and a grade'),
-        h('p', {}, `${plural(NOW.reduce((n, f) => n + f.count, 0), 'Montana standard')} are already in here.`),
+        h('p', {}, `${plural(D.index.reduce((n, f) => n + f.count, 0), 'Montana standard')} are already in here: ${NOW.reduce((n, f) => n + f.count, 0).toLocaleString('en-US')} in force today, plus the 2011 math set and the 2027 English set.`),
         h('ul', { cls: 'shelf' }, NOW.map(f => h('li', { cls: 's' + SUBJECTS.indexOf(f.subject) },
           h('div', {}, h('h3', {}, h('a', { href: browseLink(f.id) }, f.subject)), h('p', { cls: 'facts' }, `${plural(f.count, 'standard')}, ${f.version}. ${f.note}.`)),
           gradeList(f.id)))),
