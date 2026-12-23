@@ -20,6 +20,7 @@ def look(row):
 
 
 bad = [r for r in concurrent.futures.ThreadPoolExecutor(8).map(look, quotes) if not r[2]]
+bad = [r for r in map(look, [r[:2] for r in bad]) if not r[2]]  # a cut download is not a changed page, so look twice
 for url, quote, _ in bad:
     print("NOT FOUND", url, "|", quote)
 print(len(quotes) - len(bad), "of", len(quotes), "quotes still there")
