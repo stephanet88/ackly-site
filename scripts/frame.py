@@ -15,7 +15,7 @@ WORDS = {
         "note": "Independent. Not affiliated with any agency, fund or company named on this site.",
         "menu": [("River maps", "/watershed-map/"), ("Archives", "/community-archive/"), ("Software", "/#software"), ("Free tools", "/#tools"), ("Contact", "/#contact")],
         "foot": [("For groups with a grant", [("River map and water numbers", "/watershed-map/"), ("Online archive", "/community-archive/")]),
-                 ("For software teams", [("New French business codes", "/naf-2025/"), ("Move to European servers", "/eu-ops/"), ("PostgreSQL 14 on AWS", "/rds/"), ("Shopify app fix", "/compliance/")]),
+                 ("For software teams", [("New French business codes", "/naf-2025/"), ("PostgreSQL help", "/postgresql/"), ("Move to European servers", "/eu-ops/"), ("PostgreSQL 14 on AWS", "/rds/"), ("Shopify app fix", "/compliance/")]),
                  ("Free tools", [("eBay stock checker", "/check/"), ("AWS bill calculator", "/aws-tax/"), ("Shopify deadlines", "/deadlines/"), ("European company lookup", "/companygraph/"), ("New APE codes (French)", "/code-ape/")]),
                  ("Shopify apps", [("Watch", "/watch/"), ("Backup", "/backup/"), ("Send", "/send/")])],
     },

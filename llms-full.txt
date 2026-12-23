@@ -13,6 +13,7 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 ## For software teams
 
 - [New French business codes (NAF 2025)](https://ackly.app/naf-2025/): repair of imports, filters and forms that expect the old codes. EUR 490. In French, with free tables in both directions.
+- [PostgreSQL help for small teams](https://ackly.app/postgresql/): backups that restore, slow queries, upgrades to a supported version with PostGIS, moves to a server in Europe. Written check EUR 149, paid after reading; backups set up and restored once EUR 290; upgrade or move from EUR 490; monthly care EUR 199. English and French.
 - [Move to European servers](https://ackly.app/eu-ops/): from Vercel, Render or AWS to Hetzner servers in the client's name. Written audit EUR 149, move from EUR 490, optional care EUR 199 a month.
 - [PostgreSQL 14 on AWS RDS](https://ackly.app/rds/): what the Extended Support fee from 1 March 2027 will cost. Free script and calculator, written report EUR 500. Ackly does not run the upgrade.
 - [Shopify app fix](https://ackly.app/compliance/): the 1 January 2027 rules on tokens and network access. EUR 149 for one app, EUR 390 for up to five.

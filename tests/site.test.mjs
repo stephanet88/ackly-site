@@ -31,7 +31,7 @@ for (const f of files) {
 for (const u of sitemap) assert.ok(files.includes(u === "" || u.endsWith("/") ? u + "index.html" : u), `sitemap: ${u}`);
 
 // The same price on the homepage, on the offer's own page and in llms.txt.
-const prices = { "watershed-map/": "USD 450", "community-archive/": "GBP 4,500", "naf-2025/": /490/, "eu-ops/": "490", "rds/": "EUR 500", "compliance/": "EUR 149", "watch/": "$15", "backup/": "$7", "send/": "$9" };
+const prices = { "watershed-map/": "USD 450", "community-archive/": "GBP 4,500", "naf-2025/": /490/, "postgresql/": "EUR 149", "eu-ops/": "490", "rds/": "EUR 500", "compliance/": "EUR 149", "watch/": "$15", "backup/": "$7", "send/": "$9" };
 const near = (page, u) => { const t = read(page); const i = t.indexOf(page === "llms.txt" ? `ackly.app/${u}` : `href="${u}"`, page === "llms.txt" ? 0 : t.indexOf("<main")); assert.ok(i > 0, `${page}: ${u}`); return t.slice(i, i + 700); };
 for (const [u, p] of Object.entries(prices)) {
   const has = (s) => (p instanceof RegExp ? p.test(s) : s.includes(p));
@@ -47,3 +47,6 @@ for (const u of ["watershed-map", "community-archive"]) {  // a grant writer mus
 }
 assert.ok(readFileSync(new URL("../watershed-map/big-hole-numbers.csv", import.meta.url), "utf8").split("\n").length > 60, "the example spreadsheet the page promises");
 console.log(`site ok, ${titles.size} pages with their own title`);
+// The PostgreSQL list for Europe sends people to /rds/. The first thing they read must point to the general help.
+const rds = read("rds/index.html");
+assert.ok(rds.indexOf('<a href="/postgresql/">See my help') > 0 && rds.indexOf('<a href="/postgresql/">See my help') < rds.indexOf("<h1"), "rds: way to the general PostgreSQL page above the title");

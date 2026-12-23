@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL help for small teams, fixed prices | Ackly</title>
+<meta name="description" content="Backups that restore, slow queries, upgrades and PostGIS, done by one engineer in Luxembourg. A written check is EUR 149, paid after you read it.">
+<link rel="canonical" href="https://ackly.app/postgresql/">
+<meta name="theme-color" content="#f5c242">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ackly.app/postgresql/">
+<meta property="og:title" content="PostgreSQL help for small teams, fixed prices | Ackly">
+<meta property="og:description" content="Backups that restore, slow queries, upgrades and PostGIS, done by one engineer in Luxembourg. A written check is EUR 149, paid after you read it.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ackly.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "PostgreSQL help for small teams", "serviceType": "PostgreSQL support", "url": "https://ackly.app/postgresql/", "areaServed": "Europe", "availableLanguage": ["en", "fr"], "provider": {"@type": "Organization", "@id": "https://ackly.app/#org", "name": "Ackly", "url": "https://ackly.app/"}, "offers": [{"@type": "Offer", "name": "Written check of one PostgreSQL server", "price": "149", "priceCurrency": "EUR", "description": "Paid after you have read it"}, {"@type": "Offer", "name": "Backups set up and restored once", "price": "290", "priceCurrency": "EUR", "description": "Paid once the restore works"}, {"@type": "Offer", "name": "Upgrade or move of one database", "price": "490", "priceCurrency": "EUR", "description": "From this price, fixed before the start, paid once it works"}, {"@type": "Offer", "name": "Monthly care", "price": "199", "priceCurrency": "EUR", "description": "Per month, stop any time"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ackly", "item": "https://ackly.app/"}, {"@type": "ListItem", "position": 2, "name": "PostgreSQL help", "item": "https://ackly.app/postgresql/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section id="top" aria-labelledby="t">
+    <dl class="waybill">
+      <div><dt>First check</dt><dd>EUR 149, in writing</dd></div>
+      <div><dt>You pay</dt><dd>After you have read it</dd></div>
+      <div><dt>Answer</dt><dd>By the next working evening</dd></div>
+      <div><dt>Languages</dt><dd>English, French</dd></div>
+    </dl>
+    <div class="hero">
+      <h1 id="t">Somebody to look after your PostgreSQL.</h1>
+      <div class="hero__side">
+        <p class="lede">For small teams without a database person. Backups that really restore, slow pages made fast, upgrades that somebody planned, and maps on PostGIS.</p>
+        <p>I’m Stephane Toue, a software developer in Luxembourg. For four years I led the backend of a mapping platform in Montreal that ran on PostgreSQL and PostGIS. Ackly is just me: you write to me and I answer.</p>
+        <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=Our%20PostgreSQL&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWhat%20bothers%20us%3A%20%0D%0AVersion%20and%20rough%20size%3A%20%0D%0AWhere%20it%20runs%20%28own%20server%2C%20AWS%2C%20Supabase%2C%20other%29%3A%20%0D%0AWhen%20it%20must%20be%20done%3A%20%0D%0A">Tell me what bothers you</a> <a href="#price">See the prices</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="now">
+    <h2 id="now">Three things to look at today.</h2>
+    <p>You can do this without me, in five minutes.</p>
+    <ul class="plain">
+      <li><strong>Is your version still getting fixes?</strong> Run <code>SHOW server_version;</code>. Version 14 and older no longer get security fixes: 14 stopped on 12 November 2026. Version 15 stops on 11 November 2027.</li>
+      <li><strong>When did somebody last restore a backup?</strong> Not make one, restore one. If nobody can name the day, start there.</li>
+      <li><strong>Is the clean up keeping pace?</strong> Run <code>SELECT datname, age(datfrozenxid) FROM pg_database ORDER BY 2 DESC;</code>. On default settings PostgreSQL starts a forced clean up at 200 million. Far above that, ask somebody to look soon.</li>
+    </ul>
+    <p class="source">Read on 23 December 2026: PostgreSQL pages on <a href="https://www.postgresql.org/support/versioning/">supported versions</a> and <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND">routine vacuuming</a>.</p>
+  </section>
+
+  <section aria-labelledby="get">
+    <div class="two">
+    <div>
+    <h2 id="get">What I do.</h2>
+    <ul class="plain">
+      <li>Set up nightly encrypted backups on storage you own, restore one into an empty database, and compare the two.</li>
+      <li>Find the queries that make your pages slow, and fix the index, the query or the setting behind them.</li>
+      <li>Move you to a supported version, PostGIS included. We rehearse on a copy first, and you keep a way back.</li>
+      <li>Move a database from a managed cloud to your own server in Europe, if the sums say it is worth it.</li>
+      <li>Write everything down, so the next person can take over without me.</li>
+    </ul>
+    </div>
+    <div>
+    <h2>When I am the wrong person.</h2>
+    <ul class="plain">
+      <li>You need a phone that is answered at three in the morning. I work alone, in the evenings and at weekends.</li>
+      <li>Your database is several terabytes, or a minute of downtime costs you thousands.</li>
+      <li>You need a certified supplier for a big tender.</li>
+    </ul>
+    <p>There are good larger teams on the <a href="https://www.postgresql.org/support/professional_support/europe/">PostgreSQL list for Europe</a>. I am on it too.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="charges" aria-labelledby="price">
+    <div class="charges__grid">
+      <div>
+        <h2 id="price">Fixed prices, paid when it works.</h2>
+        <p class="charges__aside">Start with the check. I send you one read only file. You run it, look at what it says, and send me the result. No password, no access, no customer data. Within three days you get two pages in plain words: what is fine, what to fix first, and what it would cost. If you then ask me to fix it, the EUR 149 comes off the price.</p>
+      </div>
+      <div class="bill">
+        <div class="bill__row"><span>Written check, one server</span><span>EUR&nbsp;149</span></div>
+        <div class="bill__row"><span>Backups set up and restored once</span><span>EUR&nbsp;290</span></div>
+        <div class="bill__row"><span>Upgrade or move, one database</span><span>From&nbsp;EUR&nbsp;490</span></div>
+        <div class="bill__row bill__row--total"><span>Monthly care, stop any time</span><span>EUR&nbsp;199</span></div>
+        <p class="bill__note">Care is updates, monitoring, a restore test every week, and an answer to your questions by the next working evening. Anything else gets one price in writing before I start.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="q">
+    <h2 id="q">Questions people ask.</h2>
+    <div class="faq">
+      <details><summary>Do you need access to our data?</summary><p>Not for the check. For a repair I need a login that you create and that you can remove the same day. I work on a copy without customer data when you can make one.</p></details>
+      <details><summary>We are on AWS and still on version 14.</summary><p>Amazon starts charging extra for that on 1 March 2027. The <a href="/rds/">free script and calculator</a> show how much. For databases on AWS I write the report and the plan, and your team or your AWS partner runs the upgrade.</p></details>
+      <details><summary>Do you work with Supabase, Neon or another host?</summary><p>For slow queries, indexes and copies of your backup outside the host, yes. Upgrades there are done with the host’s own button, and I can prepare them with you.</p></details>
+      <details><summary>Can we write in French?</summary><p>Oui, bien sûr. Le compte rendu peut aussi être en français.</p></details>
+      <details><summary>Which clients have you done this for?</summary><p>Ackly is new and I have no client story to show you yet. That is why you pay for the check after you have read it, and for the work once it runs. My free tool for version 14 on AWS is <a href="https://github.com/stephanet88/rds-pg14-audit">open on GitHub</a>, so you can judge how I work.</p></details>
+    </div>
+    <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=Our%20PostgreSQL&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AWhat%20bothers%20us%3A%20%0D%0AVersion%20and%20rough%20size%3A%20%0D%0AWhere%20it%20runs%20%28own%20server%2C%20AWS%2C%20Supabase%2C%20other%29%3A%20%0D%0AWhen%20it%20must%20be%20done%3A%20%0D%0A">Tell me what bothers you</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/postgresql/">PostgreSQL help</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
+  </div>
+</footer>
+<script>window.goatcounter={no_onload:navigator.webdriver===true||Intl.DateTimeFormat().resolvedOptions().timeZone==="Europe/Luxembourg"}</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
+</body>
+</html>
