@@ -1,9 +1,12 @@
-"""Is every quote on /postgresql-14/ still on the host's page, word for word? python3 scripts/pg14_quotes.py
+"""Is every quote on /postgresql-14/, and the words behind every price on /postgresql-cost/, still on the firm's page?
+python3 scripts/pg14_quotes.py
 Prints what changed. Run it before touching the "read on" date."""
 import concurrent.futures, html, pathlib, re, subprocess
 
-page = (pathlib.Path(__file__).resolve().parents[1] / "postgresql-14/index.html").read_text()
-quotes = [(html.unescape(u), html.unescape(q)) for u, q in re.findall(r'<q cite="([^"]+)">(.*?)</q>', page)]
+site = pathlib.Path(__file__).resolve().parents[1]
+found = re.findall(r'<q cite="([^"]+)">(.*?)</q>', (site / "postgresql-14/index.html").read_text())
+found += re.findall(r'href="([^"]+)" data-says="([^"]+)"', (site / "postgresql-cost/index.html").read_text())
+quotes = [(html.unescape(u), html.unescape(q)) for u, q in found]
 flat = lambda s: re.sub(r"[\s\u200b]+", "", html.unescape(re.sub(r"<[^>]+>", "", s))).replace("’", "'").lower()
 
 

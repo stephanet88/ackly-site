@@ -27,6 +27,7 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 ## Free tools
 
 - [eBay and Shopify stock checker](https://ackly.app/check/)
+- [What PostgreSQL help costs](https://ackly.app/postgresql-cost/): 19 firms that print a price, out of 313 on the lists of postgresql.org, read on 23 December 2026. An hour is $99 to $600, a written check is free to $12,950, care for a year starts at $800. Each price links to the page of the firm. Five questions to ask before paying.
 - [PostgreSQL 14 end of life, host by host](https://ackly.app/postgresql-14/): what 20 hosts do with version 14 and when, each with a sentence from its own page. Google Cloud SQL, AlloyDB and Azure charge extra from 1 February 2027, Amazon RDS and Aurora from 1 March 2027, Scalingo upgrades what is left on 11 January 2027. Read on 23 December 2026.
 - [eBay Trading API end date, call by call](https://ackly.app/ebay-trading-api/): eBay turns the Trading API off by 30 June 2027. Paste your code to see each of 204 calls' last day, replacement and trap; 55 have no replacement at all and four calls carry dates eBay contradicts. Read on 23 December 2026.
 - [pg-ok-look-fix](https://github.com/stephanet88/pg-ok-look-fix): one read only SQL file, 21 checks of a PostgreSQL database in plain words, PostgreSQL 12 to 19

@@ -54,3 +54,13 @@ assert.ok(rds.indexOf('<a href="/postgresql/">See my help') > 0 && rds.indexOf('
 const pg14 = read("postgresql-14/index.html");
 assert.equal((pg14.match(/<q cite="https:/g) ?? []).length, 20, "postgresql-14: 20 hosts, 20 quotes");
 assert.equal((pg14.match(/<th scope="row">/g) ?? []).length, 20);
+// The price page: our own rows are marked, say what /postgresql/ says, and every firm's price has the words to look for (scripts/pg14_quotes.py).
+const cost = read("postgresql-cost/index.html");
+const costRows = [...cost.matchAll(/<th scope="row"><a href="(https:[^"]+)" data-says="[^"]+">([^<]+)<\/a>( \(us\))?<\/th><td data-for="Price">([^<]+)/g)];
+assert.equal(costRows.length, (cost.match(/<th scope="row">/g) ?? []).length, "postgresql-cost: every row links to the firm's page");
+assert.equal(new Set(costRows.map((r) => r[2])).size - 1 + 4, 19, "postgresql-cost: 15 firms, 4 hosts, and us");
+const care = read("postgresql/index.html").replace(/&nbsp;/g, " ");
+for (const [, , name, us, price] of costRows) {
+  assert.equal(name === "Ackly", Boolean(us), "postgresql-cost: only our rows are marked as ours");
+  if (us) assert.ok(care.includes(price), `postgresql-cost: ${price} is not on /postgresql/`);
+}
