@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL 14 end of life: dates for 20 hosts | Ackly</title>
+<meta name="description" content="PostgreSQL 14 gets no more fixes since 12 November 2026. What Google Cloud, Azure, AWS, Scalingo, DigitalOcean and others do next, in their own words.">
+<link rel="canonical" href="https://ackly.app/postgresql-14/">
+<meta name="theme-color" content="#f5c242">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ackly.app/postgresql-14/">
+<meta property="og:title" content="PostgreSQL 14 end of life: dates for 20 hosts | Ackly">
+<meta property="og:description" content="PostgreSQL 14 gets no more fixes since 12 November 2026. What Google Cloud, Azure, AWS, Scalingo, DigitalOcean and others do next, in their own words.">
+<meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/barlow-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ackly.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PostgreSQL 14 end of life: what 20 hosts do and when", "url": "https://ackly.app/postgresql-14/", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Person", "name": "Stephane Toue"}, "publisher": {"@type": "Organization", "@id": "https://ackly.app/#org", "name": "Ackly", "url": "https://ackly.app/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="band__inner">
+    <a class="mark" href="/" aria-label="Ackly, home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ackly</span></a>
+    <nav aria-label="Main"><ul><li><a href="/watershed-map/">River maps</a></li><li><a href="/community-archive/">Archives</a></li><li><a href="/#software">Software</a></li><li><a href="/#tools">Free tools</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section id="top" aria-labelledby="t">
+    <dl class="waybill">
+      <div><dt>Last fixes for 14</dt><dd>12 November 2026</dd></div>
+      <div><dt>Next forced upgrade</dt><dd>11 January, Scalingo</dd></div>
+      <div><dt>First extra charge</dt><dd>1 February, Google and Azure</dd></div>
+      <div><dt>Read on</dt><dd>23 December 2026</dd></div>
+    </dl>
+    <div class="hero">
+      <h1 id="t">PostgreSQL 14 has ended. Here is what your host does next.</h1>
+      <div class="hero__side">
+        <p class="lede">Some hosts charge you extra, some upgrade you on a day they picked, and some say nothing. Twenty hosts, each with its date and a sentence from its own page.</p>
+        <p class="actions"><a class="button" href="#cost">It starts to cost extra</a> <a href="#forced">It gets upgraded for you</a> <a href="#nodate">No date</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cost">
+    <h2 id="cost">Hosts that start to charge extra.</h2>
+    <p>You do not have to agree to anything, it starts by itself. A database with 4 vCPUs costs about $204 a month more at Google (us-central1) and about $292 at Amazon (US East), before the second server that high availability adds.</p>
+      <table class="rules">
+        <thead><tr><th scope="col">Host</th><th scope="col">Date</th><th scope="col">What happens to version 14</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Google Cloud SQL</th><td data-for="Date">1 February 2027</td><td data-for="What happens">Extra charge starts by itself: $0.07 per vCPU and hour in us-central1, double with high availability, double again in the third year.<br><q cite="https://cloud.google.com/sql/docs/postgres/db-versions">All Cloud SQL instances that are running community end-of-life (EOL) major versions of PostgreSQL are enrolled in extended support.</q> <a href="https://cloud.google.com/sql/docs/postgres/db-versions">Their page</a></td></tr>
+          <tr><th scope="row">Google AlloyDB</th><td data-for="Date">1 February 2027</td><td data-for="What happens">Same idea, charged per vCPU and hour. In February 2030 what is left gets upgraded for you.<br><q cite="https://docs.cloud.google.com/alloydb/docs/db-version-policies">Any AlloyDB cluster still running the deprecated major database version at the end of the extended support period is automatically upgraded to the default version at that time.</q> <a href="https://docs.cloud.google.com/alloydb/docs/db-version-policies">Their page</a></td></tr>
+          <tr><th scope="row">Azure, Flexible Server</th><td data-for="Date">1 February 2027</td><td data-for="What happens">Extra charge per vCore and hour. The only way out is to upgrade.<br><q cite="https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support">To stop extended support charges, upgrade to a supported PostgreSQL version.</q> <a href="https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support">Their page</a></td></tr>
+          <tr><th scope="row">Amazon RDS</th><td data-for="Date">1 March 2027</td><td data-for="What happens">Extra charge starts by itself: $0.10 per vCPU and hour in US East. <a href="/rds/">Work out yours</a>.<br><q cite="https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html">You can continue running a major version past its RDS end of standard support date for a fee.</q> <a href="https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html">Their page</a></td></tr>
+          <tr><th scope="row">Amazon Aurora</th><td data-for="Date">1 March 2027</td><td data-for="What happens">Same date and same kind of charge as RDS.<br><q cite="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html">You can continue running a major version past its Aurora end of standard support date for a fee.</q> <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html">Their page</a></td></tr>
+        </tbody>
+      </table>
+  </section>
+
+  <section aria-labelledby="forced">
+    <h2 id="forced">Hosts that upgrade you, or switch you off.</h2>
+    <p>If your host is in this list and the date has passed, look at your version today. The upgrade may already have happened.</p>
+      <table class="rules">
+        <thead><tr><th scope="col">Host</th><th scope="col">Date</th><th scope="col">What happens to version 14</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Scalingo</th><td data-for="Date">11 January 2027</td><td data-for="What happens">What is left on 14 goes to 15.<br><q cite="https://doc.scalingo.com/changelog">January 11, 2027: Remaining PostgreSQL® 14 databases will be automatically upgraded to the latest available minor version of PostgreSQL® 15.</q> <a href="https://doc.scalingo.com/changelog">Their page</a></td></tr>
+          <tr><th scope="row">Oracle Cloud</th><td data-for="Date">28 May 2027</td><td data-for="What happens">No new version 14 systems after that day, and only best effort help for the old ones.<br><q cite="https://docs.oracle.com/en-us/iaas/Content/postgresql/supported-versions.htm">Support for existing PostgreSQL 14 DB systems is limited to best-effort support.</q> <a href="https://docs.oracle.com/en-us/iaas/Content/postgresql/supported-versions.htm">Their page</a></td></tr>
+          <tr><th scope="row">DigitalOcean</th><td data-for="Date">Since 12 November 2026</td><td data-for="What happens">They upgrade you, and not inside your maintenance window. What cannot be upgraded ends up switched off.<br><q cite="https://docs.digitalocean.com/release-notes/upcoming/postgresql-14-eol/">Clusters that remain on PostgreSQL 14 are eventually turned off and deleted.</q> <a href="https://docs.digitalocean.com/release-notes/upcoming/postgresql-14-eol/">Their page</a></td></tr>
+          <tr><th scope="row">Aiven</th><td data-for="Date">Since 12 November 2026</td><td data-for="What happens">Running services are upgraded. If that fails, or the service is switched off, it is deleted.<br><q cite="https://aiven.io/docs/products/postgresql/reference/version-lifecycle">If the service is powered on, it's automatically upgraded to the latest version when possible, or to another supported version.</q> <a href="https://aiven.io/docs/products/postgresql/reference/version-lifecycle">Their page</a></td></tr>
+          <tr><th scope="row">OVHcloud Public Cloud</th><td data-for="Date">Since 12 November 2026</td><td data-for="What happens">Running services are upgraded to the latest version.<br><q cite="https://docs.ovhcloud.com/en/guides/public-cloud/databases/lifecycle-policy">Affected running services will be automatically upgraded to the latest available version.</q> <a href="https://docs.ovhcloud.com/en/guides/public-cloud/databases/lifecycle-policy">Their page</a></td></tr>
+          <tr><th scope="row">Vultr</th><td data-for="Date">Since 12 November 2026</td><td data-for="What happens">They try an upgrade, and warn that it can go wrong.<br><q cite="https://docs.vultr.com/how-to-upgrade-a-vultr-managed-database-for-postgresql-v14-to-a-stable-version">Failed automatic upgrades may lead to downtime, forced service shutdown, and in the worst case, permanent data loss.</q> <a href="https://docs.vultr.com/how-to-upgrade-a-vultr-managed-database-for-postgresql-v14-to-a-stable-version">Their page</a></td></tr>
+          <tr><th scope="row">IBM Cloud</th><td data-for="Date">Since 21 October 2026</td><td data-for="What happens">Forced to version 15, in place.<br><q cite="https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy&amp;format=markdown">We provide no SLAs for this type of forced upgrade.</q> <a href="https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy&amp;format=markdown">Their page</a></td></tr>
+          <tr><th scope="row">Supabase</th><td data-for="Date">Since 1 July 2026</td><td data-for="What happens">Projects were moved to the latest version. Those with extensions that no longer exist there were paused.<br><q cite="https://supabase.com/changelog/45827-deprecation-notice-support-for-postgres-14-ending-on-1st-july-2026">All projects still on a deprecated Postgres version on the 1st July 2026 will automatically be upgraded to the latest Postgres version available.</q> <a href="https://supabase.com/changelog/45827-deprecation-notice-support-for-postgres-14-ending-on-1st-july-2026">Their page</a></td></tr>
+          <tr><th scope="row">Heroku</th><td data-for="Date">Since 28 November 2025</td><td data-for="What happens">First forced upgrades, then access closed and databases deleted.<br><q cite="https://devcenter.heroku.com/changelog-items/3237">November 28, 2025: We start restricting database access and deleting databases for Postgres 14 databases after this end-of-life date.</q> <a href="https://devcenter.heroku.com/changelog-items/3237">Their page</a></td></tr>
+          <tr><th scope="row">Exoscale</th><td data-for="Date">No date of their own</td><td data-for="What happens">Version 14 is no longer offered. Old services are upgraded for you.<br><q cite="https://community.exoscale.com/product/dbaas/service-specific/postgresql/reference/version-lifecycle/">Services still on it are upgraded automatically to a supported version.</q> <a href="https://community.exoscale.com/product/dbaas/service-specific/postgresql/reference/version-lifecycle/">Their page</a></td></tr>
+        </tbody>
+      </table>
+  </section>
+
+  <section aria-labelledby="nodate">
+    <h2 id="nodate">Hosts that print no date.</h2>
+    <p>Nothing forces you here. But there are no more security fixes for version 14, whoever runs it.</p>
+      <table class="rules">
+        <thead><tr><th scope="col">Host</th><th scope="col">What they say</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Neon</th><td data-for="What they say">Keeps running. To move, you make a new project and copy the data.<br><q cite="https://neon.com/docs/postgresql/postgres-version-support">Your Postgres 14 projects keep running on Neon. Nothing changes for them today.</q> <a href="https://neon.com/docs/postgresql/postgres-version-support">Their page</a></td></tr>
+          <tr><th scope="row">Clever Cloud</th><td data-for="What they say">Marked as ended. You migrate from their console.<br><q cite="https://www.clever.cloud/developers/changelog/2026/05-21-pg-update-18.4">Plan a migration to a newer version before that date to keep receiving security updates.</q> <a href="https://www.clever.cloud/developers/changelog/2026/05-21-pg-update-18.4">Their page</a></td></tr>
+          <tr><th scope="row">Render</th><td data-for="What they say">Still in their list. The upgrade is a button and needs downtime.<br><q cite="https://render.com/docs/postgresql-upgrading">Upgrading your database requires downtime. Schedule upgrades accordingly.</q> <a href="https://render.com/docs/postgresql-upgrading">Their page</a></td></tr>
+          <tr><th scope="row">Railway</th><td data-for="What they say">Still runs. The upgrade is a button.<br><q cite="https://railway.com/changelog/2026-09-11-one-click-postgres-major-version-upgrades">The database is unavailable during the upgrade, typically for a few minutes depending on data size.</q> <a href="https://railway.com/changelog/2026-09-11-one-click-postgres-major-version-upgrades">Their page</a></td></tr>
+          <tr><th scope="row">IONOS Cloud</th><td data-for="What they say">Still offered. You upgrade by hand and cannot go back.<br><q cite="https://docs.ionos.com/cloud/databases/postgresql/overview/upgrade-maintenance">During the upgrade process, the database may become temporarily unavailable for a short duration.</q> <a href="https://docs.ionos.com/cloud/databases/postgresql/overview/upgrade-maintenance">Their page</a></td></tr>
+        </tbody>
+      </table>
+  </section>
+
+  <section aria-labelledby="do">
+    <h2 id="do">What to do before the date.</h2>
+    <ul class="plain">
+      <li><strong>Look at your version.</strong> Run <code>SHOW server_version;</code>.</li>
+      <li><strong>List your extensions.</strong> Run <code>SELECT extname, extversion FROM pg_extension;</code> and check that your host has each one on the new version. PostGIS has its own upgrade step.</li>
+      <li><strong>Try it on a copy.</strong> Restore last night’s backup, upgrade the copy, point a test version of your app at it, and time it. That time is your downtime.</li>
+      <li><strong>Run <code>ANALYZE</code> right after.</strong> An upgrade to 17 or older starts without statistics, so the first queries can be very slow.</li>
+      <li><strong>Skip 15.</strong> The community stops fixing it on 11 November 2027, and some hosts sooner: Heroku on 28 February, <a href="https://docs.crunchybridge.com/concepts/postgres-versions">Crunchy Bridge</a> on 10 May, IBM Cloud on 7 September 2027.</li>
+    </ul>
+    <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=Our%20PostgreSQL%2014&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20host%3A%20%0D%0ARough%20size%20of%20the%20database%3A%20%0D%0AExtensions%20we%20use%20%28PostGIS%2C%20other%29%3A%20%0D%0AWhen%20it%20must%20be%20done%3A%20%0D%0A">Ask me to do it with you</a> <a href="/postgresql/#price">From EUR 490, paid once it runs</a></p>
+    <p>I’m Stephane Toue, a software developer in Luxembourg. For four years I led the backend of a mapping platform that ran on PostgreSQL and PostGIS. Before you write, the <a href="https://github.com/stephanet88/pg-ok-look-fix">free check file</a> tells you what else needs attention.</p>
+    <p class="source">Every page above was read on 23 December 2026. Hosts change these pages without notice, so follow the link before you plan around a date. Something out of date, or your host is missing? <a href="mailto:hello@ackly.app?subject=PostgreSQL%2014%20page">Tell me</a>. Also read: PostgreSQL pages on <a href="https://www.postgresql.org/support/versioning/">supported versions</a>, Google’s <a href="https://cloud.google.com/sql/pricing">prices</a>, Heroku’s <a href="https://devcenter.heroku.com/articles/heroku-postgres-version-support">versions</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div><p class="foot__title">For groups with a grant</p><ul><li><a href="/watershed-map/">River map and water numbers</a></li><li><a href="/community-archive/">Online archive</a></li></ul></div>
+    <div><p class="foot__title">For software teams</p><ul><li><a href="/naf-2025/">New French business codes</a></li><li><a href="/postgresql/">PostgreSQL help</a></li><li><a href="/eu-ops/">Move to European servers</a></li><li><a href="/rds/">PostgreSQL 14 on AWS</a></li><li><a href="/compliance/">Shopify app fix</a></li></ul></div>
+    <div><p class="foot__title">Free tools</p><ul><li><a href="/check/">eBay stock checker</a></li><li><a href="/aws-tax/">AWS bill calculator</a></li><li><a href="/postgresql-14/">PostgreSQL 14, host by host</a></li><li><a href="/deadlines/">Shopify deadlines</a></li><li><a href="/companygraph/">European company lookup</a></li><li><a href="/code-ape/">New APE codes (French)</a></li></ul></div>
+    <div><p class="foot__title">Shopify apps</p><ul><li><a href="/watch/">Watch</a></li><li><a href="/backup/">Backup</a></li><li><a href="/send/">Send</a></li></ul></div>
+    <div class="foot__who"><p>Ackly · Stephane Toue<br>3 Rue 1900, L-2157 Luxembourg</p><p><a href="mailto:hello@ackly.app">hello@ackly.app</a> · <a href="/privacy.html">Privacy</a></p><p>Independent. Not affiliated with any agency, fund or company named on this site.</p></div>
+  </div>
+</footer>
+<script>window.goatcounter={no_onload:navigator.webdriver===true||Intl.DateTimeFormat().resolvedOptions().timeZone==="Europe/Luxembourg"}</script>
+<script data-goatcounter="https://ackly.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/intent.js" defer></script>
+</body>
+</html>

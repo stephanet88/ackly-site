@@ -27,6 +27,7 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 ## Free tools
 
 - [eBay and Shopify stock checker](https://ackly.app/check/)
+- [PostgreSQL 14 end of life, host by host](https://ackly.app/postgresql-14/): what 20 hosts do with version 14 and when, each with a sentence from its own page. Google Cloud SQL, AlloyDB and Azure charge extra from 1 February 2027, Amazon RDS and Aurora from 1 March 2027, Scalingo upgrades what is left on 11 January 2027. Read on 23 December 2026.
 - [pg-ok-look-fix](https://github.com/stephanet88/pg-ok-look-fix): one read only SQL file, 21 checks of a PostgreSQL database in plain words, PostgreSQL 12 to 19
 - [AWS bill calculator](https://ackly.app/aws-tax/)
 - [New APE code by old code, France 2027](https://ackly.app/code-ape/), in French

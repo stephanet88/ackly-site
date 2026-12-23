@@ -50,3 +50,7 @@ console.log(`site ok, ${titles.size} pages with their own title`);
 // The PostgreSQL list for Europe sends people to /rds/. The first thing they read must point to the general help.
 const rds = read("rds/index.html");
 assert.ok(rds.indexOf('<a href="/postgresql/">See my help') > 0 && rds.indexOf('<a href="/postgresql/">See my help') < rds.indexOf("<h1"), "rds: way to the general PostgreSQL page above the title");
+// Every host on the version 14 page carries a sentence from its own page and the link to it (scripts/pg14_quotes.py checks them live).
+const pg14 = read("postgresql-14/index.html");
+assert.equal((pg14.match(/<q cite="https:/g) ?? []).length, 20, "postgresql-14: 20 hosts, 20 quotes");
+assert.equal((pg14.match(/<th scope="row">/g) ?? []).length, 20);
