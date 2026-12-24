@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://ackly.app/naf-2025/">
-<meta property="og:title" content="NAF 2025 : ce qui casse dans votre code le 5 ou 6 janvier 2027">
+<meta property="og:title" content="NAF 2025 : ce qui casse dans votre code le 5 janvier 2027">
 <meta property="og:description" content="Aucun des 732 anciens codes n'existe dans la nouvelle liste. Comment trouver les filtres et les tables concernés dans votre code.">
 <meta property="og:image" content="https://ackly.app/assets/og-ackly.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
 <main id="main" class="sheet">
   <section aria-labelledby="hero-title">
     <dl class="waybill">
-      <div><dt>Bascule dans Sirene</dt><dd>Entre le 5 et le 6 janvier 2027</dd></div>
+      <div><dt>Bascule dans Sirene</dt><dd>Le 5 janvier 2027</dd></div>
       <div><dt>Anciens codes conservés</dt><dd>0 sur 732</dd></div>
       <div><dt>Codes qui se divisent</dt><dd>216</dd></div>
     </dl>
@@ -65,7 +65,7 @@
 
   <section aria-labelledby="avant-title">
     <h2 id="avant-title">À faire avant le 5 janvier</h2>
-    <p><strong>Gardez une copie des fichiers stock Sirene du 1er janvier.</strong> C'est la dernière version où l'Insee donne l'ancien et le nouveau code de chaque entreprise. La suivante, entre le 5 et le 6 janvier, n'aura plus que le nouveau.</p>
+    <p><strong>Gardez une copie des fichiers stock Sirene du 1er janvier.</strong> C'est la dernière version où l'Insee donne l'ancien et le nouveau code de chaque entreprise. La suivante, le 5 janvier, n'aura plus que le nouveau.</p>
     <p>Les deux listes avec leurs noms, et le texte de l'Insee pour chaque division, sont aussi <a href="https://github.com/stephanet88/naf-2025">sur GitHub, en JSON et CSV</a>. Vous pouvez aussi <a href="correspondance.json" download>télécharger la table de correspondance (JSON)</a>.</p>
     <h3>La table officielle ne suffit pas</h3>
     <p>Dans les fichiers de l'Insee, le nouveau code est donné entreprise par entreprise. J'ai comparé la table au fichier du 1er décembre : sur 15,3&nbsp;millions d'entreprises actives qui ont les deux codes, <strong>408&nbsp;051 ont reçu un code que la table ne prévoit pas</strong>.</p>
@@ -82,7 +82,7 @@
       <li><strong>Les règles métier</strong> : prix, éligibilité à une aide, convention collective suggérée, moyenne du secteur.</li>
       <li><strong>Les champs provisoires</strong> <code>activitePrincipaleNAF25UniteLegale</code>, <code>activitePrincipaleNAF25Etablissement</code> et <code>activite_principale_naf25</code>, qui disparaissent.</li>
     </ul>
-    <p>L'import du fichier stock, lui, s'arrête avec une erreur s'il attend une liste fixe de colonnes : la dernière, celle du code NAF 2025 provisoire, est retirée entre le 5 et le 6 janvier. Le fichier du 1er janvier la contient encore.</p>
+    <p>L'import du fichier stock, lui, s'arrête avec une erreur s'il attend une liste fixe de colonnes : la dernière, celle du code NAF 2025 provisoire, est retirée le 5 janvier. Le fichier du 1er janvier la contient encore.</p>
     <p>Sur API Entreprise, la v3 ne donnera plus que l'ancien code, recalculé quand c'est possible et vide sinon. Le code NAF 2025 est dans la v4.</p>
     <p>Les périodes passées gardent l'ancienne liste. Les deux vont donc cohabiter dans vos données.</p>
   </section>
