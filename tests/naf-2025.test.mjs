@@ -37,8 +37,14 @@ const page = read("naf-2025/index.html");
 for (const s of ["0 sur 732", "<dd>216</dd>", "408&nbsp;051", "158&nbsp;651 entreprises sur 161&nbsp;513", "490 EUR"]) assert.ok(page.includes(s), s);
 // The ANSSI fix was a free contribution, never a client.
 assert.match(page, /contribution libre dans <a href="https:\/\/github\.com\/betagouv\/anssi-portail\/pull\/2436">[^.]*\. Je n'ai pas encore de client/);
+// 24 Dec 2026: Google left the page out. The words firms search are in the title, owners get the APE finder before the offer.
+assert.match(page, /<title>NAF 2025 : table de correspondance/);
+assert.ok(page.indexOf('<a href="../code-ape/">Trouvez votre nouveau code APE</a>') < page.indexOf('class="lede"'));
+assert.ok(read("code-ape/index.html").includes("va sur les bulletins de paie à partir du 1er janvier 2027"));
+assert.ok(!read("code-ape/index.html").includes("Rien d'obligatoire"));
+assert.match(read("code-ape/81-10z/index.html"), /<title>[^<]*copropriété/);
 // First screen and offer (22 Dec 2026): who it is for, the price, a way to ask, the table still one link away.
-for (const s of ["Rien ne plante, mais un filtre sur un ancien code ne trouvera plus les entreprises actives. La vérification est gratuite.",
+for (const s of ["Rien ne plante : la réponse arrive sans ces entreprises, et sans message d'erreur. La vérification est gratuite.",
   'href="mailto:hello@ackly.app?subject=Question%20NAF%202025">Poser une question</a>', 'href="correspondance.json" download>',
   "Vous ne codez pas ? Envoyez cette page à la personne qui s'occupe de votre logiciel.", "La facture arrive avec la livraison."]) assert.ok(page.includes(s), s);
 assert.ok(page.indexOf("Vous ne codez pas") < page.indexOf("git grep"));

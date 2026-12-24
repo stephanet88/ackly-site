@@ -272,6 +272,8 @@ def code_page(code, d, new, text, neighbours, codes):
         early = (f'\n    <p>Entreprise créée depuis septembre 2025 ? {pct(odd_since, since)} ont reçu un code que la table officielle ne prévoit pas. '
                  '<a href="#mon-entreprise">Regardez de près</a>.</p>')
 
+    copro = ('\n    <p>Vous cherchez le code d\'une copropriété ? 81.10Z est celui de nombreux syndicats de copropriété. '
+             'La table officielle indique 81.10Y, mais le stock Insee montre surtout 94.99Y.</p>') if code == "81.10Z" else ""
     near = "".join(f'<li><a href="../{slug(c)}/"><b>{c}</b> {esc(codes[c]["label"])}</a></li>\n' for c in neighbours)
     main = f"""  <section aria-labelledby="hero-title">
     <dl class="waybill">
@@ -280,7 +282,7 @@ def code_page(code, d, new, text, neighbours, codes):
       <div><dt>À partir du</dt><dd>1er janvier 2027</dd></div>
     </dl>
     <h1 id="hero-title">{headline(code, d)}</h1>
-    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Le changement est automatique. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}
+    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Le changement est automatique. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}{copro}
     <a class="btn" href="#mon-entreprise">Vérifier le mien</a>
   </section>
 
@@ -326,6 +328,9 @@ def code_page(code, d, new, text, neighbours, codes):
         description = f"{code} ou {bare}, {short(label)} : {pct(first, total)} ont reçu {to}, hors table officielle (l'Insee indique {joined(table)})."
     else:
         description = f"{code} ou {bare}, {short(label)} : {pct(first, total)} des entreprises actives ont reçu {to}. Vérifiez le vôtre."
+    if code == "81.10Z":  # condominiums search the word, not the number
+        title = "Code APE 8110Z (81.10Z), copropriété : 94.99Y en 2027 ?"
+        description = "Copropriété en 81.10Z ? 98,2 % des unités avec ce code ont reçu 94.99Y, la table Insee indiquant 81.10Y. Vérifiez le vôtre."
     ld = breadcrumb([("Ackly", "https://ackly.app/"), ("Codes APE", "https://ackly.app/code-ape/"),
                      (f"Code APE {code}", f"https://ackly.app/code-ape/{slug(code)}/")])
     return shell(f"code-ape/{slug(code)}/", title, description, main, index=not hidden(d), ld=ld)
@@ -374,7 +379,7 @@ def hub_page(codes, section, share, everyone):
     main = f"""  <section aria-labelledby="hero-title">
     <h1 id="hero-title">Quel est votre nouveau code APE en 2027 ?</h1>
     <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les {len(codes)} codes les plus courants, qui couvrent {share_fr}{NBSP}% des entreprises actives (calcul Ackly sur le stock Insee du 1er décembre 2026).</p>
-    <p class="more"><strong>Rien d'obligatoire à faire :</strong> l'Insee change votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN, et une correction s'y demande jusqu'au 31 décembre 2026. <a href="questions/">Toutes les questions fréquentes</a></p>
+    <p class="more"><strong>Rien à demander :</strong> l'Insee change votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN, et la correction en ligne y est prévue jusqu'au 31 décembre 2026 (ensuite, elle passe par le <a href="{REVISION}">formulaire de l'Insee</a>). Vous avez des salariés ? Le nouveau code de leur établissement va sur les bulletins de paie à partir du 1er janvier 2027. <a href="questions/">Toutes les questions fréquentes</a></p>
     <div class="lookup" id="recherche" hidden>
       <label for="q">Votre ancien code, ou un mot de votre métier</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="56.10C ou boulangerie">
@@ -455,7 +460,7 @@ QUESTIONS_FR = [
         "q": "Mon code n'est pas dans la table officielle, ou il me paraît étrange : est-ce une erreur ?",
         "a": "Non, pas forcément : la table de correspondance sert à préparer le reclassement des activités dans la nouvelle nomenclature, et l'Insee attribue le code à partir de l'activité déclarée dans votre formalité. "
              "Vérifiez le libellé exact de votre code sur sirene.gouv.fr ; s'il ne décrit pas votre activité réelle, demandez sa correction. "
-             "Nous n'avons pas trouvé d'explication officielle sur le cas 81.10Z, qui devient 94.99Y pour la grande majorité des entreprises concernées alors que la table indique 81.10Y.",
+             "Nous n'avons pas trouvé d'explication officielle sur le cas 81.10Z, le code de nombreux syndicats de copropriété, qui devient 94.99Y pour la grande majorité des entreprises concernées alors que la table indique 81.10Y.",
         "sources": [("Insee, « Vers une nouvelle nomenclature : la NAF 2025 »", NAF, "2 décembre 2026"),
                     ("Insee, « L'Insee peut-il me conseiller sur mon code APE ? »", FAQ_CONSEIL, "4 février 2025"),
                     ("Insee, « Puis-je modifier le code APE en NAF 2025 ? »", FAQ_MODIFIER, "4 février 2025")],
