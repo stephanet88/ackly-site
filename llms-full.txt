@@ -22,7 +22,6 @@ Address: 3 Rue 1900, L-2157 Luxembourg
 
 - [Ackly Watch](https://ackly.app/watch/): compares eBay listings with Shopify stock every 5 minutes. $15 a month, early access.
 - [Ackly Backup](https://ackly.app/backup/): a nightly copy of products that can be read and restored. $7 a month, live in the Shopify App Store.
-- [Ackly Send](https://ackly.app/send/): WhatsApp order messages with proof of delivery. $9 a month for the first 50 stores, $19 after. Comes in 2027.
 
 ## Free tools
 

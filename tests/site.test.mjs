@@ -31,7 +31,7 @@ for (const f of files) {
 for (const u of sitemap) assert.ok(files.includes(u === "" || u.endsWith("/") ? u + "index.html" : u), `sitemap: ${u}`);
 
 // The same price on the homepage, on the offer's own page and in llms.txt.
-const prices = { "watershed-map/": "USD 450", "community-archive/": "GBP 4,500", "naf-2025/": /490/, "postgresql/": "EUR 149", "eu-ops/": "490", "rds/": "EUR 500", "compliance/": "EUR 149", "watch/": "$15", "backup/": "$7", "send/": "$9" };
+const prices = { "watershed-map/": "USD 450", "community-archive/": "GBP 4,500", "naf-2025/": /490/, "postgresql/": "EUR 149", "eu-ops/": "490", "rds/": "EUR 500", "compliance/": "EUR 149", "watch/": "$15", "backup/": "$7" };
 const near = (page, u) => { const t = read(page); const i = t.indexOf(page === "llms.txt" ? `ackly.app/${u}` : `href="${u}"`, page === "llms.txt" ? 0 : t.indexOf("<main")); assert.ok(i > 0, `${page}: ${u}`); return t.slice(i, i + 700); };
 for (const [u, p] of Object.entries(prices)) {
   const has = (s) => (p instanceof RegExp ? p.test(s) : s.includes(p));
@@ -40,6 +40,10 @@ for (const [u, p] of Object.entries(prices)) {
   assert.ok(has(read(u + "index.html")), `${u}: ${p}`);
 }
 assert.equal(read("llms.txt"), read("llms-full.txt"));
+// Send is on hold (25 Dec 2026): the page stays for old links, but nothing on the site promises it.
+assert.match(read("send/index.html"), /content="noindex, follow"/);
+assert.doesNotMatch(read("send/index.html"), /early 2027|on weekdays/);
+for (const f of ["index.html", "llms.txt", "404.html", "watch/index.html"]) assert.doesNotMatch(read(f), /href="\/?send\/"|ackly\.app\/send|Ackly Send/, f);
 for (const u of ["watershed-map", "community-archive"]) {  // a grant writer must not land in a list of shop tools
   const h = readFileSync(new URL(`../${u}/index.html`, import.meta.url), "utf8");
   assert.ok(!/eBay|Shopify/.test(h), `${u}: shop tools on a grant page`);
