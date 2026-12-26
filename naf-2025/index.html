@@ -20,10 +20,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.6' fill='none' stroke='%23996100' stroke-width='2'/%3E%3Cpath d='M6.2 10.4l2.6 2.6 5-5.4' fill='none' stroke='%23996100' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   pre.code { background: #16181d; color: #f1f3f7; padding: 1rem 1.1rem; border-radius: 8px; overflow-x: auto; max-width: 100%; box-sizing: border-box; font-size: .84rem; line-height: 1.5; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
-  .btn { display: inline-block; padding: .7rem 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); }
-  .btn--primary { background: var(--ink); color: #fff; }
-  .btn--ghost { background: transparent; color: var(--ink); }
   .fixes code { overflow-wrap: anywhere; }
   .sources li { margin-bottom: .6rem; }
   .lookup { max-width: 34rem; }
@@ -56,11 +52,10 @@
     </dl>
     <div class="hero">
       <h1 id="hero-title">NAF 2025 : dès le 5 janvier 2027, un filtre sur 62.01Z ne trouve plus les entreprises actives.</h1>
-      <p>Vous cherchez le code de votre entreprise ? <a href="../code-ape/">Trouvez votre nouveau code APE</a>.</p>
-      <p class="lede">Rien ne plante : la réponse arrive sans ces entreprises, et sans message d'erreur. La vérification est gratuite. Et si vous voulez, je répare votre code&nbsp;: 490&nbsp;EUR, payés après livraison. Stéphane, développeur au Luxembourg.</p>
-      <div class="cta-row">
-        <a class="btn btn--primary" href="#verifier">Vérifier mon code</a>
-        <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=Question%20NAF%202025">Poser une question</a>
+      <div class="hero__side">
+        <p>Vous cherchez le code de votre entreprise ? <a href="../code-ape/">Trouvez votre nouveau code APE</a>.</p>
+        <p class="lede">Rien ne plante : la réponse arrive sans ces entreprises, et sans message d'erreur. La vérification est gratuite. Et si vous voulez, je répare votre code&nbsp;: 490&nbsp;EUR, payés après livraison.</p>
+        <p class="actions"><a class="button" href="#verifier">Vérifier mon code</a> <a href="mailto:hello@ackly.app?subject=Question%20NAF%202025">Poser une question</a></p>
       </div>
     </div>
   </section>
@@ -119,9 +114,7 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
     <p>Je suis Stéphane Toué, développeur Python et PostgreSQL au Luxembourg, francophone. J'ai fait cette réparation sur <a href="https://github.com/stephanet88/companygraph-eu/commit/1309c8c">mes propres outils</a>, et en contribution libre dans <a href="https://github.com/betagouv/anssi-portail/pull/2436">le portail de l'ANSSI</a>, où leur équipe l'a relue et intégrée. Je n'ai pas encore de client pour ça.</p>
     <p>Écrivez-moi deux lignes sur votre logiciel. Je vous dis ce qu'il me faut voir, la date de livraison, et si votre code est trop gros pour ce prix, avant de commencer. La facture arrive avec la livraison.</p>
     <p>Si vous utilisez seulement Dolibarr, <a href="https://www.dolistore.com/product.php?id=3572&amp;l=fr">un module du Dolistore à 50 EUR</a> convertit déjà les codes de vos tiers. Vous n'avez pas besoin de moi. Et si vous avez seulement une liste de clients, <a href="https://outils-ec.fr/code-ape-2027">Outils EC</a> donne les nouveaux codes gratuitement, jusqu'à 5&nbsp;000 lignes par fichier.</p>
-    <div class="cta-row">
-      <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=NAF%202025%20dans%20notre%20code">Écrire à hello@ackly.app</a>
-    </div>
+    <p class="actions"><a class="button" href="mailto:hello@ackly.app?subject=NAF%202025%20dans%20notre%20code">Écrire à hello@ackly.app</a></p>
   </section>
 
   <section aria-labelledby="sources-title">
@@ -133,7 +126,7 @@ git grep -nIwE '[0-9]{2}\.?[0-9]{2}[A-FZ]'</code></pre>
       <li><a href="https://entreprise.api.gouv.fr/nouveautes">API Entreprise</a> : annonce du 25 novembre 2026 sur la bascule et la v4.</li>
       <li><a href="https://recherche-entreprises.api.gouv.fr/openapi.json">API Recherche d'entreprises</a> : le champ provisoire est supprimé à compter du 1er janvier 2027.</li>
     </ul>
-    <p>Page indépendante, sans lien avec l'Insee. Vérifiée le 22 décembre 2026.</p>
+    <p>Page indépendante, sans lien avec l'Insee. Vérifiée le 26 décembre 2026.</p>
   </section>
 </main>
 

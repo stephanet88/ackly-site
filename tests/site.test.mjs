@@ -35,7 +35,7 @@ const prices = { "watershed-map/": "USD 450", "community-archive/": "GBP 4,500",
 const near = (page, u) => { const t = read(page); const i = t.indexOf(page === "llms.txt" ? `ackly.app/${u}` : `href="${u}"`, page === "llms.txt" ? 0 : t.indexOf("<main")); assert.ok(i > 0, `${page}: ${u}`); return t.slice(i, i + 700); };
 for (const [u, p] of Object.entries(prices)) {
   const has = (s) => (p instanceof RegExp ? p.test(s) : s.includes(p));
-  assert.ok(has(near("index.html", u)), `home: ${u} ${p}`);
+  if (u !== "watch/") assert.ok(has(near("index.html", u)), `home: ${u} ${p}`); // early access without a user, off the home page since 26 Dec 2026
   assert.ok(has(near("llms.txt", u)), `llms.txt: ${u} ${p}`);
   assert.ok(has(read(u + "index.html")), `${u}: ${p}`);
 }

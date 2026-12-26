@@ -86,8 +86,9 @@ h1 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); max-width: 14ch; }
 h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); max-width: 30ch; }
 h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: 0; }
 .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; color: var(--ink-2); max-width: 58ch; margin: 1.25rem 0 0; text-wrap: pretty; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .hero__side .lede { margin: 0; font-size: 1.1rem; }
+.hero__side > :first-child { margin-top: 0; }
 .form--compact { grid-template-columns: minmax(0, 1fr) auto; margin-top: 1.25rem; }
 .form--compact .field label { color: var(--ink); }
 p { max-width: 65ch; text-wrap: pretty; }

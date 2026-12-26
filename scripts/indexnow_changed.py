@@ -10,10 +10,11 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 
 HOST = "ackly.app"
-KEY = "a16637a9901fc4eb15512b572f30bcf6"
+KEY = "896e467a4988e8dee71e1ea194f82f20"
 
 
 def url_for_path(path):
@@ -38,7 +39,29 @@ def changed_html(base, head):
         ["git", "diff", "--name-only", base, head, "--", "*.html"],
         check=True, capture_output=True, text=True,
     ).stdout
-    return sorted({url_for_path(p) for p in out.splitlines() if p.strip() and says(head, p) not in (None, says(base, p))})
+    return sorted(p for p in out.splitlines() if p.strip() and says(head, p) not in (None, says(base, p)))
+
+
+def online(head, path):
+    """Is this very version what a visitor gets? GitHub needs about a minute after a push, and until then a new page is a 404."""
+    want = subprocess.run(["git", "show", f"{head}:{path}"], capture_output=True).stdout
+    try:
+        with urllib.request.urlopen(f"{url_for_path(path)}?v={int(time.time())}", timeout=15) as res:
+            return res.read() == want
+    except OSError:
+        return False
+
+
+def wait_online(paths, check, tries=40, pause=10):
+    """The pages that are up, in the order they came. Asks again for the others, gives up after about seven minutes."""
+    up, left = [], list(paths)
+    for i in range(tries):
+        now = [p for p in left if check(p)]
+        up, left = up + now, [p for p in left if p not in now]
+        if not left:
+            break
+        time.sleep(pause)
+    return up, left
 
 
 def ping(urls):
@@ -70,14 +93,20 @@ def main():
             print(url_for_path(path))
         return 0
 
-    urls = changed_html(args.base, args.head)
-    if not urls:
+    paths = changed_html(args.base, args.head)
+    if not paths:
         print("indexnow: no changed html pages")
         return 0
     if args.dry_run:
-        for url in urls:
-            print(url)
+        for path in paths:
+            print(url_for_path(path))
         return 0
+    up, late = wait_online(paths, lambda p: online(args.head, p))
+    if late:
+        print(f"indexnow: not online yet, not sent: {late}")
+    if not up:
+        return 0
+    urls = [url_for_path(p) for p in up]
     try:
         status = ping(urls)
         print(f"indexnow: {status} for {len(urls)} urls")

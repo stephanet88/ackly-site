@@ -479,7 +479,7 @@ QUESTIONS_FR = [
         "q": "Les SCI sont-elles concernées, et quel sera leur nouveau code ?",
         "a": "Oui : toutes les unités légales actives du répertoire Sirene, dont les SCI immatriculées, auront un code APE modifié au 1er janvier 2027. "
              "Dans la table officielle, 68.20A devient 68.20G ou 55.90Y, et 68.20B devient 68.20H. "
-             "Vérifiez le code exact de votre SCI sur sirene.gouv.fr avec son SIREN .",
+             "Vérifiez le code exact de votre SCI sur sirene.gouv.fr avec son numéro SIREN.",
         "sources": [("Insee, « Vers une nouvelle nomenclature : la NAF 2025 »", NAF, "2 décembre 2026"),
                     ("Insee, table de correspondances NAF rév. 2 vers NAF 2025", TABLE_XLSX, "éditée en octobre 2026")],
     },
