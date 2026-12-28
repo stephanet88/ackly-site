@@ -10,14 +10,18 @@
     replace: 'Replace a file with a new version',
     move: 'Move files to another standard',
     remove: 'Delete files',
+    bundle: 'Make and change bundles, see the unfinished ones',
+    send: 'Send in a file for staff to look at (option)',
+    review: 'Approve, change or hold what was sent in (option)',
+    comment: 'Comment on a bundle (option)',
     coverage: 'See the coverage table',
     log: 'See the activity log',
     export: 'Export everything'
   };
   const ROLES = {
     admin: { name: 'SSM System Administrator', can: Object.keys(ACTIONS) },
-    manager: { name: 'SSM Content Manager', can: ['open', 'add', 'edit', 'replace', 'move', 'remove', 'coverage', 'log'] },
-    teacher: { name: 'Authorized MECC Educator', can: ['open'] },
+    manager: { name: 'SSM Content Manager', can: ['open', 'add', 'edit', 'replace', 'move', 'remove', 'bundle', 'send', 'review', 'comment', 'coverage', 'log'] },
+    teacher: { name: 'Authorized MECC Educator', can: ['open', 'send', 'comment'] },
     support: { name: 'Technical Support Administrator', can: ['log'] }
   };
   const can = (role, action) => Object.hasOwn(ROLES, role) && ROLES[role].can.includes(action);
@@ -89,22 +93,30 @@
   const terms = q => fold(q || '').split(/[\s,]+/).filter(Boolean);
   const keyOf = x => x.fw + '|' + x.code;
 
-  /* Filters: q, grade, subject, std, type, version, has (yes, no), every (no = leave out standards for every grade).
-     Empty means "any". Returns the matching standards and the matching files, both ready to count. */
-  function search(standards, files, f) {
+  /* Filters: q, grade, subject, std, type, version, has (yes, no), every (no = leave out standards for every grade),
+     old (yes = earlier standards too). Empty means "any". Earlier standards stay out, unless asked for or called by their full code.
+     Returns the matching standards and the matching files, both ready to count. */
+  function search(standards, files, f, bundles = []) {
     const words = terms(f.q), std = fold(f.std || '').trim();
     const byKey = new Map(standards.map(s => [keyOf(s), s]));
     const used = new Set(files.map(keyOf));
     const fits = s => (!f.subject || s.subject === f.subject) && (!std || fold(s.code).includes(std)) &&
       (!f.grade || s.keys.includes(f.grade) || (f.every !== 'no' && s.keys.includes('all')));
+    const named = s => words.includes(fold(s.code)) || std === fold(s.code);
+    const inScope = s => s.status === 'old' ? f.version === 'old' || f.old === 'yes' || (!f.version && named(s)) : !f.version || s.status === f.version;
+    // a file on a bundle is found by the name of the bundle and the codes in it
+    const homes = new Map(bundles.map(b => {
+      const s = standards.find(x => x.fw === b.fw);
+      return [b.id, s && { subject: s.subject, status: s.status, keys: [b.grade], code: b.codes.join(' '), hay: fold([b.name, ...b.codes].join(' ')) }];
+    }));
     const foundFiles = files.filter(x => {
-      const s = byKey.get(keyOf(x));
-      if (!s || !fits(s) || (f.version && s.status !== f.version) || (f.type && kindOf(x) !== f.type)) return false;
+      const s = x.bundle ? homes.get(x.bundle) : byKey.get(keyOf(x));
+      if (!s || !fits(s) || !inScope(s) || (f.type && kindOf(x) !== f.type)) return false;
       const hay = fold([x.name, x.desc, ...x.tags].join(' ')) + ' ' + s.hay;
       return words.every(w => hay.includes(w));
     });
     const withType = f.type ? new Set(foundFiles.map(keyOf)) : null;
-    const foundStandards = standards.filter(s => fits(s) && s.status === (f.version || 'now') &&
+    const foundStandards = standards.filter(s => fits(s) && inScope(s) &&
       (!f.has || used.has(keyOf(s)) === (f.has === 'yes')) && (!withType || withType.has(keyOf(s))) && words.every(w => s.hay.includes(w)));
     const inName = x => words.length > 0 && words.every(w => fold(x.name).includes(w));
     foundFiles.sort((a, b) => inName(b) - inName(a));
@@ -112,7 +124,7 @@
   }
 
   // Filters live in the address, so a link brings back the same list.
-  const FILTERS = ['show', 'q', 'grade', 'subject', 'std', 'type', 'version', 'has', 'every'];
+  const FILTERS = ['show', 'q', 'grade', 'subject', 'std', 'type', 'version', 'has', 'every', 'old'];
   function toQuery(f) {
     const p = new URLSearchParams();
     for (const k of FILTERS) if (f[k]) p.set(k, f[k]);
@@ -124,10 +136,10 @@
     return f;
   }
 
-  function coverage(standards, files) {
+  function coverage(standards, files, status = 'now') {
     const used = new Set(files.map(keyOf)), table = {};
     for (const s of standards) {
-      if (s.status !== 'now') continue;
+      if (s.status !== status) continue;
       const row = table[s.subject] = table[s.subject] || { total: 0, done: 0, cells: {} };
       const hit = used.has(keyOf(s)) ? 1 : 0;
       row.total++; row.done += hit;
@@ -140,21 +152,86 @@
   }
 
   // ---- changes to a file: each one returns a new file and keeps the past ----
+  // A file sits on a standard { fw, code } or in one box of a bundle { fw, code: '', bundle, box }.
+  const spot = x => x.bundle ? { fw: x.fw, code: '', bundle: x.bundle, box: x.box } : { fw: x.fw, code: x.code };
+  const sameSpot = (a, b) => a.fw === b.fw && a.code === b.code && a.bundle === b.bundle && a.box === b.box;
   const step = (file, entry) => [...file.history, entry];
   function moveFile(file, to, who, when) {
-    if (file.fw === to.fw && file.code === to.code) return file;
-    return { ...file, fw: to.fw, code: to.code, history: step(file, { what: 'moved', from: { fw: file.fw, code: file.code }, to: { fw: to.fw, code: to.code }, who, when }) };
+    if (sameSpot(spot(file), spot(to))) return file;
+    const { bundle, box, ...rest } = file;
+    return { ...rest, ...spot(to), history: step(file, { what: 'moved', from: spot(file), to: spot(to), who, when }) };
   }
   function newVersion(file, next, who, when) {
-    const past = { name: file.name, size: file.size, date: file.date, blob: file.blob, url: file.url };
-    return { ...file, name: next.name, size: next.size, blob: next.blob, url: undefined, date: when, old: [...file.old, past], history: step(file, { what: 'replaced', who, when }) };
+    const past = { name: file.name, size: file.size, date: file.date, blob: file.blob, src: file.src, url: file.url, archived: when };
+    return { ...file, name: next.name, size: next.size, blob: next.blob, url: next.url, date: when, old: [...file.old, past], history: step(file, { what: 'replaced', who, when }) };
+  }
+  // A bundle has one proficiency scale: a new one takes its place and the earlier one is archived.
+  const scaleOf = (files, id) => files.find(f => f.bundle === id && f.box === 'scale');
+  function putFiles(files, to, added, who, when) {
+    const now = to.box === 'scale' && scaleOf(files, to.bundle);
+    if (to.box === 'scale' && added.length !== 1) return files;
+    return now ? files.map(f => f === now ? newVersion(now, added[0], who, when) : f) : [...added.map(f => ({ ...f, ...spot(to) })), ...files];
   }
 
-  // Which words of the new text were not in the old text.
-  function markNew(oldText, newText) {
-    const bare = w => w.toLowerCase().replace(/^[^\w<>=]+|[^\w<>=]+$/g, '');
-    const had = new Set(oldText.split(/\s+/).map(bare));
-    return newText.split(/(\s+)/).filter(Boolean).map(w => ({ t: w, isNew: !!bare(w) && !had.has(bare(w)) }));
+  // ---- bundles: each change returns a new list, or the same list when nothing may change ----
+  // { id, fw, grade, name, codes, ready }. The first code is the lead, so a bundle with standards always has exactly one.
+  const BOXES = { scale: 'Proficiency scale', tests: 'Assessments', lessons: 'Lessons and other files' };
+  const bundleOf = (bundles, s) => bundles.find(b => b.fw === s.fw && b.codes.includes(s.code));
+  const seesBundle = (role, b) => b.ready || can(role, 'bundle');
+  const fitsBundle = (b, s) => b.fw === s.fw && s.keys.includes(b.grade);
+  const cleanName = t => String(t).replace(/[\u0000-\u001f\s]+/g, ' ').trim().slice(0, 80);
+  const withBundle = (bundles, id, more) => bundles.map(b => b.id === id ? { ...b, ...more } : b);
+  function addBundle(bundles, { id, fw, grade, name }) {
+    const n = cleanName(name);
+    return n && !bundles.some(b => b.id === id) ? [{ id, fw, grade, name: n, codes: [], ready: false }, ...bundles] : bundles;
+  }
+  function renameBundle(bundles, id, name) {
+    const n = cleanName(name), b = bundles.find(x => x.id === id);
+    return b && n && n !== b.name ? withBundle(bundles, id, { name: n }) : bundles;
+  }
+  /* Put a standard in a bundle, or take it out when id is null. "at" is its place once it has left its old one.
+     Place 0 belongs to the lead, which stays on top until another one is made the lead. */
+  function place(bundles, s, id, at = Infinity) {
+    const from = bundleOf(bundles, s), to = bundles.find(b => b.id === id);
+    if (id == null ? !from : !to || !fitsBundle(to, s)) return bundles;
+    if (from && from === to && from.codes[0] === s.code) return bundles;
+    const next = bundles.map(b => {
+      if (b !== from && b !== to) return b;
+      const codes = b.codes.filter(c => c !== s.code);
+      if (b === to) codes.splice(Math.max(codes.length ? 1 : 0, at), 0, s.code);
+      return { ...b, codes, ready: b.ready && codes.length > 0 };      // teachers never meet an empty bundle
+    });
+    return from && from === to && next[bundles.indexOf(to)].codes.join() === to.codes.join() ? bundles : next;
+  }
+  function makeLead(bundles, s) {
+    const b = bundleOf(bundles, s);
+    return b && b.codes[0] !== s.code ? withBundle(bundles, b.id, { codes: [s.code, ...b.codes.filter(c => c !== s.code)] }) : bundles;
+  }
+  function setReady(bundles, id, ready) {
+    const b = bundles.find(x => x.id === id);
+    return b && b.ready !== ready && (!ready || b.codes.length) ? withBundle(bundles, id, { ready }) : bundles;
+  }
+  const removeBundle = (bundles, id, files) => files.some(f => f.bundle === id) || !bundles.some(b => b.id === id) ? bundles : bundles.filter(b => b.id !== id);
+
+  // ---- what teachers send in (option): it waits outside the library until staff approve it ----
+  function settle({ files, sent }, id, state, who, when) {
+    const x = sent.find(s => s.id === id && s.state !== 'approved' && s.state !== state);
+    if (!x || !['approved', 'held', 'waiting'].includes(state)) return { files, sent };
+    const { to, state: was, ...file } = x;
+    return { files: state === 'approved' ? putFiles(files, to, [file], who, when) : files, sent: sent.map(s => s === x ? { ...x, state } : s) };
+  }
+
+  // Everything staff can change sits in one keeper, so one undo works for all of it.
+  function keeper(now) {
+    const past = [];
+    return {
+      get now() { return now; }, get last() { return past.at(-1)?.about; },
+      set(next, about) {
+        if (Object.keys(next).every(k => next[k] === now[k])) return false;
+        past.push({ now, about }); now = { ...now, ...next }; return true;
+      },
+      undo() { const p = past.pop(); if (p) now = p.now; return p?.about; }
+    };
   }
 
   // ---- take everything with you ----
@@ -166,25 +243,28 @@
     };
     return '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
   }
-  function exportAll(standards, files, log, when) {
+  function exportAll(standards, files, log, when, bundles = [], option = {}) {
     const tags = new Map();
     for (const f of files) for (const t of f.tags) tags.set(t, [...(tags.get(t) || []), f]);
     const fileOut = f => ({
-      id: f.id, name: f.name, type: KINDS[kindOf(f)], subject: f.subject, standards_version: f.version, standard: f.code, link: f.url || '',
+      id: f.id, name: f.name, type: KINDS[kindOf(f)], subject: f.subject, standards_version: f.version, standard: f.code, bundle: f.bundle || '', box: f.box ? BOXES[f.box] : '', link: f.url || '',
       bytes: f.size || 0, date: f.date, description: f.desc, tags: f.tags,
-      older_versions: f.old.map(o => ({ name: o.name, bytes: o.size || 0, date: o.date })), history: f.history
+      older_versions: f.old.map(o => ({ name: o.name, bytes: o.size || 0, date: o.date, archived: o.archived })), history: f.history
     });
-    const byKey = new Map(standards.map(s => [keyOf(s), s]));
-    const list = files.map(f => fileOut({ ...f, ...(({ subject, version }) => ({ subject, version }))(byKey.get(keyOf(f)) || {}) }));
+    const versions = new Map(standards.map(({ fw, subject, version }) => [fw, { subject, version }]));
+    const list = files.map(f => fileOut({ ...f, ...versions.get(f.fw) }));
+    const nameOf = p => p.bundle ? `${(bundles.find(b => b.id === p.bundle) || { name: 'a deleted bundle' }).name}, ${BOXES[p.box]}` : p.code;
     return {
       'standards.csv': csv([['subject', 'version', 'status', 'code', 'grades', 'domain', 'text', 'parts'],
-        ...standards.map(s => [s.subject, s.version, { now: 'in force', next: 'coming', old: 'repealed' }[s.status], s.code, gradeText(s.grades), s.domain, s.text, s.parts.map(p => p.join(' ')).join('\n')])]),
-      'files.csv': csv([['id', 'name', 'type', 'subject', 'standards version', 'standard', 'link', 'bytes', 'date', 'description', 'tags', 'older versions', 'moves'],
-        ...list.map(f => [f.id, f.name, f.type, f.subject, f.standards_version, f.standard, f.link, f.bytes, f.date, f.description, f.tags.join('; '), f.older_versions.map(o => o.name).join('; '),
-          f.history.filter(h => h.what === 'moved').map(h => `${h.from.code} to ${h.to.code}`).join('; ')])]),
+        ...standards.map(s => [s.subject, s.version, { now: 'in force', next: 'coming', old: 'earlier, kept for reference' }[s.status], s.code, gradeText(s.grades), s.domain, s.text, s.parts.map(p => p.join(' ')).join('\n')])]),
+      'files.csv': csv([['id', 'name', 'type', 'subject', 'standards version', 'standard', 'bundle', 'box', 'link', 'bytes', 'date', 'description', 'tags', 'older versions', 'moves'],
+        ...list.map(f => [f.id, f.name, f.type, f.subject, f.standards_version, f.standard, f.bundle && bundles.find(b => b.id === f.bundle)?.name, f.box, f.link, f.bytes, f.date, f.description, f.tags.join('; '), f.older_versions.map(o => `${o.name} (archived ${o.archived.slice(0, 10)})`).join('; '),
+          f.history.filter(h => h.what === 'moved').map(h => `${nameOf(h.from)} to ${nameOf(h.to)}`).join('; ')])]),
+      'bundles.csv': csv([['bundle', 'subject', 'standards version', 'grade', 'finished', 'place', 'standard'],
+        ...bundles.flatMap(b => (b.codes.length ? b.codes : ['']).map((c, i) => [b.name, versions.get(b.fw)?.subject, versions.get(b.fw)?.version, gradeName(b.grade), b.ready ? 'yes' : 'no', !c ? 'empty' : i ? 'nested ' + i : 'lead', c]))]),
       'tags.csv': csv([['tag', 'files', 'names'], ...[...tags].sort((a, b) => a[0].localeCompare(b[0])).map(([t, fs]) => [t, fs.length, fs.map(f => f.name).join('; ')])]),
       'everything.json': JSON.stringify({
-        exported: when, standards: standards.map(({ hay, keys, dom, fw, ...s }) => s), files: list,
+        exported: when, standards: standards.map(({ hay, keys, dom, fw, ...s }) => s), files: list, bundles, ...option,
         tags: Object.fromEntries([...tags].map(([t, fs]) => [t, fs.map(f => f.id)])), activity: log
       }, null, 1)
     };
@@ -212,6 +292,6 @@
     return [...body, ...dir, new Uint8Array(end.buffer)];
   }
 
-  const api = { ACTIONS, ROLES, can, GRADES, gradeName, gradeText, gradeKeys, KINDS, kindOf, extOf, sizeText, checkLink, cleanTags, listStandards, keyOf, search, toQuery, fromQuery, coverage, moveFile, newVersion, markNew, csv, exportAll, zip };
+  const api = { ACTIONS, ROLES, can, GRADES, gradeName, gradeText, gradeKeys, KINDS, kindOf, extOf, sizeText, checkLink, cleanTags, listStandards, keyOf, search, toQuery, fromQuery, coverage, spot, moveFile, newVersion, scaleOf, putFiles, BOXES, bundleOf, seesBundle, fitsBundle, addBundle, renameBundle, place, makeLead, setReady, removeBundle, settle, keeper, csv, exportAll, zip };
   if (typeof module !== 'undefined') module.exports = api; else root.Logic = api;
 })(this);
