@@ -256,6 +256,7 @@ function bundleForm(b, lead, fw = lead?.fw, grade = lead && (route().page === 'b
     lead && h('p', {}, h('strong', {}, lead.code), ' will be the lead standard.'),
     h('form', { cls: 'name-form', onsubmit: e => {
       e.preventDefault();
+      if (!$('picker').open) return;                               // the second half of a double click
       const id = b ? b.id : 'n' + state.nextId++, s = lead || byKey.get(first && first.value);
       const next = b ? L.renameBundle(state.bundles, id, name.value) : L.addBundle(state.bundles, { id, fw, grade, name: name.value });
       if (!name.value.trim()) { err.textContent = 'Please give the bundle a name.'; name.focus(); return; }
@@ -355,12 +356,12 @@ function changeSent(x) {
 function sentPage() {
   const staff = can('review'), card = x => h('li', { cls: 'file' }, h('span', { cls: 'kind k-' + L.kindOf(x), 'aria-hidden': 'true' }, kindLabel(x)),
     h('div', { cls: 'file-body' }, h('h2', {}, x.name), x.desc && h('p', {}, x.desc),
-      h('p', { cls: 'facts' }, 'For ', h('a', { href: x.to.bundle ? bundleLink(x.to.bundle) : stdLink(x.to) }, whereText(x.to)), `. Sent in on ${dateText(x.date)}. `, h('span', { cls: 'badge ' + (x.state === 'approved' ? '' : 'draft') }, SENT_WORD[x.state])),
+      h('p', { cls: 'facts' }, 'For ', h('a', { href: x.to.bundle ? bundleLink(x.to.bundle) : stdLink(x.to) }, whereText(x.to)), `. Sent in on ${dateText(x.date)}. `, x.sample && h('span', { cls: 'badge plain' }, 'Made up for this demo'), ' ', h('span', { cls: 'badge ' + (x.state === 'approved' ? '' : 'draft') }, SENT_WORD[x.state])),
       h('div', { cls: 'acts' }, can('open') && h('a', { cls: 'quiet', href: x.url || srcOf(x), download: x.url ? null : x.name, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Open ${x.name}` }, x.url ? 'Open link' : 'Download')),
       staff && x.state !== 'approved' && h('div', { cls: 'row' }, button('ok-' + x.id, 'Approve', () => settle(x, 'approved'), 'main', { 'aria-label': `Approve ${x.name}` }), button('ch-' + x.id, 'Change', () => changeSent(x), 'second', { 'aria-label': `Change ${x.name}` }),
         button('ho-' + x.id, x.state === 'held' ? 'Take it off hold' : 'Hold for later', () => settle(x, x.state === 'held' ? 'waiting' : 'held'), 'second', { 'aria-label': `${x.state === 'held' ? 'Take off hold' : 'Hold'} ${x.name}` }))));
   return ['Sent in', [title('Sent in by teachers', option()),
-    lead(staff ? 'Teachers can send in their own materials. Nothing joins the library until you approve it.' : 'Files you send in wait here until staff answer.'),
+    lead(staff ? 'Teachers can send in their own materials. Nothing joins the library until you approve it.' : 'Files you send in wait here until staff answer. The ones marked as made up are ours, to show what it looks like.'),
     !staff && h('p', {}, 'To send one, open a ', h('a', { href: bundlesLink() }, 'bundle'), ' or a standard and press Send in a file.'),
     state.sent.length ? h('ul', { cls: 'files' }, state.sent.map(card)) : h('p', { cls: 'blank' }, 'Nothing was sent in.')]];
 }
@@ -559,12 +560,13 @@ const PAGES = {
 
   roles: {
     need: () => [],
-    view: () => ['Roles', [title('What each role can do'), lead('The four roles from your request, with the names you used. In this demo you switch with the menu at the top; in the finished site each person signs in and sees only their role. Technical support sees the activity log only. In the finished site an administrator can open a door to a file for a set time.'),
+    view: () => ['Roles', [title('What each role can do'), lead('The four roles from your request, with the names you used. In this demo you switch with the menu at the top; in the finished site each person signs in and sees only their role. Technical support can browse, search and read the activity log, but opens no file. In the finished site an administrator can open a door to a file for a set time.'),
+      h('p', {}, 'Not in this demo: signing in, the list of members, changing the words of a standard, and previews of Word, Excel and PowerPoint files.'),
       h('p', { cls: 'facts swipe' }, 'Swipe the table sideways to see the rest.'),
         h('div', { cls: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Roles table' }, h('table', { cls: 'roles' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'What'), Object.values(L.ROLES).map(r => h('th', { scope: 'col' }, r.name)))),
         h('tbody', {}, h('tr', {}, h('th', { scope: 'row' }, 'Browse and search'), Object.keys(L.ROLES).map(() => h('td', { cls: 'yes' }, 'Yes'))),
-          Object.entries(L.ACTIONS).map(([a, words]) => h('tr', {}, h('th', { scope: 'row' }, words), Object.keys(L.ROLES).map(r => h('td', { cls: L.can(r, a) ? 'yes' : 'no' }, L.can(r, a) ? 'Yes' : 'No')))))))]]
+          Object.entries(L.ACTIONS).map(([a, words]) => h('tr', {}, h('th', { scope: 'row' }, words), Object.keys(L.ROLES).map(r => h('td', { cls: L.can(r, a) ? 'yes' : 'no' }, !L.can(r, a) ? 'No' : a === 'send' && L.can(r, 'add') ? 'Adds files directly' : 'Yes')))))))]]
   }
 };
 const missing = () => ['Not found', [title('We could not find that page'), h('p', {}, h('a', { href: '#/' }, 'Go to the subjects'))]];
@@ -661,7 +663,7 @@ function route() {
 const NAV = [['home', 'Browse'], ['bundles', 'Bundles'], ['search', 'Search'], ['sent', 'Sent in', 'send'], ['coverage', 'Coverage', 'coverage'], ['export', 'Export', 'export'], ['activity', 'Activity', 'log']];
 let turn = 0, lastHash = null;
 async function render() {
-  const mine = ++turn, { page, args, query } = route(), p = Object.hasOwn(PAGES, page) ? PAGES[page] : null, fresh = lastHash !== location.hash;
+  const mine = ++turn, at = location.hash, { page, args, query } = route(), p = Object.hasOwn(PAGES, page) ? PAGES[page] : null, fresh = lastHash !== at;
   let view;
   try {
     if (p) await load(p.need(args));
@@ -686,7 +688,7 @@ async function render() {
   if (fresh && lastHash !== null) { scrollTo(0, 0); main.querySelector('h1')?.focus({ preventScroll: true }); }
   if (fresh && page === 'bundle' && args[1]) $('file-' + args[1])?.scrollIntoView();
   else if (!fresh) { if (focus) $(focus)?.focus({ preventScroll: true }); scrollTo(0, y); }
-  lastHash = location.hash;
+  lastHash = at;   // the address this page was drawn for: it may have moved on while the data loaded
 }
 
 // ---- drag and drop: files on a standard or a bundle, standards in and out of bundles ----
@@ -740,9 +742,10 @@ addEventListener('drop', e => {
 });
 
 $('role').append(...Object.entries(L.ROLES).map(([id, r]) => h('option', { value: id }, r.name)));
+try { const r = sessionStorage.getItem('role'); if (Object.hasOwn(L.ROLES, r)) state.role = r; } catch {}   // a reload keeps the role you chose
 $('role').value = state.role;
-$('role').addEventListener('change', e => { state.role = e.target.value; state.editing = null; if (!can('open')) state.open.clear(); $('toast').replaceChildren(); render(); });
-$('picker').addEventListener('close', () => $('picker').replaceChildren());
+$('role').addEventListener('change', e => { state.role = e.target.value; try { sessionStorage.setItem('role', state.role); } catch {} state.editing = null; if (!can('open')) state.open.clear(); $('toast').replaceChildren(); render(); });
+$('picker').addEventListener('close', () => { if (!$('picker').open) $('picker').replaceChildren(); });   // it comes late: a new sheet may be open by then
 $('skip').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
 addEventListener('hashchange', () => { if (location.hash !== lastHash) { state.editing = null; openFromAddress(); render(); } });
 addEventListener('beforeunload', e => { if (store.last) e.preventDefault(); });

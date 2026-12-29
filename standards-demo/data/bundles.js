@@ -25,7 +25,7 @@
   ],
   sent: [
     { id: 't1', name: 'Puppet retelling station.docx', desc: 'Two puppets and three picture cards. Students retell the story to a partner.', tags: [], date: '2026-12-17', size: 4886,
-      to: { fw: 'ela27', code: '', bundle: 'k1', box: 'lessons' }, state: 'waiting' }
+      to: { fw: 'ela27', code: '', bundle: 'k1', box: 'lessons' }, state: 'waiting', sample: true }
   ],
   comments: [
     { id: 'c1', bundle: 'k1', who: 'Authorized MECC Educator', when: '2026-12-15', text: 'The story rope worked well with a book we had read twice before.' }

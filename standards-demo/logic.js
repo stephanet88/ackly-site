@@ -92,13 +92,24 @@
   const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const terms = q => fold(q || '').split(/[\s,]+/).filter(Boolean);
   const keyOf = x => x.fw + '|' + x.code;
+  /* "RL 3 1" and "3.rl.1" mean the code RL.3.1: the same pieces, with spaces or in another order.
+     Gives a test for a list of codes when the words look like a code and some standard has them all, else null. */
+  function codePieces(q, codes) {
+    const all = s => fold(s).split(/[\s.,-]+/).filter(Boolean), want = all(q || '');
+    if (want.length < 2 || !want.every(w => /^([a-z]{1,4}|\d{1,2}[a-z]?)$/.test(w)) || !want.some(w => /\d/.test(w)) || !want.some(w => /^[a-z]/.test(w))) return null;
+    if (codes.some(c => fold(c).includes(fold(q).trim()))) return null;          // written as it is printed: the normal search finds it
+    const fits = c => { const have = all(c); return want.every(w => { const i = have.indexOf(w); if (i >= 0) have.splice(i, 1); return i >= 0; }); };
+    const same = c => ('.' + all(c).join('.') + '.').includes('.' + want.join('.') + '.');       // the order they typed wins, when a code has it
+    const hit = [same, fits].find(f => codes.some(f));
+    return hit ? list => list.some(hit) : null;
+  }
 
   /* Filters: q, grade, subject, std, type, version, has (yes, no), every (no = leave out standards for every grade),
      old (yes = earlier standards too). Empty means "any". Earlier standards stay out, unless asked for or called by their full code.
      Returns the matching standards and the matching files, both ready to count. */
   function search(standards, files, f, bundles = []) {
     const words = terms(f.q), std = fold(f.std || '').trim();
-    const byKey = new Map(standards.map(s => [keyOf(s), s]));
+    const byKey = new Map(standards.map(s => [keyOf(s), s])), byCode = codePieces(f.q, standards.map(s => s.code));
     const used = new Set(files.map(keyOf));
     const fits = s => (!f.subject || s.subject === f.subject) && (!std || fold(s.code).includes(std)) &&
       (!f.grade || s.keys.includes(f.grade) || (f.every !== 'no' && s.keys.includes('all')));
@@ -113,11 +124,11 @@
       const s = x.bundle ? homes.get(x.bundle) : byKey.get(keyOf(x));
       if (!s || !fits(s) || !inScope(s) || (f.type && kindOf(x) !== f.type)) return false;
       const hay = fold([x.name, x.desc, ...x.tags].join(' ')) + ' ' + s.hay;
-      return words.every(w => hay.includes(w));
+      return byCode ? byCode(s.code.split(' ')) : words.every(w => hay.includes(w));
     });
     const withType = f.type ? new Set(foundFiles.map(keyOf)) : null;
     const foundStandards = standards.filter(s => fits(s) && inScope(s) &&
-      (!f.has || used.has(keyOf(s)) === (f.has === 'yes')) && (!withType || withType.has(keyOf(s))) && words.every(w => s.hay.includes(w)));
+      (!f.has || used.has(keyOf(s)) === (f.has === 'yes')) && (!withType || withType.has(keyOf(s))) && (byCode ? byCode([s.code]) : words.every(w => s.hay.includes(w))));
     const inName = x => words.length > 0 && words.every(w => fold(x.name).includes(w));
     foundFiles.sort((a, b) => inName(b) - inName(a));
     return { standards: foundStandards, files: foundFiles };
