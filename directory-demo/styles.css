@@ -1,14 +1,14 @@
 :root {
-  --plum: oklch(0.36 0.095 338);
-  --plum-deep: oklch(0.29 0.08 338);
-  --plum-soft: oklch(0.955 0.014 338);
-  --line: oklch(0.87 0.018 338);
-  --edge: oklch(0.56 0.035 338);
-  --ink: oklch(0.24 0.03 338);
-  --muted: oklch(0.43 0.03 338);
-  --sun: oklch(0.87 0.125 88);
-  --sun-soft: oklch(0.96 0.04 88);
-  --red: oklch(0.45 0.16 25);
+  --plum: oklch(36% 0.095 338);
+  --plum-deep: oklch(29% 0.08 338);
+  --plum-soft: oklch(95.5% 0.014 338);
+  --line: oklch(87% 0.018 338);
+  --edge: oklch(56% 0.035 338);
+  --ink: oklch(24% 0.03 338);
+  --muted: oklch(43% 0.03 338);
+  --sun: oklch(87% 0.125 88);
+  --sun-soft: oklch(96% 0.04 88);
+  --red: oklch(45% 0.16 25);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --r: 8px;
 }
@@ -106,10 +106,10 @@ p.empty { margin: 1.5rem 0; }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 .county { cursor: pointer; outline: none; }
 .county path { stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; transition: fill 160ms ease; }
-.tone0 path { fill: oklch(0.91 0.012 338); }
-.tone1 path { fill: oklch(0.82 0.05 338); }
-.tone2 path { fill: oklch(0.72 0.08 338); }
-.tone3 path { fill: oklch(0.49 0.1 338); }
+.tone0 path { fill: oklch(91% 0.012 338); }
+.tone1 path { fill: oklch(82% 0.05 338); }
+.tone2 path { fill: oklch(72% 0.08 338); }
+.tone3 path { fill: oklch(49% 0.1 338); }
 .tone4 path { fill: var(--plum); }
 .county text { font-size: 30px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--ink); pointer-events: none; }
 .tone3 text, .tone4 text { fill: #fff; }
@@ -118,7 +118,7 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .county line { stroke: var(--edge); stroke-width: 2; }
 .ring, .chosen { fill: none; pointer-events: none; stroke-linejoin: round; }
 .chosen { stroke: var(--ink); stroke-width: 6; }
-.ring { stroke: oklch(0.5 0.19 262); stroke-width: 9; }
+.ring { stroke: oklch(50% 0.19 262); stroke-width: 9; }
 .county[aria-pressed=true] path { fill: var(--sun); }
 .county[aria-pressed=true] text { fill: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .county:hover path { stroke: var(--ink); } }
@@ -141,7 +141,7 @@ dd { min-width: 0; }
 .box { background: var(--plum-soft); border-radius: var(--r); padding: 1.1rem; display: grid; gap: 1.1rem; }
 .form-spot > * { transition: opacity 180ms var(--ease), transform 180ms var(--ease); }
 @starting-style { .form-spot > * { opacity: 0; transform: translateY(-6px); } }
-.note { background: var(--sun-soft); border: 1px solid oklch(0.8 0.1 88); border-radius: var(--r); padding: .8rem 1rem; max-width: none; }
+.note { background: var(--sun-soft); border: 1px solid oklch(80% 0.1 88); border-radius: var(--r); padding: .8rem 1rem; max-width: none; }
 .note p + p { margin-top: .4rem; }
 
 /* staff and providers */

@@ -1,5 +1,6 @@
 """Phone and desktop layout check. Run: python tests/layout.py [out_dir]  (needs playwright and Chrome)
-Fails when a page scrolls sideways, when text is too pale for what is behind it (WCAG AA, 4.5 to 1, large text 3 to 1), or when a link or button touches another one or sits on top of text it does not belong to."""
+Fails when a page scrolls sideways, when text is too pale for what is behind it (WCAG AA, 4.5 to 1, large text 3 to 1), or when a link or button touches another one or sits on top of text it does not belong to.
+On a phone also: date boxes that an iPhone would lay over their neighbour, and lists too narrow for their own words. tests/phone_demos.py does the same on every page and dialog of the demos."""
 import concurrent.futures, functools, http.server, pathlib, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -14,17 +15,26 @@ FIND = """() => {
   if (over > 1) out.push('scrolls sideways by ' + over + 'px');
   const skip = e => e.closest('[aria-hidden=true], .skip, details:not([open])');
   const name = e => (e.innerText || e.value || e.name || e.tagName).trim().slice(0, 40);
-  const fixed = e => { for (; e; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') return true; return false; }; // a bar that stays on screen passes over things
-  const items = [...document.querySelectorAll('a, button, input, select, textarea')].filter(e => vis(e) && !skip(e) && !fixed(e) && !e.closest('header'));
+  const fixed = e => { for (; e; e = e.parentElement) if (['fixed', 'sticky'].includes(getComputedStyle(e).position)) return e; }; // a bar that stays on screen passes over things
+  const items = [...document.querySelectorAll('a, button, input, select, textarea')].filter(e => vis(e) && !skip(e) && !e.closest('header'));
   const rects = e => [...e.getClientRects()].filter(r => r.width > 1);
   const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const [a, b] = [items[i], items[j]];
+    if (fixed(a) !== fixed(b)) continue;
     if (a.closest('svg') && b.closest('svg')) continue; // two pins on a map may be neighbours, the list under it has them all
     if (!a.contains(b) && !b.contains(a) && rects(a).some(r => rects(b).some(q => hit(r, q)))) out.push(`"${name(a)}" touches "${name(b)}"`);
   }
   for (const e of items) { const s = getComputedStyle(e);
     if (e.tagName === 'A' && s.display === 'inline' && parseFloat(s.paddingTop) > 4 && s.backgroundColor !== 'rgba(0, 0, 0, 0)') out.push(`"${name(e)}" is an inline link dressed as a button`); }
+  // an iPhone gives a date box a width of its own and lays it over its neighbour, unless the page makes it a plain box (Sami's phone, 29 Dec 2026)
+  for (const e of document.querySelectorAll('input:is([type=date], [type=time], [type=month], [type=week], [type=datetime-local])')) { const s = getComputedStyle(e);
+    if (s.webkitAppearance !== 'none' || s.minWidth !== '0px') out.push(`date box "${e.id || e.name}" needs appearance: none and min-width: 0 for iPhones`); }
+  // the words of a list must fit next to its arrow, whichever one is chosen; 8px more because an iPhone's arrow is wider
+  if (innerWidth < 600) for (const e of document.querySelectorAll('select')) if (vis(e) && !skip(e)) {
+    const has = e.offsetWidth, was = e.style.cssText; e.style.cssText += ';width:max-content!important;min-width:0!important;max-width:none!important;flex:none!important;justify-self:start!important';
+    const need = e.offsetWidth; e.style.cssText = was;
+    if (has !== need && has < need + 8 && has < innerWidth * .7) out.push(`list "${e.id || e.name}" is ${has}px wide and its longest words need ${need + 8}px`); }
   return out;
 }"""
 

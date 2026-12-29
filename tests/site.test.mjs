@@ -72,3 +72,7 @@ for (const [, , name, us, price] of costRows) {
   assert.equal(name === "Ackly", Boolean(us), "postgresql-cost: only our rows are marked as ours");
   if (us) assert.ok(care.includes(price), `postgresql-cost: ${price} is not on /postgresql/`);
 }
+
+// iPhones before 16.2 drop oklch(.4 .1 250) and show no colour at all: the first number is a percentage. The pages with their own copy of the old spelling follow when they are next touched.
+for (const f of [...readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".css") && !/^(\.git|node_modules)\//.test(f)), "index.html", "404.html"])
+  assert.doesNotMatch(read(f), /oklch\([\d.]+[ )]/, `${f}: write oklch(40% .1 250), not oklch(.4 .1 250)`);

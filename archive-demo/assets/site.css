@@ -2,8 +2,8 @@
 @font-face{font-family:Gentium;font-weight:700;src:url(fonts/GenBkBasB.ttf);font-display:swap}
 @font-face{font-family:Gentium;font-style:italic;src:url(fonts/GenBkBasI.ttf);font-display:swap}
 :root{
-  --ink:oklch(.24 .03 255);--soft:oklch(.44 .035 255);--line:oklch(.84 .02 250);--pale:oklch(.962 .012 250);
-  --blue:oklch(.4 .11 250);--deep:oklch(.31 .085 252);--gold:oklch(.88 .13 90);--white:oklch(1 0 0);
+  --ink:oklch(24% .03 255);--soft:oklch(44% .035 255);--line:oklch(84% .02 250);--pale:oklch(96.2% .012 250);
+  --blue:oklch(40% .11 250);--deep:oklch(31% .085 252);--gold:oklch(88% .13 90);--white:oklch(100% 0 0);
   --out:cubic-bezier(.23,1,.32,1);--side:clamp(1.1rem,4vw,4rem)
 }
 *{box-sizing:border-box}
@@ -76,7 +76,7 @@ footer a{display:inline-block;padding:.3rem 0}
 .all{margin-top:2rem;font-weight:700}
 
 /* one item */
-.item{padding:clamp(1.6rem,4vw,3.2rem) var(--side) 0;display:grid;gap:0 clamp(2rem,5vw,4.5rem)}
+.item{padding:clamp(1.6rem,4vw,3.2rem) var(--side) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(2rem,5vw,4.5rem)}
 .item>*{min-width:0}
 .lead{font-size:1.12em;max-width:34em;margin:.9rem 0 1.6rem}
 .plate{margin:0}
@@ -95,7 +95,7 @@ footer a{display:inline-block;padding:.3rem 0}
 .controls .play{background:var(--gold);color:var(--ink);border:0;font-size:1rem;min-width:6.4rem;min-height:3rem}
 .controls input{padding:0;min-height:1.9rem;border:0;background:none;accent-color:var(--gold);width:100%;margin:0}
 .controls output{font-variant-numeric:tabular-nums;font-size:.92rem;white-space:nowrap}
-.controls .extra{grid-column:1/-1;display:flex;gap:0 1.4rem;font-size:.92rem}
+.controls .extra{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:.92rem}
 @media(min-width:48em){.controls{grid-template-columns:auto auto 1fr auto}.controls input[type=range]{grid-column:auto;grid-row:auto}}
 .controls label{display:flex;gap:.45rem;align-items:center;min-height:2rem}
 .controls input[type=checkbox]{width:1.2rem;height:1.2rem;min-height:0}
@@ -138,6 +138,11 @@ aside li a{display:inline-block;padding:.2rem 0}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.8rem,1fr));gap:.8rem;margin-top:1.2rem;align-items:end}
 .filters button{background:var(--white);color:var(--blue);border:1px solid currentColor}
 .filters label{font-size:.92em}
+@media(max-width:30em){
+  .filters{grid-template-columns:repeat(12,minmax(0,1fr));gap:.6rem .4rem}.filters select{padding-inline:.3rem}
+  .filters>*{grid-column:span 6}.filters>:nth-child(-n+2){grid-column:1/-1}.filters>:nth-child(5){grid-column:span 7}.filters>button{grid-column:span 5}
+}
+@media(max-width:22em){.filters>:nth-child(n){grid-column:1/-1}}
 #count{font-weight:700;margin:1.4rem 0 0}
 #heard,#found{margin-top:1.6rem}
 #heard li{display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;padding:1.1rem 0;border-top:1px solid var(--line);align-items:start}

@@ -123,7 +123,7 @@ main.over { background: none; outline: none; }
 .preview .facts { margin-top: 8px; } .preview .pdf-note { margin: 0 0 8px; }
 .file details { font-size: .92rem; } summary { cursor: pointer; font-weight: 600; } .file details li { padding: 4px 0; }
 .edit { background: var(--wash); border-radius: 10px; padding: 16px 18px; } .edit .row { margin-top: 14px; } .edit label:not(:first-child) { margin-top: 12px; }
-.pager { display: flex; justify-content: space-between; gap: 20px; margin-top: 44px; }
+.pager { display: flex; justify-content: space-between; gap: 20px; margin-top: 44px; flex-wrap: wrap; } .pager a { overflow-wrap: anywhere; }
 
 .filters > div, .filters details > div { margin-bottom: 16px; }
 .filters details > summary { margin-bottom: 14px; }

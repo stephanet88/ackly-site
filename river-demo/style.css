@@ -60,6 +60,7 @@ button:disabled{color:#667277;border-color:var(--line);cursor:default}
 .who th{text-align:left;font-weight:600;color:var(--soft);font-size:.88rem;padding:4px 0}
 .who td{border-top:1px solid var(--line);padding:8px 0;vertical-align:top}
 .who td+td,.who th+th{text-align:right;padding-left:12px;font-variant-numeric:tabular-nums}
+@media (max-width:360px){.who{font-size:.8rem}.who td+td,.who th+th{padding-left:8px}}
 .who svg{width:13px;height:13px;margin-right:8px;vertical-align:-1px}
 #zoom{white-space:nowrap;flex:none}
 #detail h2{margin-top:2px}

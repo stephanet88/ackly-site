@@ -1,19 +1,19 @@
 /* Turns the long technical pages (own inline styles, once dark) into the same yellow band and white sheet as the rest.
    Loaded after the inline style. Terminals and code samples stay dark on purpose. */
 :root {
-  --bg: oklch(0.99 0 0); --panel: oklch(0.965 0.004 262); --term: oklch(0.945 0.006 262); --rule: oklch(0.87 0.006 262); --rule-strong: oklch(0.62 0.01 262);
-  --text: oklch(0.22 0.02 262); --text-2: oklch(0.40 0.02 262); --text-3: oklch(0.46 0.02 262);
-  --ok: oklch(0.45 0.11 155); --warn: oklch(0.47 0.12 62); --accent: oklch(0.42 0.19 264); --bad: oklch(0.50 0.19 29); --fail: oklch(0.50 0.19 29); --focus: oklch(0.55 0.15 62);
-  --band: oklch(0.85 0.16 86); --band-ink: oklch(0.22 0.02 262); --band-ink-2: oklch(0.36 0.05 80); --sheet-pad: clamp(1rem, 4vw, 3.5rem);
+  --bg: oklch(99% 0 0); --panel: oklch(96.5% 0.004 262); --term: oklch(94.5% 0.006 262); --rule: oklch(87% 0.006 262); --rule-strong: oklch(62% 0.01 262);
+  --text: oklch(22% 0.02 262); --text-2: oklch(40% 0.02 262); --text-3: oklch(46% 0.02 262);
+  --ok: oklch(45% 0.11 155); --warn: oklch(47% 0.12 62); --accent: oklch(42% 0.19 264); --bad: oklch(50% 0.19 29); --fail: oklch(50% 0.19 29); --focus: oklch(55% 0.15 62);
+  --band: oklch(85% 0.16 86); --band-ink: oklch(22% 0.02 262); --band-ink-2: oklch(36% 0.05 80); --sheet-pad: clamp(1rem, 4vw, 3.5rem);
 }
 body { background: var(--band); color: var(--text); }
-main, main.wrap { max-width: 72rem; margin: 0 auto; background: var(--bg); box-shadow: 0 1px 0 oklch(0 0 0 / 0.08), 0 24px 48px -24px oklch(0.15 0.05 262 / 0.35); }
+main, main.wrap { max-width: 72rem; margin: 0 auto; background: var(--bg); box-shadow: 0 1px 0 oklch(0% 0 0 / 0.08), 0 24px 48px -24px oklch(15% 0.05 262 / 0.35); }
 main.wrap { padding-inline: var(--sheet-pad); }
 main .wrap { padding-inline: var(--sheet-pad); }
-.term { --term: oklch(0.165 0.012 256);
-  --panel: oklch(0.198 0.013 256); --rule: oklch(0.285 0.012 256); --rule-strong: oklch(0.43 0.014 256);
-  --text: oklch(0.965 0.004 256); --text-2: oklch(0.81 0.012 256); --text-3: oklch(0.69 0.014 256);
-  --ok: oklch(0.82 0.13 158); --warn: oklch(0.84 0.13 78); --fail: oklch(0.75 0.15 25); --accent: oklch(0.80 0.09 245);
+.term { --term: oklch(16.5% 0.012 256);
+  --panel: oklch(19.8% 0.013 256); --rule: oklch(28.5% 0.012 256); --rule-strong: oklch(43% 0.014 256);
+  --text: oklch(96.5% 0.004 256); --text-2: oklch(81% 0.012 256); --text-3: oklch(69% 0.014 256);
+  --ok: oklch(82% 0.13 158); --warn: oklch(84% 0.13 78); --fail: oklch(75% 0.15 25); --accent: oklch(80% 0.09 245);
   color: var(--text-2);
 }
 .term code { background: none; border: 0; padding: 0; }

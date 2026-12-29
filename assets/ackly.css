@@ -7,24 +7,24 @@
 @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); }
 
 :root {
-  --sheet: oklch(0.99 0 0);
-  --ink: oklch(0.22 0.02 262);
-  --ink-2: oklch(0.43 0.02 262);
-  --rule: oklch(0.87 0.006 262);
-  --rule-strong: oklch(0.22 0.02 262);
-  --field-border: oklch(0.62 0.01 262);
-  --placeholder: oklch(0.5 0.01 262);
-  --shadow-edge: oklch(0 0 0 / 0.08);
-  --shadow-lift: oklch(0.15 0.05 262 / 0.35);
-  --exception: oklch(0.53 0.19 29);
-  --exception-wash: oklch(0.96 0.03 29);
+  --sheet: oklch(99% 0 0);
+  --ink: oklch(22% 0.02 262);
+  --ink-2: oklch(43% 0.02 262);
+  --rule: oklch(87% 0.006 262);
+  --rule-strong: oklch(22% 0.02 262);
+  --field-border: oklch(62% 0.01 262);
+  --placeholder: oklch(50% 0.01 262);
+  --shadow-edge: oklch(0% 0 0 / 0.08);
+  --shadow-lift: oklch(15% 0.05 262 / 0.35);
+  --exception: oklch(53% 0.19 29);
+  --exception-wash: oklch(96% 0.03 29);
   /* one colour for the whole site */
-  --band: oklch(0.85 0.16 86);
-  --band-ink: oklch(0.22 0.02 262);
-  --band-ink-2: oklch(0.36 0.05 80);
-  --stamp: oklch(0.47 0.12 62);
-  --stamp-wash: oklch(0.95 0.05 86);
-  --focus: oklch(0.55 0.15 62);
+  --band: oklch(85% 0.16 86);
+  --band-ink: oklch(22% 0.02 262);
+  --band-ink-2: oklch(36% 0.05 80);
+  --stamp: oklch(47% 0.12 62);
+  --stamp-wash: oklch(95% 0.05 86);
+  --focus: oklch(55% 0.15 62);
 
   --body: "Barlow", system-ui, sans-serif;
   --data: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
@@ -221,7 +221,7 @@ a.button { display: inline-block; text-align: center; text-decoration: none; }
   .scan__event { grid-area: event; }
   .scan__detail { grid-area: detail; }
   .form, .form--compact { grid-template-columns: 1fr; }
-  .hero, .charges__grid { grid-template-columns: 1fr; }
+  .hero { display: block; } .hero__side { margin-top: 1.5rem; } .charges__grid { grid-template-columns: 1fr; }
   .button { width: 100%; }
   .ledger__row { grid-template-columns: 1fr; }
   .ledger__now { padding-left: 0; border-left: 0; padding-top: 0.75rem; border-top: 1px dashed var(--rule); margin-top: 0.5rem; }
