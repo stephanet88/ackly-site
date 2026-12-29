@@ -10,7 +10,8 @@ const AGAIN = ' and upload again.';
 // a damaged file could otherwise give a wrong number, or keep the reader busy for ever.
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 function crc32(u8) { let c = -1; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; }
-async function inflate(u8, limit) {
+async function inflate(u8, limit, X, size0) {
+  if (typeof DecompressionStream === 'undefined') { if (size0 > limit) throw new Error('too big'); return X.CFB.utils._inflateRaw(u8, size0); } // iPhones and Macs before Safari 16.4
   const reader = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
   const parts = []; let size = 0;
   for (;;) {
@@ -25,7 +26,7 @@ async function inflate(u8, limit) {
   return out;
 }
 /** Every part by its name, unpacked, or an error when anything is broken. */
-async function checkZip(u8) {
+async function checkZip(u8, X) {
   const d = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), names = new Map();
   let end = u8.length - 22;
   while (end >= 0 && d.getUint32(end, true) !== 0x06054b50) end--;
@@ -43,7 +44,7 @@ async function checkZip(u8) {
     if (flags & 1) throw new Error('locked part');
     const from = local + 30 + nl + d.getUint16(local + 28, true), raw = u8.subarray(from, from + packed);
     if (raw.length !== packed || (method !== 0 && method !== 8)) throw new Error('bad part');
-    const open = method ? await inflate(raw, MAX_OPEN - total) : raw;
+    const open = method ? await inflate(raw, MAX_OPEN - total, X, size) : raw;
     total += open.length;
     if (open.length !== size || crc32(open) !== crc) throw new Error('bad checksum');
     names.set(new TextDecoder().decode(name), open);
@@ -125,7 +126,7 @@ async function readBook(X, u8, name = '', state = null, pick = null) {
   }
   let book, parts;
   try {
-    parts = await checkZip(u8);
+    parts = await checkZip(u8, X);
     const has = start => [...parts.keys()].some(p => p.startsWith(start));
     if (!parts.has('xl/workbook.xml')) return no((has('word/') ? 'This is a Word document' : has('ppt/') ? 'This is a PowerPoint file' : 'This is not an Excel file') + '. Choose the Excel file (.xlsx) with your results' + AGAIN);
     book = X.read(u8, { type: 'array', cellNF: true, cellFormula: true, cellHTML: false, cellText: false, cellStyles: true });

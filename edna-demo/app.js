@@ -753,4 +753,4 @@ async function begin() {
   if (old) { S = R.withRules(old.state); rev = old.rev; } else { S = await firstState(); try { await writeStored(S); rev = db ? 1 : 0; } catch (e) { db = null; kept = false; } }
   render();
 }
-begin();
+begin().catch(e => { $('main').replaceChildren(h('p', {}, 'This browser is too old for the demo. Please open it in an up to date one.')); throw e; });

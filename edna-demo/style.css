@@ -30,10 +30,12 @@ button, input, select { font: inherit; color: inherit; } button, .main, .second 
 .quiet { min-height: 40px; padding: 4px 2px; color: var(--main); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; text-align: left; } .quiet:hover { color: var(--dark); }
 .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .tight { gap: 6px 8px; } .split { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; align-items: start; } .split h2 { margin: 0; }
 label, legend { display: block; font-size: .92rem; font-weight: 600; margin-bottom: 4px; padding: 0; }
-input:not([type=checkbox], [type=radio], [type=file]), select { width: 100%; min-height: 44px; padding: 7px 11px; background: #fff; border: 1px solid #87939a; border-radius: 7px; } input::placeholder { color: #68757c; opacity: 1; } input[aria-invalid] { border: 2px solid var(--red); }
+input:not([type=checkbox], [type=radio], [type=file]), select { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 7px 11px; background: #fff; border: 1px solid #87939a; border-radius: 7px; } input::placeholder { color: #68757c; opacity: 1; } input[aria-invalid] { border: 2px solid var(--red); }
+/* an iPhone gives a date box a width of its own and lays it over its neighbour, unless it is told to be a plain box */
+input[type=date] { -webkit-appearance: none; appearance: none; } input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; } .field { min-width: 0; }
 input[type=checkbox], input[type=radio] { width: 22px; height: 22px; margin: 0; accent-color: var(--main); flex: none; } .check { display: flex; gap: 10px; align-items: center; min-height: 34px; } .check label { margin: 0; font-weight: 400; font-size: 1rem; }
 .help { color: var(--soft); font-size: .88rem; margin-top: 4px; } .error { color: var(--red); font-weight: 600; } .error:empty { display: none; } .soft { color: var(--soft); font-size: .94rem; } .strong { font-weight: 600; } .lead { font-size: 1.15rem; }
-.filters { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: start; } .filters > button { margin-top: 29px; } .filters .field { flex: 1 1 170px; max-width: 280px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: start; } .filters > button { margin-top: 29px; } .filters .field { flex: 1 1 170px; min-width: 0; max-width: 280px; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 20px; margin-bottom: 12px; } .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 16px; } form fieldset { margin-top: 16px; } form > .row { margin-top: 14px; }
 .inline { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; } .inline .field { flex: 0 1 300px; } .inline .error { flex-basis: 100%; }
 
@@ -81,6 +83,7 @@ dialog { border: 0; border-radius: 14px; padding: 24px 26px; max-width: 480px; w
   .grid, .grid tbody, .grid tr, .grid td { display: block; } .grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .grid tr { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 14px; margin-bottom: 10px; } .grid td { display: flex; gap: 12px; border: 0; padding: 4px 0; } .grid td::before { content: attr(data-l); flex: 0 0 104px; color: var(--soft); font-size: .88rem; } .grid td > div { flex: 1; min-width: 0; } .card .grid tr { background: var(--page); }
 }
+@media (max-width: 600px) { .filters { display: grid; grid-template-columns: minmax(0, 1fr); } .filters .field { max-width: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .jump { display: flex; flex-wrap: wrap; gap: 0 22px; } .how { border-top: 1px solid var(--line); padding-top: 18px; } .how h2 { scroll-margin-top: 60px; } .how h2:focus { outline: none; } .steps { counter-reset: s; max-width: 72ch; } .steps li { counter-increment: s; padding: 5px 0 5px 34px; position: relative; } .steps li::before { content: counter(s) "."; position: absolute; left: 6px; font-weight: 700; color: var(--main); }
 .pics { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-start; } figure { margin: 0; flex: 0 1 460px; min-width: 0; } .first figure { flex-basis: 300px; } figure img { display: block; max-width: 100%; height: auto; border: 1px solid #a9b1b5; border-radius: 8px; } figcaption { color: var(--soft); font-size: .88rem; margin-top: 4px; }
