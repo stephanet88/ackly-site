@@ -101,7 +101,7 @@ function putFiles(to, added) {                                    // to: a stand
 }
 function addFiles(list, to) {
   if (!can('add') || !to || !list.length) return;
-  if (putFiles(to, list.map(file => newFile({ name: file.name, size: file.size, blob: file })))) render();
+  if (putFiles(to, list.map(file => newFile({ name: file.name, size: file.size, blob: file })))) render().then(() => state.editing && $('desc-' + state.editing)?.focus());
 }
 function moveTo(file, to) {
   if (to.box === 'scale' && L.scaleOf(state.files, to.bundle)) return say('This bundle already has a scale. Move that one first.');
@@ -631,7 +631,7 @@ function searchPage(f) {
     tabs.replaceChildren(...[['files', 'Files'], ['standards', 'Standards']].map(([k, t]) => h('button', { type: 'button', id: 'tab-' + k, 'aria-pressed': String(f.show === k), onclick: () => { f.show = k; change(); $('tab-' + k).focus(); } }, `${t} (${r[k].length.toLocaleString('en-US')})`)));
     form.querySelector('[data-f=has]').hidden = f.show === 'files';
     count.textContent = plural(list.length, f.show === 'files' ? 'file' : 'standard') + ' found';
-    results.replaceChildren(!list.length ? h('p', { cls: 'empty' }, `Nothing matches all of these filters. ${r[f.show === 'files' ? 'standards' : 'files'].length ? `There are matching ${f.show === 'files' ? 'standards' : 'files'}, so try the other button above.` : 'Try fewer words or take a filter off.'}`)
+    results.replaceChildren(h('h2', { cls: 'sr' }, f.show === 'files' ? 'Files' : 'Standards'), !list.length ? h('p', { cls: 'empty' }, `Nothing matches all of these filters. ${r[f.show === 'files' ? 'standards' : 'files'].length ? `There are matching ${f.show === 'files' ? 'standards' : 'files'}, so try the other button above.` : 'Try fewer words or take a filter off.'}`)
       : f.show === 'files' ? h('ul', { cls: 'files' }, list.slice(0, state.limit).map(x => fileCard(x, false))) : standardList(list.slice(0, state.limit)), more(list.length) || '');
   }
   draw();
@@ -675,19 +675,26 @@ async function render() {
     console.error(e);
   }
   if (fresh) { state.limit = 40; if (lastHash !== null) $('toast').replaceChildren(); }
-  const focus = document.activeElement?.id, y = scrollY;
+  const main = $('main'), focus = document.activeElement?.id, y = scrollY, order = [...main.querySelectorAll('a[id],button[id],input[id]:not([type=file]),select[id],textarea[id]')].map(e => e.id);
   document.title = view[0] === 'Curriculum Library' ? view[0] : `${view[0]} | Curriculum Library`;
   $('nav').replaceChildren(h('ul', {}, NAV.filter(n => !n[2] || can(n[2])).map(([id, text]) => {
     const on = page === id || (id === 'home' && ['browse', 'standard'].includes(page)) || (id === 'bundles' && page === 'bundle');
     const n = id === 'sent' && can('review') ? waiting().length : 0;
     return h('li', {}, h('a', { href: id === 'home' ? '#/' : '#/' + id, 'aria-current': on ? 'page' : null }, text, n > 0 && h('span', { cls: 'n' }, n, h('span', { cls: 'sr' }, ' waiting'))));
   })));
-  const main = $('main');
   main.replaceChildren(...view[1].flat(9).filter(Boolean));
   if (view[2] && can('add')) main.dataset.drop = JSON.stringify(L.spot(view[2])); else delete main.dataset.drop;
   if (fresh && lastHash !== null) { scrollTo(0, 0); main.querySelector('h1')?.focus({ preventScroll: true }); }
   if (fresh && page === 'bundle' && args[1]) $('file-' + args[1])?.scrollIntoView();
-  else if (!fresh) { if (focus) $(focus)?.focus({ preventScroll: true }); scrollTo(0, y); }
+  else if (!fresh) {
+    scrollTo(0, y);
+    if (focus) {                                                  // the button that was pressed may be gone: go on with the one that stood next to it
+      const at = order.indexOf(focus), take = el => { el?.focus({ preventScroll: true }); return !!el && document.activeElement === el; };
+      const el = [focus, ...(at < 0 ? [] : [...order.slice(at + 1), ...order.slice(0, at).reverse()])].map($).find(take) || main.querySelector('h1');
+      take(el);
+      const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) el.scrollIntoView({ block: 'nearest' });
+    }
+  }
   lastHash = at;   // the address this page was drawn for: it may have moved on while the data loaded
 }
 

@@ -29,9 +29,9 @@ main > p { max-width: 68ch; margin-bottom: 14px; }
 .notice { background: var(--green-dark); color: #fff; text-align: center; padding: 9px 20px; font-size: .88rem; }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-top: 18px; border-bottom: 1px solid var(--line); }
 .brand { font: 700 1.35rem var(--read); color: var(--ink); text-decoration: none; }
-.role { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .9rem; }
+.role { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .9rem; }
 .role label { margin: 0; }
-.role select { width: auto; min-height: 42px; padding: 6px 10px; font-weight: 600; }
+.role select { width: auto; max-width: 100%; min-height: 42px; padding: 6px 10px; font-weight: 600; }
 nav#nav { flex-basis: 100%; }
 #nav ul { display: flex; flex-wrap: wrap; gap: 0 26px; }
 #nav a { display: inline-block; padding: 11px 0 10px; color: var(--soft); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
