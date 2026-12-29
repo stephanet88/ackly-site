@@ -584,7 +584,7 @@ function giveOut(name, opts, type) {
   const exact = !!($('exact') && $('exact').checked), t = R.exportTable(S, { ...opts, exact }, role);
   if (!t.rows.length) return say(`There is nothing to give out for these choices, so no file was made.${R.hidesPlaces(role) ? ' ' + R.HIDDEN_SAY : ''}`);
   const base = fileName(name), sheet = R.samplesTable(S, { ...opts, exact }, role), ours = t.full.filter(v => v.ours).length, shy = !exact && Object.values(S.rows).some(r => R.isHidden(S, r));
-  const about = ours === t.full.length ? [['ILLUSTRATIVE SAMPLE DATA'], ['Invented numbers, not results of the Tribe’s laboratory.']] : ours ? [['Rows with the note “Illustrative sample data” are invented. They are not results of the Tribe’s laboratory.']] : [];
+  const about = ours === t.full.length ? [['ILLUSTRATIVE SAMPLE DATA'], ['Invented numbers, not results of any laboratory.']] : ours ? [['Rows with the note “Illustrative sample data” are invented. They are not results of any laboratory.']] : [];
   if (type === 'csv') save(base + '.csv', R.toCsv(t), 'text/csv'); else if (type === 'geojson') save(base + '.geojson', R.toGeoJson(t), 'application/geo+json');
   else save(base + '.xlsx', Excel.writeBook(X, [{ name: 'Results', rows: R.withNote(t) }, { name: 'Samples', rows: [sheet.head, ...sheet.rows] }, { name: 'About this file', plain: true, rows: [...about, [`Made on ${dateText(today())}. “Results” has only results that passed the check.`], ['“Samples” has every sample, also those that wait or had no result. Total reads are all reads of the bottle, also those without a name, and without human DNA.'], ...(shy ? [['Reads of sensitive species, and samples with nothing else in them, are not on the sheet “Samples”.']] : []), ['Reads are not animals.'], ...(t.hidden ? [[`${many(t.hidden, 'row')} of sensitive species: place rounded, site, sample ID, day and measurements left out.`]] : []), ...(R.hidesPlaces(role) ? [['Species marked sensitive are not in this file.']] : [])] }]), XLSX_TYPE);
   say(`${many(t.rows.length, 'result')} in your file. Look in your Downloads folder.${t.hidden ? ` ${many(t.hidden, 'row')} of sensitive species left with a rounded place.` : exact ? ' With exact places.' : ''}${sheet.none ? ` ${noResult(sheet, type)}` : ''}`);
@@ -631,7 +631,7 @@ const FORMS = {
     fields: () => [['name', 'Name of the place', 'text'], ['lat', 'Latitude', 'text', 'The north number, like 41.3473'], ['lon', 'Longitude', 'text', 'The west number with a minus sign, like -70.6947']], start: {} },
   measures: { needs: 'measures', title: 'Measurements', one: 'measurement', add: 'Add a measurement', help: 'Something else you measure with each sample, like water temperature. It gets its own column in the template, its own check and its own chart.', heads: ['Name', 'Smallest', 'Largest'], row: m => [R.measureHead(m), num(m.min), num(m.max)],
     fields: () => [['name', 'Name', 'text', 'Like: Water temperature'], ['unit', 'Unit', 'text', 'Like: °C. Leave empty if there is none.'], ['min', 'Smallest number that can be right', 'text', 'Like: -2'], ['max', 'Largest number that can be right', 'text', 'Like: 35']], start: {} },
-  species: { needs: 'species', title: 'Species', one: 'species', add: 'Add a species', help: 'Uploads may only use names from this list. A sensitive species leaves with a rounded place, and “View only” does not see it on the map. Examples only. The Tribe decides what is sensitive.', heads: ['Common name', 'Scientific name', 'Group', 'Sensitive'], row: s => [s.common, h('i', {}, s.name), s.group, s.sensitive ? 'Yes' : 'No'],
+  species: { needs: 'species', title: 'Species', one: 'species', add: 'Add a species', help: 'Uploads may only use names from this list. A sensitive species leaves with a rounded place, and “View only” does not see it on the map. Examples only. You decide what is sensitive.', heads: ['Common name', 'Scientific name', 'Group', 'Sensitive'], row: s => [s.common, h('i', {}, s.name), s.group, s.sensitive ? 'Yes' : 'No'],
     fields: () => [['name', 'Scientific name', 'text', 'Two words, like Anguilla rostrata'], ['common', 'Common name', 'text'], ['group', 'Group', R.GROUPS.map(g => [g, g])], ['sensitive', 'Sensitive: give out rounded places only', 'check']], start: { group: 'Fish' } }
 };
 function pageSettings(sub) {
@@ -667,7 +667,7 @@ function tabBackup() {
 
 // ---------- page: about ----------
 const pageAbout = () => [title('What this demo is and is not'), h('ol', { cls: 'about' }, [
-  'All numbers here are invented. They are not results of the Tribe’s laboratory.',
+  'All numbers here are invented. They are not results of any laboratory.',
   'The ponds are real and public. The points are in open water and are not anyone’s sampling sites.',
   'The species come from public lists of animals recorded around Martha’s Vineyard.',
   'Real here: the check of every Excel row, the second look, the map, the charts, undo, history and downloads.',
@@ -676,7 +676,7 @@ const pageAbout = () => [title('What this demo is and is not'), h('ol', { cls: '
   'The three roles are a switch here. The finished system has a login for each person.',
   'The finished system keeps everything in one shared database, so all staff see the same results.',
   'The finished system makes a backup every day, and putting one back is tested and written down step by step.',
-  'The finished system runs on the Tribe’s own accounts. The Tribe owns the data, the code and every password.'].map(t => h('li', {}, t)))];
+  'The finished system runs on your own accounts. You own the data, the code and every password.'].map(t => h('li', {}, t)))];
 
 // ---------- page: words ----------
 const WORDS = [
