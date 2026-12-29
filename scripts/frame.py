@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEMOS = ("archive-demo", "directory-demo", "standards-demo", "weber-demo", "river-demo", "edna-demo")  # they stand for a client's own site
+DEMOS = ("archive-demo", "directory-demo", "standards-demo", "weber-demo", "river-demo", "edna-demo", "chase-trails")  # they stand for a client's own site
 MARK = ('<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/>'
         '<path d="M6.2 10.4l2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 GRANTS = ("/watershed-map/", "/community-archive/")

@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), "utf8");
 execFileSync("python3", ["scripts/frame.py", "--check"], { cwd: root });
 
-const demo = /^(archive|directory|standards|weber|river|edna)-demo\//;
+const demo = /^((archive|directory|standards|weber|river|edna)-demo|chase-trails)\//;
 const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".html") && !/^(\.git|node_modules)\//.test(f));
 const sitemap = [...read("sitemap.xml").matchAll(/<loc>https:\/\/ackly\.app\/([^<]*)<\/loc>/g)].map((m) => m[1]);
 const text = (h) => h.replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');

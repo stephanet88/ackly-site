@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from layout import FIND, ROOT, Quiet
 from playwright.sync_api import sync_playwright
 
-DEMOS = re.findall(r'"([\w-]+-demo)"', re.search(r"DEMOS = \((.*?)\)", (ROOT / "scripts/frame.py").read_text())[1])
+DEMOS = re.findall(r'"([\w-]+)"', re.search(r"DEMOS = \((.*?)\)", (ROOT / "scripts/frame.py").read_text())[1])
 LINKS = """() => [...document.querySelectorAll('a[href]')].map(a => new URL(a.getAttribute('href'), location)).filter(u => u.origin === location.origin).map(u => u.pathname + u.search + u.hash)"""
 OPEN = "() => !!document.querySelector('dialog[open]')"
 BUTTONS = "() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && !b.disabled && !b.closest('dialog, header, nav')).map(b => (b.getAttribute('aria-label') || b.textContent).trim())"

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3ecda">
+<title>Chase County trails</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Chase County trails</h1>
+  <p>Sample map by Ackly, made from public data. Not the county&rsquo;s own map.</p>
+</header>
+<main>
+  <noscript><p class="noscript">The map needs JavaScript. The list of trails below works without it.</p></noscript>
+  <section class="mapcol" aria-labelledby="maphead" hidden>
+    <h2 id="maphead" class="hidden">Map</h2>
+    <div class="sheet">
+      <div class="neat">
+        <div id="map" tabindex="0" role="group" aria-label="Trail map. Arrow keys move it, plus and minus zoom. The list of trails holds the same names and lengths."></div>
+        <div class="zoom">
+          <button type="button" id="in" aria-label="Zoom in">+</button>
+          <button type="button" id="out" aria-label="Zoom out">&minus;</button>
+        </div>
+      </div>
+      <div class="cartouche" aria-live="polite">
+        <p id="hint">Tap a trail or its number.</p>
+        <div id="chosen" hidden>
+          <span class="num" id="cnum"></span>
+          <p><strong id="cname"></strong><span id="cfacts"></span></p>
+          <button type="button" id="close">Close</button>
+        </div>
+      </div>
+      <ul class="key" aria-label="Map key">
+        <li><i class="k-trail"></i>Trail</li>
+        <li><i class="k-creek"></i>Creek</li>
+        <li><i class="k-road"></i>Road</li>
+        <li><i class="k-rail"></i>Railroad</li>
+        <li><i class="k-park">P</i>Parking</li>
+        <li><i class="k-preserve"></i>Preserve</li>
+      </ul>
+    </div>
+    <div class="locate">
+      <button type="button" id="where">Show where I am</button>
+      <p id="said" role="status"></p>
+    </div>
+    <p class="offline">Open it once at home and it still works out on the prairie. <span id="saved" role="status"></span></p>
+  </section>
+  <section class="listcol" aria-labelledby="listhead">
+    <h2 id="listhead">Trails</h2>
+<!-- list -->
+<h3>In Tallgrass Prairie National Preserve</h3>
+<ol class="trails">
+<li data-id="west-branch-trail"><span class="row"><span class="num">1</span> <span class="what"><span class="name">West Branch Trail</span> <span class="surface">mowed grass</span></span> <span class="len">about 1.2 mi</span></span></li>
+<li data-id="palmer-creek-loop"><span class="row"><span class="num">2</span> <span class="what"><span class="name">Palmer Creek Loop</span> <span class="surface">mowed grass</span></span> <span class="len">about 2.3 mi</span></span></li>
+<li data-id="prairie-fire-loop"><span class="row"><span class="num">3</span> <span class="what"><span class="name">Prairie Fire Loop</span> <span class="surface">mowed grass</span></span> <span class="len">about 5.5 mi</span></span></li>
+<li data-id="gas-house-cutoff"><span class="row"><span class="num">4</span> <span class="what"><span class="name">Gas House Cutoff</span> <span class="surface">mowed grass</span></span> <span class="len">about 1.3 mi</span></span></li>
+<li data-id="davis-trail"><span class="row"><span class="num">5</span> <span class="what"><span class="name">Davis Trail</span> <span class="surface">mowed grass</span></span> <span class="len">about 2.3 mi</span></span></li>
+<li data-id="scenic-overlook-trail"><span class="row"><span class="num">6</span> <span class="what"><span class="name">Scenic Overlook Trail</span> <span class="surface">gravel</span></span> <span class="len">about 3.3 mi</span></span></li>
+<li data-id="schoolhouse-spur"><span class="row"><span class="num">7</span> <span class="what"><span class="name">Schoolhouse Spur</span> <span class="surface">mowed grass</span></span> <span class="len">about 0.3 mi</span></span></li>
+<li data-id="southwind-nature-trail"><span class="row"><span class="num">8</span> <span class="what"><span class="name">Southwind Nature Trail</span> </span> <span class="len">about 2.0 mi</span></span></li>
+<li data-id="ranch-legacy-trail"><span class="row"><span class="num">9</span> <span class="what"><span class="name">Ranch Legacy Trail</span> <span class="surface">mowed grass</span></span> <span class="len">about 2.0 mi</span></span></li>
+<li data-id="z-bar-spur"><span class="row"><span class="num">10</span> <span class="what"><span class="name">Z Bar Spur</span> </span> <span class="len">about 0.5 mi</span></span></li>
+<li data-id="fox-creek-trail"><span class="row"><span class="num">11</span> <span class="what"><span class="name">Fox Creek Trail</span> </span> <span class="len">about 4.3 mi</span></span></li>
+<li data-id="crusher-hill-loop"><span class="row"><span class="num">12</span> <span class="what"><span class="name">Crusher Hill Loop</span> <span class="surface">mowed grass</span></span> <span class="len">about 2.2 mi</span></span></li>
+<li data-id="two-section-trail"><span class="row"><span class="num">13</span> <span class="what"><span class="name">Two Section Trail</span> <span class="surface">mowed grass</span></span> <span class="len">about 3.1 mi</span></span></li>
+<li data-id="bottomland-nature-trail"><span class="row"><span class="num">14</span> <span class="what"><span class="name">Bottomland Nature Trail</span> <span class="surface">crushed limestone</span></span> <span class="len">about 1.2 mi</span></span></li>
+<li data-id="lantry-lane"><span class="row"><span class="num">15</span> <span class="what"><span class="name">Lantry Lane</span> <span class="surface">mowed grass</span></span> <span class="len">about 0.3 mi</span></span></li>
+</ol>
+<h3>In and near the towns</h3>
+<ol class="trails">
+<li data-id="community-connection-trail"><span class="row"><span class="num">16</span> <span class="what"><span class="name">Community Connection Trail</span> <span class="surface">concrete in part</span></span> <span class="len">about 0.7 mi</span></span></li>
+<li data-id="chase-county-fitness-trail"><span class="row"><span class="num">17</span> <span class="what"><span class="name">Chase County Fitness Trail</span> </span> <span class="len">about 0.2 mi</span></span></li>
+<li data-id="swope-park-path"><span class="row"><span class="num">18</span> <span class="what"><span class="name">Swope Park Path</span> </span> <span class="len">about 0.3 mi</span></span></li>
+</ol>
+<!-- /list -->
+    <p class="fine">Lengths are measured along the drawn lines, so they can differ from trail signs. Surfaces are shown only where a source gives one.</p>
+    <p class="fine">Community Connection Trail: only the path beside the highway is drawn. The park counts 2 miles from the courthouse in Cottonwood Falls into Strong City.</p>
+  </section>
+</main>
+<footer>
+  <p>Data read on December 29, 2026.</p>
+  <ul>
+    <li><a href="https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Trails/FeatureServer/0">National Park Service public trails</a></li>
+    <li><a href="https://www.nps.gov/tapr/planyourvisit/upload/TAPR_Hiking_Trail_Map_2021_508.pdf">National Park Service hiking trail map, 2021</a></li>
+    <li><a href="https://www.nps.gov/tapr/planyourvisit/nature-trails.htm">National Park Service nature trails page</a></li>
+    <li><a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a></li>
+    <li><a href="https://www.nps.gov/tapr/">Before you go, check the preserve&rsquo;s own page</a></li>
+    <li><a href="mailto:hello@ackly.app">hello@ackly.app</a></li>
+  </ul>
+</footer>
+</body>
+</html>
