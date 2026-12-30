@@ -362,8 +362,8 @@ function checkPlace(lat, lon, site, state, same = false) {
   }
   const hint = site || sites[0];
   if (Math.abs(lon) <= 90 && Math.abs(lat) <= 180) {
-    if (to(lon, lat) <= 100) return { what: 'has latitude and longitude the wrong way round', fix: `Swap the two numbers (latitude ${lon}, longitude ${lat})` };
-    if (to(Math.abs(lon), -Math.abs(lat)) <= 100) return { what: 'has latitude and longitude the wrong way round', fix: `Write latitude ${Math.abs(lon)} and longitude ${-Math.abs(lat)}` };
+    if (to(lon, lat) <= 100) return { what: 'has latitude and longitude in the wrong order', fix: `Swap the two numbers (latitude ${lon}, longitude ${lat})` };
+    if (to(Math.abs(lon), -Math.abs(lat)) <= 100) return { what: 'has latitude and longitude in the wrong order', fix: `Write latitude ${Math.abs(lon)} and longitude ${-Math.abs(lat)}` };
   }
   if (real && (lat < 0 || lon > 0) && to(Math.abs(lat), -Math.abs(lon)) <= 100) return lon > 0 ? { what: 'has a longitude without its minus sign', fix: `Write ${-lon} in place of ${lon}` } : { what: 'has a latitude below zero', fix: `Write ${Math.abs(lat)} in place of ${lat}` };
   if (!real) return { what: `has coordinates that are not a place on earth (${lat}, ${lon})`, fix: hint ? `Write them like ${hint.lat} and ${hint.lon}` : 'Correct them' };
@@ -553,7 +553,7 @@ function checkGrid(grid, state, { today, replace = false, answers = {} } = {}) {
   for (const p of parsed) for (const x of p.own) problems.push({ ...x, text: `${label(x.row)}${p.seen || ''} ${x.what}. ${x.fix}${/, like |if that is the one$/.test(x.fix) ? ',' : ''} and upload again.` });
   const bad = new Set(parsed.filter(p => p.own.length).map(p => p.n));
   // days that come first in some rows make the other dates doubtful too
-  if (problems.some(p => p.col === 'date' && /there is no month/.test(p.what || '')) && real().some(p => p.row.date && +p.row.date.slice(8) <= 12 && p.row.date.slice(8) !== p.row.date.slice(5, 7))) problems.push({ row: null, code: 'file', text: 'Some dates in this file have the day first. Excel may have read the other dates the wrong way round, so look at all of them before you upload again.' });
+  if (problems.some(p => p.col === 'date' && /there is no month/.test(p.what || '')) && real().some(p => p.row.date && +p.row.date.slice(8) <= 12 && p.row.date.slice(8) !== p.row.date.slice(5, 7))) problems.push({ row: null, code: 'file', text: 'Some dates in this file have the day first. Excel may have swapped day and month in the other dates, so look at all of them before you upload again.' });
   if (!grid.where && !total && !left && !human && !problems.length) problems.push({ row: null, code: 'file', text: 'There are headings but no rows below them. Fill in at least one row and upload again.' });
   // stored for a sample and marker of this file, and not in it any more: a corrected file may have taken a row out, or made it 0
   const covers = new Set([...(grid.covers || []), ...parsed.map(p => p.row).filter(r => r.sample !== undefined && r.marker !== undefined)].flatMap(r => [pairOf(r), pairOf({ ...r, marker: NO_MARKER })]));
@@ -920,7 +920,7 @@ function readForm(state, kind, input) {
     if (lat === null || lon === null) return { problem: 'Write the latitude and the longitude as numbers, like 41.3473 and -70.6947.' };
     const near = (a, b) => Math.abs(a) <= 90 && Math.abs(b) <= 180 && (!others.length || others.some(s => miles(a, b, s.lat, s.lon) <= 60));
     if (near(lat, lon)) return { value: { id, name, lat, lon } };
-    if (near(lon, lat)) return { problem: 'Latitude and longitude are the wrong way round. Swap the two numbers.' };
+    if (near(lon, lat)) return { problem: 'Latitude and longitude are in the wrong order. Swap the two numbers.' };
     if (near(lat, -lon)) return { problem: `The longitude needs a minus sign. Write ${-lon}.` };
     return { problem: 'This point is more than 60 miles from your other sites. Check the two numbers.' };
   }

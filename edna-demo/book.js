@@ -247,7 +247,7 @@ function addPlaces(state, list, file, who) {
 }
 function missing(book, set, state, today) {
   const out = [], tell = (at, field, t) => out.push({ at, field, text: t }), open = unknownPlaces(book, set, state), as = aliases(book, set, state);
-  if (![...MARKERS, NO_MARKER].includes(set.marker)) tell(null, 'marker', 'Choose the marker. The lab knows it.');
+  if (![...MARKERS, NO_MARKER].includes(set.marker)) tell(null, 'marker', 'Choose the marker. If you do not know it, choose “I don’t know, ask the lab”.');
   for (const p of farPlaces(book, set)) if (!set.points[p.key]) tell(null, 'points', `Say which point of ${p.name} is right.`);
   for (const p of open) if (!p.same) tell(null, 'same', `Say whether ${p.name} is one of the places you have.`);
   if (open.some(p => p.same === 'new')) tell(null, 'places', 'Add the new places first, or leave their samples out.');
@@ -292,7 +292,7 @@ function check(book, set, state, { today, replace = false, answers = {} } = {}) 
   if (S) {
     const mine = use.filter(s => s.row).map(s => ({ ...s.row, s })), odd = mine.filter(r => r.hidden || r.struck || r.comment || r.colored), taken = [S.id, S.day, S.site, S.lat, S.lon], extra = S.heads.flatMap((v, i) => v && !taken.includes(i) ? [{ i, v }] : []), told = L.remarks(extra, mine);
     const why = r => [told && told.told.get(r.n), r.hidden && 'the row is hidden in Excel', r.struck && 'the row is struck through', r.colored && 'the row has a color that only a few rows have', r.comment && `there is a comment: “${clean(r.comment).slice(0, 80)}”`].filter(Boolean).join(', '), rows = mine.filter(r => odd.includes(r) || (told && told.rows.includes(r.n))), worse = rows.filter(r => odd.includes(r) || told.bad.has(r.n));
-    if (worse.length) leave('said', rows.map(r => r.n), `The sheet ${sheetName(S.name)} says something about ${many(rows.length, 'sample')}: ${listed(rows.map(r => `“${r.s.head}” (row ${r.n}): ${why(r)}`), 4)}. Should we store ${rows.length === 1 ? 'it' : 'them'}? To leave out only some, press “Change the samples”.`, [['keep', rows.length === 1 ? 'Yes, store it' : 'Yes, store all of them'], ['drop', `No, leave out ${listed(worse.map(r => `“${r.s.head}”`), 6)}`]], rows.map(r => `Row ${r.n}, “${r.s.head}”: ${why(r)}`), worse.map(r => r.s.key));
+    if (worse.length) leave('said', rows.map(r => r.n), `The sheet ${sheetName(S.name)} says something about ${many(rows.length, 'sample')}: ${listed(rows.map(r => `“${r.s.head}” (row ${r.n}): ${why(r)}`), 4)}. Should we store ${rows.length === 1 ? 'it' : 'them'}?${rows.length > 1 ? ' To leave out only some, press “Change the samples”.' : ''}`, [['keep', rows.length === 1 ? 'Yes, store it' : 'Yes, store all of them'], ['drop', `No, leave out ${listed(worse.map(r => `“${r.s.head}”`), 6)}`]], rows.map(r => `Row ${r.n}, “${r.s.head}”: ${why(r)}`), worse.map(r => r.s.key));
   }
   const left = use.filter(s => gone.has(s.key)), mine = use.filter(s => !gone.has(s.key));
   // rows and numbers that somebody hid, struck through, colored or commented on

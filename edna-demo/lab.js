@@ -193,7 +193,7 @@ function missing(lab, set, state, today) {
   if (!lab.shape.cols.some(c => c.i === set.species)) say(null, 'species', 'Choose the column with the species names.');
   const used = ROLES.map(k => set[k]).filter(i => i >= 0); if (new Set(used).size < used.length) say(null, 'species', 'Two choices point to the same column. Choose another one.');
   if (ROLES.some(k => set.samples.some(s => s.i === set[k] && !off(s.kind)))) say(null, 'species', 'One of these columns is also in the list of samples. Choose another one, or leave it out below.');
-  if (![...MARKERS, NO_MARKER].includes(set.marker)) say(null, 'marker', 'Choose the marker. The lab knows it.');
+  if (![...MARKERS, NO_MARKER].includes(set.marker)) say(null, 'marker', 'Choose the marker. If you do not know it, choose “I don’t know, ask the lab”.');
   const seen = new Map();
   set.samples.forEach((s, at) => {
     if (!s.kind) { say(at, 'kind', 'Say what this column is. Not a sample? Choose “Leave out”.'); return; }
