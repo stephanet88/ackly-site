@@ -649,7 +649,7 @@ async function runExport() {
     entries.push(['your files/' + name, new Uint8Array(await v.blob.arrayBuffer())]);
   }
   const url = URL.createObjectURL(new Blob(L.zip(entries), { type: 'application/zip' }));
-  const a = h('a', { href: url, download: `curriculum-library-${when.slice(0, 10)}.zip` });
+  const a = h('a', { href: url, download: `curriculum-library-${new Date(when).toLocaleDateString('sv-SE')}.zip` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
   note('Exported', 'Everything', 'All subjects'); say('Your download is ready. It holds the standards, the file list and the tags.');
 }

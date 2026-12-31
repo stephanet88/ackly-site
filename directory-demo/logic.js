@@ -145,7 +145,7 @@ globalThis.Logic = (() => {
     item.status = ok ? 'approved' : 'refused';
     if (ok && item.kind !== 'report') {
       const l = store.listings.find(x => x.id === item.listingId);
-      Object.assign(l, structuredClone(item.after), { checked: new Date(at).toISOString().slice(0, 7) });
+      Object.assign(l, structuredClone(item.after), { checked: new Date(at).toLocaleDateString('sv-SE').slice(0, 7) });
     }
     const action = item.kind === 'report' ? (ok ? 'reportDone' : 'reportClosed') : ok ? 'approved' : 'refused';
     record(store, role, action, item.listingId, { fields: Object.keys(item.after) }, at);
@@ -270,7 +270,7 @@ globalThis.Logic = (() => {
 
   function importListings(store, role, good, at = Date.now()) {
     need(role, 'import');
-    for (const { line, ...l } of good) store.listings.push({ ...l, id: 'i' + store.next++, addressHidden: !l.address, checked: new Date(at).toISOString().slice(0, 7) });
+    for (const { line, ...l } of good) store.listings.push({ ...l, id: 'i' + store.next++, addressHidden: !l.address, checked: new Date(at).toLocaleDateString('sv-SE').slice(0, 7) });
     record(store, role, 'imported', '', { text: String(good.length) }, at);
   }
 
