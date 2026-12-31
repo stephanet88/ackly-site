@@ -87,7 +87,7 @@ def look(width, names, out=None):
 def main(out=None):
     pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if "node_modules" not in p.parts and ".git" not in p.parts
                    and (p.relative_to(ROOT).parts[0] != "code-ape" or p.parent.name in APE_SAMPLE | {"code-ape"}))
-    with concurrent.futures.ProcessPoolExecutor(4) as pool:
+    with concurrent.futures.ProcessPoolExecutor(1) as pool:
         found = [x for f in [pool.submit(look, w, pages[i::2], out) for w in (390, 1280) for i in (0, 1)] for x in f.result()]
     print(*found, f"{len(pages)} pages, {len(found)} problems", sep="\n")
     return 1 if found else 0
