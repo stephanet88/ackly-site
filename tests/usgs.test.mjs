@@ -79,11 +79,12 @@ check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parame
   API + "latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=50000",
   ["USGS-", "value as text", "limit and next", "UTC"]);
 check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&period=P1D", "mapped",
-  API + "continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&datetime=2026-12-22T12:00:00Z/2026-12-23T12:00:00Z&limit=50000",
-  ["period=P1D becomes an explicit datetime range in UTC", "three years"]);
-check("https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=01646500&parameterCd=00060&startDT=2026-12-20&endDT=2026-12-21", "mapped",
-  API + "continuous/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&datetime=2026-12-20/2026-12-21&limit=50000",
-  ["no RDB", "CSV"]);
+  API + "continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&time=P1D&limit=50000",
+  ["period=P1D becomes time=P1D, so it still counts back from now", "three years"]);
+// live 1 Jan 2027: the old link gave 575 rows, both days whole, in local time. Bare dates on the new one stop at 00:00 UTC of the last day
+check("https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=01646500&parameterCd=00060&startDT=2026-12-20&endDT=2026-12-21", "partial",
+  API + "continuous/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&datetime=2026-12-20T00:00:00Z/2026-12-21T23:59:59Z&limit=50000",
+  ["no RDB", "CSV", "local time at the site", "shift the hours"]);
 check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500,01638500&parameterCd=00060,00065&startDT=2026-12-22T00:00:00-05:00&endDT=2026-12-22T02:00:00-05:00", "mapped",
   API + "continuous/items?f=json&monitoring_location_id=USGS-01646500,USGS-01638500&parameter_code=00060,00065&datetime=2026-12-22T05:00:00Z/2026-12-22T07:00:00Z&limit=50000",
   ["one parameter or several comma-separated", "UTC"]);
@@ -96,9 +97,11 @@ check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parame
   API + "latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=50000");
 check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&modifiedSince=P7D&agencyCd=USGS", "mapped",
   API + "latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&last_modified=P7D&agency_code=USGS&limit=50000");
-check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&startDT=2026-12-22T10:00&endDT=2026-12-22T11:00", "mapped",
+check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&startDT=2026-12-22T10:00&endDT=2026-12-22T11:00", "partial",
   API + "continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&datetime=2026-12-22T10:00:00Z/2026-12-22T11:00:00Z&limit=50000",
-  ["site local", "check the hours"]);
+  ["local time at the site", "shift the hours"]);
+check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&agencyCd=MB&period=P2W", "mapped",
+  API + "continuous/items?f=json&monitoring_location_id=MB-01646500&parameter_code=00060&time=P14D&agency_code=MB&limit=50000", ["adds MB- in front"]);
 check("https://waterservices.usgs.gov/nwis/iv/?format=waterml,2.0&sites=01646500&parameterCd=00060", "partial",
   API + "latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=50000",
   ["WaterML has no direct replacement", "JSON"]);
@@ -120,8 +123,8 @@ check("https://waterservices.usgs.gov/nwis/dv?format=json&parameterCd=00060&star
 check("http://waterservices.usgs.gov/nwis/dv/?format=waterml,1.1&sites=10163000&parameterCd=00060", "partial",
   API + "latest-daily/items?f=json&monitoring_location_id=USGS-10163000&parameter_code=00060&limit=50000");
 check("https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500&parameterCd=00060&statCd=00003&period=P7D", "mapped",
-  API + "daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2026-12-16/2026-12-23&limit=50000",
-  ["period=P7D becomes explicit dates"]);
+  API + "daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&time=P7D&limit=50000",
+  ["period=P7D becomes time=P7D, so it still counts back from now"]);
 check("https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=01646500&parameterCd=00060&statCd=00001,00003&startDT=2026-12-01&endDT=2026-12-02", "mapped",
   API + "daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00001,00003&datetime=2026-12-01/2026-12-02&limit=50000",
   ["no RDB", "CSV"]);
@@ -129,6 +132,8 @@ check("https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500&parame
   API + "latest-daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&limit=50000");
 check("https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500&parameterCd=00060&statCd=00003&startDT=2020-01-01&endDT=2026-12-23", "mapped",
   API + "daily/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2020-01-01/2026-12-23&limit=50000");
+
+check("https://waterservices.usgs.gov/nwis/dv/?format=json&bBox=-77.3,38.9,-77.0,39.1&parameterCd=00060", "none", null, ["monitoring-locations first", "also takes bbox"]);
 
 // 21-27. WaterServices /nwis/site
 check("https://waterservices.usgs.gov/nwis/site/?format=rdb&sites=01646500", "mapped",
@@ -159,14 +164,16 @@ check("https://waterservices.usgs.gov/nwis/site/?format=json&sites=01646500&site
 }
 
 // 30-33. /nwis/gwlevels
-check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201", "mapped",
+check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201", "partial",
   API + "field-measurements/items?f=json&monitoring_location_id=USGS-375907091432201&limit=50000",
-  ["one row per field measurement", "add dates"]);
-check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201&startDT=2020-01-01&endDT=2020-12-31", "mapped",
+  ["one row per field measurement", "add dates", "streamflow and gage height"]);
+check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201&parameterCd=72019", "mapped",
+  API + "field-measurements/items?f=json&monitoring_location_id=USGS-375907091432201&parameter_code=72019&limit=50000");
+check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201&startDT=2020-01-01&endDT=2020-12-31", "partial",
   API + "field-measurements/items?f=json&monitoring_location_id=USGS-375907091432201&datetime=2020-01-01/2020-12-31&limit=50000");
-check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201&period=P30D", "mapped",
-  API + "field-measurements/items?f=json&monitoring_location_id=USGS-375907091432201&datetime=2026-11-23T12:00:00Z/2026-12-23T12:00:00Z&limit=50000",
-  ["period=P30D becomes an explicit datetime range in UTC"]);
+check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&sites=375907091432201&period=P30D", "partial",
+  API + "field-measurements/items?f=json&monitoring_location_id=USGS-375907091432201&time=P30D&limit=50000",
+  ["period=P30D becomes time=P30D"]);
 check("https://waterservices.usgs.gov/nwis/gwlevels/?format=json&parameterCd=72019", "none", null, ["no direct replacement"]);
 
 // 34-40. NWISWeb /measurements and peaks
@@ -201,8 +208,10 @@ check("https://waterdata.usgs.gov/nwis/peak/", "none", null, ["no direct replace
   const r = check("https://waterdata.usgs.gov/nwis/uv?cb_00060=on&cb_00065=on&site_no=01646500&begin_date=2026-12-20&end_date=2026-12-21&format=rdb", "partial",
     "https://waterdata.usgs.gov/monitoring-location/USGS-01646500",
     ["monitoring location page", "one parameter or several"]);
-  assert.equal(r.links[1].url, API + "continuous/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060,00065&datetime=2026-12-20/2026-12-21&limit=50000");
+  assert.equal(r.links[1].url, API + "continuous/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060,00065&datetime=2026-12-20T00:00:00Z/2026-12-21T23:59:59Z&limit=50000");
 }
+check("https://waterdata.usgs.gov/nwis/dv?cb_00060=on&format=rdb&site_no=01646500&period=7", "partial",
+  API + "daily/items?f=csv&monitoring_location_id=USGS-01646500&parameter_code=00060&time=P7D&limit=50000");
 check("https://waterdata.usgs.gov/nwis/uv?site_no=01646500,01638500", "none", null, ["no direct replacement", "multi-site"]);
 // Public GitHub template with a real site: Smith-synapsis-ai/lab-p013-usgs-waterservices-2027/data/packages/pypi-hydrodatasource.json
 check("https://waterdata.usgs.gov/nwis/dv?cb_00060=on&format=rdb&site_no=01646500&begin_date=2026-12-01&end_date=2026-12-02", "partial",
@@ -224,6 +233,21 @@ check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=bad!site", "non
 check("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&period=P1M", "partial",
   API + "latest-continuous/items?f=json&monitoring_location_id=USGS-01646500&limit=50000",
   ["period=P1M has no direct replacement"]);
+
+// A link glued together from pieces: what we read is only its first part, so it is never "ready"
+{
+  const head = "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500";
+  const whole = head + "&parameterCd=00060";
+  const status = (code) => conv.convertText(code).map((r) => r.status).join();
+  for (const code of [
+    `const u = "${head}" +\n  "&parameterCd=00060";`, `$u = '${head}' . '&parameterCd=' . $code;`, `$u = '${head}'\n  . '&parameterCd=00060';`,
+    `u = ("${head}"\n     "&parameterCd=00060")`, `u = ("${head}"\n     f"&parameterCd={code}")`, `url <- paste0("${head}", "&parameterCd=", code)`,
+    `fetch("${whole}&period=" + period)`, `${head}&parame\nterCd=00060`,
+  ]) assert.equal(status(code), "partial", code);
+  for (const code of [`const u = "${whole}";\nconst v = "x";`, `["${whole}", "${whole}&period=P1D"]`, `${whole}\n&nbsp;`, `<a href="${whole}">old</a>`, `"${whole}",\n"${head}"`])
+    assert.ok(!status(code).includes("partial"), `${code} ${status(code)}`);
+  assert.match(conv.convertText(`"${head}" + x`)[0].sentence, /paste the whole link in one piece/);
+}
 
 // 50+. Text extraction: multiple links, &amp;, duplicates, punctuation, HTML, 1 MB speed.
 {

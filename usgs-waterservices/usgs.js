@@ -47,6 +47,20 @@
     return u;
   }
 
+  // "...?sites=1" + "&parameterCd=2": what was read is only the first part of the link.
+  function isCut(url, after, next) {
+    return /[&?][A-Za-z_]+=?$/.test(url) ||
+      /^["'`]\s*(?:\+|\.\s*["'$(]|,\s*["'`]&)/.test(after) ||
+      (/^["'`]?\s*[+.,\\]?\s*$/.test(after) && /^\s*[+.]?\s*[A-Za-z]?["'`]&/.test(next || ""));
+  }
+
+  function markCut(r) {
+    if (!r.links.length) return r;
+    r.status = "partial";
+    r.sentence += " Your code adds more after this part, so paste the whole link in one piece.";
+    return r;
+  }
+
   function extractLinks(text) {
     text = String(text == null ? "" : text);
     var re = /https?:\/\/[^\s<>"'`]+/gi;
@@ -59,6 +73,8 @@
         order.push(seen[url]);
       }
       seen[url].count++;
+      var tail = text.slice(m.index + m[0].length, m.index + m[0].length + 300).split(/\r?\n/);
+      if (isCut(url, tail[0], tail[1])) seen[url].cut = true;
     }
     return order;
   }
@@ -143,8 +159,8 @@
     return out;
   }
 
-  function normaliseDates(startRaw, endRaw, periodRaw, daily, now) {
-    var res = { start: "", end: "", period: "", notes: [], unsupported: [], rangeGiven: false, naive: false };
+  function normaliseDates(startRaw, endRaw, periodRaw, daily) {
+    var res = { start: "", end: "", period: "", notes: [], unsupported: [], naive: false };
     startRaw = String(startRaw || "").trim();
     endRaw = String(endRaw || "").trim();
     periodRaw = String(periodRaw || "").trim();
@@ -167,35 +183,30 @@
     }
 
     if (startRaw || endRaw) {
-      res.rangeGiven = true;
       res.start = oneDate(startRaw);
       res.end = oneDate(endRaw);
       if (startRaw && !res.start) res.unsupported.push("startDT");
       if (endRaw && !res.end) res.unsupported.push("endDT");
       if (!startRaw && endRaw) res.notes.push("the old link needs startDT with endDT, so the new link has an open start");
     } else if (periodRaw) {
-      var ms = durationMs(periodRaw);
-      if (ms === null) {
+      if (durationMs(periodRaw) === null) {
         res.unsupported.push("period=" + periodRaw);
       } else {
-        res.rangeGiven = true;
-        var endD = new Date(now.getTime());
-        var startD = new Date(now.getTime() - ms);
-        if (daily) {
-          res.start = startD.toISOString().slice(0, 10);
-          res.end = endD.toISOString().slice(0, 10);
-        } else {
-          res.start = toUtcIso(startD);
-          res.end = toUtcIso(endD);
-        }
-        res.period = periodRaw;
-        res.notes.push("period=" + periodRaw + " becomes " + (daily ? "explicit dates" : "an explicit datetime range in UTC"));
+        // time=P7D counts back from now on every request, datetime takes dates only (both tried live 1 Jan 2027)
+        res.period = periodRaw.toUpperCase().replace(/^P(\d+)W$/, function (_, w) { return "P" + w * 7 + "D"; });
+        res.notes.push("period=" + periodRaw + " becomes time=" + res.period + ", so it still counts back from now");
       }
     }
 
     if (daily && res.start && res.start.indexOf("T") !== -1) res.start = res.start.slice(0, 10);
     if (daily && res.end && res.end.indexOf("T") !== -1) res.end = res.end.slice(0, 10);
     return res;
+  }
+
+  // A date without a time meant the whole day at the site. The new continuous endpoint reads it as midnight UTC.
+  function wholeDays(d) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d.start)) { d.start += "T00:00:00Z"; d.naive = true; }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d.end)) { d.end += "T23:59:59Z"; d.naive = true; }
   }
 
   function toUtcIso(d) {
@@ -313,24 +324,26 @@
     if (fmtInfo.partial) clauses.push(fmtInfo.partial);
   }
 
-  function dateRangeParam(d) {
-    if (!d.start && !d.end) return "";
-    if (d.start && d.end) return d.start + "/" + d.end;
-    if (d.start) return d.start + "/..";
-    return "../" + d.end;
+  function datePair(d) {
+    if (d.period) return ["time", d.period];
+    return ["datetime", (d.start || "..") + "/" + (d.end || "..")];
   }
 
   function dateClauses(d, continuous) {
     var list = [];
     if (d.start || d.end) {
       var isDaily = /^\d{4}-\d{2}-\d{2}$/.test(d.start || d.end);
-      if (isDaily && !d.period) list.push("dates stay calendar dates and timestamps are in UTC");
+      if (isDaily) list.push("dates stay calendar dates and timestamps are in UTC");
       else list.push("dates and times are in UTC");
-      if (d.naive) list.push("old times without an offset were site local, so check the hours");
+      if (d.naive) list.push("the old link meant local time at the site and the new one reads UTC, so shift the hours");
       if (continuous && d.start && d.end && /^\d{4}-\d{2}-\d{2}T/.test(d.start)) {
         var days = (new Date(d.end).getTime() - new Date(d.start).getTime()) / 86400000;
         if (days > MAX_CONTINUOUS_DAYS) list.push("continuous allows only 3 years per request, so split this range");
       }
+    }
+    if (d.period) {
+      list.push("times are in UTC");
+      if (continuous && durationMs(d.period) / 86400000 > MAX_CONTINUOUS_DAYS) list.push("continuous allows only 3 years per request, so split this range");
     }
     d.notes.forEach(function (n) { if (list.indexOf(n) === -1) list.push(n); });
     return list;
@@ -344,11 +357,11 @@
     return list;
   }
 
-  function convertIvDv(old, q, u, isDv, now) {
+  function convertIvDv(old, q, u, isDv) {
     var service = isDv ? "dv" : "iv";
     var agency = param(q, ["agencycd", "agency_code"]);
     var rawSites = param(q, ["sites", "site", "location"]);
-    var sites = siteList(rawSites, "");
+    var sites = siteList(rawSites, agency);
     var rawParams = param(q, ["parametercd", "parametercds", "variable", "variables", "var", "vars", "parmcd", "parameter_code"]);
     var rawStat = isDv ? param(q, ["statcd", "statisticcd", "statistic_id"]) : "";
     var startRaw = param(q, ["startdt", "start_dt"]);
@@ -377,16 +390,18 @@
     }
     if (!sites.ids.length) {
       if (Object.keys(q).some(function (k) { return /^(statecd|huc|hucs|bbox|countycd|countycds)$/.test(k); })) {
-        return noReplacement(old, SERVICE_NAMES[service], "We found no direct replacement for the area filter in this old link; the guide says to query monitoring-locations first and pass the monitoring location IDs.");
+        return noReplacement(old, SERVICE_NAMES[service], "We found no direct replacement for the area filter in this old link; the guide says to query monitoring-locations first and pass the monitoring location IDs." +
+          (isDv && q.bbox ? " For a bBox, the guide says the new daily endpoint also takes bbox." : ""));
       }
       return noReplacement(old, SERVICE_NAMES[service], "We found no direct replacement for this old link because it has no site number that can be converted.");
     }
 
     var fmt = formatChoice(fmtRaw, "json");
     var fmtNote = fmt.f;
-    var dates = normaliseDates(startRaw, endRaw, periodRaw, isDv, now);
+    var dates = normaliseDates(startRaw, endRaw, periodRaw, isDv);
+    if (!isDv) wholeDays(dates);
     unsupported = unsupported.concat(dates.unsupported);
-    var hasDates = !!(dates.start || dates.end);
+    var hasDates = !!(dates.start || dates.end || dates.period);
 
     var collection;
     if (isDv) collection = hasDates ? "daily" : "latest-daily";
@@ -402,15 +417,15 @@
       var slist = String(rawStat).split(",").map(function (s) { return s.trim(); }).filter(Boolean);
       if (slist.length && slist[0].toLowerCase() !== "all") pairs.push(["statistic_id", slist.join(",")]);
     }
-    if (hasDates) pairs.push(["datetime", dateRangeParam(dates)]);
+    if (hasDates) pairs.push(datePair(dates));
     if (modified) pairs.push(["last_modified", modified]);
     if (agency) pairs.push(["agency_code", agency.toUpperCase()]);
     pairs.push(["limit", LIMIT]);
 
     var url = buildApiUrl(collection, pairs);
     var clauses = [];
-    var siteClause = "adds USGS- in front of the site number";
-    var dcl = dateClauses(dates, rangeIsLong(dates));
+    var siteClause = "adds " + (agency || "USGS").toUpperCase() + "- in front of the site number";
+    var dcl = dateClauses(dates, !isDv);
     var dateText = dcl.join("; ");
     if (!dateText) dateText = "reads times in UTC";
     var formatNote = fmt.note;
@@ -428,24 +443,18 @@
     if (isDv && !hasDates && rawStat) clauses.push("the statistic code stays statistic_id");
     if (isDv && hasDates && rawStat && rawStat.toLowerCase() !== "all") clauses.push("the statistic code stays statistic_id");
     if (!isDv && hasDates) clauses.push("the new link keeps within three years per request");
-    var status = (fmt.partial || unsupported.length || dates.unsupported.length || dates.notes.some(function (n) { return /open start/.test(n); })) ? "partial" : "mapped";
+    var status = (fmt.partial || unsupported.length || dates.naive || dates.notes.some(function (n) { return /open start/.test(n); })) ? "partial" : "mapped";
     var sentence = joinSentence("The new " + collection + " link", clauses);
     return makeConverted(old, SERVICE_NAMES[service], [{ label: "New link", url: url }], sentence, status);
   }
 
-  function rangeIsLong(dates) {
-    if (!dates.start || !dates.end) return false;
-    if (dates.start.indexOf("T") === -1 || dates.end.indexOf("T") === -1) return false;
-    return (new Date(dates.end).getTime() - new Date(dates.start).getTime()) / 86400000 > MAX_CONTINUOUS_DAYS;
-  }
-
-  function convertSite(old, q, u, now) {
+  function convertSite(old, q, u) {
     var rawSites = param(q, ["sites", "site", "location"]);
-    var sites = siteList(rawSites, "");
+    var agency = param(q, ["agencycd", "agency_code"]);
+    var sites = siteList(rawSites, agency);
     var fmtRaw = param(q, ["format"]);
     var seriesRaw = param(q, ["seriescatalogoutput", "seriescatalog"]);
     var outputRaw = param(q, ["outputdatatypecd"]);
-    var agency = param(q, ["agencycd", "agency_code"]);
     var service = "site";
     var isSeries = (seriesRaw && /^true$/i.test(seriesRaw.trim())) || !!outputRaw;
 
@@ -481,13 +490,11 @@
     if (agency && !isSeries) pairs.push(["agency_code", agency.toUpperCase()]);
     pairs.push(["limit", LIMIT]);
     var url = buildApiUrl(collection, pairs);
-    var clauses = [];
+    var clauses = ["adds " + (agency || "USGS").toUpperCase() + "- in front of the site number"];
     if (!isSeries) {
-      clauses.push("adds USGS- in front of the site number");
       clauses.push("returns the same site fields under new names");
       clauses.push("pages with limit and next");
     } else {
-      clauses.push("adds USGS- in front of the site number");
       clauses.push("returns period of record information per time series");
       clauses.push("water quality period of record and site visits have no direct replacement found on this endpoint");
       clauses.push("pages with limit and next");
@@ -507,15 +514,15 @@
       GUIDE, [{ label: "Statistics API documentation", url: STATS_DOCS }], "none");
   }
 
-  function convertGwlevels(old, q, u, now) {
+  function convertGwlevels(old, q, u) {
     var rawSites = param(q, ["sites", "site", "location"]);
-    var sites = siteList(rawSites, "");
+    var agency = param(q, ["agencycd", "agency_code"]);
+    var sites = siteList(rawSites, agency);
     var rawParams = param(q, ["parametercd", "parametercds", "variable", "variables", "var", "vars", "parmcd", "parameter_code"]);
     var startRaw = param(q, ["startdt", "start_dt"]);
     var endRaw = param(q, ["enddt", "end_dt"]);
     var periodRaw = param(q, ["period"]);
     var fmtRaw = param(q, ["format"]);
-    var agency = param(q, ["agencycd", "agency_code"]);
     var modified = param(q, ["modifiedsince", "modified_since"]);
     var recognised = ["sites", "site", "location", "parametercd", "parametercds", "variable", "variables", "var", "vars", "parmcd", "parameter_code",
       "startdt", "start_dt", "enddt", "end_dt", "period", "format", "agencycd", "agency_code", "modifiedsince", "modified_since", "indent"];
@@ -536,21 +543,22 @@
       return noReplacement(old, SERVICE_NAMES.gwlevels, "We found no direct replacement for this old link because it has no site number that can be converted.");
     }
     var fmt = formatChoice(fmtRaw, "json");
-    var dates = normaliseDates(startRaw, endRaw, periodRaw, false, now);
+    var dates = normaliseDates(startRaw, endRaw, periodRaw, false);
     unsupported = unsupported.concat(dates.unsupported);
     var pairs = [["f", fmt.f], ["monitoring_location_id", sites.ids.join(",")]];
     if (rawParams) {
       var plist = String(rawParams).split(",").map(function (s) { return s.trim(); }).filter(Boolean);
       if (plist.length) pairs.push(["parameter_code", plist.join(",")]);
     }
-    if (dates.start || dates.end) pairs.push(["datetime", dateRangeParam(dates)]);
+    var hasDates = !!(dates.start || dates.end || dates.period);
+    if (hasDates) pairs.push(datePair(dates));
     if (modified) pairs.push(["last_modified", modified]);
     if (agency) pairs.push(["agency_code", agency.toUpperCase()]);
     pairs.push(["limit", LIMIT]);
     var url = buildApiUrl("field-measurements", pairs);
     var dcl = dateClauses(dates, true);
     var clauses = baseDataClauses({
-      site: "adds USGS- in front of the site number",
+      site: "adds " + (agency || "USGS").toUpperCase() + "- in front of the site number",
       multi: "takes one parameter or several comma-separated parameters in one request",
       dates: dcl.length ? dcl.join("; ") : "reads times in UTC",
       serviceClause: "returns one row per field measurement instead of the latest level per site",
@@ -558,13 +566,14 @@
       formatPartial: fmt.partial,
       unsupported: unsupportedClause(unsupported)
     });
-    if (!dates.start && !dates.end) clauses.push("add dates to keep the request small");
-    var status = (fmt.partial || unsupported.length) ? "partial" : "mapped";
+    if (!rawParams) clauses.push("returns streamflow and gage height measurements too, so add the parameter_code of the groundwater level you need");
+    if (!hasDates) clauses.push("add dates to keep the request small");
+    var status = (fmt.partial || unsupported.length || dates.naive || !rawParams) ? "partial" : "mapped";
     return makeConverted(old, SERVICE_NAMES.gwlevels, [{ label: "New link", url: url }],
       joinSentence("The new field-measurements link", clauses), status);
   }
 
-  function convertMeasurements(old, q, u, now) {
+  function convertMeasurements(old, q, u) {
     var rawSites = param(q, ["site_no", "site", "sites", "search_site_no", "multiple_site_no", "site_id"]);
     var agency = param(q, ["agency_cd", "agencycd", "agency_code"]);
     var sites = siteList(rawSites, agency);
@@ -585,8 +594,8 @@
     var pairs = [["f", fmt.f], ["monitoring_location_id", sites.ids.join(",")]];
     var startRaw = param(q, ["start_dt", "startdt", "begin_date"]);
     var endRaw = param(q, ["end_dt", "enddt", "end_date"]);
-    var dates = normaliseDates(startRaw, endRaw, "", false, now);
-    if (dates.start || dates.end) pairs.push(["datetime", dateRangeParam(dates)]);
+    var dates = normaliseDates(startRaw, endRaw, "", false);
+    if (dates.start || dates.end) pairs.push(datePair(dates));
     pairs.push(["limit", LIMIT]);
     var url = buildApiUrl("field-measurements", pairs);
     var clauses = baseDataClauses({
@@ -603,7 +612,7 @@
       joinSentence("The new field-measurements link", clauses), status);
   }
 
-  function convertPeaks(old, q, u, now) {
+  function convertPeaks(old, q, u) {
     var rawSites = param(q, ["site_no", "site", "sites", "search_site_no", "multiple_site_no"]);
     var agency = param(q, ["agency_cd", "agencycd", "agency_code"]);
     var sites = siteList(rawSites, agency);
@@ -650,7 +659,7 @@
     return out;
   }
 
-  function convertNwisPage(old, q, u, path, now) {
+  function convertNwisPage(old, q, u, path) {
     var service = "nwis-" + path;
     if (path === "inventory") {
       return noReplacement(old, SERVICE_NAMES["nwis-inventory"],
@@ -662,8 +671,8 @@
         "We found no direct replacement for the old graph image link; USGS points to graphs on the monitoring location page.",
         GUIDE);
     }
-    if (path === "measurements") return convertMeasurements(old, q, u, now);
-    if (path === "peak") return convertPeaks(old, q, u, now);
+    if (path === "measurements") return convertMeasurements(old, q, u);
+    if (path === "peak") return convertPeaks(old, q, u);
 
     var rawSites = param(q, ["site_no", "site", "sites", "search_site_no", "multiple_site_no", "site_id"]);
     var agency = param(q, ["agency_cd", "agencycd", "agency_code"]);
@@ -676,7 +685,7 @@
     }
     var startRaw = param(q, ["begin_date", "startdt", "start_dt", "start_date"]);
     var endRaw = param(q, ["end_date", "enddt", "end_dt", "end_date"]);
-    var periodRaw = param(q, ["period"]);
+    var periodRaw = param(q, ["period"]).replace(/^(\d+)$/, "P$1D"); // these pages counted in days: period=7
     var recognised = ["site_no", "site", "sites", "search_site_no", "multiple_site_no", "site_id", "agency_cd", "agencycd", "agency_code",
       "format", "indent", "begin_date", "startdt", "start_dt", "start_date", "end_date", "enddt", "end_dt", "period",
       "parametercd", "parameter_cds", "parm_cd", "parameter_code"];
@@ -701,9 +710,10 @@
     }
 
     var fmt = formatChoice(fmtRaw, "json");
-    var dates = normaliseDates(startRaw, endRaw, periodRaw, path === "dv", now);
+    var dates = normaliseDates(startRaw, endRaw, periodRaw, path === "dv");
+    if (path === "uv") wholeDays(dates);
     unsupported = unsupported.concat(dates.unsupported);
-    var hasDates = !!(dates.start || dates.end);
+    var hasDates = !!(dates.start || dates.end || dates.period);
     var links = [];
     if (path === "uv") {
       links.push({ label: "New page", url: "https://waterdata.usgs.gov/monitoring-location/" + sites.ids[0] });
@@ -713,7 +723,7 @@
     else collection = hasDates ? "continuous" : "latest-continuous";
     var pairs = [["f", fmt.f], ["monitoring_location_id", sites.ids.join(",")]];
     if (params.length) pairs.push(["parameter_code", params.join(",")]);
-    if (hasDates) pairs.push(["datetime", dateRangeParam(dates)]);
+    if (hasDates) pairs.push(datePair(dates));
     pairs.push(["limit", LIMIT]);
     var apiUrl = buildApiUrl(collection, pairs);
     links.push({ label: "New API link", url: apiUrl });
@@ -729,15 +739,11 @@
     var lead = path === "uv"
       ? "The old page redirects to the monitoring location page, and the new " + collection + " link"
       : "The old NWISWeb page is retired, and the new " + collection + " link";
-    var status = (fmt.partial || unsupported.length) ? "partial" : "partial";
     return makeConverted(old, SERVICE_NAMES["nwis-" + path], links,
-      joinSentence(lead, clauses), status);
+      joinSentence(lead, clauses), "partial");
   }
 
-  function convertLink(raw, opts) {
-    opts = opts || {};
-    var now = opts.now ? new Date(opts.now) : new Date();
-    if (isNaN(now.getTime())) now = new Date();
+  function convertLink(raw) {
     var old = String(raw == null ? "" : raw).trim();
     if (!old) return { old: old, service: "", status: "error", links: [], extraLinks: [], sentence: "No link was pasted.", guideUrl: GUIDE, tryable: false, tryUrl: "" };
     var cleaned = decodeEntities(old);
@@ -759,21 +765,21 @@
     var q = parseQuery(u);
     var res = null;
     if (hostKey === "ws") {
-      if (path === "/nwis/iv") res = convertIvDv(cleaned, q, u, false, now);
-      else if (path === "/nwis/dv") res = convertIvDv(cleaned, q, u, true, now);
-      else if (path === "/nwis/site") res = convertSite(cleaned, q, u, now);
+      if (path === "/nwis/iv") res = convertIvDv(cleaned, q, u, false);
+      else if (path === "/nwis/dv") res = convertIvDv(cleaned, q, u, true);
+      else if (path === "/nwis/site") res = convertSite(cleaned, q, u);
       else if (path === "/nwis/stat" || path === "/nwis/stats") res = convertStat(cleaned, q);
-      else if (path === "/nwis/gwlevels") res = convertGwlevels(cleaned, q, u, now);
-      else if (path === "/nwis/peak" || path === "/nwis/peaks") res = convertPeaks(cleaned, q, u, now);
-      else if (path === "/nwis/measurements") res = convertMeasurements(cleaned, q, u, now);
+      else if (path === "/nwis/gwlevels") res = convertGwlevels(cleaned, q, u);
+      else if (path === "/nwis/peak" || path === "/nwis/peaks") res = convertPeaks(cleaned, q, u);
+      else if (path === "/nwis/measurements") res = convertMeasurements(cleaned, q, u);
       else if (path === "/" || path === "/nwis") res = noReplacement(cleaned, "WaterServices home", "We found no direct replacement for the old WaterServices home page; use the new OGC API collections instead.");
     } else {
-      if (path === "/nwis/uv") res = convertNwisPage(cleaned, q, u, "uv", now);
-      else if (path === "/nwis/dv") res = convertNwisPage(cleaned, q, u, "dv", now);
-      else if (path === "/nwis/inventory") res = convertNwisPage(cleaned, q, u, "inventory", now);
-      else if (path === "/nwis/measurements" || path === "/measurements") res = convertNwisPage(cleaned, q, u, "measurements", now);
-      else if (path === "/nwis/peak" || path === "/nwis/peaks" || path === "/usa/nwis/peak" || path === "/usa/nwis/peaks") res = convertNwisPage(cleaned, q, u, "peak", now);
-      else if (path === "/nwisweb/graph") res = convertNwisPage(cleaned, q, u, "graph", now);
+      if (path === "/nwis/uv") res = convertNwisPage(cleaned, q, u, "uv");
+      else if (path === "/nwis/dv") res = convertNwisPage(cleaned, q, u, "dv");
+      else if (path === "/nwis/inventory") res = convertNwisPage(cleaned, q, u, "inventory");
+      else if (path === "/nwis/measurements" || path === "/measurements") res = convertNwisPage(cleaned, q, u, "measurements");
+      else if (path === "/nwis/peak" || path === "/nwis/peaks" || path === "/usa/nwis/peak" || path === "/usa/nwis/peaks") res = convertNwisPage(cleaned, q, u, "peak");
+      else if (path === "/nwisweb/graph") res = convertNwisPage(cleaned, q, u, "graph");
       else if (path === "/" || path === "/nwis") res = noReplacement(cleaned, "NWISWeb home", "We found no direct replacement for the old NWISWeb home page; USGS says to use the monitoring location page or the new API.", GUIDE, [{ label: "USGS NWISWeb Campaign 3 blog", url: CAMPAIGN_DOCS }]);
     }
     if (!res) {
@@ -783,12 +789,12 @@
     return res;
   }
 
-  function convertText(text, opts) {
+  function convertText(text) {
     var links = extractLinks(text);
     return links.map(function (item) {
-      var r = convertLink(item.url, opts);
+      var r = convertLink(item.url);
       r.count = item.count;
-      return r;
+      return item.cut ? markCut(r) : r;
     });
   }
 
