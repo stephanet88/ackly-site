@@ -464,7 +464,7 @@ QUESTIONS_FR = [
     {
         "id": "micro-entrepreneur",
         "q": "Les micro-entrepreneurs sont-ils concernés ?",
-        "a": "Oui : toutes les unités inscrites au répertoire Sirene, y compris les micro-entrepreneurs, reçoivent un nouveau code APE au 1er janvier 2027, automatiquement et sans droit ni obligation supplémentaire par rapport à l'ancien code. "
+        "a": "Oui : toutes les unités actives du répertoire Sirene, y compris les micro-entrepreneurs, sauf celles en sommeil, reçoivent un nouveau code APE au 1er janvier 2027, automatiquement et sans droit ni obligation supplémentaire par rapport à l'ancien code. "
              "Vous pouvez vérifier votre code sur sirene.gouv.fr avec votre SIREN. "
              "Aucune page officielle spécifique ne prévoit de changement de cotisations ou de régime du seul fait de ce nouveau code ; le code APE est statistique et n'a pas de valeur juridique.",
         "sources": [("Insee, communiqué du 14 janvier 2026", COMM, "14 janvier 2026"),
@@ -473,7 +473,7 @@ QUESTIONS_FR = [
     {
         "id": "sci",
         "q": "Les SCI sont-elles concernées, et quel sera leur nouveau code ?",
-        "a": "Oui : toutes les unités légales actives du répertoire Sirene, dont les SCI immatriculées, ont un nouveau code APE depuis le 1er janvier 2027. "
+        "a": "Oui : toutes les unités légales actives du répertoire Sirene, dont les SCI immatriculées, sauf celles en sommeil, ont un nouveau code APE depuis le 1er janvier 2027. "
              "Dans la table officielle, 68.20A devient 68.20G ou 55.90Y, et 68.20B devient 68.20H. "
              "Vérifiez le code exact de votre SCI sur sirene.gouv.fr avec son numéro SIREN.",
         "sources": [("Insee, « Vers une nouvelle nomenclature : la NAF 2025 »", NAF, "2 décembre 2026"),
@@ -482,7 +482,7 @@ QUESTIONS_FR = [
     {
         "id": "association",
         "q": "Les associations sont-elles concernées ?",
-        "a": "Oui : la révision concerne toutes les entreprises, les associations et les organismes publics, et toutes les unités légales actives du répertoire Sirene ont un nouveau code APE depuis le 1er janvier 2027. "
+        "a": "Oui : la révision concerne toutes les entreprises, les associations et les organismes publics, et toutes les unités légales actives du répertoire Sirene, sauf celles en sommeil, ont un nouveau code APE depuis le 1er janvier 2027. "
              "Une association peut consulter son code sur sirene.gouv.fr, qui rouvre le 5 janvier 2027, et y demander sa rectification, comme les entreprises.",
         "sources": [("Insee, « Qui est concerné par la révision de la NAF ? »", FAQ_QUI, "4 février 2025"),
                     ("Insee, « Vers une nouvelle nomenclature : la NAF 2025 »", NAF, "2 décembre 2026")],
