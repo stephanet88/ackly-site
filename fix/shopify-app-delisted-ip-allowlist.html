@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shopify app delisted for a missing IP allowlist: fix it</title>
-<meta name="description" content="Shopify delists public apps that call the Admin API without an IP allowlist. How to set it without breaking the app, and the 1 January 2027 token deadline next.">
+<meta name="description" content="Shopify delists public apps that call the Admin API without an IP allowlist. How to set it without breaking the app, and the rule on expiring tokens.">
 <link rel="canonical" href="https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ackly.app/fix/shopify-app-delisted-ip-allowlist.html">
@@ -71,7 +71,7 @@
 <p>Read on each host's own page on 25 December 2026. The network numbers of Fly.io, Railway, DigitalOcean, Google and Cloudflare are the ones in the public registry.</p>
 <h2>Also due now: network access declarations</h2>
 <p>If your app runs code on the online store (a theme app extension block or app embed, script tags, an app proxy, the <code>write_themes</code> scope, or a web pixel with <code>write_open_pixels</code>), it must declare <code>allowed_sources</code> in the <code>[network_access]</code> section of <code>shopify.app.toml</code>. Since 8 December 2026 Shopify rejects deploys and App Store submissions without it, and on 1 January 2027 it delists public apps and blocks out-of-org custom installs (<a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify changelog</a>). If your app calls no external server, <code>allowed_sources = []</code> counts. After a CLI deploy, the Dev Dashboard banner can take up to 24 hours to clear; a version released from the Dev Dashboard updates it at once.</p>
-<h2>The next deadline: expiring offline tokens</h2>
+<h2>Also required: expiring offline tokens</h2>
 <p>From 1 January 2027, public apps still using non-expiring offline access tokens are delisted too (custom apps are excluded). Merchants see warnings in their admin from 15 January, and from 1 April 2027 those tokens get HTTP 403 (<a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Shopify changelog</a>). If you fix the allowlist now, fix the tokens in the same pass.</p>
 <div class="cta"><strong>Rather have it fixed?</strong> We set the allowlist, declare network access and move public apps to expiring tokens for EUR 149 per app (or EUR 390 across up to 5 apps under one Partner org), within 48 hours, paid only once verified. <a href="../compliance/">How it works</a>.</div>
 <h2>Related</h2>

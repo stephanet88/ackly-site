@@ -42,6 +42,12 @@ def changed_html(base, head):
     return sorted(p for p in out.splitlines() if p.strip() and says(head, p) not in (None, says(base, p)))
 
 
+def news(paths):
+    """One dated sentence on 200 code pages is not 200 news for Bing: then only the hub, the questions and the other pages go out."""
+    codes = [p for p in paths if re.match(r"code-ape/\d", p)]
+    return [p for p in paths if p not in codes] if len(codes) > 20 else paths
+
+
 def online(head, path):
     """Is this very version what a visitor gets? GitHub needs about a minute after a push, and until then a new page is a 404."""
     want = subprocess.run(["git", "show", f"{head}:{path}"], capture_output=True).stdout
@@ -93,7 +99,7 @@ def main():
             print(url_for_path(path))
         return 0
 
-    paths = changed_html(args.base, args.head)
+    paths = news(changed_html(args.base, args.head))
     if not paths:
         print("indexnow: no changed html pages")
         return 0

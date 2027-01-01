@@ -33,3 +33,10 @@ def check(p):
     return p == "a.html" and seen.count(p) == 2
 print(wait_online(["a.html", "b.html"], check, tries=3, pause=0), seen.count("a.html"))`], { encoding: "utf8", cwd: new URL("..", import.meta.url).pathname });
 assert.equal(waited.trim(), "(['a.html'], ['b.html']) 2");
+// The same sentence on every code page goes out as the hub and the questions only; a few code pages go out as they are.
+const news = execFileSync("python3", ["-c", `
+import sys; sys.path.insert(0, "scripts")
+from indexnow_changed import news
+codes = [f"code-ape/{i}-10a/index.html" for i in range(10, 40)]
+print(news(codes + ["code-ape/index.html", "fix/a.html"]), len(news(codes[:3])))`], { encoding: "utf8", cwd: new URL("..", import.meta.url).pathname });
+assert.equal(news.trim(), "['code-ape/index.html', 'fix/a.html'] 3");

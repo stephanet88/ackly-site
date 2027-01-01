@@ -16,11 +16,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOW_MANY = 200
 # Counted by hand in the Insee stock file of 1 December 2026, second read 23 December.
 MORE = {"56.10A": " Sur ces 2 884 codes inattendus, 932 sont 56.30Y, celui des bars : près d'un sur trois."}
-CHECKED, CHECKED_FR = "2026-12-23", "23 décembre 2026"  # the day the official pages were last read
+CHECKED, CHECKED_FR = "2027-01-01", "1er janvier 2027"  # the day the official pages were last read
 STOCK = "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret"
 TABLE = "https://www.insee.fr/fr/information/8617910"
 NAF = "https://www.insee.fr/fr/information/8181066"
-INSEE = "https://www.insee.fr/fr/information/9167164"
+INSEE = "https://www.insee.fr/fr/information/6675111"
 COMM = "https://www.insee.fr/fr/information/8727948"
 BERCY = "https://www.economie.gouv.fr/actualites/nouveau-code-ape-entreprises-verifiez-le-avant-le-1er-janvier"
 FAQ_BASE = "https://www.insee.fr/fr/information/6790269?question="
@@ -302,13 +302,11 @@ def code_page(code, d, new, text, neighbours, codes):
     {recent}
     <ol>
       <li>Prenez votre numéro SIREN. Vous ne le connaissez pas ? Cherchez votre entreprise dans l'<a href="{ANNUAIRE}">Annuaire des Entreprises</a>.</li>
-      <li>Allez sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> et regardez votre nouveau code APE.</li>
+      <li>Allez sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> et regardez votre nouveau code APE. Le site est fermé pour le changement et rouvre le 5 janvier 2027.</li>
       <li>Vérifiez qu'il correspond à votre activité principale.</li>
     </ol>
     <h3>Le code ne va pas ?</h3>
-    <p>Correction en ligne du code NAF 2025 sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> : jusqu'au 31 décembre 2026, en choisissant parmi les codes proposés. Avec un compte ProConnect, la demande est <a href="{FAQ}">traitée sous 24 heures</a> (délai valable pour les demandes en ligne via ProConnect). Sans compte ProConnect, téléchargez le document récapitulatif, signez-le et déposez-le en pièce jointe sur le <a href="{REVISION}">formulaire en ligne « Demander la modification du code APE »</a> (bouton « Tableau d'activité ») : délai maximum de 20 jours ouvrés.</p>
-    <p>Après le 31 décembre 2026, la modification du code APE passe par ce même formulaire de l'Insee et un tableau d'activité.</p>
-    <p>Aucun code proposé ne convient, et votre code actuel ne reflétait déjà pas votre activité ? Vous pouvez <a href="{REVISION}">demander à l'Insee de réviser le code actuel</a> (voir aussi <a href="{F33050}">Service-Public</a>).</p>
+    <p>Demandez sa rectification sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a>. Le site est fermé pour le passage à la NAF 2025 et annonce sa réouverture le 5 janvier 2027. Aucun code proposé ne convient ? Demandez la modification à l'Insee avec le <a href="{REVISION}">formulaire « Demander la modification du code APE »</a> et un tableau d'activité : sans ce document, la demande n'est pas traitée (voir aussi <a href="{F33050}">Service-Public</a>).</p>
     <p>L'Insee précise que le code APE est attribué à des fins statistiques et n'a pas de valeur juridique ; il ne crée aucun droit ni aucune obligation pour l'entreprise (<a href="{A19192}">Service-Public</a>, 18 décembre 2026).</p>
     <p>Démarches, micro-entrepreneur, SCI, association, paie, factures, aides, artisans : <a href="../questions/">les réponses aux questions fréquentes sur le nouveau code APE</a>.</p>
     <p>Les pages officielles : <a href="{INSEE}">l'Insee</a> et <a href="{BERCY}">le ministère de l'Économie</a>.</p>
@@ -379,7 +377,7 @@ def hub_page(codes, section, share, everyone):
     main = f"""  <section aria-labelledby="hero-title">
     <h1 id="hero-title">Quel est votre nouveau code APE en 2027 ?</h1>
     <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les {len(codes)} codes les plus courants, qui couvrent {share_fr}{NBSP}% des entreprises actives (calcul Ackly sur le stock Insee du 1er décembre 2026).</p>
-    <p class="more"><strong>Rien à demander :</strong> l'Insee change votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN, et la correction en ligne y est prévue jusqu'au 31 décembre 2026 (ensuite, elle passe par le <a href="{REVISION}">formulaire de l'Insee</a>). Vous avez des salariés ? Le nouveau code de leur établissement va sur les bulletins de paie à partir du 1er janvier 2027. <a href="questions/">Toutes les questions fréquentes</a></p>
+    <p class="more"><strong>Rien à demander :</strong> l'Insee change votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN. Ce site est fermé pour le changement et rouvre le 5 janvier 2027 : vous pourrez alors y lire votre code et, s'il ne va pas, demander sa rectification. Vous avez des salariés ? Le nouveau code de leur établissement va sur les bulletins de paie à partir du 1er janvier 2027. <a href="questions/">Toutes les questions fréquentes</a></p>
     <div class="lookup" id="recherche" hidden>
       <label for="q">Votre ancien code, ou un mot de votre métier</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="56.10C ou boulangerie">
@@ -405,17 +403,17 @@ QUESTIONS_FR = [
         "id": "faire",
         "q": "Faut-il faire quelque chose pour recevoir mon nouveau code APE ?",
         "a": "Non : l'Insee attribue votre nouveau code APE automatiquement, sans démarche obligatoire, même si votre activité ne change pas. "
-             "Vous pouvez vérifier le code proposé sur sirene.gouv.fr et, s'il ne correspond pas à votre activité, demander sa correction jusqu'au 31 décembre 2026. "
-             "Jusqu'au 31 décembre 2026, l'ancien code reste le seul à utiliser pour les démarches administratives et réglementaires ; le nouveau code s'applique à partir du 1er janvier 2027.",
+             "Vous pouvez vérifier votre code sur sirene.gouv.fr, qui rouvre le 5 janvier 2027, et y demander sa rectification s'il ne correspond pas à votre activité. "
+             "Depuis le 1er janvier 2027, le nouveau code est celui à utiliser pour les démarches administratives et réglementaires.",
         "sources": [("Insee, « Ai-je des démarches à faire avec la NAF 2025 ? »", FAQ_DEMARCHES, "4 février 2025"),
-                    ("Insee, « Code APE : vérifier, modifier, préparer le changement de 2027 »", INSEE, "11 décembre 2026")],
+                    ("Insee, « Sirene : APE, APE en NAF 2025, avis de situation, diffusion »", INSEE, "1er décembre 2026")],
     },
     {
         "id": "ou-voir",
         "q": "Où puis-je voir mon nouveau code APE ?",
-        "a": "Sur sirene.gouv.fr, avec le numéro SIREN de l'entreprise : le site affiche le code actuel et le code en NAF 2025, qui entre en vigueur le 1er janvier 2027. "
+        "a": "Sur sirene.gouv.fr, avec le numéro SIREN de l'entreprise : le site est fermé pour le passage à la NAF 2025 et annonce sa réouverture le 5 janvier 2027. "
              "Si vous ne connaissez pas le SIREN, cherchez-le sur l'Annuaire des Entreprises. "
-             "Jusqu'au 31 décembre 2026, seul le code actuel (NAF 2008) reste officiel pour les démarches administratives et réglementaires.",
+             "Depuis le 1er janvier 2027, le code en NAF 2025 est le code officiel pour les démarches administratives et réglementaires.",
         "sources": [("Insee, « Quel sera mon code APE au 1er janvier 2027 en NAF 2025 ? »", FAQ_CONNAITRE, "4 février 2025"),
                     ("Insee, communiqué du 14 janvier 2026", COMM, "14 janvier 2026")],
     },
@@ -425,27 +423,25 @@ QUESTIONS_FR = [
         "a": "Non, c'est gratuit : le service officiel pour consulter et rectifier son code APE en NAF 2025 est un « Service gratuit », et l'Insee attribue le nouveau code automatiquement. "
              "Aucune page officielle consultée n'indique de frais pour ce changement ou cette correction.",
         "sources": [("Service-Public, « Consulter et rectifier son code APE en NAF 2025 »", R75416, "vérifié le 21 décembre 2026"),
-                    ("Insee, « Code APE : vérifier, modifier, préparer le changement de 2027 »", INSEE, "11 décembre 2026")],
+                    ("Insee, « Sirene : APE, APE en NAF 2025, avis de situation, diffusion »", INSEE, "1er décembre 2026")],
     },
     {
         "id": "corriger-avant",
-        "q": "Mon nouveau code ne correspond pas à mon activité : que faire d'ici au 31 décembre 2026 ?",
-        "a": "Signalez-le sur sirene.gouv.fr : si le nouveau code ne correspond pas à l'activité réellement exercée, vous pouvez sélectionner une activité plus adaptée parmi les codes proposés. "
-             "Avec un compte ProConnect, la demande est traitée sous 24 heures. "
-             "Sans compte ProConnect, téléchargez le document récapitulatif, signez-le et déposez-le en pièce jointe sur le formulaire en ligne « Demander la modification du code APE » (bouton « Tableau d'activité ») : le traitement prend au maximum 20 jours ouvrés. "
-             "Si aucun code proposé ne convient et que le code actuel (NAF 2008) ne reflète pas votre activité, vous pouvez en demander la révision.",
+        "q": "Mon nouveau code ne correspond pas à mon activité : que faire ?",
+        "a": "Demandez sa rectification sur sirene.gouv.fr : le site est fermé pour le passage à la NAF 2025 et annonce sa réouverture le 5 janvier 2027. "
+             "Si aucun code proposé ne convient, demandez la modification à l'Insee avec le formulaire « Demander la modification du code APE » et un tableau d'activité : sans ce document, la demande n'est pas traitée. "
+             "Avant de l'envoyer, relisez les activités déclarées et le contenu du code dans la NAF.",
         "sources": [("Insee, « Puis-je modifier le code APE en NAF 2025 ? »", FAQ_MODIFIER, "4 février 2025"),
                     ("Service-Public, « Votre code APE change au 1er janvier 2027 »", A18780, "mis à jour le 22 décembre 2026"),
-                    ("Insee, « Demander la modification du code APE »", REVISION, "11 décembre 2023")],
+                    ("Insee, « Demander la modification du code APE »", REVISION, "29 décembre 2026")],
     },
     {
-        "id": "corriger-apres",
-        "q": "Et si mon code ne correspond toujours pas après le 31 décembre 2026 ?",
-        "a": "Nous n'avons pas trouvé de réponse officielle sur le maintien, après le 31 décembre 2026, du formulaire simplifié de sirene.gouv.fr. "
-             "La procédure de droit commun reste la demande de modification du code APE auprès de l'Insee : remplir un tableau d'activité, le signer et l'envoyer sur le formulaire dédié, avec un délai de 20 jours ouvrés pour l'instruction. "
-             "Vérifiez d'abord les activités déclarées et le contenu du code dans la NAF avant de déposer la demande.",
-        "sources": [("Insee, « Demander la modification du code APE »", REVISION, "11 décembre 2023"),
-                    ("Insee, « Puis-je modifier le code APE en NAF 2025 ? »", FAQ_MODIFIER, "4 février 2025")],
+        "id": "sirene-ferme",
+        "q": "Pourquoi sirene.gouv.fr est-il en maintenance, et jusqu'à quand ?",
+        "a": "Le site est fermé pour le passage à la NAF 2025, en vigueur depuis le 1er janvier 2027. "
+             "Sa page d'accueil annonce que vous pourrez voir votre nouveau code APE, et demander sa rectification si besoin, à partir du 5 janvier 2027. "
+             "En attendant, cherchez votre ancien code sur Ackly : la page montre le nouveau code que l'Insee a donné aux entreprises qui l'avaient.",
+        "sources": [("sirene.gouv.fr, page d'accueil", "https://sirene.gouv.fr/", "lu le 1er janvier 2027")],
     },
     {
         "id": "changer-activite",
@@ -477,7 +473,7 @@ QUESTIONS_FR = [
     {
         "id": "sci",
         "q": "Les SCI sont-elles concernées, et quel sera leur nouveau code ?",
-        "a": "Oui : toutes les unités légales actives du répertoire Sirene, dont les SCI immatriculées, auront un code APE modifié au 1er janvier 2027. "
+        "a": "Oui : toutes les unités légales actives du répertoire Sirene, dont les SCI immatriculées, ont un nouveau code APE depuis le 1er janvier 2027. "
              "Dans la table officielle, 68.20A devient 68.20G ou 55.90Y, et 68.20B devient 68.20H. "
              "Vérifiez le code exact de votre SCI sur sirene.gouv.fr avec son numéro SIREN.",
         "sources": [("Insee, « Vers une nouvelle nomenclature : la NAF 2025 »", NAF, "2 décembre 2026"),
@@ -486,8 +482,8 @@ QUESTIONS_FR = [
     {
         "id": "association",
         "q": "Les associations sont-elles concernées ?",
-        "a": "Oui : la révision concerne toutes les entreprises, les associations et les organismes publics, et toutes les unités légales actives du répertoire Sirene auront un code APE modifié au 1er janvier 2027. "
-             "Une association peut consulter son code sur sirene.gouv.fr et en demander la correction jusqu'au 31 décembre 2026, comme les entreprises.",
+        "a": "Oui : la révision concerne toutes les entreprises, les associations et les organismes publics, et toutes les unités légales actives du répertoire Sirene ont un nouveau code APE depuis le 1er janvier 2027. "
+             "Une association peut consulter son code sur sirene.gouv.fr, qui rouvre le 5 janvier 2027, et y demander sa rectification, comme les entreprises.",
         "sources": [("Insee, « Qui est concerné par la révision de la NAF ? »", FAQ_QUI, "4 février 2025"),
                     ("Insee, « Vers une nouvelle nomenclature : la NAF 2025 »", NAF, "2 décembre 2026")],
     },
@@ -589,7 +585,7 @@ def questions_page():
         ],
     }
     return shell(QUESTIONS, "Nouveau code APE 2027 : faut-il faire quelque chose ?",
-                 "Nouveau code APE 2027 : démarches, correction jusqu'au 31 décembre 2026, paie, factures, aides. 16 réponses courtes et leurs sources officielles.",
+                 "Nouveau code APE 2027 : démarches, correction, paie, factures, aides. 16 réponses courtes et leurs sources officielles.",
                  main, ld=ld)
 
 

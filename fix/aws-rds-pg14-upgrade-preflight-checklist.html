@@ -69,7 +69,7 @@
           "name": "How should we plan the RDS PostgreSQL 14 upgrade before 1 March 2027?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inventory every PG 14 instance, standby, and read replica by 31 December 2026, run pg14_preflight.sql on each one, fix blocking extensions and missing primary keys in January 2027, rehearse the upgrade from a snapshot restore to measure timing, and complete production cutovers by 20 February 2027. Standard Support ends 28 February 2027 and Extended Support auto-enrolls on 1 March 2027 at $0.100 to $0.122 per vCPU-hour."
+            "text": "First inventory every PG 14 instance, standby and read replica and run pg14_preflight.sql on each one. Then fix blocking extensions and missing primary keys, rehearse the upgrade from a snapshot restore, and cut over to PG 16 or 17. Standard Support ends 28 February 2027 and Extended Support auto-enrolls on 1 March 2027 at $0.100 to $0.122 per vCPU-hour."
           }
         }
       ]
@@ -414,13 +414,13 @@ FROM pg_index WHERE NOT indisvalid;</span></pre>
       <div class="scroll-table">
         <table class="cost">
           <thead>
-            <tr><th>Deadline</th><th>Action</th><th>Deliverable</th></tr>
+            <tr><th>Step</th><th>Action</th><th>Deliverable</th></tr>
           </thead>
           <tbody>
-            <tr><th>31 December 2026</th><td>Inventory PG 14 instances, Multi-AZ standbys, replicas, and extensions. Run <code>pg14_preflight.sql</code> on each.</td><td>Preflight reports and blocker list</td></tr>
-            <tr><th>31 January 2027</th><td>Fix blockers: upgrade PostGIS, add primary keys, create replica identities, bump old 14.x builds to 14.9+.</td><td>Clean preflight reports</td></tr>
-            <tr><th>15 February 2027</th><td>Restore snapshot to scratch, rehearse chosen path, measure timing, test app reads and writes, confirm rollback.</td><td>Timed runbook</td></tr>
-            <tr><th>20 February 2027</th><td>Execute production cutovers with DDL freeze, post-cutover ANALYZE, collation REINDEX, replica rebuild.</td><td>PG 16 or 17 in production</td></tr>
+            <tr><th>Step 1</th><td>Inventory PG 14 instances, Multi-AZ standbys, replicas, and extensions. Run <code>pg14_preflight.sql</code> on each.</td><td>Preflight reports and blocker list</td></tr>
+            <tr><th>Step 2</th><td>Fix blockers: upgrade PostGIS, add primary keys, create replica identities, bump old 14.x builds to 14.9+.</td><td>Clean preflight reports</td></tr>
+            <tr><th>Step 3</th><td>Restore snapshot to scratch, rehearse chosen path, measure timing, test app reads and writes, confirm rollback.</td><td>Timed runbook</td></tr>
+            <tr><th>Step 4</th><td>Execute production cutovers with DDL freeze, post-cutover ANALYZE, collation REINDEX, replica rebuild.</td><td>PG 16 or 17 in production</td></tr>
             <tr><th>1 March 2027</th><td>Extended Support billing starts for any PG 14 instance left running at $0.100 to $0.122/vCPU-hr (Years 1-2).</td><td>Zero PG 14 surcharge</td></tr>
           </tbody>
         </table>
@@ -488,7 +488,7 @@ FROM pg_index WHERE NOT indisvalid;</span></pre>
         </details>
         <details>
           <summary>How should we plan the RDS PostgreSQL 14 upgrade before 1 March 2027?</summary>
-          <p>Inventory every PG 14 instance, standby, and read replica by 31 December 2026, run pg14_preflight.sql on each one, fix blocking extensions and missing primary keys in January 2027, rehearse the upgrade from a snapshot restore to measure timing, and complete production cutovers by 20 February 2027. Standard Support ends 28 February 2027 and Extended Support auto-enrolls on 1 March 2027 at $0.100 to $0.122 per vCPU-hour.</p>
+          <p>First inventory every PG 14 instance, standby and read replica and run pg14_preflight.sql on each one. Then fix blocking extensions and missing primary keys, rehearse the upgrade from a snapshot restore, and cut over to PG 16 or 17. Standard Support ends 28 February 2027 and Extended Support auto-enrolls on 1 March 2027 at $0.100 to $0.122 per vCPU-hour.</p>
         </details>
       </div>
     </div>

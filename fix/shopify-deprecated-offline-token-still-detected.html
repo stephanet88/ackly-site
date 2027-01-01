@@ -271,7 +271,7 @@
           </li>
           <li>
             <h3>Wait out the 14 days and verify zero legacy traffic</h3>
-            <p>After the exchange completes, confirm no request uses a non-expiring token for 14 days. The Dev Dashboard alert clears after that rolling window. Schedule the exchange early enough that the window ends before 1 January 2027; the 1 April 2027 HTTP 403 cutoff is not an extension.</p>
+            <p>After the exchange completes, confirm no request uses a non-expiring token for 14 days. The Dev Dashboard alert clears after that rolling window. If you still have non expiring tokens, exchange them now; the 1 April 2027 HTTP 403 cutoff is not an extension.</p>
           </li>
         </ol>
         <figure class="term" aria-labelledby="term-race">
@@ -324,7 +324,7 @@
       <p class="sec__num"><span>05</span>Fix it</p>
       <div>
         <h2 id="pricing-title">Check the config free, or hand off the token migration</h2>
-        <p class="sec__intro">Run the browser preflight on your <code>shopify.app.toml</code> first. It checks network access, scopes, webhooks, and flags any config gap before 1 January 2027. If you want the token exchange and refresh lock implemented and verified, Ackly fixes it in 48 hours and you pay after it works.</p>
+        <p class="sec__intro">Run the browser preflight on your <code>shopify.app.toml</code> first. It checks network access, scopes and webhooks, and flags any config gap. If you want the token exchange and refresh lock implemented and verified, Ackly fixes it in 48 hours and you pay after it works.</p>
         <ul class="ledger">
           <li class="line">
             <span class="line__ref">C-01</span>
