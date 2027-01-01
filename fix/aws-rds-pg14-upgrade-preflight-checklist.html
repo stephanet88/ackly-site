@@ -25,7 +25,7 @@
       "headline": "AWS RDS PostgreSQL 14 Upgrade Preflight Checklist",
       "description": "Read-only preflight checklist for upgrading AWS RDS PostgreSQL 14 to PostgreSQL 16 or 17 before Extended Support starts on 1 March 2027.",
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-14",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "mainEntityOfPage": "https://ackly.app/fix/aws-rds-pg14-upgrade-preflight-checklist.html",
       "author": { "@type": "Person", "name": "Stephane Toue", "url": "https://www.linkedin.com/in/tioye/" },
@@ -410,7 +410,7 @@ FROM pg_index WHERE NOT indisvalid;</span></pre>
     <p class="sec__num"><span>03</span>Timeline</p>
     <div>
       <h2>Work backwards from 1 March 2027.</h2>
-      <p class="sec__intro">Standard Support ends 28 February 2027. Extended Support auto-enrolls on 1 March 2027 with no opt-out and bills every primary, standby, and read replica. A workable sequence for a small or mid-size fleet:</p>
+      <p class="sec__intro">Standard Support ends 28 February 2027. Extended Support auto-enrolls on 1 March 2027 and bills every primary, standby, and read replica. You can switch it off with <code>EngineLifecycleSupport</code>, but then AWS upgrades the database itself, with downtime, and <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-overview.html">if that upgrade fails, the charges start anyway</a>. A workable sequence for a small or mid-size fleet:</p>
       <div class="scroll-table">
         <table class="cost">
           <thead>
