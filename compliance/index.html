@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopify 1 January 2027 app fix, EUR 149 | Ackly</title>
+<title>Shopify app delisted? Fixed for EUR 149 | Ackly</title>
 <meta name="description" content="Free MIT audit CLI and browser preflight, or done-for-you fixes: EUR 149 single app, EUR 390 up to 5 apps.">
 <link rel="canonical" href="https://ackly.app/compliance/">
 <meta name="theme-color" content="#f5c242">
@@ -239,8 +239,8 @@
 
     <div class="hero__grid">
       <div>
-        <h1 id="hero-title">Clear Shopify's Jan 1 security cliff in 48 hours without derailing your sprint.</h1>
-        <p class="lede">IP allowlist enforcement, <code>[network_access]</code> TOML plus Partner release, and expiring offline access tokens fixed end to end. Exact scope respected: all three gates for public apps (ahead of Jan 1 delisting and Jan 15 merchant admin warnings), and org-wide <code>[network_access]</code> sweeps for Partner agencies whose custom apps are installed on client stores outside their org.</p>
+        <h1 id="hero-title">Shopify delisted your app? Fixed within 48 hours.</h1>
+        <p class="lede">IP allowlist enforcement, <code>[network_access]</code> TOML plus Partner release, and expiring offline access tokens fixed end to end. Exact scope respected: all three gates for public apps (delisted since 1 January, warnings to merchants from 15 January), and org-wide <code>[network_access]</code> sweeps for Partner agencies whose custom apps are installed on client stores outside their org.</p>
         <div class="actions">
           <a class="btn btn--primary" href="mailto:hello@ackly.app?subject=Fix%20my%20Shopify%20app&amp;body=App%20name(s)%3A%0APartner%20org%20size%20(1%20app%20or%20multi-app%20agency)%3A%0AStack%20(Remix%2C%20Node%2C%20other)%3A%0AHosting%3A%0AWhat%20Shopify%20flagged%3A">Start single app (pay after)</a>
           <a class="btn btn--ghost" href="mailto:hello@ackly.app?subject=Shopify%20apps%2C%20up%20to%205&amp;body=Hello%20Stephane%2C%0D%0A%0D%0AOur%20apps%3A%20%0D%0A">Ask for the sweep, EUR 390</a>
@@ -282,7 +282,7 @@ shopify-jan1-audit v1.0.1
             <tr>
               <th scope="row">8 Dec 2026 / 1 Jan 2027</th>
               <td><a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store"><code>[network_access]</code> declaration</a> deployed AND released (public apps + custom apps installed on stores outside your org; org-internal &amp; checkout-only apps exempt)</td>
-              <td>Deploys rejected since 8 Dec; on 1 Jan 2027 public apps are delisted, and Partner orgs are blocked from installing apps outside their org until every in-scope app declares.</td>
+              <td>Deploys rejected since 8 Dec; since 1 Jan 2027 public apps are delisted, and Partner orgs are blocked from installing apps outside their org until every in-scope app declares.</td>
             </tr>
             <tr>
               <th scope="row">1 Jan 2027</th>
@@ -297,7 +297,7 @@ shopify-jan1-audit v1.0.1
             <tr>
               <th scope="row">1 Jan / 15 Jan / 1 Apr 2027</th>
               <td><a href="https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027">Expiring offline access tokens</a> + server-side refresh (public apps; custom apps excluded)</td>
-              <td>Delisted 1 Jan 2027; <strong>merchants see Shopify admin disruption warnings on 15 Jan 2027</strong>; legacy offline tokens return HTTP 403 on 1 Apr 2027.</td>
+              <td>Delisted since 1 Jan 2027; <strong>merchants see Shopify admin disruption warnings on 15 Jan 2027</strong>; legacy offline tokens return HTTP 403 on 1 Apr 2027.</td>
             </tr>
           </tbody>
         </table>
@@ -307,7 +307,7 @@ shopify-jan1-audit v1.0.1
     <section class="sec pf" id="preflight" aria-labelledby="preflight-title">
       <p class="sec__num"><span>02</span>Preflight</p>
       <div>
-        <h2 id="preflight-title">Check your <code>shopify.app.toml</code> before Jan 1</h2>
+        <h2 id="preflight-title">Check your <code>shopify.app.toml</code></h2>
         <p class="sec__intro">Paste your production config. You get each problem, the fix, and a starter patch. Free, no signup.</p>
         <p class="pf-privacy" id="pf-privacy">Runs 100% in your browser. Your TOML never leaves your machine.</p>
         <label class="label pf-label" for="pf-input">shopify.app.toml</label>
@@ -436,7 +436,7 @@ shopify-jan1-audit v1.0.1
 <script id="preflight-js">
 (function () {
   'use strict';
-  var CAP = 30, LATEST = '2026-10';
+  var CAP = 30, LATEST = '2027-01';
   var GDPR = ['customers/data_request', 'customers/redact', 'shop/redact'];
 
   // ponytail: TOML subset (no date types, inf/nan or hex); unknown syntax is reported as a parse error, never skipped.
@@ -651,7 +651,7 @@ shopify-jan1-audit v1.0.1
 
     if ([d, access, auth, table(d.access)].some(function (t) { return t.expiring_offline_access_tokens !== undefined; }))
       add('warn', 'fakekey', 'expiring_offline_access_tokens is not a shopify.app.toml setting', 'It changes nothing here. Expiring tokens are turned on in your app code.');
-    add('check', 'tokens', 'Expiring offline tokens: check your code, not this file', 'Public apps: request tokens with expiring=1 (React Router and Remix templates: future.expiringOfflineAccessTokens), store and use the refresh token, and exchange the tokens of shops that already installed. Delisting 1 Jan 2027, merchant warnings 15 Jan, HTTP 403 from 1 Apr. The Dev Dashboard deprecated token alert only clears 14 days after your last request with an old token. Custom apps are not covered by the public app deadline.');
+    add('check', 'tokens', 'Expiring offline tokens: check your code, not this file', 'Public apps: request tokens with expiring=1 (React Router and Remix templates: future.expiringOfflineAccessTokens), store and use the refresh token, and exchange the tokens of shops that already installed. Delisting since 1 Jan 2027, merchant warnings 15 Jan, HTTP 403 from 1 Apr. The Dev Dashboard deprecated token alert only clears 14 days after your last request with an old token. Custom apps are not covered by the public app deadline.');
 
     var redirects = list(auth.redirect_urls);
     var urls = redirects.concat(d.application_url === undefined ? [] : [d.application_url]);
@@ -673,7 +673,7 @@ shopify-jan1-audit v1.0.1
     var who = 'Required for apps that use a theme app extension or app embed, script tags, an app proxy, write_themes, or a web pixel with write_open_pixels. Custom apps installed only inside your own organization are exempt.';
     if (sources === undefined) {
       netBad = true;
-      if (signals.length) add('fail', 'network', 'No [network_access] allowed_sources', 'This config shows ' + signals.join(', ') + '. ' + who + ' Deploys are rejected since 8 Dec 2026; public apps are delisted 1 Jan 2027. List every external origin your storefront code calls, or [] if none, then deploy and release.');
+      if (signals.length) add('fail', 'network', 'No [network_access] allowed_sources', 'This config shows ' + signals.join(', ') + '. ' + who + ' Deploys are rejected since 8 Dec 2026; public apps are delisted since 1 Jan 2027. List every external origin your storefront code calls, or [] if none, then deploy and release.');
       else add('warn', 'network', 'No [network_access] allowed_sources', who + ' Theme extensions live outside this file, so check yours.');
     } else if (!Array.isArray(sources)) {
       netBad = true;

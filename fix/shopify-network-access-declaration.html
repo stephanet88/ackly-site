@@ -30,7 +30,7 @@
 <main id="main" class="sheet">
 <section>
 <h1>Shopify network access declaration: what to put in allowed_sources</h1>
-<p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions of public apps that run code on the online store without a network access declaration. On 1 January 2027 it delists public apps and blocks new installs; for custom apps installed on client stores outside your org, one undeclared app blocks installs of all your apps outside the org until every in-scope app declares. Existing installs keep working.</p>
+<p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions of public apps that run code on the online store without a network access declaration. Since 1 January 2027 it delists public apps and blocks new installs; for custom apps installed on client stores outside your org, one undeclared app blocks installs of all your apps outside the org until every in-scope app declares. Existing installs keep working.</p>
 <p>Written by Stephane T. (<a href="https://www.linkedin.com/in/tioye/">LinkedIn</a>), a senior DevOps engineer who builds Shopify apps under Ackly. Every rule below is from <a href="https://shopify.dev/changelog/posts/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">Shopify's changelog</a>.</p>
 <h2>Is your app affected?</h2>
 <p>Yes, if it is a public app (or a custom app installed outside your organization) and uses any of these:</p>
@@ -52,7 +52,7 @@ allowed_navigation_hosts = ["yourapp.com"]</code></pre>
 <h2>The banner did not go away</h2>
 <p>Developers report the "Allowed sources required" banner staying in the Dev Dashboard after a CLI deploy. A Shopify staff answer on the developer forum says compliance is based on the latest app version, that the banner can take up to 24 hours to update after a CLI deploy, and that versions released from the Dev Dashboard update it at once.</p>
 <h2>Two more requirements on the same date</h2>
-<p>1 January 2027 is also the deadline for expiring offline access tokens, and public apps already need an enforced IP allowlist: see <a href="shopify-app-delisted-ip-allowlist.html">getting a delisted app back</a>.</p>
+<p>1 January 2027 was also the deadline for expiring offline access tokens, and public apps already need an enforced IP allowlist: see <a href="shopify-app-delisted-ip-allowlist.html">getting a delisted app back</a>.</p>
 <div class="cta"><strong>Rather have it done?</strong> We handle all three for EUR 149 per app (paid only once verified), or EUR 390 across up to 5 apps in one Partner org, within 48 hours. <a href="../compliance/">How it works</a>.</div>
 <h2>Related</h2>
 <ul><li><a href="will-my-shopify-app-be-delisted.html">Will my Shopify app be delisted? A 30 second check</a></li><li><a href="shopify-app-delisted-ip-allowlist.html">Shopify app delisted for a missing IP allowlist</a></li></ul>

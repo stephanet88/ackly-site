@@ -282,7 +282,7 @@ def code_page(code, d, new, text, neighbours, codes):
       <div><dt>À partir du</dt><dd>1er janvier 2027</dd></div>
     </dl>
     <h1 id="hero-title">{headline(code, d)}</h1>
-    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », change le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Le changement est automatique. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}{copro}
+    <p class="lede">Le code APE (ou NAF) {code}, « {esc(label)} », a changé le 1er janvier 2027. {most} {to}, « {esc(new[to])} »{nca}. Le changement est automatique. Pour être sûr du vôtre, regardez ce que l'Insee a donné à votre entreprise.</p>{early}{copro}
     <a class="btn" href="#mon-entreprise">Vérifier le mien</a>
   </section>
 
@@ -376,8 +376,8 @@ def hub_page(codes, section, share, everyone):
     share_fr = f"{100 * share:.1f}".replace(".", ",")
     main = f"""  <section aria-labelledby="hero-title">
     <h1 id="hero-title">Quel est votre nouveau code APE en 2027 ?</h1>
-    <p class="lede">Tous les codes APE (ou NAF) changent le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les {len(codes)} codes les plus courants, qui couvrent {share_fr}{NBSP}% des entreprises actives (calcul Ackly sur le stock Insee du 1er décembre 2026).</p>
-    <p class="more"><strong>Rien à demander :</strong> l'Insee change votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN. Ce site est fermé pour le changement et rouvre le 5 janvier 2027 : vous pourrez alors y lire votre code et, s'il ne va pas, demander sa rectification. Vous avez des salariés ? Le nouveau code de leur établissement va sur les bulletins de paie à partir du 1er janvier 2027. <a href="questions/">Toutes les questions fréquentes</a></p>
+    <p class="lede">Tous les codes APE (ou NAF) ont changé le 1er janvier 2027. Trouvez votre ancien code : la page montre quel nouveau code l'Insee a donné aux entreprises qui l'avaient. Voici les {len(codes)} codes les plus courants, qui couvrent {share_fr}{NBSP}% des entreprises actives (calcul Ackly sur le stock Insee du 1er décembre 2026).</p>
+    <p class="more"><strong>Rien à demander :</strong> l'Insee a changé votre code tout seul. Il se lit sur <a href="https://sirene.gouv.fr/">sirene.gouv.fr</a> avec votre numéro SIREN. Ce site est fermé pour le changement et rouvre le 5 janvier 2027 : vous pourrez alors y lire votre code et, s'il ne va pas, demander sa rectification. Vous avez des salariés ? Le nouveau code de leur établissement va sur les bulletins de paie à partir du 1er janvier 2027. <a href="questions/">Toutes les questions fréquentes</a></p>
     <div class="lookup" id="recherche" hidden>
       <label for="q">Votre ancien code, ou un mot de votre métier</label>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="56.10C ou boulangerie">
@@ -394,7 +394,7 @@ def hub_page(codes, section, share, everyone):
   </section>"""
     ld = breadcrumb([("Ackly", "https://ackly.app/"), ("Codes APE", "https://ackly.app/code-ape/")])
     return shell("code-ape/", "Nouveau code APE 2027 : cherchez votre ancien code",
-                 "Tous les codes APE changent le 1er janvier 2027. Cherchez votre ancien code ou votre métier et voyez le nouveau code que l'Insee a donné aux entreprises.",
+                 "Tous les codes APE ont changé le 1er janvier 2027. Cherchez votre ancien code ou votre métier et voyez le nouveau code donné par l'Insee.",
                  main, SEARCH, ld=ld)
 
 
@@ -464,7 +464,7 @@ QUESTIONS_FR = [
     {
         "id": "micro-entrepreneur",
         "q": "Les micro-entrepreneurs sont-ils concernés ?",
-        "a": "Oui : toutes les unités actives du répertoire Sirene, y compris les micro-entrepreneurs, sauf celles en sommeil, reçoivent un nouveau code APE au 1er janvier 2027, automatiquement et sans droit ni obligation supplémentaire par rapport à l'ancien code. "
+        "a": "Oui : toutes les unités actives du répertoire Sirene, y compris les micro-entrepreneurs, sauf celles en sommeil, ont reçu un nouveau code APE au 1er janvier 2027, automatiquement et sans droit ni obligation supplémentaire par rapport à l'ancien code. "
              "Vous pouvez vérifier votre code sur sirene.gouv.fr avec votre SIREN. "
              "Aucune page officielle spécifique ne prévoit de changement de cotisations ou de régime du seul fait de ce nouveau code ; le code APE est statistique et n'a pas de valeur juridique.",
         "sources": [("Insee, communiqué du 14 janvier 2026", COMM, "14 janvier 2026"),
@@ -472,7 +472,7 @@ QUESTIONS_FR = [
     },
     {
         "id": "sci",
-        "q": "Les SCI sont-elles concernées, et quel sera leur nouveau code ?",
+        "q": "Les SCI sont-elles concernées, et quel est leur nouveau code ?",
         "a": "Oui : toutes les unités légales actives du répertoire Sirene, dont les SCI immatriculées, sauf celles en sommeil, ont un nouveau code APE depuis le 1er janvier 2027. "
              "Dans la table officielle, 68.20A devient 68.20G ou 55.90Y, et 68.20B devient 68.20H. "
              "Vérifiez le code exact de votre SCI sur sirene.gouv.fr avec son numéro SIREN.",
@@ -535,7 +535,7 @@ QUESTIONS_FR = [
         "id": "artisan",
         "q": "Artisan : mon code NAFA/APRM change-t-il aussi ?",
         "a": "Oui : en complément du code APE, les entreprises artisanales ont un code APRM (activité principale au répertoire des métiers) issu de la NAFA, la nomenclature d'activités française du secteur des métiers et de l'artisanat. "
-             "La NAFA 2025 entre en vigueur au 1er janvier 2027 et le simulateur de l'Open Data de l'Artisanat permet de vérifier votre code NAFA/APRM avec votre SIRET. "
+             "La NAFA 2025 est en vigueur depuis le 1er janvier 2027 et le simulateur de l'Open Data de l'Artisanat permet de vérifier votre code NAFA/APRM avec votre SIRET. "
              "En cas de doute, votre Chambre de métiers et de l'artisanat peut vous accompagner.",
         "sources": [("Service-Public, « Votre code APE change au 1er janvier 2027 »", A18780, "mis à jour le 22 décembre 2026"),
                     ("Artisanat.fr, « Refonte de la NAFA : ce qui change pour les artisans en 2027 »", ARTISANAT, "22 janvier 2026"),

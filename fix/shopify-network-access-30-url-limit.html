@@ -173,7 +173,7 @@
       <p class="label">Direct answer</p>
       <p>Shopify caps <code>network_access.allowed_sources</code> at 30 origins per app version. Leading <code>*.</code> subdomain wildcards, <code>wss://</code> origins, and shared storage bucket paths are valid. Bare <code>*</code>, <code>http://</code> URLs, IP addresses, and Shopify domains are rejected. If your catalogue exceeds 30 hosts, serve traffic through a first-party Shopify App Proxy or one owned relay origin.</p>
     </div>
-    <p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions from in-scope apps that lack a valid <code>[network_access]</code> declaration. On 1 January 2027, public apps without one are delisted and Partner orgs are blocked from installing custom apps outside their org. The cap applies to entries, not to requests, so design the list deliberately.</p>
+    <p class="lede">Since 8 December 2026, Shopify rejects deploys and App Store submissions from in-scope apps that lack a valid <code>[network_access]</code> declaration. Since 1 January 2027, public apps without one are delisted and Partner orgs are blocked from installing custom apps outside their org. The cap applies to entries, not to requests, so design the list deliberately.</p>
     <div class="actions">
       <a class="btn btn--primary" href="../compliance/#preflight">Check your TOML in the browser</a>
       <a class="btn btn--ghost" href="#over-30">Fix catalogues over 30 hosts</a>
@@ -263,7 +263,7 @@ allowed_sources = [
       <p class="sec__num"><span>03</span>Deploy</p>
       <div>
         <h2 id="deploy-title">Release checklist and deadlines</h2>
-        <p class="sec__intro">Declaring the section in a local branch is not enough. The released app version must carry the valid declaration before the deadline gates close.</p>
+        <p class="sec__intro">Declaring the section in a local branch is not enough. The released app version must carry the valid declaration.</p>
         <ol class="spec">
           <li>
             <h3>Keep the list at 30 entries or fewer</h3>
@@ -275,7 +275,7 @@ allowed_sources = [
           </li>
           <li>
             <h3>Check the other January requirements in the same pass</h3>
-            <p>The token migration and IP allowlist deadlines land in the same window. Fixing <code>[network_access]</code> alone still leaves a public app exposed on 1 January 2027 if offline tokens are non-expiring or the IP allowlist is not enforced.</p>
+            <p>The token migration and IP allowlist deadlines land in the same window. Fixing <code>[network_access]</code> alone still leaves a public app exposed if offline tokens are non-expiring or the IP allowlist is not enforced.</p>
           </li>
         </ol>
         <table class="deadlines">
